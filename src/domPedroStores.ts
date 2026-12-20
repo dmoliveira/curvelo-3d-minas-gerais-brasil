@@ -1,5 +1,7 @@
-import {Matrix4} from 'three'
-import type {Batch} from './kit'
+import {Matrix4,type Group} from 'three'
+import {Batch,type Materials} from './kit'
+import type {Ground} from './landmarks'
+import {streetFrame} from './placement'
 import {rack} from './bras'
 import {mannequin} from './tok'
 
@@ -78,6 +80,52 @@ export function departmentRoom(b:Batch,table:Batch,block:Block,y:number){
   table.letters('CAIXA',blue,0,2.067,-.863,1.963,.481)
 }
 
+// Red leaves last seen closed from the street. Swing them into the
+// lobby as the player approaches from either side, including a fast
+// sprint or a favourite restored in the doorway.
+export function bankDoors(group:Group,materials:Materials,ground:Ground){
+  const {frame}=streetFrame(-22504,0)
+  const base=ground(frame.east,frame.south)+1.357
+  const hinges=sides.map(s=>{
+    const b=new Batch()
+    const leaf=b.at(-s*.617,0,0)
+    leaf.add('balcony',0x454745,0,0,0,1.225,2.318,.048)
+    for(const p of sides){
+      leaf.box(red,p*.557,0,0,.124,2.397,.119)
+      leaf.box(red,0,p*1.123,0,1.237,.151,.121)
+    }
+    leaf.box(red,0,-.021,0,1.227,.243,.116)
+    leaf.box(steel,-s*.464,0,.054,.089,.173,.074)
+    dots(leaf.at(0,-.428,.057),.975,.421,.119,.035)
+    const node=b.build(materials),[x,z]=frame.world(4.211+s*1.236,.138)
+    node.name=s<0?'bankLeft':'bankRight'
+    node.position.set(x,base,z)
+    group.add(node)
+    return {s,node}
+  })
+  return (x:number,z:number)=>{
+    const [u,v]=frame.local(x,z)
+    const d=(u-4.211)**2+v*v
+    const t=Math.min(1,Math.max(0,(13.75-d)/9.87))
+    const angle=t*t*(3-2*t)*pi/2
+    for(const {s,node} of hinges)node.rotation.y=frame.yaw-angle*s
+  }
+}
+
+function flowerBoxes(b:Batch){
+  for(const [x,w,k] of [[-1.108,.806,0],[.023,.36,1],[.479,.227,2],[1.283,.236,3]]){
+    const pot=b.at(x,.053,.427)
+    pot.add('body',k===0?0xc8b399:0xb16a51,0,.118,0,w,.215,.271)
+    pot.box(0x634e49,0,.209,0,w*.831,.059,.236)
+    for(let j=-1;j<2;j++){
+      const h=.387+.057*Math.sin(j+k)
+      pot.add('post',0x45593c,j*.061,h,0,.013,.351,.016,0,-.269*j)
+      pot.add('blade',0x58723c,j*.128,h+.217,0,.083,.211,.184,k,-.7*j)
+      pot.add('blade',0x768449,j*.134,h+.073,.057,.163,.093,.093,.538*j,.663*j)
+    }
+  }
+}
+
 // Dotted vinyl wraps the two left windows and the low glass in
 // the red leaves. The centre of the grey wall is solid.
 function dots(b:Batch,w:number,h:number,step:number,r:number){
@@ -116,16 +164,8 @@ function bank(b:Batch,w:number,close:boolean){
   door.box(red,0,1.286,0,2.958,.215,.21)
   for(const s of sides){
     door.box(red,s*1.337,0,0,.169,2.553,.189)
-    door.box(red,s*.929,-1.152,-.347,.742,.147,.185)
-    const leaf=door.at(s*1.248,0,-.566,s*1.222)
-    leaf.add('balcony',0x697f83,0,0,0,1.154,2.314,.041)
-    for(const p of sides){
-      leaf.box(red,p*.527,0,0,.123,2.392,.115)
-      leaf.box(red,0,p*1.111,0,1.163,.172,.114)
-    }
-    leaf.box(red,0,-.021,0,1.127,.233,.097)
-    if(close)dots(leaf.at(0,-.428,.056),.893,.415,.123,.038)
   }
+  flowerBoxes(b)
   b.box(0xe8ae34,4.211,.044,.519,.742,.018,.61)
   b.box(0xa05f45,4.211,.056,.525,.553,.014,.419)
 }
@@ -238,7 +278,8 @@ function beauty(b:Batch,desk:Batch,block:Block,y:number){
 
 function branch(b:Batch,desk:Batch,block:Block,y:number){
   const lobby=b.at(0,y,0)
-  for(const s of sides)block(4.211+s*1.173,-.424,.448,1.224)
+  for(const s of sides)block(4.211+s*1.197,-.424,.275,1.226)
+  block(-.019,.423,3.018,.277)
   desk.box(red,0,.517,.335,11.931,.974,.096)
   desk.box(grey,0,1.774,-.915,11.868,1.484,.186)
   desk.letters('Santander',white,0,1.889,-.799,3.013,.587)

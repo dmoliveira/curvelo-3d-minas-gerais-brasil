@@ -192,6 +192,16 @@ try{
             }
           }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
             if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
+          if(name==='Santander'){
+            for(const [v,open] of [[5,false],[1.321,true],[0,true],[-1.37,true],[-4.674,false]]){
+              g.city.update(...frame.world(door[0],v))
+              for(const s of [-1,1]){
+                const node=g.city.scenery.getObjectByName(s<0?'bankLeft':'bankRight')
+                if(!node||Math.abs(node.rotation.y-frame.yaw+s*(open?Math.PI/2:0))>.001)
+                  obstacles.push(['bank hinge',s,v])
+              }
+            }
+          }
           if(name==='Hospital do Dente'){
             const up=entryFloor(insideEntry(...frame.world(0,-6.13)),...frame.world(0,-6.13),g.city.ground)
             const down=entryFloor(insideEntry(...frame.world(0,-.13)),...frame.world(0,-.13),g.city.ground)

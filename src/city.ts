@@ -24,6 +24,7 @@ import {travessaCrossing} from './travessa'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
+import {bankDoors} from './domPedroStores'
 import {domPedroStreet,retailWalk,retailKerb,retailTrees} from './domPedroStreet'
 import {sicaStreet,clinicTree,sicaFootway} from './sicaStreet'
 import {squareLane,storefrontTrees} from './squareLane'
@@ -545,6 +546,7 @@ export class City {
   near:Link[]=[]
   scenery=new T.Group()
   private horizon=new Horizon()
+  private doorMotion?: (x:number,z:number)=>void
   private meadow:Meadow
   walls=new Walls()
   last:Pair=[Infinity,Infinity]
@@ -602,6 +604,7 @@ export class City {
     return name
   }
   update(x:number,z:number) {
+    this.doorMotion?.(x,z)
     if(Math.hypot(x-this.last[0],z-this.last[1])<48&&this.era===prefs.era)return
     this.last=[x,z]
     this.era=prefs.era
@@ -618,6 +621,8 @@ export class City {
     const table=new Surface(),plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    this.doorMotion=this.era==='Hoje'&&near(167,-204,114)?bankDoors(group,this.m,ground):undefined
+    this.doorMotion?.(x,z)
     if(this.era==='Hoje'){
       const {imaculada,chapel,pronto,ubs,bolivar,celso}=approaches
       type Frame=typeof imaculada
