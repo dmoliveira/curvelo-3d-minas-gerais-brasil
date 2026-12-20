@@ -7,6 +7,7 @@ import type {Ground} from './landmarks'
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
   13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
+  3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xffebaa
 }
 
@@ -169,9 +170,83 @@ function corner(b:Batch,w:number,h:number,edge:number,close:boolean,ground:Groun
   }
 }
 
+// The avenue side of the office is mostly blind. The black grille
+// band is just above eye level at the gallery end of the wall.
+function officeReturn(b:Batch,w:number,h:number,close:boolean){
+  b.box(white,0,3.24,.26,w+.06,.38,.88)
+  b.box(white,0,h-.09,.07,w+.13,.21,.37)
+  for(const s of [-1,1])b.box(white,s*(w/2-.14),1.61,.23,.29,3.34,.55)
+  for(let j=0;j<3;j++){
+    const x=-w/2+1.39+j*2.174
+    b.box(0xb8b8af,x,2.15,.064,1.98,1.04,.063)
+    for(let i=-1;i<=1;i++)b.box(iron,x+i*.962,2.15,.117,.059,1.086,.046)
+    for(let i=-2;i<=2;i++)b.box(iron,x,2.15+i*.256,.128,1.96,.044,.046)
+  }
+  if(close)for(let j=0;j<5;j++)b.box(0xe7e4da,0,3.61+j*.767,.04,w,.018,.018)
+}
+
+function galleryShop(b:Batch,w:number,h:number,electronics:boolean,close:boolean){
+  const display=electronics?2.35:3.17
+  b.box(iron,0,display*.5,.081,w-.21,display,.176)
+  b.add('window',electronics?0x426073:0x435049,0,display*.5,.187,w-.38,display-.24,.056)
+  b.box(white,0,display+.165,.24,w+.14,.31,.619)
+  for(const s of [-1,1])b.box(white,s*(w/2-.087),h/2,.134,.179,h,.336)
+  if(electronics){
+    b.box(white,0,1.18,.235,.19,2.38,.172)
+    b.box(0x253b77,0,2.98,.259,w-.34,1.17,.24)
+    b.letters('Eficaz',white,.16,3.08,.389,w*.66,.574)
+    for(let j=-3;j<=3;j++)b.add('disk',white,j*.272,2.664,.393,.116,.116,1)
+    for(let j=0;j<10;j++)b.box(0xa3a095,0,3.682+j*.081,.231,w-.27,.054,.273)
+    for(let j=-2;j<=2;j++)
+      b.add('blade',0x6f913f,j*.48,.239,.434,.143,.61,.124,0,j*.17,.22)
+  }else{
+    b.letters('GRIS',0xfff2d8,0,2.19,.258,w*.44,.605)
+    if(close){
+      for(const s of [-1,1])b.box(iron,s*w*.255,display/2,.236,.041,display,.051)
+      for(let j=0;j<3;j++)b.box(0x817568,0,.44+j*.403,.233,w*.78,.052,.082)
+    }
+  }
+}
+
+// White single-storey house. Keep the timber openings visible instead
+// of making a temporary metal construction fence part of the property.
+function timberHouse(b:Batch,w:number,h:number,close:boolean){
+  const wood=0x75462e
+  b.add('roof',0xcc754b,0,h+.04,.299,w+.19,.125,.831,0,0,.28)
+  for(let i=0;i<20;i++)b.add('wood',0x603b26,(i-9.5)*w/20,h-.094,.308,.076,.128,.65,0,0,.28)
+  for(let i=-2;i<=2;i++){
+    const x=i*w*.18,door=Math.abs(i)===1,height=door?2.69:1.76,y=2.56-height/2
+    b.add('wood',wood,x,y,.082,1.08,height+.208,.179)
+    if(door){
+      for(let j=-2;j<=2;j++)b.add('wood',0x995735,x+j*.181,y,.193,.172,height,.061)
+      b.add('brass',0xcab480,x+.301,1.02,.255,.068,.183,.081)
+    }else{
+      b.add('window',0x282b28,x,y,.18,.909,height,.055)
+      b.add('wood',wood,x,y-height/2,.157,1.19,.126,.413)
+      if(close){
+        for(const s of [-1,1])b.add('wood',0x66432d,x+s*.41,y,.274,.101,height,.283)
+        b.box(0x503326,x,y+.311,.232,.9,.049,.064)
+      }
+    }
+  }
+}
+
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
   if((id===13715||id===18081)&&(edge===0||edge===1)||id===1308&&(edge===1||edge===2)){
     office(b,id,w,h,edge,close)
+  }else if(id===13715&&edge===4){
+    officeReturn(b,w,h,close)
+  }else if(id===3381&&edge===0||id===9291&&edge===1){
+    galleryShop(b,w,h,id===3381,close)
+  }else if(id===9291&&edge===2){
+    // A glass return faces into the gallery, ending at the rear wall.
+    const x=-w/2+3.02
+    b.box(iron,x,1.46,.102,6.04,3.13,.169)
+    b.add('window',0x3c4b43,x,1.47,.214,5.89,2.91,.061)
+    for(let i=-1;i<=1;i++)b.box(iron,x+i*1.484,1.47,.263,.061,2.97,.061)
+    b.letters('GRIS',white,x,1.99,.263,1.77,.364)
+  }else if(id===-25867&&edge===0){
+    timberHouse(b,w,h,close)
   }else if(id===13715&&edge===5){
     forte(b,w,h,close)
   }else if(id===5274&&edge>=10){

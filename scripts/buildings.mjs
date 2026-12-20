@@ -1,9 +1,10 @@
+import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
 import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
-import {reviewedHeights,aguaBoa,streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
+import {reviewedHeights,aguaBoa,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -57,11 +58,22 @@ const area=record=>ShapeUtils.area(outline(record))
 assert(parts.every(r=>area(r)<0))
 assert(Math.abs(area(block)-parts.reduce((sum,r)=>sum+area(r),0))<.2)
 assert.deepEqual([1108,12609,6635,12293].map(id=>profile(records.find(r=>r[2]===id),true).floors),[2,2,1,1])
-const corner=streetRecord(records.find(row=>row[2]===13715))
+const reviewed=avenuePlan(blocks)
+const current=Object.values(reviewed.cells).flat()
+assert.equal(new Set(current.map(r=>r[2])).size,current.length)
+assert.equal(records.find(r=>r[2]===13715).length,34,'raw forecourt ring was mutated')
+for(const row of avenueRoofs){
+  const [x,z,id,,,faces]=row,p=outline(row)
+  assert(reviewed.cells[Math.floor(x/12800)+':'+Math.floor(z/12800)].includes(row))
+  assert(ShapeUtils.isClockWise(p)&&ShapeUtils.triangulateShape(p,[]).length===p.length-2)
+  assert(faces.every(i=>i>=0&&i<p.length))
+  assert(!reviewed.hips[id]&&!reviewed.homes[id]&&!reviewed.fronts[id]&&!reviewed.exposed[id])
+}
+const corner=current.find(row=>row[2]===13715)
 assert.equal(outline(corner).length,6)
 assert(ShapeUtils.isClockWise(outline(corner)))
 assert.equal(ShapeUtils.triangulateShape(outline(corner),[]).length,4)
-assert.deepEqual(outline(corner).slice(4,6).map(p=>p.toArray()),[[141.33,-623.14],[141.09,-636.35]])
+assert.deepEqual(outline(corner).slice(4,6).map(p=>p.toArray()),[[138.7,-623.06],[138.24,-636.27]])
 let signs=0,openings=0,multiple=0,exposed=0
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
@@ -169,8 +181,16 @@ for(const {id,frame} of facades){
   const edge=points.map(p=>frame.local(p.x,p.y)).filter(([,z])=>Math.abs(z)<1.1)
   assert(edge.some(([x])=>x>2)&&edge.some(([x])=>x< -2),'front corners '+id)
 }
-for(const {roof,edge,at,entry} of stores){
-  const row=records.find(r=>r[2]===roof)
+for(const {roof,edge,at,entry,name} of stores){
+  if(roof===null){
+    assert.equal(name,'Don Ratón')
+    const [left,right]=[9291,3381].map((id,i)=>outline(current.find(r=>r[2]===id))[i?0:2])
+    assert(left.distanceTo(right)>2.8)
+    assert(left.lerp(right,.5).distanceTo({x:at[0],y:at[1]})<.01)
+    assert(entry[0]>at[0])
+    continue
+  }
+  const row=current.find(r=>r[2]===roof)
   assert(row[5].includes(edge),'storefront must face the street')
   const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
   const dot=(at[0]-a.x)*(b.x-a.x)+(at[1]-a.y)*(b.y-a.y)

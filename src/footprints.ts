@@ -6,14 +6,6 @@ import * as T from 'three'
 export type Use=''|'h'|'a'|'w'|'p'|'b'|'bakery'|'market'|'pharmacy'
 export type Building=[x:number,z:number,id:number,halfMetres:number,use:Use,fronts:number[],...offsets:number[]]
 
-// Roof 13715's narrow return closes off a paved forecourt. Its first
-// six vertices describe the L-shaped block and retain the mapped shop edge.
-// Keep the original dataset intact for the import and source comparisons.
-export function streetRecord(row:Building):Building{
-  if(row[2]!==13715)return row
-  const [x,z,id,height,use]=row
-  return [x,z,id,height,use,[4,0,1],...row.slice(6,18) as number[]]
-}
 export function outline(row:Building) {
   const points:T.Vector2[]=[]
   const [x,z,,,,,...offsets]=row
@@ -24,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house
+  [2239,4.42],[4309,9.44],[1397,4.78], // terrace, stepped parapet and low stone base
   [18081,7.35],[1308,8.2], // projecting flat-roofed wings on Dom Pedro II
   [1108,6.8],[12609,7.1], // two-storey homes, including tiled eaves
   [6635,4.95],[12293,4.6] // shopfronts below parapets
@@ -58,7 +52,7 @@ export function profile(row:Building,modern:boolean) {
   const site=modern?sitesByRoof.get(row[2]):undefined
   const use=site?site.kind==='supermarket'?'market':site.kind==='workshop'?'w':'p':modern?kind:''
   const shop=use==='b'||use==='market'||use==='pharmacy'||use==='bakery'
-  const shed=use==='w'||modern&&[11830,18081,1308].includes(row[2])
+  const shed=use==='w'||modern&&[11830,18081,1308,1397].includes(row[2])
   // Satellite height describes the whole roof, not an eaves or floor survey.
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2

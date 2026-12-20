@@ -1,3 +1,4 @@
+import {avenuePlan} from './avenuePlan'
 import type {HipPlan} from './roofs'
 import type {Building,Front,HomeFront} from './footprints'
 import {basilicaFrame,cinemaFrame,hallFrame,hallEntrance,matrizFrame,stationFrame} from './placement'
@@ -128,4 +129,4 @@ export const streets = () => atlas ??= data<Streets>('streets')
 // Per 128 m cell, integer pixel edges (east, south), height and diameter in decimetres.
 export type Blocks = {homes?:Record<number,HomeFront[]>,exposed?:Record<number,number[]>,canopy:Record<string,[number,number,number,number][]>,hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined
-export const blocks = () => buildings ??= data<Blocks>('blocks')
+export const blocks = () => buildings ??= data<Blocks>('blocks').then(avenuePlan)

@@ -1,3 +1,4 @@
+import {gallery,stores} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import type {Pair} from './places'
@@ -121,6 +122,56 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   walls.add(153.91,-647.62,1.34,1.34)
   powerLine(b,walls,ground,[
     [136.71,-692.19],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
-    [151.96,-628.76],[141.83,-627.69]
+    [151.96,-628.76],[142.05,-623.33]
   ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true]])
+}
+
+// The low wall and open mesh gate finish the return on roof 13715.
+// Leave the other end of the forecourt free to enter from the avenue.
+export function forecourtGate(b:Batch,walls:Walls,ground:Ground){
+  const gate=b.at(139.448,ground(139.448,-636.23),-636.23)
+  gate.box(0xf2ede0,-.59,.501,0,1.36,1.17,.157)
+  for(const s of [-1,1])gate.box(0x353838,.597+.576*s,.569,0,.043,1.217,.067)
+  for(let j=0;j<11;j++)gate.box(0x393834,.597,.041+j*.11,0,1.18,.026,.03)
+  for(let j=0;j<10;j++)gate.box(0x393834,.081+j*.113,.573,0,.019,1.125,.034)
+  walls.add(139.448,-636.23,2.39,.148)
+}
+
+export function galleryPassage(b:Batch,walls:Walls,ground:Ground){
+  const {east,south,yaw,world}=gallery
+  const door=b.at(east,ground(east,south),south,yaw)
+  const white=0xf3efe8,red=0xa52f23
+  for(const s of [-1,1]){
+    door.box(0xccc9ba,s*1.511,1.644,.171,.26,3.479,.73)
+    walls.add(...world(s*1.511,.171),.26,.73,yaw)
+  }
+  door.box(0xd3cfc2,0,3.466,.216,3.39,1.07,.85)
+  door.box(0x817763,0,4.06,.282,3.55,.118,.94)
+  door.add(`shop${stores[0].node}`,0xffffff,0,3.768,.656,3.13,.461,1)
+  door.letters('GALERIA',0x2c3035,-.431,3.157,.666,1.76,.262)
+  door.letters('835',0x24272e,1.04,3.157,.665,.406,.242)
+  door.box(white,1.296,2.63,.662,.373,.434,.094)
+  door.box(red,1.296,2.63,.721,.067,.272,.023)
+  door.box(red,1.296,2.728,.721,.231,.052,.023)
+  // Side-facing restaurant panel over the pavement. The lower opening
+  // leads through the lintel to the recessed shops, clear of both jambs.
+  const hanging=door.at(1.465,0,1.217,Math.PI*.5)
+  hanging.box(0x453932,0,3.939,0,1.81,.076,.085)
+  hanging.box(0x453932,-.55,3.692,0,.063,.515,.072)
+  hanging.add('post',0x544842,-.55,2.994,0,1.08,.121,1.08,0,0,Math.PI/2)
+  for(const s of [-1,1]){
+    const side=hanging.at(-.55,2.994,s*.069,s===1?0:Math.PI)
+    side.add('disk',white,0,0,0,1,1,1)
+    side.letters('RESTAURANTE',red,0,0,.013,.897,.173)
+  }
+  const lane=b.at(136.43,ground(136.43,-617.48),-617.48,1.47)
+  lane.add('glass',0x8c9796,0,2.87,0,2.13,.093,5.857)
+  for(const s of [-1,1])lane.box(0x585752,s*1.044,2.829,0,.047,.091,5.91)
+  for(let i=-2;i<=2;i++)lane.box(0x525256,0,2.811,i*1.24,2.11,.088,.052)
+  for(let j=0;j<16;j++)lane.box(0xab9979,0,.019,-2.94+j*.391,1.88,.032,.316)
+  const gate=b.at(139.12,ground(139.12,-622.94),-622.94,Math.PI/2)
+  gate.box(0x292b2d,0,1.046,0,.91,2.244,.079)
+  walls.add(139.12,-622.94,.091,.91)
+  const stripe=markings(b,ground)
+  stripe(140.18,-636.04,140.33,-622.94,.436,0xac3f30,.017)
 }

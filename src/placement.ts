@@ -222,9 +222,13 @@ function storefront(roof:number,edge:number,a:Pair,b:Pair,point:Pair,setback=12.
   const at=frame.world(0,0)
   return {roof,edge,bay,at,look:at,spawn:frame.world(0,setback),entry:frame.world(door,1.3),pitch:.079}
 }
+// The marker at 835 refers to an entrance between roofs. Treating it as
+// a regular bay attached it to the neighbouring police building.
+export const gallery=frontage([138.83,-616.31],[139.74,-619.29],0)
 export const stores=[
-  {node:13755104895,name:'Don Ratón',square:'Avenida Dom Pedro II, 835',trim:0x8a3729,
-   ...storefront(13715,4,[141.33,-623.14],[141.09,-636.35],[140.96,-621.71])},
+  {node:13755104895,name:'Don Ratón',square:'Avenida Dom Pedro II, 835',trim:0xf8f2e8,
+   roof:null,edge:null,bay:null,at:gallery.world(0,0),look:gallery.world(0,0),
+   spawn:[149.84,-617.66] as Pair,entry:gallery.world(0,1.24),pitch:.082},
   {node:13993197569,name:'Sacolão ABC',square:'Avenida Dom Pedro II, 14',trim:0x236348,
    ...storefront(13606,3,[100.55,188.91],[99.88,212.51],[100.86,210.24],20.5)},
   {node:13993228956,name:'Mega Lanches',square:'Rua Visconde de Ouro Preto, 55',trim:0x963916,
@@ -233,7 +237,7 @@ export const stores=[
    ...storefront(14485,10,[79.18,461.16],[78.48,488.70],[82.34,464.81],17.4)}
 ] as const
 export type Store=typeof stores[number]
-export const shopByRoof=new Map<number,Store>(stores.map(s=>[s.roof,s]))
+export const shopByRoof=new Map<number,Store>(stores.filter(s=>s.roof!==null).map(s=>[s.roof,s]))
 
 // The two door centres fall on the window spacing of their respective wings.
 export const stationRooms=[

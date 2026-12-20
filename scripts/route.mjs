@@ -76,6 +76,14 @@ try{
           if(blocked(155.4,z))obstacles.push(['pharmacy footway',z])
         }
       }
+      fronts(149,-618,[['shop13755104895',139.92,-617.55,.957,.292]])
+      // A visit must lead into the gallery, not into the office next
+      // door. Exercise the gap in the 2D map as well as the 3D scene.
+      for(let x=135;x<=149.75;x+=.25){
+        const p=[x,-617.76-(x-139)*.063]
+        if(blocked(...p)||map.obstructed(p))obstacles.push(['gallery passage',...p])
+      }
+      if(!map.obstructed([137,-606])||!blocked(139.83,-606))obstacles.push('missing white house')
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){

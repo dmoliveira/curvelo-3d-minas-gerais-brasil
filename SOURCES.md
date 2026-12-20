@@ -8,7 +8,7 @@ The [roundabout approach](https://www.google.com/maps/@?api=1&map_action=pano&vi
 
 The [walking comparison](docs/avenida.md) lists individual viewpoints, roof IDs and remaining uncertainties for C2 and C3. The new panels, motorcycles, road paint and service lines are original Three.js geometry and canvas lettering. Parked vehicles illustrate the use of the space and can change.
 
-The first six vertices of Microsoft roof 13715 retain the main block and the shop on edge 4. Closing the ring there removes a narrow return across the visible parking forecourt. Map, collision walls and distant geometry share the revision. The original source record is unchanged. Both eras share this ground plan, with the individual façade details limited to Hoje.
+Microsoft roof 13715 had a narrow return across the visible parking forecourt. The six-sided replacement uses the first four vertices and adjusts the last two toward Open Buildings outline 5177. The [street plan](src/avenuePlan.ts) reconciles the gallery and the tiled house using the same local Open Buildings extract as the importer. A negative ID refers to a one-based row in the extract. The small gaps, thresholds and interpolated corners are estimates. Map, collision walls and distant geometry share the revision. The original source record is unchanged. Both eras share this ground plan, with the individual façade details limited to Hoje.
 
 The second island follows the small triangular lawn on OSM way 558563774. The palms, roadside planting, shelter, markings and parked vehicles are illustrative. Their positions, sizes and colours are estimates. Reducing the flat zone south of the sanctuary allows the terrain grid to shape the climb from the roundabout earlier.
 
@@ -65,11 +65,11 @@ To rebuild, put the original handoff in `.handoff/Curvelo/atlas/`, install Rust 
 
 The `fronts` table in blocks.json records **1,035 likely openings on 871 roofs** in Hoje. Of those roofs 115 have more than one match. This uses level 1 CNEFE establishment points, a unique nearest roof and an outward-facing edge on the same named OSM street. The perpendicular projection must fall within the edge and within six metres of the point. Nearby observations less than three metres apart are grouped. Conflicting categories are omitted. The output contains an edge index, offset along the edge rounded to half metres and a generic category. No raw addresses, point coordinates or establishment names are exported from CNEFE. Midpoints, shutter widths, paint and awnings are estimates. Only 173 matches have specific category signs. A sign such as “PADARIA” describes a likely 2022 use and cannot confirm a current tenant.
 
-On 20 December 2026 we compared public OpenStreetMap business points with the 2022 CNEFE establishment descriptions. For four businesses the name, street and number agreed and a roof edge faced the same street. The [placement table](src/placement.ts) projects each point onto that edge and selects a bay. Names and positions are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+On 20 December 2026 we compared public OpenStreetMap business points with the 2022 CNEFE establishment descriptions. Four business names, streets and numbers agreed. The [placement table](src/placement.ts) projects three points onto a street-facing roof edge and selects a bay. At 835 the [street reference](docs/avenida.md#c3--galeria-at-835) shows a passage with a sign over the entrance, between the two shops. Names and positions are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 | OpenStreetMap node | Address | Microsoft roof |
 |---|---|---|
-| [Don Ratón](https://www.openstreetmap.org/node/13755104895) | Avenida Dom Pedro II, 835 | 13715 |
+| [Don Ratón](https://www.openstreetmap.org/node/13755104895) | Avenida Dom Pedro II, 835 | passage between 3381 and 9291 |
 | [Sacolão ABC](https://www.openstreetmap.org/node/13993197569) | Avenida Dom Pedro II, 14 | 13606 |
 | [Mega Lanches](https://www.openstreetmap.org/node/13993228956) | Rua Visconde de Ouro Preto, 55 | 18199 |
 | [Specially Pizzaria](https://www.openstreetmap.org/node/13993197563) | Avenida Antônio Olinto, 229 | 14485 |

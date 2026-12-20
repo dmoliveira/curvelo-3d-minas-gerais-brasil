@@ -18,3 +18,11 @@ The images consulted for these views were dated January 2026.
 [![Four views of the junction in the game](images/joao-camilo.jpg)](images/joao-camilo.jpg)
 
 In the game, start at **Praça Voluntários da Pátria**. The red guidance strip runs through the west forecourt. The six motorcycle bays are on the east side. The direction, number and colours of vehicles illustrate one moment. They are not permanent features. The test in [route.mjs](../scripts/route.mjs) checks the sign positions and outward directions, the pedestrian space behind the bikes and access across the forecourt in addition to the centreline of the route.
+
+## C3 · Galeria at 835
+
+Compare January 2026 with the game in **Hoje**. These are public street references, not evidence of current opening hours or access to a business.
+
+- [At the edge of the parking area](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7492694,-44.4285894&heading=255&pitch=7&fov=95), the right side of the avenue is a blank two-storey wall with three sets of high grilles. The short mesh gate and red guidance strip mark its northern end.
+- [Look west at 835](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7493606,-44.4285821&heading=267&pitch=3&fov=95). The restaurant sign spans the gallery, with GRIS to its left and a much narrower blue sign to its right. We moved the Don Ratón map stop to this passage. Its depth, slope, lettering and roof are interpretations. No dining room is modelled here.
+- [South of the gallery](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7495444,-44.4285706&heading=261&pitch=6&fov=95) stands a low white house with five timber openings. We used the street-facing portion of Open Buildings 25867, avoiding the existing roof 2805 at the rear. The metal construction fence visible in the photo is omitted. The lower portions of the openings are inferred.

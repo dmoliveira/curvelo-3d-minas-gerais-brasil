@@ -1,7 +1,7 @@
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
-import {streetRecord,outline} from './footprints'
+import {outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
@@ -142,7 +142,7 @@ export class Cartography {
       for(const record of records){
         if(canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
         const p=modelRoofs.has(record[2])?this.sites:tile
-        const points=outline(streetRecord(record))
+        const points=outline(record)
         p.moveTo(points[0].x,points[0].y)
         for(let i=1;i<points.length;i++)p.lineTo(points[i].x,points[i].y)
         p.closePath()

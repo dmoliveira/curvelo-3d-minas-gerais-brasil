@@ -1,3 +1,4 @@
+import {StreetLetters,letteringSheet,type Lettering} from './lettering'
 import {signs} from './venues'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
@@ -103,7 +104,9 @@ export async function materials() {
   const cube=new T.BoxGeometry(), quad=new T.PlaneGeometry()
   // Prepare the shop lettering once across streamed cells.
   const names=Object.fromEntries(stores.map(shop=>[
-    'shop'+shop.node,[quad,lettering(shop.name,6,.79,'#fff8de','#'+shop.trim.toString(16))]
+    'shop'+shop.node,[quad,shop.roof===null
+      ?lettering(shop.name,3.1,.46,'#9f372b','#fff9ee')
+      :lettering(shop.name,6,.79,'#fff8de','#'+shop.trim.toString(16))]
   ])) as Record<`shop${Store['node']}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const categories=Object.fromEntries(Object.entries(trades).map(([code,[label,tint]])=>[
     'trade'+code,[quad,lettering(label,5,.8,'#fff9e5','#'+tint.toString(16))]
@@ -153,7 +156,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']
@@ -161,10 +164,11 @@ interface Instance { matrix:T.Matrix4; color:Color }
 const pose=new T.Object3D()
 /** Work in local metres. Collapse like parts into a single draw per material. */
 export class Batch {
+  constructor(private words=new StreetLetters()){}
   parts=new Map<Part,Instance[]>()
   transform=new T.Matrix4()
   at(x:number,y:number,z:number,ry=0) {
-    const group=new Batch()
+    const group=new Batch(this.words)
     group.parts=this.parts
     group.transform.makeRotationY(ry).setPosition(x,y,z).premultiply(this.transform)
     return group
@@ -180,8 +184,12 @@ export class Batch {
   box(color:Color,x:number,y:number,z:number,w:number,h:number,d:number,ry=0,rz=0,rx=0){
     this.add('box',color,x,y,z,w,h,d,ry,rz,rx)
   }
+  letters(text:Lettering,ink:number,x:number,y:number,z:number,w:number,h:number){
+    this.words.add(this.transform,text,ink,x,y,z,w,h)
+  }
   build(m:Materials) {
     const root=new T.Group()
+    if(this.words.indices.length)root.add(this.words.mesh(m.letters))
     for(const [type,items] of this.parts) {
       const [geo,mat]=m.types[type]
       const mesh=new T.InstancedMesh(geo,mat,items.length)

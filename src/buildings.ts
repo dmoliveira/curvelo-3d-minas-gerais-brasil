@@ -2,7 +2,7 @@ import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
-import {aguaBoa,streetRecord,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
+import {aguaBoa,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
 import {bayCount,paneCount,shopByRoof,type Store} from './placement'
 import {houseFront} from './houses'
 import type {Ground} from './landmarks'
@@ -261,7 +261,6 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     for(const part of aguaBoa(record))building(batch,barriers,tiles,slabs,part,ground,true,distance)
     return
   }
-  record=streetRecord(record)
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
   const style=profile(record,modern),store=modern?shopByRoof.get(id):undefined

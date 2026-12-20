@@ -7,7 +7,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
-import {northStreets} from './pedroStreet'
+import {forecourtGate,galleryPassage,northStreets} from './pedroStreet'
 import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
@@ -325,7 +325,9 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   walk.grid(154.14,-642.65,6.34,11.81,.011,-.017,ground)
   walk.grid(151.29,-671.3,5.75,13.6,.106,-.024,ground)
   walk.grid(154.2,-600,5.7,73,.018,-.028,ground)
-  walk.grid(140.47,-618,3.77,28,.018,-.028,ground)
+  walk.grid(140.27,-617.54,4.41,38.19,.018,-.028,ground,1.8)
+  walk.grid(134.85,-617.23,10.18,3.86,.116,-.021,ground,1.64)
+  galleryPassage(b,walls,ground)
   walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)
   walk.grid(139.65,-686.18,3.83,10,.321,-.02,ground)
   const x=139.6,z=-686.2,yaw=-1.25
@@ -830,7 +832,10 @@ export class City {
         walls.add(...at,2.56,10.96,yaw)
       }
     }
-    if(this.era==='Hoje'&&near(141,-650,216))avenue(b,walls,walk,road,ground)
+    if(near(141,-650,216)){
+      forecourtGate(b,walls,ground)
+      if(this.era==='Hoje')avenue(b,walls,walk,road,ground)
+    }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
       walk.grid(...matrizFrame.world(-6,17.7),38,11.8,matrizFrame.yaw,-.032,ground)
@@ -974,7 +979,7 @@ export class City {
     // service forecourt and the shop entrances open between trunks.
     if(this.era==='Hoje'&&near(143,-632,246)){
       const east=[-633.35,-620,-612,-604,-595,-586,-579,-567]
-      const west=[-617,-607,-599,-590,-581,-569]
+      const west=[-634.1,-627.2,-613.03,-605.17,-597,-590,-581,-569]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
         ...east.map((z):Pair=>[151.25+(z+639)*.018,z]),
         ...west.map((z):Pair=>[141.52+(z+638)*.018,z])]
