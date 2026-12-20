@@ -64,6 +64,8 @@ Em frente à Matriz, procure o número `541`. Sob as janelas cinzentas, a porta 
 
 [![Do número 541 à fachada da Casa Luciano](docs/images/luciano.jpg)](docs/avenida.md#c3--from-541-to-casa-luciano)
 
+Depois da Casa Luciano, siga até as três bandeiras no número **487**. Aproxime-se das cenas de Curvelo na porta da [Prefeitura](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=prefeitura-municipal) para entrar. Na saída, vire à direita e procure o [caminho entre o jardim e o muro de pedra](docs/avenida.md#c3--at-the-municipal-office).
+
 Para dar a volta pela esquerda, siga o vidro escuro da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) até o ponto de ônibus. Entre na Sete de Setembro para ver o [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) de frente. Passe pela [autoescola amarela](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-do-povo) e atravesse até a varanda de telhas do número 570.
 
 [![A fachada azul, o ponto de ônibus e as duas entradas da esquina](docs/images/sete.jpg)](docs/avenida.md#c3--sete-de-setembro)
@@ -130,6 +132,8 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 
 **Look west from the parish church.** Find both doors at `Tiradentes 541`. Look for the oval sign between the two red shops and walk into [Galeria Grão Mogol](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=galeria-grao-mogol). Continue toward City Hall for the five upper windows of [Casa Luciano](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=casa-luciano). The [street views](docs/avenida.md#c3--from-541-to-casa-luciano) show the building during roof repairs in January 2026.
 
+**Walk past Casa Luciano to [City Hall](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=prefeitura-municipal).** Approach the town scenes below 487. The two centre panels slide apart to let you in. Turn right as you leave. The [shaded walk](docs/avenida.md#c3--at-the-municipal-office) by the stone ledge leads to Rua Prefeito Irineu Moreira Gonzaga.
+
 **Follow the north side of Praça Tiradentes.** Start at [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza), walk past the bus stop to [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=habitar-imoveis) and turn left for the snack bar. The [Street View reference walk](docs/avenida.md#c3--sete-de-setembro) includes the school on the opposite corner and the raised crossing to the service station.
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
@@ -188,7 +192,7 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 
 | Prefeitura Municipal · 487 | Hotel Bandeirante · 615 |
 |---|---|
-| ![The flags, planters and long windows of City Hall](docs/images/prefeitura.jpg) | ![The screened balcony and round columns from Rua Raimunda Souza Marques](docs/images/bandeirante.jpg) |
+| ![The illustrated doors and the walk beside City Hall](docs/images/prefeitura-487.jpg) | ![The screened balcony and round columns from Rua Raimunda Souza Marques](docs/images/bandeirante.jpg) |
 | **Antigo Liceu Mineiro · 651** | **Escola Dr. Viriato Diniz Mascarenhas** |
 | ![Shuttered upper windows and the timber veranda](docs/images/liceu.jpg) | ![The stepped crest and six tall windows facing Praça Cesário Alvim](docs/images/escola.jpg) |
 | **Curvelo Clube** | **Praça Benedito Valadares** |

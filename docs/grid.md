@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The doors at 487 in v0.23.0
+
+Open [City Hall](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=prefeitura-municipal) in **Hoje** and walk in under the flags. The [street comparisons](avenida.md#c3--at-the-municipal-office) cover both visible sides of the building, the portal and the garden. Follow the sidewalk from Casa Luciano past the motorcycle bays, or turn into the path parallel to the stone ledge. The game uses original illustrations on the glass and an imagined reception.
+
+![The civic entrance and the southern corner of the municipal plot](images/prefeitura-487.jpg)
+
 ### C3 · Between the Matriz and City Hall in v0.22.0
 
 Walk past the two doors at 541. [Galeria Grão Mogol](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=galeria-grao-mogol) has an oval sign between two red ones. Head south to [Casa Luciano](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=casa-luciano) and look up at the balcony. The [January 2026 views](avenida.md#c3--from-541-to-casa-luciano) show the shop order, the temporary screen and the gap to City Hall. This section adds six short interior visits and one exterior viewpoint.

@@ -190,6 +190,19 @@ Try the two doors at [541](https://dmoliveira.github.io/curvelo-3d-minas-gerais-
 
 [Casa Luciano](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-luciano) is an exterior visit. Its original imported roof had been clipped to roughly 11 m along the avenue. The full Open Buildings outline for row 26621 suggests just over 14 m. The new model makes room for the five bays and preserves the gap to City Hall. The return walls, reliefs, corner positions and heights are estimates. The [source notes](../SOURCES.md#são-geraldo-to-avenida-dom-pedro-ii) distinguish census numbers, public listings and visible signs.
 
+## C3 · At the municipal office
+
+Keep the Matriz on your left as you pass the narrow gap after Casa Luciano. The address at the next three flags is Avenida Dom Pedro II, 487. Select [Prefeitura Municipal](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=prefeitura-municipal) for a view across the road.
+
+| January 2026 reference | What to look for |
+| --- | --- |
+| [From the passage](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524518,-44.4285398&heading=258.51&pitch=5.13&fov=75) and [across from the entrance](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525397,-44.4285443&heading=270.85&pitch=11.94&fov=75) | Read the four lines of lettering at the left of the door. Follow the continuous vertical grille under the top windows to the three flagpoles. Small windows above a stone base run along the right-hand bed. |
+| [At the door](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525397,-44.4285443&heading=255.44&pitch=2.2&fov=37.5) | The illustrated panels give the entrance its distinctive appearance. We drew new town scenes for them. In the game the two central panels part as you walk in or out. The motion and the room behind them are imagined. |
+| [Along the street](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525397,-44.4285443&heading=205.87&pitch=-0.08&fov=75) and [back toward the flags](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7527253,-44.4285525&heading=298.32&pitch=6.5&fov=75) | Follow the parked cars to the cut-stone edge around the lawn. A paved path runs beside it, past the end of the office windows to the diagonal street. |
+| [At the utility pole](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7527253,-44.4285525&heading=272.02&pitch=3.36&fov=75) and [looking south](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7527253,-44.4285525&heading=230.31&pitch=-6.24&fov=75) | The pole interrupts the motorcycle spaces. Small groups of square seats face the street. Three low palms stand around a broad tree. The parked vehicles give a sense of the scale, and change from day to day. |
+
+![Number 487, the two opening panels, reception and the garden](images/prefeitura-487.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.23.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.23.0) · As portas ilustradas da Prefeitura
+
+- Depois da Casa Luciano, siga até o número 487 da Avenida Dom Pedro II, em C3. Na [Prefeitura Municipal](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=prefeitura-municipal), procure as três bandeiras, o nome do edifício à esquerda e as grades do andar intermediário.
+- Aproxime-se dos desenhos de Curvelo para abrir as duas folhas centrais. Elas também se abrem por dentro. A ilustração, o movimento das portas e a recepção são interpretações do jogo.
+- Continue pela calçada até as motos. Entre pelo caminho sombreado ao lado do muro de pedra para sair na Rua Prefeito Irineu Moreira Gonzaga. Removemos uma faixa de pedestres que não aparece em frente à Prefeitura nas imagens de janeiro de 2026.
+- [Compare o passeio com as vistas da rua](docs/avenida.md#c3--at-the-municipal-office). As medidas, as plantas e os veículos são aproximados.
+
+![Do número 487 ao jardim, com as portas fechadas e abertas](docs/images/prefeitura-487.jpg)
+
 ## [0.22.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.22.0) · Do número 541 à sacada da Casa Luciano
 
 - Na área C3, busque `Tiradentes 541`. As duas portas do prédio cinza levam a lugares diferentes. A entrada do [Itaú](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=itau) fica sob a faixa laranja. A da [Gerência de Recursos Humanos](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=gerencia-de-recursos-humanos) fica ao lado da [Creditiva](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=creditiva).
