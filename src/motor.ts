@@ -130,3 +130,30 @@ export function car(b:Batch,paint:number,period:boolean) {
     b.add('body',paint,0,1.448,-1.425,1.24,.06,.27)
   }else b.add('paint',paint,0,.671,1.497,.984,.692,1.12)
 }
+
+// A parked commuter motorcycle. Reuse the vehicle meshes so a whole
+// row of motorcycles can share the same wheels, paint and metal draws.
+export function motorcycle(b:Batch,color:number){
+  b.add('shade',0x212326,0,.032,0,1.16,1,2.53)
+  for(const s of [-1,1]){
+    const z=s*.639
+    b.add('rubber',dark,0,.319,z,.66,.94,.94)
+    b.add('rim',0x5c5f64,0,.319,z,2.3,.93,.93)
+    for(let i=0;i<4;i++)b.add('brass',silver,0,.319,z,.128,.37,.024,0,0,i*Math.PI/4)
+    b.add('brass',silver,s*.087,.661,.527,.046,.76,.055,0,0,-.32)
+    b.box(dark,s*.138,.43,-.364,.042,.057,.665,0,0,-.32)
+    b.box(dark,s*.31,1.023,.39,.19,.043,.051)
+    b.add('brass',silver,s*.299,1.129,.417,.019,.247,.019,0,-s*.34)
+    b.add('paint',dark,s*.34,1.233,.424,.15,.102,.082)
+  }
+  b.add('body',0x393a38,0,.477,-.087,.367,.388,.561)
+  b.add('body',color,0,.648,-.303,.365,.194,.858,0,0,.096)
+  b.add('paint',color,0,.799,.171,.443,.369,.554)
+  b.add('body',dark,0,.798,-.359,.354,.136,.726,0,0,.094)
+  b.add('paint',color,0,.935,.5,.326,.269,.261)
+  b.add('paint',0xfff5c8,0,.942,.608,.252,.183,.099)
+  b.add('paint',0xaf2514,0,.742,-.754,.29,.107,.093)
+  b.add('brass',silver,0,1.021,.397,.601,.04,.04)
+  b.add('brass',silver,.209,.374,-.524,.11,.114,.63,0,0,.181)
+  b.box(dark,-.185,.148,.006,.034,.39,.032,0,-.568)
+}

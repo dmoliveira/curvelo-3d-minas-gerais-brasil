@@ -281,7 +281,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
 // collision axes. Keep the pedestrian approaches clear at both sites.
 export const parkingSpots=[
   ...[-659.62,-650.3,-647.41,-644.51].map((z,i)=>({
-    at:[i===0?133.98:135.98,z] as Pair,yaw:i===0?1.37:1.51,id:[0,4,5,0][i]
+    at:[i===0?133.98:135.98,z] as Pair,yaw:i===0?1.37:1.51,id:[4,4,2,0][i]
   })),
   {at:[-8,418] as Pair,yaw:Math.PI,id:1},
   ...[-21.5,-16.5,-1.5,3.5].map((z,i)=>({

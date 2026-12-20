@@ -7,6 +7,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {northStreets} from './pedroStreet'
 import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
@@ -150,6 +151,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(w/2+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
+    // The angled motorcycle bays have a recessed curb.
+    if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -314,8 +317,13 @@ function palmIsland(b:Batch,walls:Walls,ring:Pair[],ground:Ground,modern:boolean
   }
 }
 
-function avenue(b:Batch,walls:Walls,walk:Surface,ground:Ground){
-  walk.grid(135.41,-649.2,12.14,27,0,-.014,ground,2)
+function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
+  walk.grid(135.41,-649.2,13.17,27,0,-.009,ground,1.4)
+  road.patch([[12770,-66640],[13271,-66871],[14080,-66720],[14529,-66019],[14115,-65812],[13146,-66199]],ground,.017)
+  road.patch([[14428,-66661],[15411,-66221],[15954,-66016],[15644,-65266],[14583,-65627]],ground,.017)
+  road.grid(151.42,-642.25,2.94,8.77,.058,.014,ground,1.5)
+  walk.grid(154.14,-642.65,6.34,11.81,.011,-.017,ground)
+  walk.grid(151.29,-671.3,5.75,13.6,.106,-.024,ground)
   walk.grid(154.2,-600,5.7,73,.018,-.028,ground)
   walk.grid(140.47,-618,3.77,28,.018,-.028,ground)
   walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)
@@ -330,11 +338,8 @@ function avenue(b:Batch,walls:Walls,walk:Surface,ground:Ground){
   for(let i=-12;i<=12;i+=3)fence.box(0xfff7dd,i,.96,0,.35,2.23,.41)
   walls.add(146.6,-690,24,.32,yaw)
   hedge(fence.at(0,0,.47),23.8,1.35,584)
-  for(const [px,pz] of [[134,-661.05],[134,-658.2],[134,-655.33],[136,-651.77],[136,-648.86],[136,-645.98],[136,-643.1]]){
-    const dz=px===134?.46:.16
-    const rise=ground(px+2.28,pz+dz)-ground(px-2.28,pz-dz)
-    b.box(0xffe9a6,px,ground(px,pz)+.018,pz,4.64,.012,.086,-Math.atan2(dz,2.28),Math.atan2(rise,4.64))
-  }
+  northStreets(b,walls,ground)
+  tree(b.at(153.91,ground(153.91,-647.62)+.4,-647.62),5.61,false,9751,6.44)
 }
 
 function flowerBed(b:Batch,ring:Pair[],ground:Ground){
@@ -732,7 +737,13 @@ export class City {
       if(kind==='fountain'||!ring.some(([u,v])=>near(u/100,v/100,kind==='wood'?510:276)))continue
       if(id==='w558563774'){
         lawn.patch(ring,ground,.123)
-        if(near(127,-689,166))palmIsland(b,walls,ring,ground,this.era==='Hoje')
+        if(near(127,-689,166)){
+          if(this.era==='Hoje'){
+            const apron=ring.map(([x,z]):Pair=>[12730+(x-12730)*1.23,-68956+(z+68956)*1.23])
+            sidewalk.patch(apron,ground,.067)
+          }
+          palmIsland(b,walls,ring,ground,this.era==='Hoje')
+        }
       }else if(id==='w558564711'){
         // The São Geraldo island is off-centre within the traffic loop.
         lawn.patch(ring,ground,.13)
@@ -819,7 +830,7 @@ export class City {
         walls.add(...at,2.56,10.96,yaw)
       }
     }
-    if(this.era==='Hoje'&&near(141,-650,216))avenue(b,walls,walk,ground)
+    if(this.era==='Hoje'&&near(141,-650,216))avenue(b,walls,walk,road,ground)
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
       walk.grid(...matrizFrame.world(-6,17.7),38,11.8,matrizFrame.yaw,-.032,ground)
@@ -940,7 +951,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<154&&v< -624&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -962,9 +973,9 @@ export class City {
     // Clipped crowns along the avenue. Keep the corner crossing, the
     // service forecourt and the shop entrances open between trunks.
     if(this.era==='Hoje'&&near(143,-632,246)){
-      const east=[-647,-640,-633.35,-620,-612,-604,-595,-586,-579,-567]
-      const west=[-652,-641,-617,-607,-599,-590,-581,-569]
-      const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],
+      const east=[-633.35,-620,-612,-604,-595,-586,-579,-567]
+      const west=[-617,-607,-599,-590,-581,-569]
+      const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
         ...east.map((z):Pair=>[151.25+(z+639)*.018,z]),
         ...west.map((z):Pair=>[141.52+(z+638)*.018,z])]
       for(const [u,v] of trees){
