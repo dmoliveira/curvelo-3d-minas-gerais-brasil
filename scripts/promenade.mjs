@@ -26,16 +26,18 @@ try{
     // Sweep a grid at 12.5 cm intervals. A clear position must be
     // reachable from the preceding row, allowing sidesteps along it.
     // The foot radius in Walls also keeps the camera clear of trunks.
-    function sidewalk(lane,sign,start,end,limit){
+    function sidewalk(lane,sign,start,end,limit,across=false){
+      const point=(u,z)=>across?[z,u]:[u,z]
       const curb=sign>0?lane.east:lane.west
       const count=Math.floor((limit-curb-.33)*8)+1
       const failures=[]
       let reached=Array(count).fill(true),lastGap=-Infinity
       for(let z=start;z<=end;z+=.125){
-        if((z-start)%16===0)g.city.update(lane.x(z),z)
+        if((z-start)%16===0)g.city.update(...point(lane.x(z),z))
         const open=Array.from({length:count},(_,i)=>{
           const x=lane.x(z)+sign*(curb+.33+i/8)
-          return !(g.walls.blocked(x,z)||g.city.walls.blocked(x,z))
+          const p=point(x,z)
+          return !(g.walls.blocked(...p)||g.city.walls.blocked(...p))
         })
         reached=open.map((yes,i)=>yes&&reached[i])
         for(let i=1;i<count;i++)reached[i]||=open[i]&&reached[i-1]
@@ -45,8 +47,8 @@ try{
             failures.push([z,z])
             const reasons=new Set()
             for(let i=0;i<count;i++){
-              const x=lane.x(z)+sign*(curb+.33+i/8)
-              const a=g.walls.items.concat(g.city.walls.items).find(a=>Math.abs((x-a.x)*a.c-(z-a.z)*a.s)<a.w&&Math.abs((x-a.x)*a.s+(z-a.z)*a.c)<a.d)
+              const [x,v]=point(lane.x(z)+sign*(curb+.33+i/8),z)
+              const a=g.walls.items.concat(g.city.walls.items).find(a=>Math.abs((x-a.x)*a.c-(v-a.z)*a.s)<a.w&&Math.abs((x-a.x)*a.s+(v-a.z)*a.c)<a.d)
               if(a)reasons.add([a.x,a.z,a.w,a.d].map(o=>o.toFixed(2)).join(' '))
             }
             console.log(z,...reasons)
@@ -56,7 +58,7 @@ try{
           reached=Array(count).fill(true)
         }
       }
-      rows.push({side:sign>0?'east':'west',start,end,failures})
+      rows.push({side:across?(sign>0?'south':'north'):sign>0?'east':'west',start,end,failures})
     }
     for(const s of [-1,1]){
       sidewalk(galleryLane,s,-638,-563,s<0?7.81:10.98)
@@ -65,6 +67,11 @@ try{
     const {hotelCurb}=await import('/src/busStop.ts')
     sidewalk({west:0,x:hotelCurb},-1,-426,-379,3.565)
     sidewalk({east:0,x:z=>z<marketLane.finish?marketLane.x(z)+marketLane.east:parkCurb.x(z)},1,-428,-403,2.718)
+    // The two turns by the square need a sweep along X as well.
+    sidewalk({west:0,x:u=>-387.805+(u-179.38)*.11679},-1,179.5,222.875,2.751,true)
+    sidewalk({west:0,x:t=>223.45-(t+386.763)*.0871},-1,-400,-384,2.103)
+    sidewalk({east:0,x:t=>231.47-(t+386.067)*.0871},1,-398,-384,2.218)
+    sidewalk({west:0,x:u=>-381.298+(u-235.671)*.1041},-1,233,252,2.034,true)
     return rows
   })
   for(const {side,start,end,failures} of results)

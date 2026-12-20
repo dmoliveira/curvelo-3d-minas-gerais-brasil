@@ -33,7 +33,7 @@ try{
     const {cartography}=await import('/src/cartography.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
-    const {decks,half,run,rise}=await import('/src/raised.ts')
+    const {decks,half,run,rise,painted}=await import('/src/raised.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
       const obstacles=[]
@@ -54,10 +54,11 @@ try{
       }
       for(const {points,level} of g.city.lakes)for(const {x,y} of points)
         if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
-      // Cross all four raised decks in both eras. These cut through
+      // Cross every raised and painted zebra in both eras. These cut through
       // the streams of traffic and the centre-line route misses most.
       g.city.update(161,-390)
-      for(const {x,z,c,s,length} of decks){
+      for(const deck of [...decks,...painted]){
+        const {x,z,c,s,length}=deck
         for(let at=-.65;at<length+.65;at+=.125)for(const v of [-.431,0,.431]){
           const u=x+c*at-s*v,t=z+s*at+c*v
           if(blocked(u,t))obstacles.push(['curb ramp',u,t])
@@ -67,7 +68,7 @@ try{
           return g.city.streetLevel(a,b)-g.city.ground(a,b)
         }
         for(const [t,level] of [[0,rise],[half+run/2,rise/2],[-half-run/2,rise/2],[half+run+.41,0]]){
-          if(Math.abs(profile(t)-(g.era==='Hoje'?level:0))>.001)obstacles.push(['crossing grade',x,z,t,profile(t)])
+          if(Math.abs(profile(t)-(g.era==='Hoje'&&!painted.includes(deck)?level:0))>.001)obstacles.push(['crossing grade',x,z,t,profile(t)])
         }
       }
       if(g.era==='Hoje'){

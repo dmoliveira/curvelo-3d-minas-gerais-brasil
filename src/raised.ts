@@ -1,34 +1,46 @@
-// Local metre estimates at the four ends of the hotel junction.
-// The first three meet on a triangular pedestrian refuge. The last
-// one crosses Rua Raimunda Souza Marques on the hotel side.
+// Four raised crossings at the hotel junction. At the other corner,
+// approach triangles are visible from Barata and the eastern edge of
+// the park. The remaining two zebras look flush with the pavement.
+function shape([x,z,u,v,n]:number[]){
+  const length=Math.hypot(u-x,v-z),c=(u-x)/length,s=(v-z)/length
+  return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
+}
+export const painted=[
+  [217.67,-383.333,216.55,-373.717,12],
+  [223.449,-386.763,231.471,-386.067,10]
+].map(shape)
 export const decks=[
   [153.87,-390.619,160.92,-390.181,9],
   [164.157,-391.512,174.276,-394.871,12],
   [163.55,-386.182,168.226,-377.69,12],
-  [149.258,-376.91,149.2,-369.27,10]
-].map(([x,z,u,v,n])=>{
-  const length=Math.hypot(u-x,v-z),c=(u-x)/length,s=(v-z)/length
-  return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
-})
+  [149.258,-376.91,149.2,-369.27,10],
+  [235.671,-381.302,235.156,-376.305,5],
+  [217.297,-365.811,225.987,-362.722,11]
+].map(shape)
 
 export const refuge=[
   [161.11,-395.689],[161.41,-396.109],[161.926,-395.942],[166.446,-387.921],
   [166.282,-387.413],[161.072,-384.676],[160.583,-384.926],[160.472,-385.413]
+]
+export const stationIsland=[
+  [232.349,-376.294],[232.657,-376.565],[236.818,-376.159],[237.147,-375.846],
+  [236.82,-373.624],[236.294,-373.259],[232.822,-373.713],[232.203,-374.278]
 ]
 export const rise=.106,run=.969,half=1.794
 
 // Use the same approach slopes for shoes, wheels and paint. The fringe
 // at the long sides continues into the cuts in the curb on either side.
 export function crossingHeight(x:number,z:number){
-  if(x<145||x>178||z< -401||z> -367)return 0
+  if(x<145||x>241||x>178&&x<210||z< -401||z> -357)return 0
+  const island=x>230?stationIsland:refuge
   let up=0,margin=Infinity
   for(const {x:a,z:b,c,s,length} of decks){
     const along=c*(x-a)+s*(z-b),across=Math.abs(c*(z-b)-s*(x-a))
     const left=Math.min((along+.986)/.986,(length+.986-along)/.986)
     up=Math.max(up,Math.min(1,left,(half+run-across)/run))
   }
-  for(let i=0;i<refuge.length;i++){
-    const [a,b]=refuge[i],[u,v]=refuge[(i+1)%refuge.length]
+  for(let i=0;i<island.length;i++){
+    const [a,b]=island[i],[u,v]=island[(i+1)%island.length]
     margin=Math.min(margin,((u-a)*(z-b)-(v-b)*(x-a))/Math.hypot(u-a,v-b))
   }
   return rise*Math.max(up,Math.min(1,(margin+.45)/.66))
