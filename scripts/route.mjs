@@ -94,6 +94,14 @@ try{
         }
         if(last<.45||!blocked(158.17,-625)||!blocked(157.32,-633.58))obstacles.push('terrace landing or rail')
       }
+      g.city.update(149,-569)
+      for(let x=155.7;x<=165.5;x+=.2)for(const z of [-569.78,-569.1,-568.5]){
+        if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['Canabrava drive',x,z])
+      }
+      for(const [x,z] of [[160.25,-573],[160.59,-564.12]]){
+        if(!map.obstructed([x,z])||!blocked(x-.522,z))obstacles.push(['Canabrava frontage',x,z])
+      }
+      if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){

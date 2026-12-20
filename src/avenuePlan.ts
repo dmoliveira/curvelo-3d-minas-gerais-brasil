@@ -30,7 +30,11 @@ export const avenueRoofs=[
   // The sliver assigned to the three-storey block is part of the
   // much lower, tiled porch on -24803, facing the yellow veranda.
   roof(10853,13,'h',[2],[[178.2,-590.45],[177.27,-600.21],[161.11,-599.12],[161.61,-588.09]]),
-  roof(14387,24,'b',[2],[[183.83,-576.43],[183.41,-588.68],[159.14,-587.13],[159.53,-575.62]])
+  roof(14387,24,'b',[2],[[183.83,-576.43],[183.41,-588.68],[159.14,-587.13],[159.53,-575.62]]),
+  // White twin windows, then a full-height gap for the arched drive.
+  // Only the street end of 6325 is absent from the long Canabrava roof.
+  roof(-14169,11,'b',[0],[[159.61,-575.45],[159.75,-570.71],[166.85,-570.94],[166.65,-575.63]]),
+  roof(-6325,10,'b',[0],[[159.93,-567.43],[160.18,-560.63],[162.94,-560.39],[163.28,-567.45]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
@@ -48,5 +52,9 @@ export function avenuePlan(source:Blocks):Blocks{
     cells[key]=[...cells[key]??[],row]
     delete hips[id];delete fronts[id];delete homes[id];delete exposed[id]
   }
-  return {...source,cells,hips,fronts,homes,exposed}
+  // A satellite crown falls across the Canabrava entrance. The street
+  // view instead shows a clear drive. Keep both the map and scene clear.
+  const canopy={...source.canopy}
+  canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>x!==157||z!==-569)
+  return {...source,cells,hips,fronts,homes,exposed,canopy}
 }

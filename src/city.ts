@@ -8,6 +8,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {drive} from './canabrava'
 import {forecourtGate,galleryLane,galleryParking,galleryPassage,northStreets} from './pedroStreet'
 import {Roofs} from './roofs'
 import * as T from 'three'
@@ -337,6 +338,8 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,grade,.013,ground,1.91)
   galleryParking(b,walls,ground)
   galleryPassage(b,walls,ground)
+  walk.grid(162.968,-569.13,7.134,3.791,.027,-.014,ground,1.27)
+  drive(b,walls,ground)
   walk.grid(155.63,-628.6,6.89,15.31,.016,-.02,ground,1.71)
   terrace(b,walls,ground)
   walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)

@@ -101,6 +101,13 @@ export async function materials() {
   const shape=new T.Shape()
   shape.moveTo(-.5,-.5);shape.lineTo(.5,-.5);shape.lineTo(0,.5);shape.closePath()
   const gable=new T.ExtrudeGeometry(shape,{bevelEnabled:false,depth:1}).translate(0,0,-.5)
+  // Lintel above a clear half-elliptical opening. Local y=0 is the
+  // spring line and y=1 is the apex. The soffit has real depth.
+  const lintel=new T.Shape()
+  lintel.moveTo(-.5,0)
+  lintel.absellipse(0,0,.5,1,pi,0,true)
+  lintel.lineTo(.5,1.04);lintel.lineTo(-.5,1.04);lintel.closePath()
+  const vault=new T.ExtrudeGeometry(lintel,{depth:1,bevelEnabled:false,curveSegments:12}).translate(0,0,-.5)
   const cube=new T.BoxGeometry(), quad=new T.PlaneGeometry()
   // Prepare the shop lettering once across streamed cells.
   const names=Object.fromEntries(stores.map(shop=>[
@@ -135,7 +142,7 @@ export async function materials() {
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
-    gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
+    vault:[vault,flat],gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
     octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],
     globe:[new T.SphereGeometry(.5,12,9),lamp],
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],

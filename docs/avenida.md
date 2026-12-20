@@ -42,3 +42,9 @@ The two pairs below face opposite directions from the same stretch of Dom Pedro 
 | [Sabor no Pão, WL Placas and the shutter](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7497269,-44.4285667&heading=263&pitch=6&fov=90) on the rest of 9211 | [Two levels of balconies and the three ground-floor bays](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7497269,-44.4285667&heading=92&pitch=14&fov=90) on 14387 |
 
 The revised split between 10853 and 14387 follows the roof break visible on Open Buildings rows 24803 and 12987. Moving the west frontage towards rows 1207, 25408 and 5632 leaves a pavement beside the parking lane. The offsets from the avenue axis, furniture and positions of the clipped trees are estimates. The blue pickup, the bus and other transient vehicles in the photographs do not follow a timetable in the game.
+
+### The Canabrava corner
+
+- [The twin arched windows, drive and number 794](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7498219,-44.428559&heading=90.59&pitch=14&fov=90) appear **north** of the junction in January 2026. [From the corner looking back](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7499114,-44.4285562&heading=64.25&pitch=8&fov=90), the yellow and pink shop stands at the south end of this row. The address point suggested the block across the street. We used the visible sequence instead.
+- We added the missing end of roof 6325 and the small roof on row 14169 of Open Buildings. The gap is deliberate. A walk through the arch ends at a gate. Roof heights, depth of the drive, ornaments and doors are estimates. A satellite crown in front of the entrance has been omitted.
+- [Facing the motorcycle rank](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7499114,-44.4285562&heading=261.37&pitch=4&fov=90), a low green wall with high louvres and a dark base runs along the west pavement. This is the east face of roof 16298.

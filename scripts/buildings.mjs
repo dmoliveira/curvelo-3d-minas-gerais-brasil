@@ -69,6 +69,15 @@ for(const row of avenueRoofs){
   assert(faces.every(i=>i>=0&&i<p.length))
   assert(!reviewed.hips[id]&&!reviewed.homes[id]&&!reviewed.fronts[id]&&!reviewed.exposed[id])
 }
+assert(blocks.canopy['1:-5'].some(([x,z])=>x===157&&z===-569))
+assert(!reviewed.canopy['1:-5'].some(([x,z])=>x===157&&z===-569))
+for(const [id,start,end] of [[-14169,-575.45,-570.71],[-6325,-567.43,-560.63]]){
+  const roof=current.find(r=>r[2]===id)
+  const [a,b]=outline(roof)
+  assert.deepEqual(roof[5],[0])
+  assert(a.x<161&&b.x<161&&a.y===start&&b.y===end,'west-facing Canabrava storefront')
+  assert.equal(profile(roof,true).floors,1)
+}
 const corner=current.find(row=>row[2]===13715)
 assert.equal(outline(corner).length,6)
 assert(ShapeUtils.isClockWise(outline(corner)))
