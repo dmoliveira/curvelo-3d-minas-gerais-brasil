@@ -264,6 +264,7 @@ export class Game {
     this.destination=place
     this.fx.nextFoot=0
     this.position=[...arrival]
+    this.life.arriving=true
     const look=place.look??place.entry
     this.yaw=Math.atan2(spawn[0]-look[0],spawn[1]-look[1])
     this.pitch=place.pitch

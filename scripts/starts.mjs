@@ -35,6 +35,21 @@ try{
     })
     assert.deepEqual(view.slice(0,2),[131,-700])
     assert(view[2]>.2&&view[3]>.95)
+    const gap=await p.evaluate(()=>{
+      const g=window.walk
+      g.pause()
+      const place=spawn=>({name:'Dom Pedro II',entry:[148,-570],spawn,pitch:.05,custom:true})
+      g.travel(place([147,-594]))
+      g.life.update(0,g.position)
+      const actor=g.life.actors.find(a=>a.lane&&Math.abs(a.pos[0]-147)<6&&a.pos[1]>-640&&a.pos[1]<-560)
+      if(!actor)throw Error('Expected avenue traffic')
+      const pin=[...actor.pos]
+      g.travel(place(pin))
+      g.life.update(0,g.position)
+      return [Math.hypot(g.position[0]-pin[0],g.position[1]-pin[1]),
+        Math.hypot(g.position[0]-actor.pos[0],g.position[1]-actor.pos[1])]
+    })
+    assert(gap[0]<.01&&gap[1]>4,'moving vehicle covers a map arrival')
     await p.reload()
     await press('#home [data-open=map]')
     await ready()

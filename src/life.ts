@@ -174,6 +174,7 @@ export class Life {
   follow:Actor|undefined
   near:Actor|undefined
   traffic=0
+  arriving=false
   anchor:Pair=[Infinity,Infinity]
   era=''
   constructor(public city:City){
@@ -274,7 +275,10 @@ export class Life {
     return ['Boa tarde! O trem parava aqui antes de seguir viagem.','A praça enche quando os sinos tocam.','Já viu as luzes do Cine Virgínia?','Um café depois da caminhada cai bem, né?'][this.near!.id%4]
   }
   update(dt:number,player:Pair){
-    if(this.era!==prefs.era||distance(this.anchor,player)>81)this.populate(player)
+    const streaming=this.era!==prefs.era||distance(this.anchor,player)>81
+    if(streaming)this.populate(player)
+    const arrival=this.arriving||streaming
+    this.arriving=false
     this.near=undefined
     this.time+=dt
     this.traffic=0
@@ -283,6 +287,17 @@ export class Life {
     for(const actor of this.actors) {
       const {id,kind,from,to,pos,speed,length,limbs,size}=actor
       const dog=kind==='dog', car=kind==='car', bird=kind==='bird'
+      // A pin or a warp can land directly in a moving vehicle. If it
+      // stopped here its body could mask the camera indefinitely. Move
+      // it forward along its own lane before the first frame at the pin.
+      if(arrival&&actor.lane&&distance(pos,player)<4.4){
+        for(let i=0;i<8;i++){
+          actor.phase=(actor.phase+4.6/length)%1
+          const p=actor.lane.getPointAt(actor.phase,vector)
+          pos[0]=p.x;pos[1]=p.z
+          if(distance(pos,player)>=4.4)break
+        }
+      }
       const d=distance(pos,player)
       if(bird&&d<2.7&&actor.flight===0)actor.flight=6
       actor.flight=Math.max(0,actor.flight-dt)
