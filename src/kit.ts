@@ -173,6 +173,7 @@ export async function materials() {
     tuft:[strapLeaves(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
+    lightPane:[new T.CircleGeometry(.5,8,0,pi/3),lamp],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]

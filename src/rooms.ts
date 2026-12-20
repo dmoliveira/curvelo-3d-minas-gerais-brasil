@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
+import {parishAisles} from './matrizNave'
+import {churchFloor} from './churchGrade'
 import {retabulo} from './retabulo'
 import {matrizEntry,matrizDoorsInside} from './matriz'
 import {basilicaFrame,matrizFrame} from './placement'
@@ -12,7 +14,7 @@ export type Room={
 }
 export const churches:Room[]=[
   {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
-  {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:.105,door:0,lightHeight:5.5,church:true,stairs:{width:3.63,run:.799,landing:.117}}
+  {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:churchFloor,door:0,lightHeight:5.5,church:true,stairs:{width:3.63,run:.799,landing:.117}}
 ]
 
 export function inside(rooms:Room[],x:number,z:number){
@@ -43,7 +45,7 @@ export function furnishLights(room:Room,lamps:T.PointLight[],floor:number){
     lamp.position.set(x,floor+room.floor+room.lightHeight,z)
     lamp.distance=room.church?24:15
     lamp.color.set(i===1?0xfff0db:0xffd7a0)
-    lamp.intensity=room.church?(i===0?137:97):21
+    lamp.intensity=room===churches[1]?(i===0?98:66):room.church?(i===0?137:97):21
   })
 }
 export function barrier(walls:Walls,frame:Frame){
@@ -158,11 +160,11 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   const large=room===churches[0],hw=room.width/2,floor=room.floor
   const block=barrier(walls,room.frame)
   const b=batch.at(0,floor,0)
-  const trim=large?0x72947e:0xd09851,wall=large?0xf4f1db:0xfff8ea
-  const column=large?5.33:5.25
-  const high=large?7:9.95
+  const wall=large?0xf4f1db:0xfff8ea
+  const column=5.33
+  const high=large?7:9.533
   b.add('marble',0xfff6ea,0,-.1,0,hw*2,.2,42.6)
-  b.add('wall',wall,0,high/2,-20.86,hw*2,high,.34)
+  b.add('wall',wall,0,high/2,-20.86,large?hw*2:12.473,high,.34)
   block(0,-20.86,hw*2,.36)
   if(large){
     for(const z of [-20.85,20.85])b.add('wall',wall,0,10,z,11,6.13,.31)
@@ -179,24 +181,54 @@ export function nave(batch:Batch,walls:Walls,room:Room){
     batch.box(0xfffaef,0,(10+lintel)/2,21.097,gap,10-lintel,.032)
     for(const k of sides)block(k*(18+gap)/4,21,(18-gap)/2,.52)
   }
+  if(!large){
+    parishAisles(batch,block)
+    for(const s of sides){
+      block(s*7,19,3.98,5.22)
+      // Two open cross aisles and the central stone passage.
+      for(let j=0;j<15;j++){
+        const z=j===0?16.217:j<=12?12.109-(j-1)*1.456:-7.992-(j-13)*1.458
+        const x=s*3.014
+        pew(b.at(x,0,z),3.173)
+        block(x,z+.08,3.211,.694)
+      }
+    }
+    for(const z of [-11.69,1.137,12.071])chandelier(b,z,z<0?9.722:10.285)
+  }else{
+    basilicaAisles(b,block,hw,wall,high,column)
+    vault(b,column,9.92,2.84,0xc9ddd7)
+    for(const z of [-9,1,11])chandelier(b,z,12.52)
+    b.add('mosaic',0xffffff,0,.014,5.3,2.61,32.26,1,0,0,-pi/2)
+    for(const k of sides)b.add('mosaic',0xffffff,k*5.36,.014,5.28,1.12,30.13,1,0,0,-pi/2)
+  }
+  altar(b,large)
+  block(0,-14.75,4.44,2.28)
+  block(0,-19.32,12.04,4.53)
+  for(const s of sides){
+    block(s*3.1,-15.17,1.48,.37)
+    block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
+    b.add('marble',cream,s*(hw+6.5)*.5,.58,-12.13,hw-6.5,1.16,2.4)
+  }
+}
+
+function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,hw:number,wall:number,high:number,column:number){
+  const trim=0x72947e
   for(const s of sides){
     b.add('wall',wall,s*(hw-.135),high/2,0,.29,high,42)
     b.add('wood',0xaf8365,s*(hw-.31),.69,0,.16,1.38,41.5)
     b.box(trim,s*(hw-.34),1.43,0,.21,.15,41.5)
     block(s*(hw-.135),0,.29,42)
-    if(large){
-      b.add('wall',wall,s*5.34,9.7,0,.31,6.68,42)
-      b.box(cream,s*8.46,6.86,0,6.13,.2,41.9)
-      block(s*4.55,20,2.29,2.53)
-    }else block(s*7,19,3.98,5.22)
+    b.add('wall',wall,s*5.34,9.7,0,.31,6.68,42)
+    b.box(cream,s*8.46,6.86,0,6.13,.2,41.9)
+    block(s*4.55,20,2.29,2.53)
     // The wall behind the first and last arch ends at the outside piers.
     for(let j=0;j<=6;j++){
       const z=-18+6*j
-      const x=s*column,y=large?4.45:5.12
+      const x=s*column,y=4.45
       const shaft=b.at(x,0,z)
       block(x,z,.9,.9)
       shaft.add('shade',0x27170d,0,.035,0,2.43,1,2.5)
-      shaft.add('marblePost',large?0xbad4af:0xfff4dd,0,y/2,0,.69,y,.69)
+      shaft.add('marblePost',0xbad4af,0,y/2,0,.69,y,.69)
       for(const [h,d,c] of [[.21,1.07,trim],[.48,.97,cream],[.68,.88,trim],[y-.24,.88,trim],[y,.99,cream],[y+.18,1.12,gold]]){
         shaft.add('post',c,0,h,0,d,h===.21?.42:.17,d)
       }
@@ -208,7 +240,6 @@ export function nave(batch:Batch,walls:Walls,room:Room){
         const arch=b.at(x,0,z+3,pi/2)
         arch.add('arch',trim,0,y+.28,0,6.14,4.54,1.39)
         arch.add('arch',cream,0,y+.28,.02,5.76,4.1,1.11)
-        if(!large)arch.box(cream,0,8.65,0,6.16,2.43,.57)
         for(let a=0;a<12;a++){
           const theta=(a+.5)*pi/12
           arch.box(a%2?0xe7d4b7:cream,Math.cos(theta)*2.79,y+.34+Math.sin(theta)*2.04,0,.8,.33,.72,0,Math.atan2(-2.04*Math.cos(theta),2.79*Math.sin(theta)))
@@ -224,42 +255,17 @@ export function nave(batch:Batch,walls:Walls,room:Room){
         side.box(trim,x-.712,3.13,.09,.106,2.93,.095)
         side.box(trim,x+.712,3.13,.09,.106,2.93,.095)
         side.box(trim,x,1.7,.11,1.55,.133,.26)
-        if(large)b.add('lancet',0xfff0be,s*5.14,9.91,z+k*.76,1.21,2.86,1,-s*pi/2)
-      }
-      if(!large){
-        side.box(0xeadabf,2.97,4.35,.19,.5,8.72,.43)
-        side.box(trim,2.97,6.43,.25,.79,.26,.55)
+        b.add('lancet',0xfff0be,s*5.14,9.91,z+k*.76,1.21,2.86,1,-s*pi/2)
       }
     }
     for(let j=0;j<15;j++){
       const z=14.1-1.63*j-(j>6?1.03:0)
       const x=3.06*s
       pew(b.at(x,0,z),3.19);block(x,z+.08,3.21,.69)
-      if(large&&j>1&&j<14){
+      if(j>1&&j<14){
         pew(b.at(s*7.44,0,z),2.46);block(s*7.44,z+.08,2.48,.69)
       }
     }
-    if(!large){
-      b.box(cream,s*7,8.33,0,3.9,.24,41.91)
-      b.box(gold,s*7,8,0,3.88,.16,41.92)
-    }
-  }
-  vault(b,column,large?9.92:7.87,large?2.84:1.96,large?0xc9ddd7:0xfff5e2)
-  for(const z of [-9,1,11])chandelier(b,z,large?12.52:9.65)
-  if(large){
-    b.add('mosaic',0xffffff,0,.014,5.3,2.61,32.26,1,0,0,-pi/2)
-    for(const k of sides)b.add('mosaic',0xffffff,k*5.36,.014,5.28,1.12,30.13,1,0,0,-pi/2)
-  }else{
-    b.box(0x932637,0,.005,5.25,2.36,.018,32.11)
-    for(const s of sides)b.box(0xdbaf65,s*1.11,.018,5.25,.032,.012,32.11)
-  }
-  altar(b,large)
-  block(0,-14.75,4.44,2.28)
-  block(0,-19.32,12.04,4.53)
-  for(const s of sides){
-    block(s*3.1,-15.17,1.48,.37)
-    block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
-    b.add('marble',cream,s*(hw+6.5)*.5,.58,-12.13,hw-6.5,1.16,2.4)
   }
 }
 

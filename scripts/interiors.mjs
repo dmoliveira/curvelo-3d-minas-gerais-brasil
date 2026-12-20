@@ -66,6 +66,52 @@ try{
           test(check(9)===0,'closes on departure')
         }
         if(name==='Matriz de Santo Antônio'){
+          const {riser,stairsAtMatriz,treadEnd,eastRamp,towerDoor}=await import('/src/churchGrade.ts')
+          const datum=g.city.ground(frame.east,frame.south),level=datum+room.floor
+          const at=(u,v)=>{
+            const p=frame.world(u,v)
+            if(g.walls.blocked(...p)||g.city.walls.blocked(...p))return NaN
+            return g.city.streetLevel(...p)+(inside([room],...p)?room.floor:0)
+          }
+          g.city.update(frame.east,frame.south)
+          for(const stair of stairsAtMatriz){
+            const {side,door:{v},count}=stair
+            const end=treadEnd(stair,count-1)
+            const name=(side>0?'west ':'east ')+count
+            test(Math.abs(at(side*(9+end+.04),v)-(level-count*riser))<.009,name+' bottom')
+            for(const d of [-.477,0,.477]){
+              let y=level
+              for(let i=0;i<=Math.ceil((end+9.36)*16);i++){
+                const t=at(side*i/16,v+d)
+                if(!(Math.abs(t-y)<.065)){test(false,name+' profile '+i+' '+d+' '+t);break}
+                if(i<144&&Math.abs(t-level)>.001){test(false,name+' nave level');break}
+                y=t
+              }
+            }
+            for(const pace of [0,1,2]){
+              const speed=[2.8,8.2,16.5][pace]
+              g.pace=pace
+              g.position=frame.world(side*(9+end+.39),v)
+              g.yaw=frame.yaw+side*Math.PI/2
+              const steps=Math.round((9+end+.39)*60/speed)
+              advance('KeyW',steps)
+              test(Math.abs(local()[0])<.16&&inside(g.sites.rooms,...g.position)===room,name+' centre '+speed)
+              const exit=Math.ceil(13.547*60/speed)
+              advance('KeyW',exit)
+              test(side*local()[0]<-13.49&&Math.abs(local()[1]-v)<.02,name+' through both doors '+speed)
+              advance('KeyS',exit+steps)
+              test(Math.abs(side*local()[0]-9-end-.39)<.039,name+' return '+speed)
+            }
+          }
+          for(const r of [.529,.816,1.099]){
+            let y=level
+            for(let i=0;i<=Math.ceil((eastRamp.run+1.77)*16);i++){
+              const t=at(-9-r,towerDoor.v-i/16)
+              if(!(Math.abs(t-y)<.012)){test(false,'east ramp '+i+' '+r+' '+t);break}
+              y=t
+            }
+            test(Math.abs(y-level+3*riser)<.004,'lower end of ramp')
+          }
           for(const s of [-1,1]){
             test(g.walls.blocked(...frame.world(3.34*s,22.17)),'planter at the portal')
             test(!g.walls.blocked(...frame.world(.66*s,22.17)),'entrance between the palms')

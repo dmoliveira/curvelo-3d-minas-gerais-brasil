@@ -1,6 +1,8 @@
 import {coreto} from './coreto'
 import {skylineRange} from './horizon'
 import {matrizFront,towerClock} from './matriz'
+import {matrizShell} from './matrizNave'
+import {matrizSteps} from './matrizSteps'
 import {roseTrim,roseWindow} from './rose'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
@@ -257,65 +259,6 @@ function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
   for(const x of [-2.95,2.95])b.box(brown,x,2.45,0,.12,4.9,13.55)
   gable(b,0,5.2,.25,6.3,1.97,19.53,red)
   for(const z of [-4,0,4])b.add('light',0xffeab2,0,4.78,z,.72,.11,.72)
-}
-
-// The façade opens north. The high barred cross at the opposite end
-// distinguishes the view from the two small gardens south of the nave.
-function matrizRear(end:Batch,trim:number){
-  const tiles=0x97442b,glass=0x253944
-  end.box(trim,0,.72,.08,18.12,1.44,.18)
-  for(const [z,w,h,c] of [[.13,1.03,5.41,trim],[.23,.68,5.06,glass]]){
-    end.box(c,0,7.61,z,w,h,.12)
-    end.box(c,0,8.36,z+.02,h*.7,w,.12)
-  }
-  for(const k of [-1,0,1]){
-    end.box(iron,k*.19,7.61,.33,.038,5.07,.05)
-    end.box(iron,0,8.36+k*.19,.33,3.54,.038,.05)
-  }
-  for(let i=0;i<14;i++)end.box(iron,0,5.12+i*.38,.32,.74,.036,.05)
-  for(const s of sides){
-    const x=s*5.75
-    end.box(0xfff8eb,x,2.61,.25,6.61,5.2,.58)
-    end.box(trim,x,.59,.55,6.64,1.18,.12)
-    end.add('roof',0xffd2ab,x,5.52,.48,6.92,.21,1.48,0,0,.45)
-    end.box(tiles,x,5.19,1.14,6.98,.14,.18)
-    end.box(white,x,4.96,.59,6.83,.23,.31)
-    for(const d of [-1.83,0,1.83])portal(end,x+d,1.51,.57,1.03,2.05,trim)
-    for(const d of [-3.13,3.13])end.add('post',white,x+d,2.56,.74,.14,5.13,.14)
-    end.box(trim,s*8.77,7.55,.12,.44,4.93,.24)
-  }
-}
-
-function matrizSide(side:Batch,s:number,trim:number){
-  for(const [y,h] of [[.63,1.26],[1.34,.12],[5.56,.22],[9.85,.33]])
-    side.box(trim,0,y,.065,37.74,h,.17)
-  for(const y of [5.73,9.61])side.box(white,0,y,.12,37.74,.08,.24)
-  for(let j=0;j<=6;j++){
-    const x=s*(j*6.23-18.67)
-    side.box(trim,x,4.94,.1,.44,9.88,.33)
-    for(const y of [1.33,5.59,9.71])side.box(cream,x,y,.17,.68,.28,.38)
-    if(j===6)continue
-    const u=x+s*3.115
-    portal(side,u,6.21,.04,1.33,2.01,trim)
-    if(j===2)portal(side,u,.14,.03,2.24,2.88,trim,true)
-    else{
-      side.add('disk',dark,u,3.76,.065,1.47,1.47,1)
-      side.add('ring',trim,u,3.76,.14,1.62,1.62,1.35)
-      side.add('ring',white,u,3.76,.16,1.37,1.37,.61)
-      for(let a=0;a<4;a++)side.box(trim,u,3.76,.15,.044,1.29,.06,0,a*pi/4)
-    }
-  }
-}
-
-function matriz(b:Batch) {
-  const trim=0xe8bc75
-  gable(b,0,10,0,18.32,2.36,42.25,0x99492f)
-  for(const s of sides){
-    b.add('roof',0xffdfbd,s*4.5,11.27,0,9.47,.22,42,0,-s*.26)
-    matrizSide(b.at(9*s,0,-2.1,s*pi/2),s,trim)
-  }
-  matrizFront(b)
-  matrizRear(b.at(0,0,-21,pi),trim)
 }
 
 // 2025 inventory CP 05: a cantilever of folded concrete rising from a
@@ -663,12 +606,12 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   }
   old.add(rails.build(m))
   const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
-    matriz(b);nave(b,walls,churches[1])
     const block=barrier(walls,matrizFrame)
-    for(const s of sides){
-      block(s*5.75,-21.33,6.61,.72)
-      block(s*3.34,22.17,.744,.744)
-    }
+    matrizFront(b)
+    matrizShell(b,block)
+    matrizSteps(b,block)
+    nave(b,walls,churches[1])
+    for(const s of sides)block(s*3.34,22.17,.744,.744)
   })
   for(const plan of parishes){
     const {east,south,yaw}=plan.frame

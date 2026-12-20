@@ -10,6 +10,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {bandstandGarden} from './bandstandGarden'
 import {isTiradentes,parkBeds,parkTrees,inPark} from './tiradentes'
+import {parishGrade,parishWalk} from './churchGrade'
 import {gardenSteps,parkRise} from './parkRise'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
@@ -66,8 +67,8 @@ export function elevation(grid:number[][]):Ground {
     const i=Math.floor(u), j=Math.floor(v), a=u-i,b=v-j
     return ((1-b)*((1-a)*grid[j][i]+a*grid[j][i+1])+b*((1-a)*grid[j+1][i]+a*grid[j+1][i+1]))*.01
   }
-  // Form a level base at the Matriz before adding the low rise to the
-  // bandstand. The avenue stays flat beside both church and park.
+  // Match the level of City Hall at the foot of the longer steps.
+  const hallBase=sample(157,-270)
   const flats=foundations.map(([x,z,w,d,north=d])=>[x,z,w,d,sample(x,z),north])
   const grade:Ground=(x,z)=>{
     let h=sample(x,z)
@@ -75,7 +76,7 @@ export function elevation(grid:number[][]):Ground {
       const dist=Math.max(Math.abs(x-u)-w,z-v-d,v-z-north)
       if(dist<56)h=T.MathUtils.lerp(target,h,T.MathUtils.smoothstep(dist,0,56))
     }
-    return h
+    return parishGrade(x,z,h,hallBase)
   }
   // A neighbouring building's blend reaches into the garden. Keep the
   // step foundations and deck level without flattening the whole park.
@@ -586,7 +587,7 @@ export class City {
     }
   }
   streetLevel(x:number,z:number){
-    return this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0)
+    return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0))
   }
   street(x:number,z:number) {
     let name='Curvelo',best=60
@@ -1171,7 +1172,7 @@ export class City {
       [89,-28,9,0],[86,5,9,1],[35,-20,9,0],[66,-34,8,1],[156,-243,8,0],
       [32,-38,9,0],[39,-45,8,1],[49,-44,7,0],[57,-48,9,0],[75,-55,8,0],[80,-41,11,0],
       [35,9,7,1],[61,11,9,0],[76,13,8,0],[31,-24,10,0],[42,-30,8,0],
-      [154,-218,8,0],[158,-283,9,0],[97,-755,8,0],[184,-283,9.2,0],[187,-297,11,0],
+      [154,-218,8,0],[97,-755,8,0],
       [-5,454,8,0],[6,461,7,0],[-6,495,9,1],[6,495,7,0],[245,661,7,0],[262,660,6,1],[270,672,8,0],
       [35,-57,8,0],[55,-56,9,0],[78,-53,8,0],[30,19,9,0],[53,18,8,0],[81,18,9,0]
     ])addTree(u,v,h,!!fl)
