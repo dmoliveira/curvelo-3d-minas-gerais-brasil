@@ -21,7 +21,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
-    const {stationFrame,cinemaFrame,chimneyName,districtHalls,facades,parishes,stores}=await import('/src/placement.ts')
+    const {stationFrame,cinemaFrame,lakeName,chimneyName,districtHalls,facades,parishes,stores}=await import('/src/placement.ts')
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
@@ -41,12 +41,16 @@ try{
         }
         metres+=len
       }
+      for(const {points,level} of g.city.lakes)for(const {x,y} of points)
+        if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
+      g.city.update(520,-92)
+      if(!blocked(518.15,-92))obstacles.push('missing bank at Lago Sanitária')
       const views=[...places,...g.sights]
       for(const {name,entry,spawn} of views){
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===chimneyName||name===places[3].name||[...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
+        if(name===lakeName||name===chimneyName||name===places[3].name||[...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -108,7 +112,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?35:31)
+    assert.equal(result.viewpoints,result.era==='Hoje'?36:32)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

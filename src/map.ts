@@ -1,7 +1,7 @@
 import {t} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
-import {chimneyName,localSights,sportsName} from './placement'
+import {lakeName,chimneyName,localSights,sportsName} from './placement'
 
 export const mapPanel=`
   <div class="map-frame">
@@ -30,7 +30,7 @@ const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'
 const fromCM=([x,z]:Pair):Pair=>[x/100,z/100]
 const names=['Estação','Leque e Palco','Cine Virgínia','Prefeitura','Matriz','Basílica']
 // Replace the handoff's approximate road-node arrivals with model entrances.
-const replaced=new Set([0,2,3,4,8,9,10,12,14,15,16,19,22,29,30,31])
+const replaced=new Set([0,2,3,4,8,9,10,12,14,15,16,19,22,26,29,30,31])
 
 export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,visit:(i:number|Viewpoint)=>void,guide:(p:Waypoint)=>void){
   const [atlas,data]=await Promise.all([streets(),blocks(),document.fonts.ready])
@@ -56,6 +56,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   const visitorTerms:Record<string,string[]>={
+    [lakeName]:['Sanitária lake','Laguna Sanitária'],
     [chimneyName]:['Oil factory chimney','Chimenea de la fábrica de aceite'],
     'Escola Municipal Maria Amália':['Maria Amália school','Escuela Maria Amália'],
     'Antigo Matadouro · Espaço Multiuso':['Former slaughterhouse','Antiguo matadero'],
@@ -199,9 +200,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       if(!free(u,v,half+6,13))return
       text(name,u,v,name.includes('Praça')?'#b1e4ac':'#e3ceab')
     }
-    for(const sight of sights)if(scale>=.54||sight.name==='Terminal Rodoviário')mark(sight.name,sight.at,sight)
+    for(const sight of sights)if(scale>=.54||sight.name===lakeName||sight.name==='Terminal Rodoviário')mark(sight.name,sight.at,sight)
     for(const [i,[name,point]] of atlas.points.entries()){
-      if(replaced.has(i)||scale<.54&&![13,14,24,26,31].includes(i))continue
+      if(replaced.has(i)||scale<.54&&![13,24].includes(i))continue
       mark(name,fromCM(point))
     }
     const drawn=new Set<string>()

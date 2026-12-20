@@ -42,6 +42,7 @@ export class Game {
   lightDirection=new T.Vector3()
   rain:T.LineSegments
   city:City
+  private reducedMotion=matchMedia('(prefers-reduced-motion:reduce)')
   sights:ReturnType<typeof localSights>
   walls=new Walls()
   sites!:Awaited<ReturnType<typeof landmarks>>
@@ -469,6 +470,7 @@ export class Game {
       attr.needsUpdate=true
     }
     this.life.update(dt,this.position)
+    if(!this.reducedMotion.matches)this.m.waterTime.value+=dt
     this.sites.spray(dt,this.night,this.era==='Hoje')
     if(now-this.lastBell>45000&&[4,5].some(i=>distance(this.position,places[i].entry)<12)){
       this.fx.bell();this.lastBell=now

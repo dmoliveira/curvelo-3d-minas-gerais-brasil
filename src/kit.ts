@@ -1,6 +1,6 @@
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
-import {asphalt,glazing,gardenFloor} from './surfaces'
+import {asphalt,glazing,gardenFloor,ripples} from './surfaces'
 import {bellGeometry,decor,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -43,7 +43,7 @@ export async function materials() {
   terracotta.roughness=.68
   turf.repeat.setScalar(.25)
   const grass=new T.MeshStandardMaterial({map:turf,roughness:1})
-  const water=new T.MeshStandardMaterial({color:0x356468,roughness:.21,metalness:.34})
+  const {material:water,time:waterTime}=ripples()
   const pool=new T.MeshStandardMaterial({color:0x249dad,roughness:.29,metalness:.13})
   const panes=glazing(),rain=asphalt(tar)
   plaster.normalScale.setScalar(.43)
@@ -115,7 +115,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,pool,soil}
+  return {types,cover,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

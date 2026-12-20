@@ -105,3 +105,35 @@ export function gardenFloor(stone:T.MeshStandardMaterial,turf:T.Texture,cover:T.
   }
   return material
 }
+
+// World-space ripples remain continuous across stream segments and tile
+// reloads. Fade short wavelengths in the distance to avoid specular flicker.
+export function ripples(){
+  const time={value:0}
+  const material=new T.MeshStandardMaterial({color:0x236461,roughness:.22,metalness:.22})
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.waterTime=time
+    const varying='varying vec2 pond;\n'
+    shader.vertexShader=varying+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      pond=position.xz;
+    `)
+    shader.fragmentShader='uniform float waterTime;\n'+varying+shader.fragmentShader
+      .replace('#include <map_fragment>',`
+        #include <map_fragment>
+        float swell=sin(dot(pond,vec2(.72,.53))+waterTime*.57);
+        float breeze=sin(dot(pond,vec2(-1.23,.47))+swell-waterTime*.63);
+        diffuseColor.rgb*=vec3(.94,1.,1.04)+.17*breeze+.08*swell;
+      `)
+      .replace('#include <normal_fragment_maps>',`
+        #include <normal_fragment_maps>
+        float sharp=1.-smoothstep(.08,.74,length(fwidth(pond)));
+        vec2 wind=pond+.28*sin(pond.yx*vec2(2.71,3.32)+swell+.49*waterTime);
+        float crest=cos(dot(wind,vec2(3.9,10.2))+breeze*2.+1.64*waterTime);
+        float chop=sin(dot(wind,vec2(15.1,-6.3))+swell*3.-2.22*waterTime);
+        vec2 slope=.073*vec2(breeze,swell)+sharp*(vec2(.041,.083)*crest+vec2(.074,-.031)*chop);
+        normal=normalize(normal+mat3(viewMatrix)*vec3(slope.x,0.,slope.y));
+      `)
+  }
+  return {time,material}
+}

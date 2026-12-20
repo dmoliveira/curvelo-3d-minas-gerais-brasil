@@ -1,3 +1,4 @@
+import {basin,shoreline,grassyBanks} from './water'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {Roofs} from './roofs'
@@ -396,7 +397,18 @@ export class City {
   trees:Pair[]
   fields:ReturnType<typeof stadiums>
   traffic:ReturnType<typeof centroTraffic>
-  constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,public ground:Ground) {
+  ground:Ground
+  lakes:ReturnType<typeof basin>[]
+  constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,sample:Ground) {
+    grassyBanks(m.cover,atlas)
+    this.lakes=atlas.parks.filter(([wet])=>wet).map(([,ring])=>basin(ring,sample))
+    this.ground=(x,z)=>{
+      for(const lake of this.lakes){
+        const distance=lake.bank(x,z)
+        if(distance<52)return T.MathUtils.lerp(lake.level,sample(x,z),T.MathUtils.smoothstep(distance,7,52))
+      }
+      return sample(x,z)
+    }
     // Keep generated poles and trees clear of the visits and shop signs.
     this.clearViews=[...places,...localSights(atlas,true)].map(p=>p.spawn).concat(stores.map(s=>s.at))
     this.trees=rowTrees(atlas)
@@ -477,11 +489,34 @@ export class City {
     // Extend the 20 m elevation grid beneath the low-detail skyline.
     floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
+    this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
+    const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
+    for(const lake of this.lakes){
+      if(lake.bank(x,z)===Infinity&&!lake.points.some(p=>near(p.x,p.y,315)))continue
+      water.patch(lake.ring,ground,-.041)
+      // Leave a narrow belt of damp soil above the waterline.
+      for(let i=1;i<lake.points.length;i++){
+        const a=lake.points[i-1],p=lake.points[i],yaw=Math.atan2(a.y-p.y,p.x-a.x)
+        earth.grid((a.x+p.x)/2,(a.y+p.y)/2,a.distanceTo(p)+.78,1.32,yaw,-.062,ground)
+      }
+      if(lake.bank(x,z)<Infinity||lake.points.some(p=>near(p.x,p.y,184)))
+        shoreline(lake,b,walls,(a,c)=>!onStreet(a,c,1.44))
+    }
+    // Streams use a narrow ribbon under all road and sidewalk surfaces.
+    for(const line of this.atlas.waterways)for(let i=1;i<line.length;i++){
+      const [u,v]=line[i-1],[a,c]=line[i]
+      const length=Math.hypot(u-a,v-c)/100
+      const mx=(u+a)/200,mz=(v+c)/200
+      if(length===0||!near(mx,mz,248+length/2))continue
+      const angle=Math.atan2(a-u,c-v)
+      water.grid(mx,mz,1.89,length+.86,angle,-.061,ground,2)
+    }
     for(const [wet,ring] of this.atlas.parks) {
+      if(wet)continue
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
-      if(!wet&&ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
-      ;(wet?water:lawn).patch(ring,ground,-.069)
+      if(ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
+      lawn.patch(ring,ground,-.069)
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
       if(kind==='fountain'||!ring.some(([u,v])=>near(u/100,v/100,kind==='wood'?510:276)))continue
@@ -599,7 +634,6 @@ export class City {
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
-    this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
       const angle=Math.atan2(u,v)
@@ -634,7 +668,6 @@ export class City {
     for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
-    const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     const reserved=(u:number,v:number,r:number)=>
       districtHalls.some(({frame,width,depth})=>{
         const [a,c]=frame.local(u,v)
@@ -759,7 +792,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(dist>234||nearNave(u,v)||reserved(u,v,1.35))continue
+        if(dist>234||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39
