@@ -2,7 +2,7 @@ import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
-import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
@@ -127,10 +127,19 @@ assert.deepEqual(waterTower,[85.23,564.045])
 assert.deepEqual(tibiraTank,[164.505,1200.97])
 assert(tibiraTower[1]+3.83<pumpHouse[1]-2.375)
 assert(pumpHouse[1]+2.375<tibiraTank[1]-6.45)
-for(const {roof,edge,frame,way,width,depth} of parishes){
+for(const plan of [...parishes,...chapels]){
+  const {roof,edge,frame,width,depth}=plan
   const record=records.find(r=>r[2]===roof)
   const points=outline(record)
-  assert(streets.sites.some(([id])=>id===way)&&modelRoofs.has(roof))
+  assert(modelRoofs.has(roof))
+  if('way' in plan)assert(streets.sites.some(([id])=>id===plan.way))
+  else{
+    assert.equal(points.length,4)
+    for(const side of [-1,1]){
+      const [x,z]=frame.world(side*width/2,-depth)
+      assert(points.some(p=>Math.hypot(p.x-x,p.y-z)<.15),'rear corner of '+roof)
+    }
+  }
   for(const k of [0,1]){
     const p=points[(edge+k)%points.length]
     const [a,c]=frame.local(p.x,p.y)

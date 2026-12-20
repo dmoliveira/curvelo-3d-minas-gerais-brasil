@@ -38,6 +38,11 @@ try{
     await p.locator('#sights:enabled').waitFor()
     for(const [en,es,place] of [
       ['Saint Gerard square','Plaza de San Gerardo','Praça Voluntários da Pátria'],
+      ['emergency department','urgencias','Pronto Atendimento Municipal'],
+      ['health clinic','centro de salud','UBS Rubens Lucena'],
+      ['downtown supermarket','supermercado del centro','Supermercados BH · Centro'],
+      ['padre celso school','escuela padre celso','Escola Municipal Padre Celso de Carvalho'],
+      ['assembly of god','asamblea de dios','Assembleia de Deus'],
       ['municipal market','mercado municipal','Mercado Municipal'],
       ['former slaughterhouse','antiguo matadero','Antigo Matadouro · Espaço Multiuso'],
       ['maria amalia school','escuela maria amalia','Escola Municipal Maria Amália'],

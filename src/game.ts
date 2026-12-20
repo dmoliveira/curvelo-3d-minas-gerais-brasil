@@ -437,7 +437,7 @@ export class Game {
     if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${t(action)}`
     if(this.room){
       el('street').textContent=this.room.name
-      el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior · Saída pela entrada principal')
+      el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior imaginado · Saia pela entrada')
       return
     }
     const local=this.sights.find(p=>p.name===this.destination.name&&distance(this.position,p.entry)<34)

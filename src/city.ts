@@ -11,7 +11,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {approaches,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {approaches,chapels,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {palmeiras} from './palmeiras'
 import {palmsFrame,palmsGate,palmsRow,cashews} from './placement'
 import {coach,car} from './motor'
@@ -21,7 +21,7 @@ import type {Ground} from './landmarks'
 
 const foundations=[
   [-21,1248,12,21],
-  ...districtHalls.map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
+  ...[...districtHalls,...chapels].map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
   ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
   // Level the sanctuary through the roundabout. Let the avenue regain
   // the measured grade south of it instead of lifting the whole junction.
@@ -910,7 +910,10 @@ export class City {
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
-      districtHalls.some(({frame,width,depth})=>{
+      chapels.some(({frame,width,depth})=>{
+        const [a,c]=frame.local(u,v)
+        return Math.abs(a)<width/2+r&&c> -depth-r&&c<3+r
+      })||districtHalls.some(({frame,width,depth})=>{
         const [a,c]=frame.local(u,v)
         return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<(frame===multiuso.frame?64:5)+r
       })||parishes.some(({frame,width,depth,apron})=>{

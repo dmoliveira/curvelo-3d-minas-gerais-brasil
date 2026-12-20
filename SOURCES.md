@@ -164,3 +164,13 @@ The [street-facing models](src/institutions.ts) use the [roof assignments](src/v
 | D5 | [E. E. São Vicente de Paulo](https://srecurvelo.educacao.mg.gov.br/a-regional/lista-de-escolas/) · w550187164 | 476 | [Jan 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7665778,-44.4234806&heading=168&pitch=4&fov=100) · Pale blue pillars and sliding metal gate. |
 
 Adjacent roof assignments are less certain. We used the overlapping school, office and service areas in the OSM extract, including B5 w342203720 and w758756081, C3 w758756086 and w758756085, B4 w510224867–869, B5 w758756078 and E3 near n3786033315. These wings get a general building type without individual names.
+
+## Neighbourhood churches
+
+The [three halls](src/chapel.ts) follow all four corners of their rectangular roof records. We looked at the street side to distinguish the three entrances. Portal widths, heights and colours are estimates. We have no interior survey. The chairs, pulpit, lights, keyboard, crosses and decoration are artistic interpretations. Switching era keeps the shell and aisle accessible but hides modern lettering and named destinations. This makes no claim that the buildings existed in 1963.
+
+| Area | Place and OSM way | Roof | Street reference |
+| --- | --- | --- | --- |
+| D2 | Igreja Pentecostal Casa de Deus · [128365965](https://www.openstreetmap.org/way/128365965) | 1467 | [Dec 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7426169,-44.4227571&heading=298&pitch=4&fov=100) · Blue gable, eight arched lights, round opening above the door. The street sign and CNEFE support this name despite the denomination in the map extract. |
+| C4 | Igreja El Shadday · [759680582](https://www.openstreetmap.org/way/759680582) | 9757 | [Jan 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7616513,-44.4301841&heading=88&pitch=4&fov=100) · White parapet, dark sign, glass side door on the right. |
+| C5 | Assembleia de Deus · [758753822](https://www.openstreetmap.org/way/758753822) | 2720 | [Aug 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.76325,-44.43016&heading=85&pitch=4&fov=100) · Low grey hall, barred windows and entrance offset to the left. |

@@ -22,6 +22,7 @@ try{
     g.pause()
     const {places}=await import('/src/places.ts')
     const {inside,approach,roomFloor}=await import('/src/rooms.ts')
+    const {chapelViews}=await import('/src/placement.ts')
     const errors=[],checks=[]
     const advance=(key,frames)=>{
       g.keys.add(key)
@@ -33,7 +34,12 @@ try{
         const {name,frame,front,door,back}=room
         const local=()=>frame.local(...g.position).map(n=>Math.round(n*100)/100)
         const test=(condition,reason)=>{if(!condition)errors.push([g.era,name,reason,local()])}
-        const view=[...places,...g.sights].find(p=>p.name===name)
+        const destination=[...places,...g.sights].find(p=>p.name===name)
+        // In 1963 we keep an accessible shell for visitors who change
+        // era inside, with no present-day sign or named map destination.
+        const chapel=chapelViews.find(p=>p.name===name)
+        if(chapel)test(Boolean(destination)===(g.era==='Hoje'),'modern destination')
+        const view=destination??chapel
         if(!view)throw Error('Missing destination '+name)
         // Some markers are at the outer gate, several metres before the door.
         const [x,z]=frame.world(door,front)
@@ -82,7 +88,7 @@ try{
     }
     return {errors,checks}
   })
-  assert.equal(results.checks.length,42)
+  assert.equal(results.checks.length,48)
   assert.deepEqual(results.errors,[])
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
   if(photos){

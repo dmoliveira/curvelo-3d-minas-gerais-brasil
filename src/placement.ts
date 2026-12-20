@@ -119,6 +119,25 @@ export const parishes=[
 ] as const
 export type Parish=typeof parishes[number]
 
+// Rectangular worship halls on measured roof edges. Their street signs
+// and map destinations belong only to today's town.
+export const chapels=[
+  {roof:1467,edge:0,name:'Igreja Pentecostal Casa de Deus',square:'Avenida Milton Joaquim Diniz, 511',
+   frame:frontage([754.32,-1369.92],[757.91,-1379.72],0),width:10.44,depth:23.53,
+   door:0,height:6.52,setback:11.6,pitch:.223},
+  {roof:9757,edge:1,name:'Igreja El Shadday',square:'Avenida Integração',
+   frame:frontage([-10.48,732],[-10.93,740.13],0),width:8.14,depth:23.4,
+   door:-.56,height:4.38,setback:10.5,pitch:.123},
+  {roof:2720,edge:1,name:'Assembleia de Deus',square:'Avenida Integração',
+   frame:frontage([-5.79,903.42],[-6.34,921.51],0),width:18.1,depth:20.92,
+   door:-2.5,height:4.72,setback:12.7,pitch:.108}
+] as const
+export type Chapel=typeof chapels[number]
+export const chapelViews=chapels.map(({frame,depth,door,setback,pitch,name,square})=>({
+  name,square,at:frame.world(0,-depth*.45),spawn:frame.world(door,setback),
+  look:frame.world(door,0),entry:frame.world(door,.47),pitch
+}))
+
 export const market={name:'Mercado Municipal',square:'Rua Barão do Rio Branco',roof:17523,
   frame:frontage([-303.63,-125.84],[-366.05,-128.41],0),width:62.47,depth:22.91,setback:16.4,pitch:.126}
 export const multiuso={name:'Antigo Matadouro · Espaço Multiuso',square:'Rua Santo Antônio da Estrada, 310 · Reconstrução aproximada',
@@ -130,7 +149,7 @@ export const chimneyCentre:Pair=[-26.51,1259.14] // OSM n5315212080
 export const chimneyName='Chaminé da Antiga Fábrica de Óleo'
 export const districtHalls=[market,multiuso,amalia]
 
-export const modelRoofs=new Set([...reservoirRoofs,...palmsRoofs,...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
+export const modelRoofs=new Set([...reservoirRoofs,...palmsRoofs,...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...chapels.map(p=>p.roof),...facades.map(p=>p.id)])
 
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
@@ -253,7 +272,8 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
     {name:squareName,square:'Avenida Dom Pedro II',at:[131,-700],spawn:[131,-700],entry:[138,-670],pitch:.031},
     ...reservoirs,palmsStop,
     ...(modern?stores:[]),
-    ...(modern?visits:[])
+    ...(modern?visits:[]),
+    ...(modern?chapelViews:[])
   ]
 }
 

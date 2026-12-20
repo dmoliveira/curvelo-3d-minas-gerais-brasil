@@ -1,6 +1,7 @@
 import {roseTrim,roseWindow} from './rose'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
+import {meetingHall} from './chapel'
 import {buildParish} from './parish'
 import {sanctuary} from './sanctuary'
 import {lobby} from './publicRooms'
@@ -9,7 +10,7 @@ import {mariaAmalia,historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
+import {chapels,chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import {waterTower,tibiraTank} from './placement'
@@ -810,6 +811,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   const updateClock=towerClock(parish,m)
   sign(parish,'IHS',0,11.48,21.92,1.32,.86,0,'#aa7432',null)
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,rooms,lot))
+  for(const plan of chapels){
+    const {east,south,yaw}=plan.frame
+    build(east,south,yaw,(b,root)=>streetSigns.push(meetingHall(b,root,walls,rooms,plan)))
+  }
   streetSigns.push(...historicFronts(site,m,walls,blocks,rooms))
   streetSigns.push(archive(site(...archiveCentre,0),m,walls,rooms))
   streetSigns.push(sign(site(...gymCentre,gymYaw),'GINÁSIO · PRAÇA DE ESPORTES',0,4.43,23.81,10.8,1,0,'#f5edd2','#245366'))
