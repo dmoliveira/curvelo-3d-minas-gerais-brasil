@@ -177,3 +177,26 @@ export function hexBlocks(paving:T.MeshStandardMaterial){
   }
   return mat
 }
+
+// The ramp and its landings use the same interlocking blocks. Put
+// pigment into the paving so the joints also show through the stripes.
+export function redPavers(base:T.MeshStandardMaterial){
+  const material=base.clone()
+  material.color.setScalar(1)
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec2 course;\n'+shader.vertexShader.replace('#include <uv_vertex>',`
+      #include <uv_vertex>
+      course=uv;
+    `)
+    shader.fragmentShader='varying vec2 course;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      float joint=abs(mod(course.y+.56,1.12)-.56);
+      float inset=max(joint-.188,max(abs(course.y)-2.51,abs(course.x)-4.18));
+      float blur=max(.005,fwidth(inset)*.53);
+      float paint=1.-smoothstep(-blur,blur,inset);
+      vec3 brick=mix(vec3(3.68,.985,.712),vec3(5.35,5.01,4.07),paint);
+      diffuseColor.rgb*=brick;
+    `)
+  }
+  return material
+}

@@ -2,7 +2,7 @@ import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
 import {schoolWall} from './rocha'
-import {beco} from './avenueRoads'
+import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
@@ -17,6 +17,7 @@ import {officeGardens} from './conselho'
 import {chaletGrounds} from './chale'
 import {houseGardens} from './quintais'
 import {travessia} from './travessia'
+import {travessaCrossing} from './travessa'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
@@ -164,7 +165,7 @@ type Link={x:number,z:number,u:number,v:number,w:number,l:number,name:string|nul
 // Interpreted crossing locations projected onto the centre lines at the
 // cinema, city hall, parish church and main entrance to the station.
 const crossings:Record<string,Pair>={
-  w123296162:[97,-9],w261098016:[151,-273],w261098606:[170.5,-315.3],w1018658463:[-12,397.4]
+  w123296162:[97,-9],w261098016:[151,-273],w1018658463:[-12,397.4]
 }
 function distanceTo(link:Link,x:number,z:number) {
   const {x:a,z:b,u,v,l}=link
@@ -607,7 +608,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const hex=new Surface(),blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
-    const plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
+    const table=new Surface(),plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
     if(this.era==='Hoje'){
@@ -950,6 +951,7 @@ export class City {
         bench(seat)
         walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
       }
+      if(this.era==='Hoje')travessaCrossing(b,walls,ground,table)
       gardenSteps(b,walls,plaza,ground)
       tiradentes(b,walls,walk,ground,this.lights,this.era==='Hoje')
     }
@@ -985,6 +987,7 @@ export class City {
         }
       }
       surface.grid(...args,w,l+1.35,angle,w<=2?-.018:.009,ground,2.5)
+      if(link.name===travessa&&c< -300)continue
       if(link.crossing!==undefined&&this.era==='Hoje')crosswalk(b,link,ground,road)
       if(!dirt&&w>=5&&l>=8&&this.era==='Hoje'&&distanceTo(link,x,z)<110)
         kerbs(b,link,ground,this.near,x,z)
@@ -1022,7 +1025,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046)
     }
-    for(const [geom,mat] of [[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
@@ -1057,7 +1060,7 @@ export class City {
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
         near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)
-        &&!(u>108&&u<223&&v>= -370&&v< -313)
+        &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
@@ -1205,7 +1208,7 @@ export class City {
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
-        if(px>108&&px<223&&pz> -370&&pz< -313)continue
+        if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>170&&px<264.1&&pz> -408&&pz< -355)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue

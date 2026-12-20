@@ -218,6 +218,11 @@ export function matrizFront(b:Batch){
     choir(face.at(s*3.56,0,0),true)
     pottedPalm(face.at(s*3.34,0,1.05))
   }
+  // Two shallow granite courses lead up from the church pavement.
+  face.box(0x867368,0,-.012,.707,3.663,.117,.875)
+  face.box(0x9d8673,0,.052,.502,3.494,.103,.526)
+  for(const [w,y,z] of [[3.679,.039,1.151],[3.531,.099,.772]])
+    face.box(0xb6a28d,0,y,z,w,.027,.051)
   entrance(face)
   pediment(face)
 }

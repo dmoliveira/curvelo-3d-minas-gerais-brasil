@@ -9,7 +9,8 @@ function shape([x,z,u,v,n]:number[]){
 export const painted=[
   [152.79,-367.33,160.138,-366.953,9],
   [217.67,-383.333,216.55,-373.717,12],
-  [223.449,-386.763,231.471,-386.067,10]
+  [223.449,-386.763,231.471,-386.067,10],
+  [197.286,-318.962,197.436,-312.962,7]
 ].map(shape)
 export const decks=[
   [153.87,-390.619,160.92,-390.181,9],
@@ -30,9 +31,22 @@ export const stationIsland=[
 ]
 export const rise=.106,run=.969,half=1.794
 
+// Five long bands set in the red pavers in line with the church door.
+// Position in metres along w261098606, with the park to the north.
+export const churchTable={
+  x:170.481,z:-315.285,yaw:Math.atan2(1.28,51.28),top:4.381,run:.913,side:3,landing:.884
+}
+const cos=Math.cos(churchTable.yaw),sin=Math.sin(churchTable.yaw)
+export function churchHeight(x:number,z:number){
+  const {x:a,z:b,top,run,side,landing}=churchTable
+  const u=Math.abs((x-a)*cos-(z-b)*sin),v=Math.abs((z-b)*cos+(x-a)*sin)
+  return rise*Math.max(0,Math.min(1,(top+run-u)/run,(side+landing-v)/landing))
+}
+
 // Use the same approach slopes for shoes, wheels and paint. The fringe
 // at the long sides continues into the cuts in the curb on either side.
 export function crossingHeight(x:number,z:number){
+  if(x>=165&&x<=176&&z>=-320&&z<=-311)return churchHeight(x,z)
   if(x<145||x>241||x>178&&x<210||z< -401||z> -357)return 0
   const island=x>230?stationIsland:refuge
   let up=0,margin=Infinity

@@ -33,9 +33,10 @@ try{
     const {cartography}=await import('/src/cartography.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
-    const {coretoFrame}=await import('/src/placement.ts')
+    const {approach,churches}=await import('/src/rooms.ts')
+    const {coretoFrame,matrizFrame}=await import('/src/placement.ts')
     const {parkGate}=await import('/src/parkRise.ts')
-    const {decks,half,run,rise,painted}=await import('/src/raised.ts')
+    const {decks,half,run,rise,painted,churchTable}=await import('/src/raised.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
       const obstacles=[]
@@ -226,6 +227,23 @@ try{
           if(v<6.26&&Math.abs(h-platform)>.001)obstacles.push(['stair foundation',v,h,platform])
           prev=h
         }
+      }
+      // Walk from the viewpoint in the park onto the doorway apron.
+      // The wide crossing is independent of the two shallow steps.
+      for(const side of [-.61,0,.61]){
+        let prev
+        for(let v=45.5;v>=21.3;v-=.0625){
+          const p=matrizFrame.world(side,v)
+          const h=g.city.streetLevel(...p)+approach(churches,...p)
+          if(blocked(...p)||prev!==undefined&&Math.abs(prev-h)>.031)obstacles.push(['Matriz approach',v,side])
+          prev=h
+        }
+      }
+      const {x:mx,z:mz,yaw,top,run:r}=churchTable
+      for(const s of [-1,1])for(const [u,y] of [[0,rise],[top,rise],[top+r/2,rise/2],[top+r+.04,0]]){
+        const x=mx+s*u*Math.cos(yaw),z=mz-s*u*Math.sin(yaw)
+        const up=g.city.streetLevel(x,z)-g.city.ground(x,z)
+        if(Math.abs(up-(g.era==='Hoje'?y:0))>.001)obstacles.push(['Matriz crossing',x,z,up])
       }
       // Across from the Liceu, leave a walk up the five steps and
       // stop at the front door. Keep both adjoining garage gates shut.

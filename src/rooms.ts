@@ -12,7 +12,7 @@ export type Room={
 }
 export const churches:Room[]=[
   {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
-  {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:.105,door:0,lightHeight:5.5,church:true}
+  {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:.105,door:0,lightHeight:5.5,church:true,stairs:{width:3.63,run:.799,landing:.117}}
 ]
 
 export function inside(rooms:Room[],x:number,z:number){
