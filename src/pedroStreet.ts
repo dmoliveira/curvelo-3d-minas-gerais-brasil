@@ -131,12 +131,14 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
 // The low wall and open mesh gate finish the return on roof 13715.
 // Leave the other end of the forecourt free to enter from the avenue.
 export function forecourtGate(b:Batch,walls:Walls,ground:Ground){
-  const gate=b.at(139.448,ground(139.448,-636.23),-636.23)
-  gate.box(0xf2ede0,-.59,.501,0,1.36,1.17,.157)
-  for(const s of [-1,1])gate.box(0x353838,.597+.576*s,.569,0,.043,1.217,.067)
-  for(let j=0;j<11;j++)gate.box(0x393834,.597,.041+j*.11,0,1.18,.026,.03)
-  for(let j=0;j<10;j++)gate.box(0x393834,.081+j*.113,.573,0,.019,1.125,.034)
-  walls.add(139.448,-636.23,2.39,.148)
+  // End at the inside of the tactile strip, retaining a continuous
+  // footway past the closed end of the forecourt.
+  const gate=b.at(139.157,ground(139.157,-636.23),-636.23)
+  gate.box(0xf2ede0,-.497,.501,0,.946,1.17,.157)
+  for(const s of [-1,1])gate.box(0x353838,.461+.471*s,.569,0,.043,1.217,.067)
+  for(let j=0;j<11;j++)gate.box(0x393834,.461,.041+j*.11,0,.956,.026,.03)
+  for(let j=0;j<8;j++)gate.box(0x393834,.062+j*.113,.573,0,.019,1.125,.034)
+  walls.add(139.157,-636.23,1.913,.148)
 }
 
 export function galleryPassage(b:Batch,walls:Walls,ground:Ground){

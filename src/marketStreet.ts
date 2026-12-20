@@ -14,8 +14,8 @@ export const marketLane={
   yaw:Math.atan2(11.36,146.09)
 }
 
-function table(b:Batch,paint:number){
-  b.box(paint,0,.739,0,.694,.061,.694)
+function table(b:Batch,top:number,paint=top){
+  b.box(top,0,.739,0,.694,.061,.694)
   for(const s of [-1,1])for(const k of [-1,1])b.box(paint,.27*s,.368,.27*k,.064,.743,.064,0,s*.042,k*.04)
   for(const s of [-1,1]){
     const chair=b.at(0,0,.646*s,s>0?.109:Math.PI+.381)
@@ -37,6 +37,11 @@ function barTables(b:Batch,walls:Walls,ground:Ground){
     const x=lane.x(z)+side
     table(b.at(x,ground(x,z),z,lane.yaw),color)
     walls.add(x,z,.717,1.818,lane.yaw)
+  }
+  for(const z of [-532.047,-527.307,-525.116]){
+    const x=lane.x(z)-5.711
+    table(b.at(x,ground(x,z),z,lane.yaw),0xa0b940,0xf9f8e8)
+    walls.add(x,z,.741,1.838,lane.yaw)
   }
   const x=lane.x(-549.743)+6.536
   const post=b.at(x,ground(x,-549.743),-549.743,.439)
@@ -62,9 +67,54 @@ function parked(b:Batch,walls:Walls,ground:Ground,z:number,side:number,color:num
   walls.add(x,z,1.84,delivery?4.601:4.076,yaw)
 }
 
+// Use gaps at the walk-in bays. Parked vehicles are illustrative,
+// including the white delivery van outside the market.
+function curbside(b:Batch,walls:Walls,ground:Ground){
+  const stripe=markings(b,ground)
+  const west=-4.134,east=5.031,silver=0xbac0ba
+  for(const [z,offset,color] of [
+    [-520.769,west,0x42454b],[-515.488,west,0xf2b21b],[-506.713,west,silver],
+    [-485.612,west,0xf0eee6],[-473.592,west,0xe7e6dd],
+    [-530.527,east,0x283540],[-523.273,east,0x414743],[-514.394,east,silver],
+    [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033]
+  ]){
+    parked(b,walls,ground,z,offset,color,z===-485.612)
+    for(const end of [-2.335,2.335]){
+      const side=offset<0?-1:1,u=lane.x(z+end)+(offset<0?-3.188:3.797)
+      stripe(u,z+end,u+side*.588,z+end,.096)
+    }
+  }
+  // A short gap in the western row keeps a direct line to the café.
+  const paints=[0x312e30,0x212827,0xc52b21,0xe0e3da,0x393c3e,0x494754]
+  for(const [start,side,count] of [[-533.19,west,2],[-528.256,west,5],[-499.362,west,2],
+    [-482.311,west,1],[-517.411,east,1],[-499.519,east,1],[-488.929,east,15]]){
+    const sign=Math.sign(side)
+    for(let j=0;j<count;j++){
+      const z=start+j*1.193,x=lane.x(z)+side
+      const yaw=-sign*1.978+Math.sin(j*11.48)*.094
+      motorcycle(b.at(x,ground(x,z)+.019,z,yaw),paints[(j+count)%paints.length])
+      walls.add(x,z,.714,1.914,yaw)
+      if(count<2)continue
+      for(const end of j?[-.59]:[-.59,.59]){
+        const t=z+end
+        stripe(lane.x(t)+side-sign*.948,t-.336,lane.x(t)+side+sign*.966,t+.421,.086)
+      }
+    }
+  }
+  for(const z of [-527.443,-525.993]){
+    const x=lane.x(z)+4.417
+    const cone=b.at(x,ground(x,z)+.017,z)
+    cone.box(0x333336,0,.048,0,.354,.064,.354)
+    cone.add('spire',0x262729,0,.398,0,.369,.701,.369)
+    for(const [y,w] of [[.276,.282],[.514,.148]])cone.add('post',0xe5aa25,0,y,0,w,.079,w)
+    walls.add(x,z,.334,.334)
+  }
+}
+
 export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const stripe=markings(b,ground)
   barTables(b,walls,ground)
+  curbside(b,walls,ground)
   // Dashed white limits and the two-bay motorcycle apron by the bar.
   for(const d of [-3.188,3.797]){
     for(let z=-547.619;z<lane.finish-2;z+=2.731)
@@ -86,7 +136,7 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const cone=lane.x(-543.419)-4.017
   trafficCone(b.at(cone,ground(cone,-543.419)+.017,-543.419))
   walls.add(cone,-543.419,.214,.214)
-  for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022]]){
+  for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022],[157.11,-524.66],[147.081,-487.827],[148.746,-466.66]]){
     const plate=b.at(x,ground(x,z),z,x<150?2.802:-.421)
     plate.add('post',0x393736,0,1.328,0,.066,2.958,.066)
     plate.box(0xfff5e3,0,2.499,0,.56,.896,.074)
@@ -95,10 +145,14 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
     plate.letters('ROTATIVO',0x214a36,0,2.282,.072,.509,.149)
     walls.add(x,z,.091,.091)
   }
-  const poles:Pair[]=[[143.97,-534.117],[156.61,-537.02]]
-  powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[[0,2],[1,3],[2,3,true]],2)
+  const poles:Pair[]=[[143.97,-534.117],[156.61,-537.02],
+    [lane.x(-513.174)-5.627,-513.174],[lane.x(-511.523)+6.754,-511.523],
+    [lane.x(-476.498)-5.653,-476.498],[lane.x(-482.467)+6.741,-482.467]]
+  powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[
+    [0,2],[1,3],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true]
+  ],2)
   for(const [x,z] of poles){
-    const side=x<150?1:-1
+    const side=x<lane.x(z)?1:-1
     const pole=b.at(x,ground(x,z),z)
     pole.box(0x6b6e63,side*.758,6.547,0,.081,2.032,.075,0,-side*.873)
     pole.box(0x666967,side*1.891,7.211,0,.785,.127,.331)

@@ -98,5 +98,7 @@ export function avenuePlan(source:Blocks):Blocks{
   // individual trees along the bar. Keep the map and scene consistent.
   const canopy={...source.canopy}
   canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>!(x===157&&z===-569||x===158&&z===-536))
+  // The newer street positions place these trunks along the curb.
+  canopy['1:-4']=canopy['1:-4'].filter(([x,z])=>!(x===160&&z===-507||x===164&&z===-468))
   return {...source,cells,hips,fronts,homes,exposed,canopy}
 }

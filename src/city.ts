@@ -999,7 +999,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<161&&v< -530&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<166&&v< -466&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -1025,7 +1025,9 @@ export class City {
       const west=[-599.51,-590.43,-578.86]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
         [143.204,-547.852],[143.543,-543.623],
-        ...[-550.941,-545.438,-538.925,-533.69].map((z):Pair=>[marketLane.x(z)+6.889,z]),
+        ...[-524.091,-517.92,-506.029,-500.458,-490.169,-485.467,-479.779].map((z):Pair=>[marketLane.x(z)-5.641,z]),
+        ...[-550.941,-545.438,-538.925,-533.69,-527.182,-522.811,-515.209,-506.854,-499.36,
+          -493.834,-486.252,-475.374,-469.878].map((z):Pair=>[marketLane.x(z)+6.889,z]),
         [142.3,-562.43],[137.263,-562.612],[132.142,-562.878],[142.285,-574.265],[142.284,-570.59],
         ...[-635.81,-623.44,-615.96,-606.23].map((z):Pair=>[galleryLane.x(z)+7.02,z]),
         ...[-634.1,-627.2,-613.03,-605.17].map((z):Pair=>[galleryLane.x(z)-5.447,z]),
@@ -1117,7 +1119,7 @@ export class City {
         const side=rng()<.5?1:-1
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
-        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -530)continue
+        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -466)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
