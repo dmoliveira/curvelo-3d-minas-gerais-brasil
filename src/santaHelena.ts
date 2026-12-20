@@ -107,7 +107,6 @@ export function schoolFront(b:Batch,id:number,edge:number,w:number,h:number,clos
   if(edge===0)reception(b,w,h,close)
   if(edge===1)bakery(b,w,close)
   if(edge===2)phoneShop(b,w,close)
-  if(edge===3)serviceGate(b,w,h,close)
 }
 
 function bakery(b:Batch,w:number,close:boolean){
@@ -148,21 +147,44 @@ function phoneShop(b:Batch,w:number,close:boolean){
   if(close)for(let j=-2;j<=2;j++)b.add('light',white,j*.517,3.992,.616,.124,.041,.052)
 }
 
-function serviceGate(b:Batch,w:number,h:number,close:boolean){
-  const metalwork=b.at(0,0,.148)
-  metalwork.add('window',0x343736,0,1.35,0,w-.155,2.983,.096)
-  metalwork.box(0x8e877a,0,(h+2.557)/2,.019,w,h-2.531,.071)
+// From the street this looks like a small white grille. From the
+// Fazenda garden the tiles continue all the way to the rear wall.
+export function serviceGate(b:Batch,w:number,h:number,d:number,distance:number){
+  const pitch=.173,run=Math.tan(pitch),eave=2.579
+  const ridge=eave+w*run
+  b.add('wall',0x9d8b74,0,h*.5-.34,-d,w+.27,h+.679,.213)
+  b.add('wall',0x9d8b74,-w/2,h*.5-.34,-d/2,.139,h+.679,d+.178)
+  b.add('brick',0xdac8b5,w/2-.073,eave/2-.39,-d/2,.183,eave+.824,d+.11)
+  b.add('roof',0xe9d8c1,.216,(eave+ridge)/2+.046,-d/2+.177,w+.589,.134,d+.498,0,-pitch)
+  b.box(0x433931,0,eave/2-.39,.016,w,eave+.78,.114)
+  b.add('ramp',0x584c40,0,(eave+ridge)/2,.017,w,ridge-eave,.117,pi)
+  if(distance>=125)return
+  const metalwork=b.at(0,0,.103)
   for(const s of sides){
-    metalwork.box(yellow,s*(w/2-.067),1.241,.066,.134,2.813,.118)
-    metalwork.box(white,s*(w/2-.152),1.294,.112,.071,2.697,.071)
+    const y=s===1?eave:ridge,x=s*(w/2-.143)
+    metalwork.box(yellow,s*(w/2-.069),y/2-.363,.048,.139,y+.824,.164)
+    metalwork.box(white,x,y/2-.367,.127,.067,y+.784,.068)
   }
-  for(let j=0;j<(close?30:14);j++){
-    const y=.135+j*(close?.087:.179)
-    metalwork.box(0xded8c9,0,y,.124,w-.263,close?.038:.055,.072)
+  const count=distance<80?30:14,step=eave/count
+  for(let j=0;j<count+7;j++){
+    const y=.094+j*step,trim=Math.max(0,(y-eave)/run)
+    if(trim>w-.34)break
+    metalwork.box(0xf0efde,-trim/2,y,.126,w-.26-trim,step*.408,.066)
   }
-  metalwork.box(white,0,1.343,.128,.071,2.674,.087)
-  metalwork.add('roof',0xb5a18a,0,2.934,.487,w+.059,.14,1.376,0,-.137,.19)
-  metalwork.box(cream,0,2.821,1.138,w+.084,.127,.136,0,-.137)
+  metalwork.box(white,0,1.345,.126,.063,2.732,.083)
+  metalwork.box(cream,.192,(eave+ridge)/2,.351,w+.514,.118,.148,0,-pitch)
+  const long=b.at(w/2,0,-d/2,pi/2)
+  long.box(cream,.05,eave-.055,.429,d+.52,.146,.127)
+  long.box(0x503933,-1.663,1.096,.046,1.941,2.704,.059)
+  long.box(0x804139,1.953,1.165,.049,1.556,2.571,.061)
+  for(const x of [-2.813,-.605,1.061,2.811])long.box(0xd3be95,x,1.041,.048,.123,2.983,.082)
+  if(distance>=80)return
+  for(let i=0;i<13;i++){
+    long.box(0x79574e,-2.557+i*.15,1.162,.101,.048,2.568,.071)
+    long.box(0x9b6051,1.251+i*.119,1.17,.101,.044,2.556,.07)
+  }
+  for(let i=0;i<15;i++)
+    long.box(0x7d6044,-2.747+i*.39,2.497,.204,.099,.137,.429,0,0,pitch)
 }
 
 function iceCream(b:Batch,desk:Batch,block:Block,y:number){

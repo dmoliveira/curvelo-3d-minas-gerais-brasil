@@ -1,11 +1,12 @@
 import {diningRoom} from './tradicao'
+import {serviceGate} from './santaHelena'
 import {workBay} from './posto'
 import {entryShell,shopsByRoof} from './entries'
 import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
-import {aguaBoa,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
+import {aguaBoa,garageSlab,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
 import {hoardingDepth,bayCount,paneCount,shopByRoof,type Store} from './placement'
 import {houseFront} from './houses'
 import type {Ground} from './landmarks'
@@ -274,7 +275,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const roof=tiled?tiles:slabs
   // Fit an estimated ridge over the centre, keeping the uphill eave clear.
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
-  const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
+  const garage=modern&&id===9390
+  const rise=roof.cover(garage?garageSlab(points):points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
   const h=top-rise-high,base=low-high-.72
   const color=(modern&&id===12411&&(floors===5?0xf5e7d4:0xfffcf2))||
     (modern&&(id===1108||id===12609)&&0xeee7d9)||(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
@@ -298,6 +300,13 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
       continue
     }
     barriers.add(u,v,width,.21,angle)
+    if(garage&&(i===3||i===4)){
+      if(i===3){
+        const foot=ground(u,v)-high
+        serviceGate(side.at(0,foot,0),width,h-foot,points[4].distanceTo(points[5]),distance)
+      }
+      continue
+    }
     if(modern&&detail&&id===-12769&&(i===0||i===2)){
       const foot=ground(u,v)-high
       workBay(side.at(0,foot,0),width,h-foot,i===0,distance<80,barriers,angle)

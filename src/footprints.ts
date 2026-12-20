@@ -50,6 +50,14 @@ export const reviewedHeights=new Map([
   [6635,4.95],[12293,4.6] // shopfronts below parapets
 ])
 
+// Clip the tiled lean-to from the concrete slab at 522. Keep the outer
+// ring for the map and for collisions, including the short side gate.
+export function garageSlab(points:T.Vector2[]){
+  const corners=points.slice()
+  corners[4]=points[3].clone().add(points[5]).sub(points[4])
+  return corners
+}
+
 const sections=new WeakMap<Building,Building[]>()
 // One 37 m outline spans two blocks on Água Boa and the projecting
 // service wing. Cut the front and back edges at the same local station.

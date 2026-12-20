@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import {Box2,ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
 import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hotelAisle,hotelDepth,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
-import {reviewedHeights,aguaBoa,frontageBays,outline,profile,trades} from '../src/footprints.ts'
+import {reviewedHeights,aguaBoa,garageSlab,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -150,6 +150,16 @@ for(const [i,row] of eastBlock.entries()){
   assert(lengths.every((n,j)=>Math.abs(n-expected[j])<.04))
   if(i+1<eastBlock.length)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
 }
+// Follow the clipped concrete slab and the tiled lean-to to their
+// shared edge. The clipped surface must not fill in the raised corner.
+const shops522=outline(eastBlock[3]),slab522=garageSlab(shops522)
+const leanTo=[shops522[3],shops522[4],shops522[5],slab522[4]]
+for(const ring of [leanTo,slab522]){
+  assert(ShapeUtils.isClockWise(ring))
+  assert.equal(ShapeUtils.triangulateShape(ring,[]).length,ring.length-2)
+}
+assert(Math.abs(ShapeUtils.area(leanTo)+ShapeUtils.area(slab522)-area(eastBlock[3]))<.0001)
+assert(Math.abs(ShapeUtils.area(leanTo)+19.93)<.25)
 for(const {roof,edge,name,offset,width,door} of squareShops){
   if(!door)continue
   const [centre,open]=door,{frame,width:span}=streetFrame(roof,edge)
