@@ -225,7 +225,9 @@ try{
             if(!blocked(...frame.world(center+sign*u,.04)))obstacles.push(['missing display pane',name,sign,u])
         }
         if(aisles&&g.era==='Hoje'){
-          if(!blocked(...frame.world(0,0)))obstacles.push(['missing centre pier',id])
+          const island=name==='Preciosa'
+          if(!blocked(...frame.world(0,island?-2.465:0)))obstacles.push(['missing aisle divider',name])
+          if(island&&blocked(...frame.world(0,0)))obstacles.push(['blocked centre of boutique',name])
           for(let u=aisles[1];u<=aisles[0];u+=.077){
             if(blocked(...frame.world(u,-1.137)))obstacles.push(['partition between aisles',id,u])
           }
@@ -449,7 +451,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?106:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?110:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

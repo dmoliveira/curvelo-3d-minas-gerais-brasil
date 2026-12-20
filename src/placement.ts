@@ -311,6 +311,14 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:-22658,edge:0,name:'Pernambucanas',square:'Avenida Dom Pedro II, 436',
+    offset:0,width:10.564,depth:9.757,clearance:2.845,floor:0.129,setback:7.618,pitch:0.209,aisles:[1.236,-2.292]},
+  {roof:-22504,edge:0,name:'Santander',square:'Avenida Dom Pedro II, 424',
+    offset:0,width:12.292,depth:7.494,clearance:2.744,floor:0.123,setback:8.086,pitch:0.188,door:[4.211,2.82]},
+  {roof:-22504,edge:1,name:'Preciosa',square:'Avenida Dom Pedro II, 420',
+    offset:0,width:5.881,depth:8.457,clearance:2.697,floor:0.09,setback:7.622,pitch:0.156,aisles:[1.348,-1.263]},
+  {roof:-3684,edge:1,name:'Contabilidade Caldeira',square:'Rua Sica Pio Fernandes, 16',
+    offset:0,width:1.768,depth:4.843,clearance:2.724,floor:0.102,setback:6.363,pitch:0.257},
   {roof:-11100,edge:2,name:'Casas Bahia',square:'Avenida Dom Pedro II, 446',
     offset:0,width:5.876,depth:14.62,clearance:3.102,floor:0.432,setback:7.321,pitch:0.249},
   {roof:-11100,edge:3,name:'Hospital do Dente',square:'Avenida Dom Pedro II, 446 · andar superior',

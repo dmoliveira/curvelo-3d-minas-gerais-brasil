@@ -1,3 +1,5 @@
+import {accountingRoom} from './caldeira'
+import {branchRoom,departmentRoom} from './domPedroStores'
 import {showroomPoint,showroomFloor,dentalSteps,dentalStairs,stairsRise} from './showroom'
 import {imagingRoom} from './sicaTiles'
 import {clinicRoom} from './sicaPio'
@@ -57,7 +59,10 @@ for(const shop of openShops){
 export function insideEntry(x:number,z:number){
   for(const shop of openShops){
     const {frame,width,counter}=shop
-    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>(shop.id===16932||shop.id===-11100?21:12))continue
+    // A wide sales floor may continue diagonally beyond the old 12 m
+    // Manhattan cutoff. Bound the entire rectangle, including each corner.
+    const dx=frame.east-x,dz=frame.south-z
+    if(dx*dx+dz*dz>(shop.id===16932||shop.id===-11100?441:Math.max(144,width*width/4+counter*counter)))continue
     if(shop.id===-11100&&shop.edge===2){
       if(showroomPoint(x,z))return shop
       continue
@@ -153,6 +158,9 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
   if(id===10381)return receptionHall(b,table)
+  if(id===-3684)return accountingRoom(table)
+  if(id===-22658)return departmentRoom(b,table,barrier,y)
+  if(id===-22504)return branchRoom(b,table,barrier,y,shop.edge)
   if(id===-11100)return dentalStairs(b,table,y)
   if(id===944)return imagingRoom(b,table)
   if(id===-6634)return clinicRoom(b,table,barrier,y,shop.edge)

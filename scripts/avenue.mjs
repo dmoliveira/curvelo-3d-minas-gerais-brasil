@@ -100,6 +100,10 @@ try{
     ['central-imagem','Central Imagem'],
     ['casas-bahia','Casas Bahia'],
     ['hospital-do-dente','Hospital do Dente'],
+    ['pernambucanas','Pernambucanas'],
+    ['santander','Santander'],
+    ['preciosa','Preciosa'],
+    ['contabilidade-caldeira','Contabilidade Caldeira'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
