@@ -150,3 +150,30 @@ export function ripples(){
   }
   return {time,material}
 }
+
+// Small interlocking concrete hexagons at Beco Manuel Rocha. Reuse the
+// pavement aggregate and normals. Feather the joints in the distance so
+// a long, low view over the blocks doesn't flicker as the player walks.
+export function hexBlocks(paving:T.MeshStandardMaterial){
+  const mat=paving.clone()
+  const repeat=mat.map!.repeat.x
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.blockScale={value:1/(.343*repeat)}
+    shader.fragmentShader='uniform float blockScale;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      vec2 p = vMapUv * blockScale;
+      vec2 grid = vec2(1.,1.7320508);
+      vec2 a = mod(p,grid)-grid*.5;
+      vec2 b = mod(p+grid*.5,grid)-grid*.5;
+      vec2 delta = dot(a,a)<dot(b,b)?a:b;
+      vec2 q = abs(delta);
+      float edge = max(q.x,dot(q,vec2(.5,.8660254)));
+      float aa = max(.004,fwidth(edge));
+      float joint = smoothstep(.476-aa,.476+aa,edge);
+      float variation = fract(dot(floor(2.*(p-delta)/grid+.5),vec2(.381966,.27713)));
+      diffuseColor.rgb *= vec3(1.,.904,.763)*(.93+.138*variation)*
+        (1.-.57*joint*(1.-smoothstep(.037,.25,aa)));
+    `)
+  }
+  return mat
+}

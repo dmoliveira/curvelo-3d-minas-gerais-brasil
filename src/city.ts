@@ -1,6 +1,7 @@
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
+import {beco} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
@@ -595,7 +596,7 @@ export class City {
     this.scene.add(group)
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
-    const blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
+    const hex=new Surface(),blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
@@ -911,6 +912,11 @@ export class City {
       const angle=Math.atan2(u,v)
       const args=[a+u/2,c+v/2] as const
       if(!dirt)sidewalk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
+      if(link.name===beco){
+        // Paving starts on the footway, leaving both traffic lanes clear.
+        hex.grid(a+u*.4835,c+v*.4835,w,l-8.26,angle,-.007,ground,1.36)
+        continue
+      }
       const surface=dirt?earth:w<=2?walk:link.name==='Avenida Othon Bezerra de Mello'?blocksRoad:road
       if(link.divided&&l>15){
         // Left shoulder of the one-way carriageway, clear of junctions.
@@ -965,7 +971,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046)
     }
-    for(const [geom,mat] of [[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>

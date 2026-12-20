@@ -1,3 +1,4 @@
+import {roadAliases} from './avenueRoads'
 import {explored} from './exploration'
 import {sectors,sectorAt,west,east,north,south,cellWidth,cellHeight} from './grid'
 import {favorites} from './favorites'
@@ -162,6 +163,10 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   // When opened from the title screen there is no player position yet.
   labels.sort((a,b)=>Number(b.major)-Number(a.major)||b.length-a.length)
   if(!player)for(const {name,at} of labels)if(!index.has(name))index.set(name,{name,entry:at,road:true})
+  for(const [alias,current] of Object.entries(roadAliases)){
+    const target=index.get(current)
+    if(target&&!index.has(alias))index.set(alias,target)
+  }
   labels.unshift(...avenues)
 
   let w=0,h=0,x=0,z=0,scale=1,frame=0

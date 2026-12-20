@@ -1,3 +1,4 @@
+import {alley,avenueRoads,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
@@ -58,6 +59,19 @@ const area=record=>ShapeUtils.area(outline(record))
 assert(parts.every(r=>area(r)<0))
 assert(Math.abs(area(block)-parts.reduce((sum,r)=>sum+area(r),0))<.2)
 assert.deepEqual([1108,12609,6635,12293].map(id=>profile(records.find(r=>r[2]===id),true).floors),[2,2,1,1])
+const updated=avenueRoads(streets)
+assert.equal(updated.roads.length,streets.roads.length+1)
+assert.equal(updated.roads.filter(row=>row[2]===viriato).length,2)
+assert.equal(streets.roads.filter(row=>row[2]==='Rua Silveira Lobo').length,2)
+for(const [end,way] of [[0,'w1502712073'],[1,'w261080651']]){
+  const [x,z]=alley[1][end]
+  const path=updated.roads.find(row=>row[3]===way)[1]
+  assert(path.slice(1).some(([u,v],i)=>{
+    const [a,b]=path[i],dx=u-a,dz=v-b
+    const t=((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)
+    return t>=0&&t<=1&&Math.hypot(a+t*dx-x,b+t*dz-z)<2
+  }),'alley meets street '+way)
+}
 const reviewed=avenuePlan(blocks)
 const current=Object.values(reviewed.cells).flat()
 assert.equal(new Set(current.map(r=>r[2])).size,current.length)

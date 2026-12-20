@@ -1,4 +1,5 @@
 import {loadAsset} from './assets'
+import {avenueRoads} from './avenueRoads'
 import {avenuePlan} from './avenuePlan'
 import type {HipPlan} from './roofs'
 import type {Building,Front,HomeFront} from './footprints'
@@ -128,7 +129,7 @@ export async function data<T>(file:string):Promise<T> {
   })
 }
 let atlas: Promise<Streets> | undefined
-export const streets = () => atlas ??= data<Streets>('streets').catch(error=>{atlas=undefined;throw error})
+export const streets = () => atlas ??= data<Streets>('streets').then(avenueRoads).catch(error=>{atlas=undefined;throw error})
 // Per 128 m cell, integer pixel edges (east, south), height and diameter in decimetres.
 export type Blocks = {homes?:Record<number,HomeFront[]>,exposed?:Record<number,number[]>,canopy:Record<string,[number,number,number,number][]>,hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined

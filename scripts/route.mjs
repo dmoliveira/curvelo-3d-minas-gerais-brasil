@@ -131,6 +131,17 @@ try{
           if(!blocked(...frame.world(u,counter)))obstacles.push(['shop counter',id])
         }
       }
+      // Walk the length of the pedestrian alley from Viriato to Dom
+      // Pedro II, including both curb cuts. Test each era and the map.
+      const link=g.city.atlas.roads.find(row=>row[2]==='Beco Manuel Rocha')
+      if(!link)throw Error('Beco Manuel Rocha missing from map')
+      const [[ax,az],[bx,bz]]=link[1]
+      for(let i=0;i<=560;i++){
+        const x=(ax+(bx-ax)*i/560)/100,z=(az+(bz-az)*i/560)/100
+        g.city.update(x,z)
+        if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['alley',x,z])
+        if(i>55&&i<500&&g.city.street(x,z)!==link[2])obstacles.push(['alley name',x,z])
+      }
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){

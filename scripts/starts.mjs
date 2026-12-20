@@ -74,6 +74,16 @@ try{
     assert((await position()).ok)
     await press('#mini')
     await ready()
+    for(const [name,actual] of [['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga'],
+      ['Beco Manuel Rocha','Beco Manuel Rocha'],['Beco Manoel Rocha','Beco Manuel Rocha']]){
+      await p.locator('#search').fill(name)
+      await p.locator('#search').press('Enter')
+      await press('#visit')
+      assert.equal(await p.evaluate(()=>window.walk.destination.name),actual)
+      assert((await position()).ok)
+      await press('#mini')
+      await ready()
+    }
     await p.locator('#sights').selectOption('Lago Sanitária')
     // The lake is west of its eastern bank. Pin in open water.
     await pick(-28,-20)
