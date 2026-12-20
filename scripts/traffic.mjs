@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {roadProfile} from '../src/roads.ts'
+import {island} from '../src/centenaryPlan.ts'
 import {centroTraffic} from '../src/traffic.ts'
 import atlas from '../public/city/streets.json' with {type:'json'}
 
@@ -21,6 +22,16 @@ function distance2(edge,x,z){
   const t=Math.min(1,Math.max(0,(dx*edge.u+dz*edge.v)/edge.length2))
   return (dx-t*edge.u)**2+(dz-t*edge.v)**2
 }
+// The street widths extend under the paving. Test the van envelope
+// against the actual curb at the narrow south end of Praça Tiradentes.
+function insideIsland(x,z){
+  let inRing=false
+  for(let i=0;i<island.length;i++){
+    const [a,b]=island[i],[u,v]=island[(i+1)%island.length]
+    if((b>z)!==(v>z)&&x<a+(u-a)*(z-b)/(v-b))inRing=!inRing
+  }
+  return inRing
+}
 let samples=0,clearance=Infinity
 for(const {curve,length} of routes){
   for(let s=0;s<length;s+=.25){
@@ -34,6 +45,7 @@ for(const {curve,length} of routes){
     assert(aligned,`Wrong direction or off the road at ${at.x}, ${at.z}`)
     for(const u of [-2.3,2.3])for(const v of [-.94,.94]){
       const x=at.x+u*dir.x+v*dir.z,z=at.z+u*dir.z-v*dir.x
+      if(z> -254&&z< -203)assert(!insideIsland(x,z),`Over the garden curb at ${x}, ${z}`)
       let margin=-Infinity
       for(const e of segments)margin=Math.max(margin,e.width/2-Math.sqrt(distance2(e,x,z)))
       assert(margin>=0,`Off the road at ${x}, ${z}`)

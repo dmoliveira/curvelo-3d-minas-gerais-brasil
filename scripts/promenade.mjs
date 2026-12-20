@@ -87,6 +87,10 @@ try{
     // and the two traffic lanes converge towards the south.
     sidewalk({east:4.025,x:()=>0,world:turn.world},1,6.771,44.66,6.361,true)
     sidewalk({east:3.205,x:()=>0,world:turn.world},1,7.394,48.066,6.483)
+    // Both outside edges of the island narrow next to the signals.
+    sidewalk({east:0,x:t=>149.92-(t+209.705)*.055},1,-248.311,-208.5,1.267)
+    sidewalk({west:0,x:t=>t< -231.261?164.304-(t+231.261)*.447:
+      t< -222.708?161.349-(t+222.708)*.3455:161.349-(t+222.708)*.372},-1,-248.309,-212.892,1.28)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)

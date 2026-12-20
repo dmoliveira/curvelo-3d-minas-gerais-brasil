@@ -3,6 +3,7 @@ import {Batch,pi,random,type Walls,type Materials,type Part} from './kit'
 import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
 import {car,van} from './motor'
+import {inGarden} from './centenaryPlan'
 import {parkingSpots} from './placement'
 
 const ink=0x211e1b,ivory=0xffedcf
@@ -241,7 +242,7 @@ export class Life {
       const point=(n:number,d:number):Pair=>[x+(n*u+side*d*v)/l,z+(n*v-side*d*u)/l]
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)
       if(distance(a,player)>120&&distance(b,player)>120)continue
-      walk(a,b,2)
+      if(period||!inGarden((a[0]+b[0])/2,(a[1]+b[1])/2))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
         const lane=(n:number,k:number)=>{
@@ -257,6 +258,11 @@ export class Life {
         if(car){car.lane=curve;car.length=curve.getLength()}
       }
       count++
+    }
+    if(!period){
+      walk([152.902,-247.265],[150.98,-213.241],1)
+      walk([171.008,-248.117],[163.338,-231.064],1)
+      walk([158.737,-217.613],[163.462,-230.617],1)
     }
   }
   act() {

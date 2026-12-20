@@ -25,6 +25,8 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {bankDoors} from './domPedroStores'
+import {centenaryGarden} from './centenary'
+import {inGarden} from './centenaryPlan'
 import {domPedroStreet,retailWalk,retailKerb,retailTrees} from './domPedroStreet'
 import {sicaStreet,clinicTree,sicaFootway} from './sicaStreet'
 import {squareLane,storefrontTrees} from './squareLane'
@@ -204,7 +206,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
-    if(retailKerb(px,pz))continue
+    if(retailKerb(px,pz)||inGarden(px,pz))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
@@ -454,35 +456,38 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     palm(b.at(x,ground(x,z),z),h)
     walls.add(x,z,.38,.38)
   }
-  walk.grid(158.6,-228.1,11.8,4.6,.05,.064,ground)
-  walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
-  walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
-  walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
-  const old:Pair[]=modern?[]:[[179.83,-333.46],[181.1,-344.24],[193.78,-333.38],[194.14,-344.97],[165.84,-350.72],[196.69,-357.26]]
-  for(const [x,z] of [...old,[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
-    const lamp=b.at(x,ground(x,z),z)
-    lamp.add('post',0x32332e,0,2,0,.098,4,.098)
-    lamp.add('post',0x302d25,0,.44,0,.28,.84,.28)
-    lamp.add('post',0x4a3e31,0,3.99,0,.26,.14,.26)
-    lamp.add('globe',0xfff1cf,0,4.31,0,.62,.62,.62)
-    walls.add(x,z,.31,.31)
-    lights.push([x,z])
-  }
-  for(const [x,z] of [[156.26,-224.11],[158.9,-223.62],[161.12,-224.09],[162.35,-241.66]]){
-    const plant=b.at(x,ground(x,z),z)
-    plant.add('post',0x635139,0,.08,0,1.39,.036,1.39)
-    plant.add('trunk',0x816149,0,1.23,0,.22,2.55,.22)
-    for(let i=0;i<18;i++){
-      const frond=plant.at(0,2.48,0,i*2.4)
-      const color=[0x41702e,0x748637,0x7fa348][i%3]
-      const pitch=i*.07-.33
-      frond.add('blade',color,.33,.39-pitch*.44,0,1.21,.074,.32,0,.77-pitch)
-      frond.add('blade',color,.82,.45-pitch*.86,0,.88,.067,.21,0,-.22-pitch)
+  if(!modern){
+    walk.grid(158.6,-228.1,11.8,4.6,.05,.064,ground)
+    walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
+    walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
+    walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
+    const old:Pair[]=[[179.83,-333.46],[181.1,-344.24],[193.78,-333.38],[194.14,-344.97],[165.84,-350.72],[196.69,-357.26]]
+    for(const [x,z] of [...old,[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
+      const lamp=b.at(x,ground(x,z),z)
+      lamp.add('post',0x32332e,0,2,0,.098,4,.098)
+      lamp.add('post',0x302d25,0,.44,0,.28,.84,.28)
+      lamp.add('post',0x4a3e31,0,3.99,0,.26,.14,.26)
+      lamp.add('globe',0xfff1cf,0,4.31,0,.62,.62,.62)
+      walls.add(x,z,.31,.31)
+      lights.push([x,z])
     }
-    walls.add(x,z,.26,.26)
+    for(const [x,z] of [[156.26,-224.11],[158.9,-223.62],[161.12,-224.09],[162.35,-241.66]]){
+      const plant=b.at(x,ground(x,z),z)
+      plant.add('post',0x635139,0,.08,0,1.39,.036,1.39)
+      plant.add('trunk',0x816149,0,1.23,0,.22,2.55,.22)
+      for(let i=0;i<18;i++){
+        const frond=plant.at(0,2.48,0,i*2.4)
+        const color=[0x41702e,0x748637,0x7fa348][i%3]
+        const pitch=i*.07-.33
+        frond.add('blade',color,.33,.39-pitch*.44,0,1.21,.074,.32,0,.77-pitch)
+        frond.add('blade',color,.82,.45-pitch*.86,0,.88,.067,.21,0,-.22-pitch)
+      }
+      walls.add(x,z,.26,.26)
+    }
   }
   const rng=random(169)
   for(const [x,z] of [[184.061,-322.165],[190.12,-322.772],[177.093,-357.28],[164.34,-331.52],[201.23,-330.46],[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
+    if(modern&&z> -250)continue
     const shrub=b.at(x,ground(x,z),z)
     for(let i=0;i<6;i++)shrub.add('leaf',0x77933d,0,.6,0,2.11,1.38,1,i*pi/6)
     for(let i=0;i<64;i++){
@@ -810,6 +815,7 @@ export class City {
         lawn.patch(ring,ground,.13)
         flowerBed(b,ring,ground)
       }else if(id==='w558565159'||id==='w558565160'){
+        if(this.era==='Hoje')continue
         // Keep the southern islands above the estimated carriageways.
         lawn.patch(ring,ground,.043)
         for(let i=1;i<ring.length;i++){
@@ -927,6 +933,7 @@ export class City {
       tree(b.at(u,ground(u,v),v),8.276,false,470,7.961,near(u,v,99),3.412)
       walls.add(u,v,.491,.491)
     }
+    if(this.era==='Hoje'&&near(159,-231,216))centenaryGarden(b,walls,ground,walk,plaza,lawn,near(158,-223,96))
     if(this.era==='Hoje'&&near(179,-209,181)){
       domPedroStreet(b,walls,ground,road,walk)
       for(const [u,v,h,d] of retailTrees){
@@ -1090,7 +1097,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1106,7 +1113,7 @@ export class City {
       return false
     }
     const addTree=(u:number,v:number,h:number,flower=false)=>{
-      if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37))return
+      if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37)||this.era==='Hoje'&&inGarden(u,v))return
       if(flower)this.bloom.push([u,ground(u,v),v,h,h*1.03])
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
@@ -1238,7 +1245,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(sicaFootway(px,pz)||retailWalk(px,pz)))continue
+        if(this.era==='Hoje'&&(sicaFootway(px,pz)||retailWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue
@@ -1254,7 +1261,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(dist>234||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
+        if(dist>234||this.era==='Hoje'&&inGarden(u,v)||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39

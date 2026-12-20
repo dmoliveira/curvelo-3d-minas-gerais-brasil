@@ -72,7 +72,7 @@ function paving(b:Batch,road:Surface,walk:Surface,ground:Ground){
   }
 }
 
-function signal(b:Batch){
+export function signal(b:Batch){
   b.add('post',iron,0,1.76,0,.098,3.575,.098)
   b.box(iron,0,3.411,.163,.393,.78,.241)
   for(const s of sides){

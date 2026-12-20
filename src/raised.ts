@@ -6,6 +6,9 @@ function shape([x,z,u,v,n]:number[]){
   const length=Math.hypot(u-x,v-z),c=(u-x)/length,s=(v-z)/length
   return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
 }
+export const felicioStripes=[
+  [143.929,-210.112,149.921,-209.717,7]
+].map(shape)
 export const painted=[
   [152.79,-367.33,160.138,-366.953,9],
   [217.67,-383.333,216.55,-373.717,12],
