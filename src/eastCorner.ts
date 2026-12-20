@@ -9,7 +9,7 @@ import {markings} from './pedroStreet'
 const lineWhite=0xf2ebd5,gutter=0x786e5d
 
 // Levels at both ends keep the lip and gutter on the sloping ground.
-function lip(b:Batch,ground:Ground,a:Pair,c:Pair,white:boolean,low=false){
+export function lip(b:Batch,ground:Ground,a:Pair,c:Pair,white:boolean,low=false){
   const length=Math.hypot(a[0]-c[0],a[1]-c[1]),n=Math.ceil(length/1.635)
   const angle=Math.atan2(a[1]-c[1],c[0]-a[0])
   const p=(t:number):Pair=>[a[0]+(c[0]-a[0])*t/n,a[1]+(c[1]-a[1])*t/n]

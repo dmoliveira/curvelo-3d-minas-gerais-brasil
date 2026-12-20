@@ -4,6 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {azulejo,fieldstone,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
+import {jkBoard} from './jkArt'
 import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
@@ -163,6 +164,7 @@ export async function materials() {
     tent:[fabric(),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.854})],
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
+    snackBoard:[quad,jkBoard()],grillBoard:[quad,jkBoard(true)],
     paintedHome:[quad,paintWall()],flowers:[quad,paintFlowerbed()],
     pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],

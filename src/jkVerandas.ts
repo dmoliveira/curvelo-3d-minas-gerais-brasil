@@ -12,7 +12,7 @@ const iron=0xcacac1,glass=0x465450,sides=[-1,1]
 
 // A ridge can be off centre, as in the two interlocking gables on
 // the first house. Shear only the infill. Each roof plane has its own pitch.
-function roof(b:Batch,x:number,y:number,z:number,w:number,rise:number,d:number,shift:number,tile:boolean){
+export function gableRoof(b:Batch,x:number,y:number,z:number,w:number,rise:number,d:number,shift:number,tile:boolean){
   const body=b.at(x,y+rise/2,z-d/2)
   body.transform.multiply(new Matrix4().set(1,shift/rise,0,shift/2,0,1,0,0,0,0,1,0,0,0,0,1))
   body.add('gable',tile?cream:milk,0,0,0,w,rise,d)
@@ -61,8 +61,8 @@ function fence(b:Batch,w:number,bottom:number,top:number,close:boolean){
 function twinGables(b:Batch,close:boolean){
   b.add('wall',cream,0,2.448,-7.168,8.902,6.716,14.336)
   b.add('wall',cream,1.723,2.451,-14.557,7.854,6.71,3.418)
-  roof(b,-2.304,5.806,.056,4.297,1.399,14.675,-1.287,true)
-  roof(b,2.147,5.806,.151,4.608,1.467,14.671,-.467,true)
+  gableRoof(b,-2.304,5.806,.056,4.297,1.399,14.675,-1.287,true)
+  gableRoof(b,2.147,5.806,.151,4.608,1.467,14.671,-.467,true)
   barred(b.at(2.417,4.284,.004),1.254,1.596,close,true)
   // Left porch with pierced side panels and two low, solid aprons.
   const porch=b.at(-1.518,.162,.834)
@@ -146,7 +146,7 @@ function fortyTwo(b:Batch,close:boolean){
   b.add('marble',0xd0bfb4,0,deck-.038,-1.519,6.51,.084,3.134)
   barred(b.at(-.94,4.395,0),2.657,1.295,close,true)
   const roofEdge=b.at(-.781,5.386,-.056)
-  roof(roofEdge,0,0,0,4.861,1.153,13.933,1.874,false)
+  gableRoof(roofEdge,0,0,0,4.861,1.153,13.933,1.874,false)
   // Keep the top of the ridge behind the front concrete awning.
   b.box(milk,0,5.295,-1.434,6.734,.166,3.86)
   b.add('wall',0xe6e4dc,0,5.406,-1.434,6.736,.065,3.857)

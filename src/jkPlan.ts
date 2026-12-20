@@ -2,11 +2,13 @@ import type {Pair} from './places'
 
 // Church coordinates. The north kerb follows the last leg of w144977701.
 // The garden wall turns into the west side of w261097129 at the T.
-export const jkKerb=(x:number)=>22.306+(x-21.47)*.0068
+const upper=(x:number)=>22.306+(x-21.47)*.0068
+export const northCurb=(x:number)=>24.193+(x-95)*.042
+export const jkKerb=(x:number)=>x<81?upper(x):x<95?upper(81)+(x-81)*(northCurb(95)-upper(81))/14:northCurb(x)
 export const wallEdge=(x:number)=>jkKerb(x)-2.276
 export const jkGate=[33.067,37.383] as const
 export const shelter={x:44.102,z:21.19,w:2.813}
-export const jkPoles:Pair[]=[17.517,49.925,70.349,92.415].map(x=>[x,jkKerb(x)-.316])
+export const jkPoles:Pair[]=[17.517,49.925,70.349,94.995,114.274].map((x):Pair=>[x,jkKerb(x)-.316])
 export const jkStop:Pair=[81.125,20.232]
 export const shrineSign:Pair=[-12.187,24.37]
 export const jkGarden=(x:number,z:number)=>x>14&&x<82&&z> -35&&z<24
@@ -30,8 +32,8 @@ export function jkFall(x:number,z:number,h:number,base:number){
     return level*(1-t)+h*t
   }
   if(x>15&&z>3){
-    const edge=Math.max((x-105)/18,(17-z)/14,(z-37)/23)
-    h=mix(base-(x-15)*.0573,edge)
+    const edge=Math.max((x-132)/24,(17-z)/14,(z-37)/23)
+    h=mix(base-(x-15)*.0573+Math.max(0,x-113)*.014,edge)
   }
   // The side street falls again on its way to Uberaba, alongside
   // the retaining wall. Leave the house and the nave level.
@@ -65,7 +67,7 @@ export const lotCorner:Pair=[22.946,36.117]
 export const jkParapet=47.265
 export const jkGarage=54.032
 export const frontPath=37.388
-export const jkSouth=(x:number)=>jkKerb(x)+10.914+Math.max(0,x-74)*.0068
+export const jkSouth=(x:number)=>upper(x)+10.914+Math.max(0,x-74)*.0068
 export const jkHouseSign:Pair=[24.08,33.644]
 export const stumpAt:Pair=[6.71,6.122]
 export const gateTrees=[
@@ -82,7 +84,7 @@ export const jkSign:Pair=[64.544,33.881]
 export const jkBin:Pair=[65.178,33.925]
 export const workshopTree=[76.586,33.972,8.627,7.703] as const
 export const jobSite=(x:number,z:number)=>Math.abs(x-workshop.x)<workshop.width/2+.32&&z>workshop.z-workshop.apron-.32&&z<workshop.z+workshop.depth+.32
-export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48
+export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48||x>91&&x<137&&z>18&&z<27
 
 // The raised verandas terminate just before Rua Sete de Setembro.
 // Use the same public side of the wall for map pins and era transitions.
@@ -96,3 +98,19 @@ export const jkObjects:[Pair,number,number][]=[
   [upperStump,.625,.566],[concretePole,.244,.244],[shadeTree,.966,.875],[lowerSign,.078,.078]
 ]
 export const inVerandas=(x:number,z:number)=>x>73.93&&x<113.567&&z>36.322&&z<54.61
+
+// The corner gate on Santo Antônio da Estrada turns into a lower
+// boundary two metres back from the kerb. Both end at the garage.
+export const courtWallJK:Pair[]=[[93.035,13.663],[93.493,15.137],[94.034,16.739],[95.061,20.791],
+  [96.674,21.876],[97.038,21.876],[98.736,21.91],[99.819,21.924]]
+export const streetTreeJK:Pair=[108.42,24.089]
+export const cartJK:Pair=[119.552,23.01]
+export const boardJK:Pair=[120.122,24.793]
+export const pavementPosts=[115.879,117.408,118.894,120.379]
+export const northFurniture:[Pair,number,number][]=[
+  [streetTreeJK,.912,.896],[cartJK,1.08,.89],[boardJK,.46,.333],
+  [[115.918,22.697],1.336,.781],[[118.736,22.627],.679,.606],
+  ...pavementPosts.map((x):[Pair,number,number]=>[[x,northCurb(x)-.153],.132,.132])
+]
+export const northPath=(x:number)=>x<112.32?22.912+(x-95)*.007:23.039+(x-112.32)*.057
+export const inCourtyard=(x:number,z:number)=>z>13.443&&x>92.83+(z-13.443)*.284&&x<104.17&&z<Math.min(22.325,20.921+(x-94.787)*.716)
