@@ -80,6 +80,7 @@ try{
     await p.addStyleTag({content:'#hint,#interact{display:none!important}'})
     // Named poses use the doorway coordinates from the movement tests.
     for(const [file,name,pose,time='Tarde',weather='Sol'] of [
+      ['santuario','Basílica de São Geraldo',[31,60,0,17,-.395,27]],
       ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
       ['paroquia','Matriz de Santo Antônio',[0,12,0,-14,.107]],
       ['museu','Museu da Cidade',[0,-1.4,0,-10,0]],
@@ -96,6 +97,9 @@ try{
         const f=g.sites.rooms.find(r=>r.name===name).frame
         Object.assign(window.testPrefs,{time,weather})
         g.travel(pose?{...view,spawn:f.world(pose[0],pose[1]),look:f.world(pose[2],pose[3]),pitch:pose[4]}:view)
+        // One elevated inspection angle for comparing roofs with the
+        // sanctuary photograph. No flying control is added to the game.
+        if(pose?.[5])g.height=pose[5]
         g.resume()
         for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)
       },{name,pose,time,weather})

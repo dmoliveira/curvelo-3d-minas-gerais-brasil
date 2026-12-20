@@ -24,7 +24,7 @@ export class Game {
     return game
   }
   scene=new T.Scene()
-  camera=new T.PerspectiveCamera(65,1,.06,390)
+  camera=new T.PerspectiveCamera(65,1,.06,840)
   renderer:T.WebGLRenderer
   optics?:Optics
   sun=new T.DirectionalLight()
@@ -194,8 +194,10 @@ export class Game {
     this.m.paving.roughness=wet?.35:1
     this.m.tar.roughness=wet?.5:1
     this.rain.visible=wet
-    const haze=new T.Color(0x182843).lerp(new T.Color(wet?0xa1b0b6:0xffe3c1),day)
-    this.scene.fog=new T.FogExp2(haze,wet?.013:.0075)
+    const clear=new T.Color(0xffcf9d).lerp(new T.Color(0xcadcea),high)
+    const haze=new T.Color(0x182843).lerp(wet?new T.Color(0xa1b0b6):clear,day)
+    u.haze.value.copy(haze)
+    this.scene.fog=new T.FogExp2(haze,wet?.012:.00385+.0012*night)
     this.renderer.toneMappingExposure=1.02+night*.16
     const size=prefs.quality==='Leve'?1024:2048
     if(this.sun.shadow.mapSize.x!==size) {

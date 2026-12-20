@@ -1,3 +1,4 @@
+import {Horizon,streetRange} from './horizon'
 import {building,Roofs} from './buildings'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
@@ -340,6 +341,7 @@ export class City {
   links:Link[]=[]
   near:Link[]=[]
   scenery=new T.Group()
+  private horizon=new Horizon()
   walls=new Walls()
   last:Pair=[Infinity,Infinity]
   era=''
@@ -393,13 +395,15 @@ export class City {
     const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
+    // Extend the 20 m elevation grid beneath the low-detail skyline.
+    floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
     for(const [wet,ring] of this.atlas.parks) {
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
       if(!wet&&ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
-      // The two wooded triangles west of São Geraldo and across the avenue.
-      if(!wet&&(inside(5100,-71100,ring)||inside(7400,-76800,ring)))groves.push(ring)
+      // The wooded triangles around São Geraldo and the park behind the Matriz.
+      if(!wet&&(inside(5100,-71100,ring)||inside(7400,-76800,ring)||inside(18100,-34500,ring)))groves.push(ring)
       ;(wet?water:lawn).patch(ring,ground,-.069)
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
@@ -537,7 +541,15 @@ export class City {
     }
     if(near(116,-720,230)){
       saoGeraldo(b,road,ground,this.era==='Hoje')
-      lawn.grid(...basilicaFrame.world(40,-7),16,52,basilicaFrame.yaw,-.046,ground)
+      // Tree-covered part of the lot inside the Uberaba and Santo
+      // Antônio da Estrada edges, clear of the rear roof detections.
+      const garden:Pair[]=[[32,-32],[61,-31],[68,-24],[77,18],[32,18],[32,-32]]
+      const ring=garden.map(([a,c]):Pair=>{
+        const [u,v]=basilicaFrame.world(a,c)
+        return [u*100,v*100]
+      })
+      lawn.patch(ring,ground,-.046)
+      groves.push(ring)
     }
     for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
@@ -555,10 +567,11 @@ export class City {
       for(const record of this.blocks.cells[`${i}:${j}`]??[]) {
         const [px,pz,id]=record
         const distance=Math.hypot(px/100-x,pz/100-z)
-        if(distance>=245||modelRoofs.has(id))continue
+        if(distance>=streetRange||modelRoofs.has(id))continue
         building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id])
       }
     }
+    group.add(this.horizon.mesh(this.blocks,ground,x,z,this.era==='Hoje'))
     if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
     if(this.era==='Hoje')for(const link of this.near){
@@ -584,12 +597,14 @@ export class City {
       if(walls.blocked(u,v))continue
       addTree(u,v,6.9+Math.cos(u*5+v)*1.7)
     }
-    for(const [a,c,h] of [[36,9,11],[42,3,12],[39,-8,14],[45,-14,11],[35,-22,12],[41,-27,14]]){
+    for(const [a,c,h] of [[36,9,11],[39,-8,14],[35,-22,12]]){
       const [u,v]=basilicaFrame.world(a,c)
       if(!onStreet(u,v,1)&&!walls.blocked(u,v))addTree(u,v,h)
     }
     for(const ring of groves){
-      for(let i=1;i<10;i++)for(let j=-66;j<=-56;j++){
+      const cols=ring.map(p=>Math.floor(p[0]/1200)),rows=ring.map(p=>Math.floor(p[1]/1200))
+      const lastCol=Math.max(...cols),lastRow=Math.max(...rows)
+      for(let i=Math.min(...cols);i<=lastCol;i++)for(let j=Math.min(...rows);j<=lastRow;j++){
         const seed=i*2549+j*4609,rng=random(seed)
         const u=(i+.14+rng()*.72)*12,v=(j+.14+rng()*.72)*12
         if(!inside(u*100,v*100,ring)||!near(u,v)||onStreet(u,v,2)||walls.blocked(u,v))continue

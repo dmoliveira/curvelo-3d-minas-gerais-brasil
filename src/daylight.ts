@@ -36,7 +36,7 @@ export function lighting(now:Date) {
 
 export function skyDome(texture:T.Texture) {
   const uniforms={
-    sky:{value:texture},solar:{value:new T.Vector3()},moon:{value:new T.Vector3()},
+    sky:{value:texture},haze:{value:new T.Color()},solar:{value:new T.Vector3()},moon:{value:new T.Vector3()},
     daylight:{value:1},rain:{value:0},high:{value:1},litMoon:{value:0}
   }
   const material=new T.ShaderMaterial({
@@ -48,7 +48,7 @@ export function skyDome(texture:T.Texture) {
       }`,
     fragmentShader:`varying vec3 ray;
       uniform sampler2D sky;
-      uniform vec3 solar,moon;
+      uniform vec3 solar,moon,haze;
       uniform float daylight,high,rain,litMoon;
       void main(){
         vec3 v=normalize(ray);
@@ -66,7 +66,7 @@ export function skyDome(texture:T.Texture) {
         night+=vec3(.6,.75,1.)*litMoon*(.003/max(.006,m)+2.*(1.-smoothstep(.009,.012,m)));
         vec3 color=mix(night,afternoon,daylight);
         color=mix(color,vec3(.53,.59,.65)*(.08+daylight*.78)*(.85+.32*clouds.g),rain*.89);
-        gl_FragColor=vec4(color,1.);
+        gl_FragColor=vec4(mix(haze,color,smoothstep(-.018,.095,v.y)),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`

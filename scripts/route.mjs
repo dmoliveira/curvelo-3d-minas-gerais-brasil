@@ -69,6 +69,12 @@ try{
       g.city.update(block[0]/100,block[1]/100)
       const ice=g.city.scenery.getObjectByName('tradeice')
       if((g.era==='Hoje')!==Boolean(ice?.count))obstacles.push(['surveyed storefront in '+g.era])
+      const horizon=g.city.scenery.getObjectByName('skyline')
+      const geometry=horizon.geometry
+      const position=geometry.getAttribute('position')
+      if(!position.count||!position.array.every(Number.isFinite)||
+        !geometry.index.array.every(i=>i<position.count)||horizon.castShadow)
+        obstacles.push(['invalid skyline',g.era])
       // Crossing the gallery, entering the cinema and leaving the train
       // platform must remain possible after reorienting these buildings.
       for(const [frame,from,to] of [[stationFrame,29,-13],[cinemaFrame,25,-5]]){
