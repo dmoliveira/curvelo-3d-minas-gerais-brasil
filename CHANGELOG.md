@@ -1,5 +1,17 @@
 # Release notes
 
+## [0.28.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.28.0) · As três entradas do 446
+
+- Em **Hoje**, atravesse a faixa vermelha na esquina da Rua Sica Pio Fernandes. Entre nas [Casas Bahia](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casas-bahia) pela escada de três degraus. Ao lado dos televisores, vire à esquerda para sair por uma das duas portas laterais.
+- Para chegar à recepção do [Hospital do Dente](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hospital-do-dente), procure a outra escada na avenida. Na rua lateral, depois das duas portas de enrolar fechadas, a [Contabilidade Caldeira](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=contabilidade-caldeira) fica no 16.
+- Passe pelas araras da [Pernambucanas, 436](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=pernambucanas) e pelo caminhão de entrega. As portas vermelhas do [Santander, 424](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=santander) se abrem quando você chega perto. A loja das duas bandeiras cor-de-rosa é a [Preciosa, 420](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=preciosa).
+- Acrescentamos curvas na calçada, duas bicicletas junto à esquina e uma baia de carga. Corrigimos uma colisão na faixa e a detecção de ambientes internos nas lojas maiores.
+- [Compare o trecho de C3 com o Street View de janeiro de 2026](docs/avenida.md#c3--the-three-doors-at-446). A reconstrução com ajuda de IA é experimental. As medidas são aproximadas e imaginamos os interiores a partir das entradas visíveis.
+
+![A esquina do 446 e as duas escadas](docs/images/bahia.jpg)
+
+![Da marquise amarela à loja de cosméticos](docs/images/dom-pedro-sul.jpg)
+
 ## [0.27.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.27.0) · Da faixa elevada à esquina de vidro
 
 - No fim da Praça Tiradentes em **Hoje**, escolha uma das duas portas das [Lojas Americanas, 484](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-americanas). Atravesse a loja, saia pelo outro corredor e procure a placa azul da [TIM, 478](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tim).

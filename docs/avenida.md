@@ -283,6 +283,26 @@ These links open the nearest available panorama. The square was checked in Augus
 
 Only street-facing details are based on those views. The poster, merchandise, counters and rooms are original illustrations or interpretations. Heights, traffic, vegetation and setbacks remain estimates.
 
+## C3 · The three doors at 446
+
+Cross Rua Sica Pio Fernandes from Vamos Sorrir. The two streets meet at a clipped corner with televisions stacked in the window. One entrance faces the avenue and two open onto the side street. The stretch along the east edge of the square also has Avenida Dom Pedro II addresses.
+
+| January 2026 Street View | Try this in the game |
+| --- | --- |
+| [Window on the diagonal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7528785,-44.428318&heading=179.45&pitch=12.61&fov=75) and [front steps](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529341,-44.4283992&heading=108.33&pitch=12.67&fov=75) | At [Casas Bahia, 446](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casas-bahia), go between the stove and the TV carton. Take a left before the first display. |
+| [Two entrances, then two roller shutters](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529112,-44.428188&heading=194&pitch=3&fov=75) | Walk through either opening to the fridges on Sica Pio. Turn to look under the curved sign. The stripe continues towards the downhill shops. |
+| [Openings under the peach and pink walls](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529424,-44.4280997&heading=183.17&pitch=12.78&fov=75) | Beyond the two blank panels look for the narrow stone entrance to [Contabilidade Caldeira, 16](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=contabilidade-caldeira). |
+| [Reverse view from the loading bay](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7530125,-44.4284417&heading=60.98&pitch=7.85&fov=75) | Return to the avenue. Look for the projecting yellow sign and follow the handrail up to [Hospital do Dente](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hospital-do-dente). |
+| [Yellow canopy](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7530125,-44.4284417&heading=108.45&pitch=10.77&fov=75) | At [Pernambucanas, 436](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=pernambucanas), the wider opening is on the left. Both aisles lead inside. The sale display fills the last bay on the right. |
+| [Red bank entrance and loading sign](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531839,-44.4285106&heading=76.74&pitch=5.66&fov=37.5) | Pass the delivery truck to reach the right-hand entrance at [Santander, 424](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=santander). The two red doors swing open when you approach. |
+| [Pink flags and the gate beyond](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531839,-44.4285106&heading=99.73&pitch=6.96&fov=75) | At [Preciosa, 420](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=preciosa) you can walk down either side of the central display. The diagonal grille at 416 stays closed. |
+
+![Both sides of the appliance store, with the doorway upstairs and a view along the central aisle](images/bahia.jpg)
+
+![The storefronts and the loading bay south of the corner](images/dom-pedro-sul.jpg)
+
+The visible openings, fixtures and order along each wall guide the models. Widths, the number of stair treads inside, circulation beyond the shopfronts and individual displays are estimates. The parked vehicles describe a moment on the street. The game uses an eye-level camera, below the panorama camera.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

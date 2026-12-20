@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The three doors in v0.28.0
+
+A long outline south of the red crossing hid the stair door and joined unrelated shopfronts. The seven sections now meet along shared edges. [Follow the six new arrivals](avenida.md#c3--the-three-doors-at-446) to check the windows, the separate entrances and the two routes through the showroom. The sidewalk sweep covers both streets. The direct walk from the map tests each arrival separately.
+
+![From 446 to the bank and cosmetics shop](images/dom-pedro-sul.jpg)
+
 ### C3 · The Sica Pio turn in v0.27.0
 
 [Follow the five new arrivals](avenida.md#c3--the-turn-onto-sica-pio-fernandes) from the bend in Praça Tiradentes to number 53. The loading zone, motorcycle bays and the raised crossing leave room for a pedestrian. A second look from the downhill side moved the clinic entrance farther from the corner. A check across each room uncovered two shared walls clipping displays at 478 and 540.
