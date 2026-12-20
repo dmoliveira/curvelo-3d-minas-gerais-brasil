@@ -1,7 +1,7 @@
 import {piercedGable} from '../src/decor.ts'
 import {sharedShops,streetFrame} from '../src/placement.ts'
 import {Mesh,Raycaster,Vector3} from 'three'
-import {alley,avenueRoads,viriato} from '../src/avenueRoads.ts'
+import {alley,avenueRoads,levindo,raimunda,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
@@ -63,7 +63,15 @@ assert(parts.every(r=>area(r)<0))
 assert(Math.abs(area(block)-parts.reduce((sum,r)=>sum+area(r),0))<.2)
 assert.deepEqual([1108,12609,6635,12293].map(id=>profile(records.find(r=>r[2]===id),true).floors),[2,2,1,1])
 const updated=avenueRoads(streets)
-assert.equal(updated.roads.length,streets.roads.length+1)
+assert.equal(updated.roads.length,streets.roads.length+2)
+const [hotelSide,westSide]=updated.roads.filter(row=>row[3].startsWith('w509922113'))
+assert.equal(hotelSide[2],raimunda)
+assert.equal(westSide[2],levindo)
+assert.deepEqual(hotelSide[1][1],[10141,-37315])
+assert.deepEqual(hotelSide[1][1],westSide[1][0])
+assert.deepEqual([...hotelSide[1],westSide[1][1]],streets.roads.find(row=>row[3]==='w509922113')[1])
+assert(hotelSide[5]==='oneway'&&westSide[5]==='oneway')
+assert.equal(new Set(updated.roads.map(row=>row[2]).filter(Boolean)).size,491)
 assert.equal(updated.roads.filter(row=>row[2]===viriato).length,2)
 assert.equal(streets.roads.filter(row=>row[2]==='Rua Silveira Lobo').length,2)
 for(const [end,way] of [[0,'w1502712073'],[1,'w261080651']]){
