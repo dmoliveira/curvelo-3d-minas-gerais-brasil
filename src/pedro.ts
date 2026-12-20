@@ -1,3 +1,4 @@
+import {dentalCentre,embala,grisInfantil,number742,roseShops,verandaHouse,westTower} from './embala'
 import {supermarket} from './superminas'
 import {barAssociation,dentalOffice,greenAwning,serviceWing} from './conselho'
 import {grocer,whiteCorner,cornerBar,lowShops} from './fleuryShops'
@@ -15,6 +16,7 @@ export const streetColors:Record<number,number>={
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
   [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae,
+  15894:0xd89c89,[-22175]:0xffe6a0,3738:0xf5f6ef,[-17528]:0xa4cabe,[-4215]:0xf8fdff,5889:0xf2ebcf,4212:0xf6f7ef,
   [-8342]:0xf2dfbc,[-27771]:0xe5e4df,949:0xf9f3ea,11169:0xf9f8f1,15470:0xf2e8d2,
   9487:0xfcfcf6,[-19907]:0xfcf4d6,[-13142]:0xfff9eb,13404:0xe3ccb0
 }
@@ -365,6 +367,20 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     dentalOffice(b,w,h,ground)
   }else if(id===-8342){
     if(edge===0)supermarket(b,w,h,close)
+  }else if(id===15894&&edge===0){
+    roseShops(b,w,h,close,ground)
+  }else if(id===-22175&&edge===0){
+    embala(b,w,h,close)
+  }else if(id===3738&&edge===0){
+    number742(b,w)
+  }else if(id===-17528&&edge===0){
+    grisInfantil(b,w,h,close)
+  }else if(id===-4215&&edge===0){
+    dentalCentre(b,w,h,ground)
+  }else if(id===5889&&edge===0){
+    verandaHouse(b,w,h)
+  }else if(id===4212&&edge>=2&&edge<=6){
+    westTower(b,w,h,edge,close)
   }else if(id===4309&&edge===0){
     duarte(b,w,h,close)
   }else if(id===1397&&edge===1){

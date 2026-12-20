@@ -15,7 +15,8 @@ try{
   }
   const indoors=()=>p.waitForFunction(()=>document.querySelector('#region')?.textContent.includes('Interior imaginado'))
   const shops=[['fazendo-a-festa','Fazendo a Festa'],['bar-do-zalem','Bar do Zalem'],['sacolao-santo-antonio','Sacolão Santo Antônio'],
-    ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas']]
+    ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas'],
+    ['embalabem','EmbalaBEM']]
   for(const [slug,name] of shops){
     await visit(slug)
     assert.equal(await p.locator('#sights').inputValue(),name)

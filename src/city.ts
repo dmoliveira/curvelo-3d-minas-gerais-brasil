@@ -8,6 +8,8 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {porchWalls} from './embala'
+import {streetFrame} from './entries'
 import {officeGardens} from './conselho'
 import {marketLane,marketStreet} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
@@ -871,6 +873,10 @@ export class City {
       walk.grid(axis(mid)+8.778,mid,7.791,finish-start,yaw,-.026,ground,1.84)
       walk.grid(axis(mid)-6.331,mid,4.631,finish-start,yaw,-.026,ground,1.85)
       officeGardens(b,walls,walk,lawn,ground)
+      // Low wall and stair gap of the house opposite Bom Paladar.
+      const {frame}=streetFrame(5889,0)
+      for(const [offset,width] of porchWalls)walls.add(...frame.world(offset,3.206),width,.193,frame.yaw)
+      walls.add(...frame.world(1.16,1.328),1.489,1.021,frame.yaw)
       marketStreet(b,walls,ground,this.lights)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)

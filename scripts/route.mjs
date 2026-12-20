@@ -115,7 +115,7 @@ try{
       // floor is below the player's eye, including the two shallow steps.
       for(const {frame,id,counter} of openShops.values()){
         g.city.update(frame.east,frame.south)
-        for(const u of id===-19907?[-.63,.63]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
+        for(const u of id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
           if(g.era==='1963'){
             if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
             continue
@@ -242,7 +242,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?58:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?59:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

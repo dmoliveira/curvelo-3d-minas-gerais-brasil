@@ -259,7 +259,9 @@ export const avenueStops=[
   {roof:11169,name:'OAB Curvelo',square:'Avenida Dom Pedro II, 729',at:[139.32,-510.176],
     entry:[139.908,-510.223],spawn:[151.282,-511.129],pitch:.071},
   {roof:-8342,name:'Super Minas',square:'Avenida Dom Pedro II, 699',at:[145.929,-477.433],
-    entry:[146.637,-477.488],spawn:[154.902,-478.13],pitch:.106}
+    entry:[146.637,-477.488],spawn:[154.902,-478.13],pitch:.106},
+  {roof:-22175,name:'EmbalaBEM',square:'Avenida Dom Pedro II, 748',at:[161.643,-520.667],
+    entry:[161.115,-520.627],spawn:[149.828,-519.758],pitch:.127}
 ] satisfies (Viewpoint & {at:Pair,square:string,roof:number})[]
 
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{

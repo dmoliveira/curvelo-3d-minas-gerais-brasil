@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [15894,4.65],[-22175,7.543],[3738,5.83],[-17528,5.191],[-4215,4.821],[5889,6.12],
   [-8342,13.214], // Super Minas and its screened top terrace
   [-27771,11.58],[949,3.61],[11169,4.39],[15470,4.37], // balcony stack, service wing, OAB and clinic
   [-13142,5.27],[13404,5.18], // adjoining clay roofs at the bar

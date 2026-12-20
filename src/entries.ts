@@ -1,3 +1,4 @@
+import {packingCounter} from './embala'
 import {checkout,coffeeCounter} from './superminas'
 import {avenueRoofs} from './avenuePlan'
 import {outline} from './footprints'
@@ -24,6 +25,7 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
 }
 type Entry=ReturnType<typeof entry>
 export const openShops=new Map([
+  entry(-22175,0,4.933,.117,3.529,[-1.757,7.122]),
   entry(-8342,0,5.224,.135,3.17,[-.79,9.18]),
   entry(11169,3,4.47,.146,3.02,[.824,3.604]),
   entry(-27771,3,4.074,.124,3.143,[2.051,6.17]),
@@ -78,6 +80,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
     if(grocery)barrier(s*w*.299,.585,1.962,.936)
+    if(id===-22175&&s>0)barrier(2.602,1.393,2.831,.788)
     if(cafe&&s>0)barrier(2.178,-1.118,1.491,.831)
   }
   if(!party&&!office&&!cafe){
@@ -104,6 +107,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     }
     return
   }
+  if(id===-22175)return packingCounter(table,w)
   if(cafe)return coffeeCounter(table)
   if(id===-8342)return checkout(table,w)
   const palette=party?[0xee6298,0xd39539,0x944cb8,0x45869c]:[0x31583d,0x924732,0xd99c3c,0x466080]
