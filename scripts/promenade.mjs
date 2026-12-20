@@ -62,6 +62,8 @@ try{
       sidewalk(galleryLane,s,-638,-563,s<0?7.81:10.98)
       sidewalk(marketLane,s,-551,-424,s<0?7.74:10.69)
     }
+    const {hotelCurb}=await import('/src/busStop.ts')
+    sidewalk({west:0,x:hotelCurb},-1,-426,-379,3.565)
     sidewalk({east:0,x:z=>z<marketLane.finish?marketLane.x(z)+marketLane.east:parkCurb.x(z)},1,-428,-403,2.718)
     return rows
   })

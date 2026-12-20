@@ -14,6 +14,7 @@ import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
 import {chaletGrounds} from './chale'
 import {houseGardens} from './quintais'
+import {busLane,hotelCurb} from './busStop'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
 import {marketLane,marketStreet,parkCurb} from './marketStreet'
@@ -896,6 +897,7 @@ export class City {
       marketStreet(b,walls,ground,this.lights)
       hotelCars(b,walls,ground)
       villaGarden(b,walls,ground,walk,lawn,near(151,-406,96))
+      busLane(b,walls,walk,ground,this.lights)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
@@ -1022,7 +1024,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<170&&v< -399&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -1072,6 +1074,13 @@ export class City {
         const x=z>marketLane.finish?parkCurb.x(z)+.557:marketLane.x(z)+6.864
         tree(b.at(x,ground(x,z),z),h,false,Math.round(-z*7),d,near(x,z,105))
         walls.add(x,z,.476,.476)
+      }
+    }
+    if(this.era==='Hoje'&&near(152,-406,161)){
+      for(const [z,h,d] of [[-411.893,5.811,5.433],[-405.821,5.277,5.866],[-399.196,5.742,6.132]]){
+        const x=hotelCurb(z)-.461
+        tree(b.at(x,ground(x,z),z),h,false,Math.round(-z*8),d,near(x,z,91))
+        walls.add(x,z,.416,.416)
       }
     }
     // The crown map misses the pruned canopies in front of the Liceu.
@@ -1162,7 +1171,7 @@ export class City {
         const side=rng()<.5?1:-1
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
-        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -399)continue
+        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
