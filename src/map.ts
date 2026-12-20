@@ -43,7 +43,7 @@ const names=['Estação','Leque e Palco','Cine Virgínia','Prefeitura','Matriz',
 // Replace the handoff's approximate road-node arrivals with model entrances.
 const replaced=new Set([0,2,3,4,8,9,10,12,14,15,16,19,22,26,29,30,31])
 
-export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,visit:(i:number|Viewpoint)=>void,guide:(p:Waypoint)=>void){
+export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,visit:(i:number|Viewpoint)=>void,guide:(p:Waypoint)=>void,linkedPlace?:string){
   const [atlas,data]=await Promise.all([streets(),blocks(),document.fonts.ready])
   if(!canvas.isConnected||!canvas.closest('dialog')?.open)return
   const base=cartography(atlas,data)
@@ -87,6 +87,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   const visitorTerms:Record<string,string[]>={
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
+    'Fazendo a Festa':['794','Party shop','Tienda de fiestas'],
+    'Sacolão Santo Antônio':['Greengrocer','Frutería'],
+    'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
     [squareName]:['Praça de São Geraldo','Saint Gerard square','Plaza de San Gerardo'],
@@ -487,6 +490,23 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   }
   canvas.onlostpointercapture=e=>{pointers.delete(e.pointerId);tap=undefined}
   resize()
+  if(linkedPlace&&!player){
+    // Resolve only registered viewpoints. Ignore unknown URLs and never
+    // turn a query parameter into an arbitrary spawn point or HTML.
+    const slug=(s:string)=>normalize(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    const requested=slug(linkedPlace)
+    const match=(p:Viewpoint)=>!!requested&&slug(p.name)===requested
+    const current=[...places,...sights].find(match)
+    if(current)focus(current)
+    else if(prefs.era==='1963'){
+      const modern=localSights(atlas,true).find(match)
+      if(modern){
+        focus({...modern,name:modern.square,custom:true} as Viewpoint)
+        tip.hidden=false
+        tip.textContent=t('Para ver este lugar, toque em 1963 durante o passeio.')
+      }
+    }
+  }
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
   return ()=>{observer.disconnect();saved.dispose();cancelAnimationFrame(frame)}

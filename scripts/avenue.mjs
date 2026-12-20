@@ -1,0 +1,53 @@
+// Exercise links from the release notes using only the public controls.
+// Hold W through each shop threshold and save the camera at the counter.
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const base=process.argv[2]||'http://127.0.0.1:5173/'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+  const p=await browser.newPage({viewport:{width:1170,height:738}})
+  p.setDefaultTimeout(25000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  const visit=async slug=>{
+    await p.goto(base+'?vista='+slug)
+    await p.locator('#sights:enabled').waitFor()
+  }
+  const indoors=()=>p.waitForFunction(()=>document.querySelector('#region')?.textContent.includes('Interior imaginado'))
+  const shops=[['fazendo-a-festa','Fazendo a Festa'],['bar-do-zalem','Bar do Zalem'],['sacolao-santo-antonio','Sacolão Santo Antônio']]
+  for(const [slug,name] of shops){
+    await visit(slug)
+    assert.equal(await p.locator('#sights').inputValue(),name)
+    await p.locator('#visit').click()
+    await p.locator('#world').waitFor()
+    await p.keyboard.down('w')
+    try{await indoors()}finally{await p.keyboard.up('w')}
+    assert.equal(await p.locator('#street').innerText(),name)
+    await p.locator('#mini').click()
+    await p.locator('#sights:enabled').waitFor()
+    await p.locator('#saved-tab').click()
+    await p.locator('#save-here').click()
+    await p.locator('#tour-tab').click()
+    await p.locator('.place').last().click()
+    await p.locator('#mini').click()
+    await p.locator('#sights:enabled').waitFor()
+    await p.locator('#saved-tab').click()
+    await p.locator('.warp').last().click()
+    await indoors()
+    assert.equal(await p.locator('#street').innerText(),name)
+    console.log(name,'linked approach and indoor favourite OK')
+  }
+  await p.keyboard.press('t')
+  await p.waitForFunction(()=>document.querySelector('#era span')?.textContent==='1963')
+  await visit('bar-do-zalem')
+  assert.match(await p.locator('#map-tip').textContent(),/1963/)
+  await p.locator('#visit').click()
+  await p.locator('#world').waitFor()
+  assert.equal(await p.locator('#era span').textContent(),'1963')
+  await p.keyboard.press('t')
+  await p.waitForFunction(()=>document.querySelector('#street')?.textContent==='Bar do Zalem')
+  await visit('unknown-place')
+  assert.equal(await p.locator('#visit').isVisible(),false)
+  assert.deepEqual(errors,[])
+  console.log('1963 preference, return to Hoje and unknown viewpoint OK')
+}finally{await browser.close()}

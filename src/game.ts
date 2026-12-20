@@ -18,7 +18,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {avenueStops,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -443,6 +443,12 @@ export class Game {
     if(this.room){
       el('street').textContent=this.room.name
       el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior imaginado · Saia pela entrada')
+      return
+    }
+    const shop=this.era==='Hoje'&&insideEntry(x,z)
+    if(shop&&shop.frame.local(x,z)[1]<0){
+      el('street').textContent=avenueStops.find(stop=>stop.roof===shop.id)!.name
+      el('region').textContent=t('Interior imaginado · Saia pela entrada')
       return
     }
     const local=this.sights.find(p=>p.name===this.destination.name&&distance(this.position,p.entry)<34)

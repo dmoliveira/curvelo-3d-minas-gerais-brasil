@@ -23,7 +23,7 @@ try{
     const {places}=await import('/src/places.ts')
     const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
-    const {stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -164,7 +164,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...visits].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -216,6 +216,7 @@ try{
     }
     const modern=scan()
     for(const {frame,id} of openShops.values()){
+      if(!avenueStops.some(s=>s.roof===id))throw new Error('Shop missing from the map '+id)
       const spawn=frame.world(id===-6325?0:.73,-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
@@ -241,7 +242,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?52:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?55:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

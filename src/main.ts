@@ -186,7 +186,7 @@ function settings() {
     }
   })
 }
-function open(name:string) {
+function open(name:string,linkedPlace?:string) {
   if(busy)return
   switch(name) {
     case 'map': {
@@ -205,7 +205,7 @@ function open(name:string) {
       panel.querySelectorAll<HTMLButtonElement>('.place').forEach((b,i)=>b.onclick=()=>start(i))
       panel.querySelectorAll<HTMLButtonElement>('.navigate').forEach((b,i)=>b.onclick=()=>{game?.guide(places[i]);close()})
       const el=$<HTMLCanvasElement>('#map')
-      drawMap(el,playing?game:undefined,start,p=>{game?.guide(p);close()})
+      drawMap(el,playing?game:undefined,start,p=>{game?.guide(p);close()},linkedPlace)
         .then(dispose=>{if(dispose)disposeMap=dispose})
         .catch(error=>{console.error(error);el.parentElement!.textContent=t('Não foi possível carregar o mapa.')})
       break
@@ -264,3 +264,6 @@ $<HTMLSelectElement>('#language').onchange=event=>{
   setLanguage((event.currentTarget as HTMLSelectElement).value)
   game?.updateLanguage()
 }
+
+const linkedPlace=new URLSearchParams(location.search).get('vista')
+if(linkedPlace&&linkedPlace.length<=100)open('map',linkedPlace)
