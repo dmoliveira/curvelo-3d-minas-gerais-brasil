@@ -54,8 +54,15 @@ export class Game {
   keys=new Set<string>()
   touch:Pair=[0,0]
   pace=0
-  fast=false
-  lastShift=0
+  togglePace(requested:1|2){
+    this.pace=this.pace===requested?0:requested
+    el('run').setAttribute('aria-pressed',String(this.pace===1))
+    el('sprint').setAttribute('aria-pressed',String(this.pace===2))
+    const pace=el('pace')
+    pace.hidden=this.pace===0
+    pace.textContent=this.pace===1?'Correndo':this.pace===2?'Sprint':''
+    this.hint(this.pace===0?'Caminhando':mobile?'Toque de novo para caminhar':'Pressione de novo para caminhar',1130)
+  }
   lastTime=0
   ticks=0
   frame=0
@@ -206,7 +213,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.city.update(...this.position)
     this.lastHUD=0
-    this.hint(mobile?'Arraste para olhar · Use o controle para andar':'WASD  Caminhar　·　Shift  Correr　·　Ctrl  Sprint　·　T  Época　·　Esc  Pausar',5200)
+    this.hint(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'WASD  Caminhar　·　Shift  Correr　·　R  Sprint　·　T  Época　·　Esc  Pausar',5200)
   }
   hint(message:string,ms=2400) {
     const label=el('hint')
@@ -216,7 +223,7 @@ export class Game {
     this.hintTimer=window.setTimeout(()=>{label.hidden=true},ms)
   }
   clearInput() {
-    this.keys.clear();this.touch=[0,0];this.fast=false
+    this.keys.clear();this.touch=[0,0]
     el('stick').firstElementChild!.removeAttribute('style')
   }
   pause() {
@@ -269,10 +276,8 @@ export class Game {
       if(e.code==='KeyE')interact()
       if(e.code==='KeyT')this.switchEra()
       if(e.code==='Space')this.jump()
-      if(e.key==='Shift'){
-        this.fast=e.timeStamp-this.lastShift<370
-        this.lastShift=e.timeStamp
-      }
+      if(e.key==='Shift')this.togglePace(1)
+      if(e.key==='Control'||e.code==='KeyR'&&!e.ctrlKey)this.togglePace(2)
       this.keys.add(e.code)
     })
     window.addEventListener('keyup',e=>this.keys.delete(e.code))
@@ -318,10 +323,8 @@ export class Game {
     stick.onpointermove=move
     stick.onlostpointercapture=()=>this.clearInput()
     el('jump').onclick=()=>this.jump()
-    el('run').onclick=()=>{
-      this.pace=(this.pace+1)%3
-      this.hint(['Caminhar','Correr','Disparada'][this.pace],1050)
-    }
+    el('run').onclick=()=>this.togglePace(1)
+    el('sprint').onclick=()=>this.togglePace(2)
   }
   jump() {
     if(this.height===0) this.vy=4.6
@@ -330,9 +333,7 @@ export class Game {
     const key=(k:string)=>Number(this.keys.has(k))
     this.yaw+=(key('ArrowLeft')-key('ArrowRight'))*dt*1.91
     this.pitch=clamp(this.pitch+(key('ArrowUp')-key('ArrowDown'))*dt*1.39,-1.44,1.44)
-    const shift=key('ShiftLeft')||key('ShiftRight')
-    const sprint=key('ControlLeft')||key('ControlRight')||key('KeyR')||shift&&this.fast
-    const speed=sprint||this.pace===2?13.5:shift||this.pace===1?6.8:2.25
+    const speed=this.pace===2?16.5:this.pace===1?8.2:2.8
     const sx=key('KeyD')-key('KeyA')+this.touch[0],sz=key('KeyS')-key('KeyW')+this.touch[1]
     const ds=dt*speed/Math.max(1,Math.hypot(sx,sz))
     const cos=Math.cos(this.yaw),sin=Math.sin(this.yaw)

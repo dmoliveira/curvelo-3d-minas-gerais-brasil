@@ -240,15 +240,19 @@ progress {width:135px;accent-color:var(--gold);height:6px}
   #era kbd {display:none}
   #mini {width:102px;bottom:44px}
 }
+#pace {position:absolute;right:var(--edge);bottom:7%;background:#0a1716cf;border-radius:20px;color:var(--gold);padding:7px 15px;font-size:13px;font-weight:750}
 .touch {display:none}
 @media(pointer:coarse) {
   #mini {width:clamp(96px,13vw,145px);bottom:auto;left:var(--edge);top:calc(4% + 113px)}
+  #pace {display:none}
   .touch {display:block}
-  #stick,#jump,#run {position:absolute;bottom:12%;touch-action:none}
+  #stick,#jump,#run,#sprint {position:absolute;bottom:12%;touch-action:none}
   #stick {width:114px;height:114px;border-radius:50%;border:1px solid #fff8;background:#10201c6e;left:7%;display:grid;place-items:center}
   #stick span {width:48px;height:48px;background:#fff8eaaa;border-radius:50%}
-  #jump,#run {width:54px;height:54px;right:7%;background:#10201cb0}
-  #run {bottom:calc(12% + 64px)}
+  #jump,#run,#sprint {width:54px;height:54px;right:7%;background:#10201cb0}
+  #run,#sprint {bottom:calc(12% + 64px);gap:0;flex-direction:column;font-size:10px;font-weight:760}
+  #run {right:calc(7% + 62px)}
+  .touch [aria-pressed=true] {background:var(--gold)!important;color:#142824;box-shadow:0 0 0 3px #f8cb8640}
   .chip {bottom:6%;font-size:12px;padding:7px 12px}
   #interact {bottom:max(29%,calc(12% + 124px))}
 }

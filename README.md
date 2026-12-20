@@ -65,7 +65,7 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 | Action | Keyboard and mouse |
 |---|---|
 | Walk / look | **W A S D** / drag, click for mouse capture, or use arrow keys |
-| Run / sprint | Hold **Shift** / **R**, **Ctrl** or double-tap and hold **Shift** |
+| Run / sprint | Tap **Shift** to run or **R** / **Ctrl** to sprint. Tap the same control again to walk. |
 | Jump | **Space** |
 | Inspect a landmark, talk to a resident or call a dog | **E** |
 | Compare today with 1963 | **T** |
@@ -73,7 +73,7 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 | Live local time / afternoon | Click the clock |
 | Pause / release mouse | **P** / **Esc** |
 
-On a phone, move with the left stick and drag the scene to look. Tap the footprints to cycle speeds, the up arrow to jump, and the gold prompt to interact. Use **Leve** graphics on slower devices. Settings and discovered landmarks are saved in this browser.
+On a phone, move with the left stick and drag the scene to look. Tap **Correr** or **Sprint** to toggle that speed, the up arrow to jump, and the gold prompt to interact. Use **Leve** graphics on slower devices. Settings and discovered landmarks are saved in this browser.
 
 ## 🛠️ Run locally
 

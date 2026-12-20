@@ -1,5 +1,5 @@
 import './style.css'
-import {ArrowUp, Check, ChevronLeft, ChevronRight,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
+import {ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
   LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
@@ -10,7 +10,7 @@ import {version} from '../package.json'
 const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
-const icons={ArrowUp,Check,ChevronLeft,ChevronRight,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
+const icons={ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
 let disposeMap:(()=>void)|undefined
 function dismiss(){
   // A dialog's native close event may arrive after the next map has opened.
@@ -197,7 +197,7 @@ function open(name:string) {
       break
     }
     case 'controls':show('Controles',`
-      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Correr','Shift'],['Sprint','R, Ctrl ou 2× Shift'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
+      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
       <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. No celular, use o controle à esquerda, arraste à direita e toque nas pegadas para mudar de velocidade.</p>
       <button class="gold" data-open="close">Entendi</button>`);break
     case 'settings':settings();break
