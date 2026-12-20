@@ -1,3 +1,4 @@
+import {insideEntry,entryFloor} from './entries'
 import {terraceHeight} from './terrace'
 import {clearArrival,nearestStreet} from './arrivals'
 import {cartography} from './cartography'
@@ -134,6 +135,8 @@ export class Game {
     this.sights=localSights(this.city.atlas,present)
     if(!present&&previous&&!this.sights.some(s=>s.name===previous.name))
       this.destination={name:previous.square,entry:previous.entry}
+    const shop=!present&&insideEntry(...this.position)
+    if(shop)this.position=shop.frame.world(0,1.49)
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }
@@ -247,7 +250,7 @@ export class Game {
       const map=cartography(this.city.atlas,this.city.blocks)
       const clear=(p:Pair)=>!this.walls.blocked(...p)&&!this.city.walls.blocked(...p)
         &&(prefs.era!=='1963'||!this.sites.coaches.blocked(...p))
-        &&(!map.obstructed(p)||!!inside(this.sites.rooms,...p))
+        &&(!map.obstructed(p)||!!inside(this.sites.rooms,...p)||prefs.era==='Hoje'&&!!insideEntry(...p))
       let safe=clearArrival(spawn,clear)
       if(!safe){
         const street=nearestStreet(this.city.atlas,spawn)!.at
@@ -458,14 +461,15 @@ export class Game {
     this.city.update(x,z)
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
-    const ground=this.city.ground(x,z)+(this.era==='Hoje'?terraceHeight(x,z):0)
+    const shop=this.era==='Hoje'?insideEntry(x,z):undefined
+    const ground=shop?entryFloor(shop,x,z,this.city.ground):this.city.ground(x,z)+(this.era==='Hoje'?terraceHeight(x,z):0)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
     const room=inside(this.sites.rooms,x,z)
     if(room!==this.room){
       this.lastLamp=[Infinity,Infinity];this.lastHUD=0
       this.room=room
     }
-    const indoors=!!room||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
+    const indoors=!!room||!!shop||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
     this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')

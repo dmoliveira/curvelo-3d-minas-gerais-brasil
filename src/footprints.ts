@@ -16,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [-13142,5.27],[13404,5.18], // adjoining clay roofs at the bar
+  [9487,7.14],[-19907,10.11], // white corner and two green-glass balconies over the grocer
   [-14169,5.12],[-6325,5.08],[16472,5.69],[16298,4.34], // Canabrava corner and the motorcycle rank
   [9211,4.69],[10853,4.98],[14387,10.81], // veranda, tiled frontage and two balcony levels
   [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house

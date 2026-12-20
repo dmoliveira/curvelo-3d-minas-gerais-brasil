@@ -71,10 +71,16 @@ export function twinWindows(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function festa(b:Batch,w:number,h:number,close:boolean){
-  b.add('wall',yellow,0,h/2-.139,.116,w,h+.234,.153)
-  b.box(0xffb517,0,.348,.228,w,.938,.164)
-  if(close)for(let i=1;i<5;i++)b.box(0xd38318,0,i*.172,.319,w,.023,.041)
-  for(const [y,d] of [[.841,.132],[3.197,.137],[4.324,.16],[h-.105,.134]]){
+  const strip=w/2-1.173
+  for(const s of [-1,1]){
+    const x=s*(w-strip)/2
+    b.add('wall',yellow,x,h/2-.139,.116,strip,h+.234,.153)
+    b.box(0xffb517,x,.348,.228,strip,.938,.164)
+    if(close)for(let i=1;i<5;i++)b.box(0xd38318,x,i*.172,.319,strip,.023,.041)
+    b.box(pink,x,.841,.31,strip,.132,.349)
+    b.box(plum,s*1.218,1.552,.297,.118,2.913,.361)
+  }
+  for(const [y,d] of [[3.197,.137],[4.324,.16],[h-.105,.134]]){
     b.box(plum,0,y-.058,.26,w+.108,d,.276)
     b.box(pink,0,y,.333,w+.116,d,.303)
   }
@@ -98,14 +104,8 @@ export function festa(b:Batch,w:number,h:number,close:boolean){
     b.box(pink,s*2.662,h-.279,.36,.114,.749,.174)
     b.box(pink,s*(w/2-.255),2.528,.284,.101,h,.162)
   }
-  // Shop threshold, shelves, projecting canopy and its scalloped valance.
-  b.box(plum,0,1.671,.424,2.66,3.121,.203)
-  b.add('window',0x241932,0,1.663,.537,2.411,2.843,.085)
-  if(close)for(const s of [-1,1])for(let j=0;j<5;j++){
-    const x=s*.98,y=.532+j*.375
-    b.box(0x694542,x,y,.642,.379,.054,.124)
-    b.box([0xb87d99,0xa0aa74,0x9484b3][j%3],x,y+.151,.63,.289,.198,.075)
-  }
+  // Shop threshold, projecting canopy and its scalloped valance.
+  b.add('brick',0x938070,0,.162,.327,2.514,.152,.491)
   for(let j=0;j<2;j++)b.add('brick',0x938070,0,.044+j*.118,1.006-j*.325,2.514,.152,.363)
   b.box(violet,0,3.041,.956,2.943,.102,1.217,0,0,.277)
   for(let j=-5;j<=5;j++){

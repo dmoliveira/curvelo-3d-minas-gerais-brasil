@@ -1,0 +1,79 @@
+import {avenueRoofs} from './avenuePlan'
+import {outline} from './footprints'
+import {frontage} from './placement'
+import type {Batch,Walls} from './kit'
+import type {Ground} from './landmarks'
+
+// Only the shallow part visible through an open shopfront is represented.
+// Use the same street edge for the jambs, the camera and the way out.
+function entry(id:number,edge:number,depth:number,level:number,clearance:number){
+  const row=avenueRoofs.find(r=>r[2]===id)!
+  const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
+  const counter=-depth+(id===-6325?.477:1.081)
+  return {id,edge,depth,level,clearance,counter,width:a.distanceTo(b),frame:frontage(a.toArray(),b.toArray(),0)}
+}
+type Entry=ReturnType<typeof entry>
+export const openShops=new Map([
+  entry(-19907,0,4.111,.111,3.023),
+  entry(-13142,0,3.713,.099,3.082),
+  entry(-6325,0,2.641,.237,2.867)
+].map(shop=>[shop.id,shop]))
+
+export function insideEntry(x:number,z:number){
+  for(const shop of openShops.values()){
+    const {frame,width,counter}=shop
+    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>12)continue
+    const [u,v]=frame.local(x,z)
+    if(Math.abs(u)<width/2-.15&&v>=counter&&v<(shop.id===-6325?1.214:.397))return shop
+  }
+}
+
+export function entryFloor({id,level,frame}:Entry,x:number,z:number,ground:Ground){
+  const v=frame.local(x,z)[1]
+  const t=Math.max(0,Math.min(1,v/(id===-6325?1.214:.397)))
+  return (ground(frame.east,frame.south)+level)*(1-t)+ground(x,z)*t
+}
+
+const white=0xfaf0dc,grey=0x706f69
+export function entryShell(b:Batch,walls:Walls,shop:Entry,h:number,color:number){
+  const {frame,depth:d,width:w,level:y,clearance:top,id}=shop
+  const barrier=(x:number,z:number,width:number,depth:number)=>walls.add(...frame.world(x,z),width,depth,frame.yaw)
+  const grocery=id===-19907,party=id===-6325
+  // A shop in the foreground can have an open ground floor without
+  // discarding its upper storeys or cutting an opening in the far wall.
+  b.add('wall',color,0,(h+top)/2,-.079,w+.122,h-top,.228)
+  b.box(white,0,h-.069,-.033,w+.109,.144,.31)
+  b.add('marble',0xc2b69d,0,y-.184,-d/2,w,.368,d+.156)
+  b.box(white,0,top,-d/2,w,.123,d+.27)
+  b.add('wall',party?0x8e3460:0xe4dac0,0,top/2-.106,-d,w,top+.379,.176)
+  barrier(0,-d,w,.18)
+  for(const s of [-1,1]){
+    b.add('wall',0xd9cbb5,s*(w/2-.114),top/2-.19,-d/2,.192,top+.439,d+.247)
+    b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
+    const jamb=party?w/2-1.182:grocery?.374:.777
+    const x=s*(w/2-jamb/2)
+    b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
+    barrier(x,.053,jamb,.32)
+    if(grocery)barrier(s*w*.299,.585,1.962,.936)
+  }
+  if(!party){
+    const post=grocery?.239:.863
+    b.add('wall',color,0,top/2,.088,post,top,.412)
+    barrier(0,.088,post,.412)
+  }
+  // The shop floor ends at a counter. No private rooms are accessible.
+  const table=b.at(0,y,shop.counter)
+  table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
+  table.box(white,0,1.003,0,w-.332,.086,.665)
+  barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  const palette=party?[0xee6298,0xd39539,0x944cb8,0x45869c]:[0x31583d,0x924732,0xd99c3c,0x466080]
+  for(let i=0;i<3;i++){
+    const v=1.129+i*.406
+    b.add('wood',0x7b5c39,0,v,-d+.324,w-.458,.053,.464)
+    for(let j=0;j<13;j++){
+      const x=(j-6)*(w-.932)/13
+      b.add(party?'box':'post',palette[(j*3+i)%4],x,v+.19,-d+.309,party?.322:.139,.312,.187)
+      if(!party)b.add('post',white,x,v+.223,-d+.308,.143,.094,.193)
+    }
+  }
+}

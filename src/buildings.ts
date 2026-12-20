@@ -1,3 +1,4 @@
+import {entryShell,openShops} from './entries'
 import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
@@ -281,6 +282,14 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     const u=(a.x+b.x)/2,v=(a.y+b.y)/2,width=a.distanceTo(b)
     const angle=Math.atan2(a.y-b.y,b.x-a.x)
     const side=batch.at(u,high,v,angle)
+    const entry=modern&&detail?openShops.get(id):undefined
+    if(entry&&entry.edge===i){
+      const foot=ground(u,v)-high
+      const door=side.at(0,foot,0)
+      entryShell(door,barriers,entry,h-foot,color)
+      pedroFront(door,id,i,width,h-foot,distance<80,ground)
+      continue
+    }
     barriers.add(u,v,width,.21,angle)
     if(style.site){
       venueWall(side,barriers,ground,style.site,id,i,width,h,base,floors,fronts.includes(i),angle,distance)

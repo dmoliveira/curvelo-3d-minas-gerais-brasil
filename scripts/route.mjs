@@ -21,6 +21,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
+    const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
     const {stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
@@ -106,10 +107,30 @@ try{
       for(let x=155.7;x<=165.5;x+=.2)for(const z of [-569.78,-569.1,-568.5]){
         if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['Canabrava drive',x,z])
       }
-      for(const [x,z] of [[160.25,-573],[160.59,-564.12]]){
+      for(const [x,z] of [[160.25,-573],[160.59,-566.11]]){
         if(!map.obstructed([x,z])||!blocked(x-.522,z))obstacles.push(['Canabrava frontage',x,z])
       }
       if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
+      // Sample through each doorway to the service counter. The tiled
+      // floor is below the player's eye, including the two shallow steps.
+      for(const {frame,id,counter} of openShops.values()){
+        g.city.update(frame.east,frame.south)
+        for(const u of id===-19907?[-.63,.63]:id===-13142?[-1.51,1.51]:[0]){
+          if(g.era==='1963'){
+            if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
+            continue
+          }
+          let previous
+          for(let v=1.62;v>counter+.76;v-=.073){
+            const p=frame.world(u,v),shop=insideEntry(...p)
+            if(blocked(...p))obstacles.push(['shop entrance',id,u,v])
+            const floor=shop?entryFloor(shop,...p,g.city.ground):g.city.ground(...p)
+            if(previous!==undefined&&Math.abs(previous-floor)>.05)obstacles.push(['shop floor',id,v])
+            previous=floor
+          }
+          if(!blocked(...frame.world(u,counter)))obstacles.push(['shop counter',id])
+        }
+      }
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){
@@ -194,6 +215,16 @@ try{
       return {era:g.era,metres,samples,maxStep,viewpoints:views.length,obstacles}
     }
     const modern=scan()
+    for(const {frame,id} of openShops.values()){
+      const spawn=frame.world(id===-6325?0:.73,-1.065)
+      g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
+      if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
+        throw new Error('Lost custom camera in '+id)
+      g.switchEra()
+      if(blocked(...g.position)||map.obstructed(g.position))throw new Error('Trapped in former shop '+id)
+      g.switchEra()
+      if(blocked(...g.position))throw new Error('Trapped on return to shop '+id)
+    }
     g.position=stationFrame.world(15,-11)
     g.city.update(...g.position)
     g.switchEra()

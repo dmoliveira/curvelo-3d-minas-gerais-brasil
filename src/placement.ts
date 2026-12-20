@@ -4,7 +4,7 @@ import type {Pair,Streets,Viewpoint} from './places'
 // Ground control in local metres from the supplied ways.geojson. Two points
 // on the front edge, left to right as seen from the street, fix the heading.
 // Depth is the distance from that edge to the model's local origin.
-function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
+export function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
   const yaw=Math.atan2(z-v,u-x),c=Math.cos(yaw),s=Math.sin(yaw)
   const east=x+(u-x)*center-depth*s,south=z+(v-z)*center-depth*c
   return {

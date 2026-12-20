@@ -34,7 +34,20 @@ export const avenueRoofs=[
   // White twin windows, then a full-height gap for the arched drive.
   // Only the street end of 6325 is absent from the long Canabrava roof.
   roof(-14169,11,'b',[0],[[159.61,-575.45],[159.75,-570.71],[166.85,-570.94],[166.65,-575.63]]),
-  roof(-6325,10,'b',[0],[[159.93,-567.43],[160.18,-560.63],[162.94,-560.39],[163.28,-567.45]])
+  roof(-6325,10,'b',[0],[[159.93,-567.43],[160.18,-560.63],[162.94,-560.39],[163.28,-567.45]]),
+  // The white return and the terrace above the grocer are separate.
+  // Keep the corner clipped, with the short ground-floor shutter on
+  // Dom Pedro II and the two blue-shaded bays on Fleury.
+  roof(9487,15,'b',[4,6],[[119.5,-551.41],[119.9,-536.64],[132.91,-537.08],[132.76,-542.19],
+    [141.42,-542.69],[140.92,-550.83],[139.35,-552.18]]),
+  roof(-19907,21,'market',[0],[[141.98,-535.98],[141.46,-542.58],[132.83,-542.09],[133.13,-535.91]]),
+  roof(-27771,20,'b',[3],[[142.02,-535.83],[133.4,-535.7],[133.7,-527.69],[142.64,-527.89]]),
+  // Open Buildings 13142 joins the corner bar to the lower shutters.
+  // Separate their tiled roofs, keeping the Canabrava service wing.
+  roof(-13142,11,'h',[0,3],[[159.27,-551.79],[159.838,-545.32],[176.89,-546.14],[176.798,-550.64]]),
+  roof(8073,11,'b',[],[[177,-546.55],[177.2,-538.7],[184.39,-538.81],[184.5,-534.14],
+    [206.2,-534.4],[206.1,-543.71],[186.42,-543.43],[186.31,-550.01],[176.85,-550.62]]),
+  roof(13404,10,'h',[0],[[159.88,-545.24],[160.37,-539.09],[176.6,-539.39],[176.51,-545.91]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

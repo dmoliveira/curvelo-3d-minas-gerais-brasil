@@ -5,7 +5,7 @@ const white=0xfff8e8,ink=0x282a2f,cream=0xffdf88,wood=0x73472e
 
 // Slabs stay level across several premises. Place each opening on
 // its own pavement, especially on the uphill side of Dom Pedro II.
-function atGrade(b:Batch,x:number,ground:Ground){
+export function atGrade(b:Batch,x:number,ground:Ground){
   const m=b.transform.elements
   const y=ground(m[12]+x*m[0],m[14]+x*m[2])-m[13]
   return b.at(x,y,0)

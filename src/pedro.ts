@@ -1,3 +1,4 @@
+import {grocer,whiteCorner,cornerBar,lowShops} from './fleuryShops'
 import {festa,twinWindows,rankWall} from './canabrava'
 import {blueShop,vimais,westVeranda} from './fleury'
 import type {Batch} from './kit'
@@ -11,7 +12,8 @@ export const streetColors:Record<number,number>={
   13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
-  [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae
+  [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae,
+  9487:0xfcfcf6,[-19907]:0xfcf4d6,[-13142]:0xfff9eb,13404:0xe3ccb0
 }
 
 function grille(b:Batch,x:number,y:number,w:number,h:number,close:boolean){
@@ -342,6 +344,14 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     for(let j=0;j<4;j++)grille(b,w/2-1.513-1.864*j,2.309,1.179,.951,close)
   }else if(id===16298&&edge===4){
     rankWall(b,w,h,close)
+  }else if(id===9487&&edge>=4){
+    whiteCorner(b,w,h,edge,close,ground)
+  }else if(id===-19907&&edge===0){
+    grocer(b,w,h,close)
+  }else if(id===-13142&&(edge===0||edge===3)){
+    cornerBar(b,w,h,edge,close,ground)
+  }else if(id===13404&&edge===0){
+    lowShops(b,w,h,close)
   }else if(id===4309&&edge===0){
     duarte(b,w,h,close)
   }else if(id===1397&&edge===1){
