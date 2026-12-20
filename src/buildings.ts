@@ -1,3 +1,4 @@
+import {dinizTower} from './dinizTower'
 import {diningRoom} from './tradicao'
 import {serviceGate} from './santaHelena'
 import {workBay} from './posto'
@@ -282,6 +283,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const color=(modern&&id===12411&&(floors===5?0xf5e7d4:0xfffcf2))||
     (modern&&(id===1108||id===12609)&&0xeee7d9)||(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
   const detail=distance<125
+  if(id===-28042&&modern&&detail)dinizTower(batch,ground,high+h,distance<80)
   for(let i=0;i<points.length;i++){
     const a=points[i],b=points[(i+1)%points.length]
     const u=(a.x+b.x)/2,v=(a.y+b.y)/2,width=a.distanceTo(b)

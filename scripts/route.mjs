@@ -23,6 +23,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
+    const {inDiniz,passageBend}=await import('/src/dinizPassage.ts')
     const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
     const {sideDoors,stairsRise}=await import('/src/showroom.ts')
@@ -152,8 +153,32 @@ try{
       if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
       // Sample through each doorway to the service counter. The tiled
       // floor is below the player's eye, including the two shallow steps.
-      for(const {frame,id,counter,width,name,door,aisles} of openShops.values()){
+      for(const {frame,id,edge,counter,width,name,door,aisles} of openShops.values()){
         g.city.update(frame.east,frame.south)
+        if(inDiniz(id,edge)){
+          if(g.era!=='Hoje'){
+            if(!blocked(...frame.world(0,0)))obstacles.push(['modern gallery in 1963',edge])
+          }else if(edge===3){
+            const other=streetFrame(id,11).frame
+            if(!blocked(...frame.world(0,-3.89)))obstacles.push('missing gallery handrail')
+            for(const side of [-1,1]){
+              for(const f of [frame,other])for(const t of [1.09,3.55,5.07,8.097,9.45])
+                if(!blocked(...f.world(1.49*side,-t)))obstacles.push(['missing arcade wall',side,t])
+              const u=side*.635
+              const path=[frame.world(u,1.48),frame.world(u,-7.52),passageBend,other.world(0,-9.39),other.world(0,1.45)]
+              if(side>0)path.reverse()
+              let previous
+              for(let j=1;j<path.length;j++)for(let k=0;k<=240;k++){
+                const p=path[j-1].map((n,i)=>n+(path[j][i]-n)*k/240)
+                const shop=insideEntry(...p),h=shop?entryFloor(shop,...p,g.city.ground):g.city.ground(...p)
+                if(blocked(...p)||j>1&&j<4&&(!shop||!inDiniz(shop.id,shop.edge))||
+                   previous!==undefined&&Math.abs(previous-h)>.05)obstacles.push(['Diniz arcade',side,j,...p])
+                previous=h
+              }
+            }
+          }
+          continue
+        }
         if(g.era==='Hoje'){
           if(name==='Restaurante Tradição'){
             // The door facing Dom Pedro II and the one on the diagonal
@@ -449,9 +474,9 @@ try{
       return {era:g.era,metres,samples,maxStep,viewpoints:views.length,obstacles}
     }
     const modern=scan()
-    for(const {frame,id,name,width,door} of openShops.values()){
+    for(const {frame,id,edge,name,width,door} of openShops.values()){
       if(!avenueStops.some(s=>s.roof===id&&(!name||name===s.name)))throw new Error('Shop missing from the map '+id)
-      const spawn=frame.world(door?.[0]??(id===-6325?0:Math.min(.73,width/2-.53)),-1.065)
+      const spawn=frame.world(door?.[0]??(id===-6325||inDiniz(id,edge)?0:Math.min(.73,width/2-.53)),-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
         throw new Error('Lost custom camera in '+id+' '+name+' at '+spawn+' (moved to '+g.position+')')
@@ -459,6 +484,13 @@ try{
       if(blocked(...g.position)||map.obstructed(g.position))throw new Error('Trapped in former shop '+id)
       g.switchEra()
       if(blocked(...g.position))throw new Error('Trapped on return to shop '+id)
+    }
+    g.travel({name:'Galeria',spawn:passageBend,entry:streetFrame(-28042,11).frame.world(0,-3),pitch:.03,custom:true})
+    if(Math.hypot(g.position[0]-passageBend[0],g.position[1]-passageBend[1])>.01)
+      throw new Error('Lost favourite on upper gallery landing')
+    for(let i=0;i<2;i++){
+      g.switchEra()
+      if(blocked(...g.position)||map.obstructed(g.position))throw new Error('Trapped in Diniz in '+g.era)
     }
     const booth=taxiBooth.world(0,.079)
     g.travel({name:taxiView.name,entry:booth,spawn:booth,pitch:.023,custom:true})
@@ -489,7 +521,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?112:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?123:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

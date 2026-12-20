@@ -93,6 +93,15 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Rabello Calçados':['Rabelo Calçados','Praça Tiradentes 429','Shoe shop','Zapatería'],
+    'Triska':['Triska Moda Íntima','Loja 09'],
+    'Kase':['Acessórios e assistência técnica','Phone accessories','Accesorios para móviles'],
+    'help!':['BMG','Banco BMG'],
+    'Edifício Geraldo Diniz':['Centro Comercial Geraldo Diniz','Commercial arcade','Galería comercial'],
+    'Ed. Geraldo Diniz · Irineu':['Edifício Geraldo Diniz Irineu','Rua Prefeito Irineu Moreira Gonzaga','Arcade north door','Entrada norte de la galería'],
+    'Tecno Loja Outlet':['Artigos eletrônicos','Electronics outlet','Tienda de electrónica'],
+    'Vitrine do Jeans':['Denim','Jeans'],
+    'Agibank':['Agi','Banco Agibank'],
     'Marco do Centenário':['1875','1975','Centennial monument','Centenary marker','Monumento del centenario'],
     'Imagem de Santo Antônio':['Estátua de Santo Antônio','Saint Anthony statue','Estatua de San Antonio'],
     'Ponto de Táxi da Matriz':['taxi rank','taxi stand','parada de taxis'],

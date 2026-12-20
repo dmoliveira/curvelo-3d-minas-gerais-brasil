@@ -110,6 +110,17 @@ try{
     ['santander','Santander'],
     ['preciosa','Preciosa'],
     ['contabilidade-caldeira','Contabilidade Caldeira'],
+    ['triska','Triska'],
+    ['kase','Kase'],
+    ['help','help!'],
+    ['edificio-geraldo-diniz','Edifício Geraldo Diniz'],
+    ['ellen-modinha','Ellen Modinha'],
+    ['corlaite','Corlaite'],
+    ['rabello-calcados','Rabello Calçados'],
+    ['tecno-loja-outlet','Tecno Loja Outlet'],
+    ['vitrine-do-jeans','Vitrine do Jeans'],
+    ['ed-geraldo-diniz-irineu','Ed. Geraldo Diniz · Irineu'],
+    ['agibank','Agibank'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
