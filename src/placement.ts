@@ -307,7 +307,13 @@ export const sharedShops=[
 // offsets along the actual edge and distances perpendicular to it.
 export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
-export const squareShops=[
+// In a full-width shop the glass can extend well past the way in.
+// Optional door = [centre relative to room, clear opening] in metres.
+export const squareShops:(typeof tradicao & {door?:Pair})[]=[
+  {roof:-28431,edge:0,name:'Bradesco',square:'Praça Tiradentes, 568',
+    offset:0,width:7.391,depth:5.15,clearance:2.628,floor:0.107,setback:7.395,pitch:0.194,door:[-1.592,1.519]},
+  {roof:-28431,edge:2,name:'Lojas Carvalho',square:'Praça Tiradentes, 568',
+    offset:0,width:8.038,depth:6.84,clearance:3.043,floor:0.094,setback:6.832,pitch:0.225,door:[1.084,1.798]},
   {roof:15262,edge:1,name:'Pastelaria Oriental',square:'Avenida Dom Pedro II, 525',
     offset:0,width:3.768,depth:6.381,clearance:3.014,floor:0.057,setback:8.015,pitch:0.146},
   {roof:15262,edge:2,name:'Galeria Grão Mogol',square:'Avenida Dom Pedro II, 529',
@@ -349,9 +355,9 @@ export const hoardingDepth=2.57
 export const avenueStops=[
   {roof:-26621,name:'Casa Luciano',square:'Praça Tiradentes, 507',at:luciano.frame.world(0,0),
     entry:luciano.frame.world(0,hoardingDepth+.611),spawn:luciano.frame.world(0,11.465),pitch:.373},
-  ...squareShops.map(({roof,edge,name,square,offset,setback,pitch})=>{
-    const {frame}=streetFrame(roof,edge)
-    return {roof,name,square,at:frame.world(offset,-.06),entry:frame.world(offset,.475),spawn:frame.world(offset,setback),pitch}
+  ...squareShops.map(({roof,edge,name,square,offset,setback,pitch,door})=>{
+    const {frame}=streetFrame(roof,edge),u=offset+(door?.[0]??0)
+    return {roof,name,square,at:frame.world(u,-.06),entry:frame.world(u,.475),spawn:frame.world(u,setback),pitch}
   }),
   ...sharedShops.map(({frame,name,square,roof})=>({
     roof,name,square,at:frame.world(0,-.053),entry:frame.world(0,.531),spawn:frame.world(0,roof===11921?11.52:8.62),pitch:roof===11921?.224:.101

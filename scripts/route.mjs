@@ -148,7 +148,7 @@ try{
       if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
       // Sample through each doorway to the service counter. The tiled
       // floor is below the player's eye, including the two shallow steps.
-      for(const {frame,id,counter,width,name} of openShops.values()){
+      for(const {frame,id,counter,width,name,door} of openShops.values()){
         g.city.update(frame.east,frame.south)
         if(g.era==='Hoje'){
           if(name==='Restaurante Tradição'){
@@ -182,7 +182,12 @@ try{
             }
           }
         }
-        for(const u of id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
+        if(door&&g.era==='Hoje')for(const sign of [-1,1]){
+          const [center,span]=door
+          for(let u=span/2+.07;u<width/2-sign*center;u+=.14)
+            if(!blocked(...frame.world(center+sign*u,.04)))obstacles.push(['missing display pane',name,sign,u])
+        }
+        for(const u of door?[door[0]]:id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
           if(g.era==='1963'){
             if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
             continue
@@ -361,9 +366,9 @@ try{
       return {era:g.era,metres,samples,maxStep,viewpoints:views.length,obstacles}
     }
     const modern=scan()
-    for(const {frame,id,name,width} of openShops.values()){
+    for(const {frame,id,name,width,door} of openShops.values()){
       if(!avenueStops.some(s=>s.roof===id&&(!name||name===s.name)))throw new Error('Shop missing from the map '+id)
-      const spawn=frame.world(id===-6325?0:Math.min(.73,width/2-.53),-1.065)
+      const spawn=frame.world(door?.[0]??(id===-6325?0:Math.min(.73,width/2-.53)),-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
         throw new Error('Lost custom camera in '+id+' '+name+' at '+spawn+' (moved to '+g.position+')')
@@ -401,7 +406,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?89:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?91:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

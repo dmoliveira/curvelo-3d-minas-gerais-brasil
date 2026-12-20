@@ -8,7 +8,7 @@ const grey=0x545756,blue=0x2755ae,lime=0xb6d742,orange=0xed733a
 const pi=Math.PI,sides=[-1,1]
 type Block=(x:number,z:number,w:number,d:number)=>void
 
-function mannequin(b:Batch,shirt:number,skirt:number,dress:boolean){
+export function mannequin(b:Batch,shirt:number,skirt:number,dress:boolean){
   const porcelain=0xf2eadb
   b.add('ball',porcelain,0,1.652,0,.169,.231,.199)
   b.add('post',porcelain,0,1.493,0,.085,.168,.086)

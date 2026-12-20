@@ -25,12 +25,13 @@ const lines=[
   'Pastelaria','Oriental','Pastel','Yakisoba','Salgados','Pizza','GRÃO MOGOL','Loja Yan','Presentes','Infantil e adulto',
   'Celulares','Creditiva','SOLUÇÕES EM CRÉDITO','535','529',
   'MUSILAR','Instrumentos musicais','TECHNOS','17','Délcio','REFORMA DE CALÇADOS','ELETRÔNICA CURVELO','Consertos',
-  'PARÓQUIA','Santo Antônio','Praça Tiradentes'
+  'PARÓQUIA','Santo Antônio','Praça Tiradentes',
+  'Bradesco','568','lojas Carvalho','MODA PARA TODA A FAMÍLIA'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does
 // not require an increasingly tall texture on mobile GPUs.
-const width=512,height=80,columns=4,rows=Math.ceil(lines.length/columns)
+const width=512,height=80,columns=Math.max(4,Math.ceil(lines.length/51)),rows=Math.ceil(lines.length/columns)
 const cells=new Map(lines.map((line,i)=>[line,[i%columns,Math.floor(i/columns)]]))
 export function letteringSheet(){
   const canvas=document.createElement('canvas')

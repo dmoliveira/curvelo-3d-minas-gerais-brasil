@@ -1,3 +1,4 @@
+import {carvalhoRoom} from './carvalho'
 import {galleryRoom} from './graoMogol'
 import {reception} from './tiradentes541'
 import {instruments,repair} from './raimunda'
@@ -24,10 +25,10 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
   const counter=-depth+(id===-6325?.477:1.081)
   return {id,edge,depth,level,clearance,counter,width,frame,offset,span,origin:0,name:''}
 }
-type Entry=ReturnType<typeof entry>
+type Entry=ReturnType<typeof entry>&{door?:[number,number]}
 export const openShops:Entry[]=[
-  ...squareShops.map(({roof,edge,depth,floor,clearance,offset,width,name})=>({
-    ...entry(roof,edge,depth,floor,clearance,[offset,width]),name
+  ...squareShops.map(({roof,edge,depth,floor,clearance,offset,width,name,door})=>({
+    ...entry(roof,edge,depth,floor,clearance,[offset,width]),name,door
   })),
   ...sharedShops.map(({roof:id,edge,width,frame,origin,name})=>({
     id,edge,frame,origin,name,width,span:width,offset:0,depth:4.078,counter:-2.997,level:.096,clearance:3.02
@@ -104,6 +105,15 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     const x=s*(w/2-jamb/2)
     b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
+    if(shop.door){
+      const [at,gap]=shop.door
+      const inside=at+s*gap/2,outside=s*(w/2-jamb),pane=Math.abs(outside-inside)
+      const center=(inside+outside)/2
+      barrier(center,.041,pane,.155)
+      b.add('balcony',0x65808b,center,(top+y)/2,.041,pane,top-y,.039)
+      b.box(0x565961,inside+s*.028,(top+y)/2,.054,.056,top-y,.109)
+      for(const edge of [top-.052,y+.032])b.box(0x8b9493,center,edge,.059,pane,.069,.123)
+    }
     if(shop.name==='Hortifruti Central')barrier(s*(w/2-.71),-1.081,1.043,.671)
     if(grocery)barrier(s*w*.299,.585,1.962,.936)
     if(id===-22175&&s>0)barrier(2.602,1.393,2.831,.788)
@@ -127,6 +137,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===-28431)return carvalhoRoom(b,table,barrier,y,shop.edge===0)
   if(id===15262)return galleryRoom(b,shop.edge,w,shop.counter,y,barrier)
   if(id===17789)return reception(b,table,shop.edge===1)
   if(shop.name==='Musilar')return instruments(b,table,barrier)

@@ -83,6 +83,8 @@ try{
     ['galeria-grao-mogol','Galeria Grão Mogol'],
     ['loja-yan','Loja Yan'],
     ['creditiva','Creditiva'],
+    ['bradesco','Bradesco'],
+    ['lojas-carvalho','Lojas Carvalho'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
