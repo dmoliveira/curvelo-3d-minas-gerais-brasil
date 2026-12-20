@@ -82,6 +82,9 @@ try{
     sidewalk(eastPark,1,-369,-242.5,5.82)
     const sica={west:4.255,x:u=>-237.82+(u-170.94)*28/88.57}
     sidewalk(sica,-1,178.31,233.85,5.672,true)
+    const {felicioCurb,irineu}=await import('/src/dinizPlan.ts')
+    sidewalk({west:0,x:felicioCurb},-1,105.123,138.822,2.588,true)
+    sidewalk({west:0,x:()=>2.788,world:irineu.world},-1,.08,23.612,2.726,true)
     const {sica:turn}=await import('/src/sicaStreet.ts')
     // Use the facade axes here. The curb is recessed for the truck
     // and the two traffic lanes converge towards the south.
@@ -111,7 +114,7 @@ try{
     for(const era of ['Hoje','1963']){
       if(era!==g.era)g.switchEra()
       let walks=0
-      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256]]){
+      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256],[131,-216]]){
         g.city.update(...p)
         g.life.populate(p)
         for(const actor of g.life.actors){

@@ -7,7 +7,9 @@ function shape([x,z,u,v,n]:number[]){
   return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
 }
 export const felicioStripes=[
-  [143.929,-210.112,149.921,-209.717,7]
+  [143.929,-210.112,149.921,-209.717,7],
+  [140.07,-209.17,139.928,-201.271,10],
+  [141.374,-228.538,144.163,-234.384,8]
 ].map(shape)
 export const painted=[
   [152.79,-367.33,160.138,-366.953,9],

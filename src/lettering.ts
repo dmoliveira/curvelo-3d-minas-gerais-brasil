@@ -39,7 +39,7 @@ const lines=[
   '446','CASAS','BAHIA','HOSPITAL','DO DENTE','HOSPITAL DO DENTE',
   'Triska','Moda Íntima','K','ASE','KASE','ACESSÓRIOS E ASSISTÊNCIA TÉCNICA','help!','BMG',
   'ED. GERALDO DINIZ','18','ELLEN','MODINHA','CORLAITE','Rabello','Calçados','429',
-  'TECNO LOJA','outlet','ELETRÔNICOS E ACESSÓRIOS','VITRINE','DO JEANS','agibank','MOTOS',
+  'TECNO LOJA','outlet','ELETRÔNICOS E ACESSÓRIOS','VITRINE','DO JEANS','agibank','MOTOS','Estácio',
   '1875','1975','CEM ANOS','DE CIDADE','Tibira','Vila Nova','Hosp. Santo Antônio','Pronto Atend. Mun.',
   'OFERTAS','EM OFERTA','TV','41','53','CENTRAL IMAGEM','RADIOGRAFIA DIGITAL','TOMOGRAFIA','ODONTOLÓGICA'
 ] as const

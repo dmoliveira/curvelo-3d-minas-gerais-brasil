@@ -4,18 +4,18 @@ import type {Streets} from './places'
 
 // A leg follows a handoff way between two node indices (inclusive).
 // Reversed legs are only used on two-way streets.
-type Leg=[id:number,first?:number,last?:number]
+type Leg=[id:number,first?:number,last?:number,offset?:number]
 export function centroTraffic(atlas:Streets){
   const roads=new Map(atlas.roads.map(r=>[r[3],r]))
   const managed=new Set<string>()
   function circuit(speed:number,cars:number,phase:number,...legs:Leg[]){
     const points:T.Vector3[]=[]
-    for(const [id,from=0,until] of legs){
+    for(const [id,from=0,until,offset] of legs){
       const road=roads.get(`w${id}`)!,line=road[1]
       const {w:width,direction}=roadProfile(road)
       const last=until??line.length-1,step=Math.sign(last-from)
       if(direction&&step<0)throw new Error(`Wrong-way traffic on w${id}`)
-      const shift=direction?0:width*.2
+      const shift=offset??(direction?0:width*.2)
       for(let i=from;i!==last;i+=step){
         managed.add(`w${id}:${Math.max(i,i+step)}`)
         const [ax,az]=line[i],[bx,bz]=line[i+step]
@@ -54,7 +54,13 @@ export function centroTraffic(atlas:Streets){
     // Cooper. Join them via the mapped roundabouts at Jacuí and Othon.
     circuit(7.5,6,.09,[341326649],[341326691,24],[341326691,0,10],[834651969]),
     circuit(7.5,7,.03,[834651968],[123296190,28],[328014464,9],[328014464,0,2],
-      [341326702],[341326691,10,24])
+      [341326702],[341326691,10,24]),
+    // Keep clear of the motorcycle rank on Joaquim Felício. Return via
+    // General Osório and the one-way street behind Geraldo Diniz.
+    circuit(5.3,5,.138,[261098609,0,1,.838],[159181431,4,1],[375222692,1,2],
+      [509922117,0,1],[509922117,1,2,-.65],[509922117,2,4],[261098016,5,7,.719]),
+    circuit(5.6,4,.562,[261098609,1,0,1.587],[261098610],[123296162,0,2],
+      [1417281206,1,0],[159181431,5,4])
   ]
   return {routes,managed,avenue}
 }

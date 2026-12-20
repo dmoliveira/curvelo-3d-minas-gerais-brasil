@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {roadProfile} from '../src/roads.ts'
+import {taxiBikes,irineuBays} from '../src/dinizPlan.ts'
 import {island} from '../src/centenaryPlan.ts'
 import {centroTraffic} from '../src/traffic.ts'
 import atlas from '../public/city/streets.json' with {type:'json'}
@@ -32,10 +33,31 @@ function insideIsland(x,z){
   }
   return inRing
 }
+// Test the van body against both sets of parked vehicles. Looking at
+// the centre of the moving car misses the tail when it swings out.
+const parked=[...taxiBikes,...irineuBays].map(({x,z,yaw,width,depth})=>({
+  x,z,c:Math.cos(yaw),s:Math.sin(yaw),a:width/2,b:depth/2
+}))
+function clearOfParking(at,dir){
+  if(at.z< -246||at.z> -200||at.x<100||at.x>148)return
+  for(const {x,z,c,s,a,b} of parked){
+    const dx=x-at.x,dz=z-at.z
+    if(Math.abs(dx)>6||Math.abs(dz)>6)continue
+    const along=Math.abs(dir.x*s+dir.z*c),across=Math.abs(dir.x*c-dir.z*s)
+    const gap=Math.max(
+      Math.abs(dx*dir.x+dz*dir.z)-2.3-a*across-b*along,
+      Math.abs(dx*dir.z-dz*dir.x)-.94-a*along-b*across,
+      Math.abs(dx*c-dz*s)-a-2.3*across-.94*along,
+      Math.abs(dx*s+dz*c)-b-2.3*along-.94*across
+    )
+    assert(gap>0,`Van intrudes ${(-gap).toFixed(3)} m on a parked vehicle at ${x}, ${z}`)
+  }
+}
 let samples=0,clearance=Infinity
 for(const {curve,length} of routes){
   for(let s=0;s<length;s+=.25){
     const at=curve.getPointAt(s/length),dir=curve.getTangentAt(s/length)
+    clearOfParking(at,dir)
     // At a junction the nearest centreline may be the road being crossed.
     const aligned=segments.some(e=>{
       if(distance2(e,at.x,at.z)>e.width**2/4)return false
