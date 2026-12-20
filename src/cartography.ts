@@ -58,9 +58,13 @@ export class Cartography {
       }
       this.canopy.set(cell,tile)
     }
-    for(const [u,v] of [...rowTrees(atlas),...parkTrees,...cashews,...palmsRow]){
+    for(const [u,v] of [...rowTrees(atlas),...cashews,...palmsRow]){
       this.trees.moveTo(u+2.7,v)
       this.trees.arc(u,v,2.7,0,Math.PI*2)
+    }
+    for(const [u,v,,d] of parkTrees){
+      this.trees.moveTo(u+d/2,v)
+      this.trees.arc(u,v,d/2,0,2*Math.PI)
     }
     for(const {frame,w,d,field} of stadiums(atlas)){
       const matrix=new DOMMatrix().translate(frame.east,frame.south).rotate(-frame.yaw*180/Math.PI)

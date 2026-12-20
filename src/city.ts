@@ -1040,11 +1040,10 @@ export class City {
         walls.add(u,v,.44,.44)
       }
     }
-    if(near(187,-345,213)){
-      for(const [u,v] of parkTrees){
+    if(near(187,-345,335)){
+      for(const [u,v,height,diameter] of parkTrees){
         const seed=Math.round(u*101+v)
-        const small=u===160.9
-        tree(b.at(u,ground(u,v),v),small?8:10.3+seed%4*.51,false,seed,small?8.5:12+seed%3,near(u,v,93))
+        tree(b.at(u,ground(u,v),v),height,false,seed,diameter,near(u,v,231))
         walls.add(u,v,.58,.58)
       }
       tree(b.at(177.52,ground(177.52,-328),-328),5.19,false,348,4.03)

@@ -1,0 +1,69 @@
+// Run against Vite. Test tower visibility from the approach separately
+// from street connectivity and doorway clearance. No production hooks.
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+  const page=await browser.newPage({viewport:{width:1152,height:720}})
+  page.setDefaultTimeout(60000)
+  await page.route('**/src/game.ts*',async route=>{
+    const response=await route.fetch()
+    await route.fulfill({response,body:await response.text()+`
+      const travel=Game.prototype.travel
+      Game.prototype.travel=function(p){window.testGame=this;window.THREE=T;travel.call(this,p)}`})
+  })
+  await page.goto(process.argv[2]||'http://127.0.0.1:5173/')
+  await page.locator('#play').click()
+  await page.locator('#world').waitFor()
+  const report=await page.evaluate(async()=>{
+    const T=window.THREE,g=window.testGame
+    g.pause()
+    const {matrizFrame,basilicaFrame}=await import('/src/placement.ts')
+    const {skylineRange}=await import('/src/horizon.ts')
+    const notes=[]
+    for(const [name,frame] of [['Matriz',matrizFrame],['São Geraldo',basilicaFrame]]){
+      const full=g.sites.models.find(model=>model.position.x===frame.east&&model.position.z===frame.south)
+      const far=g.scene.getObjectByName(name+' · horizonte')
+      if(!full||!far||!far.position.equals(full.position)||!far.quaternion.equals(full.quaternion))throw Error(name+' placement')
+      for(const d of [32,200,257,259,350,500,skylineRange+10]){
+        g.sites.updateRange(frame.east,frame.south-d)
+        if(Number(full.visible)+Number(far.visible)!==Number(d<skylineRange)||full.visible!==(d<258))throw Error(name+' at '+d)
+      }
+      full.updateMatrixWorld()
+      const nearHeight=new T.Box3().setFromObject(full).max.y-full.position.y
+      const farHeight=new T.Box3().setFromObject(far).max.y-far.position.y
+      notes.push([name,+nearHeight.toFixed(2),+farHeight.toFixed(2)])
+    }
+    const floor=g.city.ground(matrizFrame.east,matrizFrame.south)
+    const rays=[]
+    for(const [x,z] of [[151,-522],[155,-465],[156,-451],[157,-441]]){
+      g.sites.updateRange(x,z)
+      g.city.update(x,z)
+      g.scene.updateMatrixWorld()
+      const eye=new T.Vector3(x,g.city.ground(x,z)+1.62,z)
+      // Cards include transparent margins. A clear ray through the full
+      // rectangles is more conservative than sampling just their colour.
+      const obstacles=[]
+      g.city.scenery.traverse(o=>{
+        if(o.isMesh&&['leaf','ipe','trunk','wall','roof','box'].includes(o.name))obstacles.push(o)
+      })
+      if(!obstacles.length)throw Error('Missing streamed scenery')
+      for(const u of [-7.09,7.09]){
+        const [a,b]=matrizFrame.world(u,19)
+        const aim=new T.Vector3(a,floor+26.31,b)
+        const ray=new T.Raycaster(eye,aim.clone().sub(eye).normalize(),0,eye.distanceTo(aim)-3)
+        const hit=ray.intersectObjects(obstacles,false)[0]
+        if(hit)rays.push([x,z,u,hit.object.name,hit.point.toArray()])
+      }
+    }
+    return {notes,rays}
+  })
+  console.log('Church heights near and far in metres',report.notes)
+  for(const [name,near,far] of report.notes){
+    const expected=name==='Matriz'?27.1:33.67
+    assert(Math.abs(near-expected)<.15,name+' silhouette')
+    assert(Math.abs(near-far)<.85,name+' transition')
+  }
+  assert.deepEqual(report.rays,[])
+  console.log('Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
+}finally{await browser.close()}

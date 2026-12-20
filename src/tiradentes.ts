@@ -3,11 +3,17 @@ import type {Pair} from './places'
 // Northern park w261098117. Local metre estimates from views along the
 // two pedestrian axes. Preserve the lane aligned with the church door
 // and the west approach to the Coreto as continuous, unobstructed paving.
-export const parkTrees:Pair[]=[
-  [160.9,-322.7],[162.5,-333],[163,-345],[164.8,-354],[165.9,-363],[168,-370],
-  [176,-371],[185,-370],[194,-369],[204,-368],[211,-366],
-  [209,-357],[207,-349],[204,-341],[201.5,-332],[199,-324],
-  [163.7,-260.8],[177.1,-260.25]
+// East, south, estimated height and crown diameter in metres. Individual
+// crowns follow the canopy height raster and the gaps in the street views.
+// The trimmed western row leaves a slit facing the east tower. Keeping
+// the same crown outline at different distances matters along Dom Pedro II.
+export const parkTrees:[number,number,number,number][]=[
+  [160.9,-322.7,11.6,9.6],[162.5,-333,10.8,9],[163,-345,12.8,9.3],
+  [163.28,-354,12.5,9.9],[163.88,-362.8,11.9,9.1],[164.8,-370,11.3,8.2],
+  [179.57,-371.52,14.7,14.8],[188.3,-370.3,13.3,12.5],[196.33,-369,12.1,10.9],
+  [204,-368,12,11.1],[211,-366,14.8,13],[209,-357,15,12.8],
+  [207,-349,13,11.2],[204,-341,13,12],[201.5,-332,15.1,12.8],[199,-324,15,12.5],
+  [163.7,-260.8,10.8,11],[177.1,-260.25,11.7,12.2]
 ]
 
 function rounded(x:number,z:number,w:number,d:number,r:number,yaw=0){
