@@ -7,7 +7,21 @@
 
 **[Jogue Curvelo 3D no navegador](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)** · Caminhe pelas ruas de Curvelo, Minas Gerais, visite a Basílica de São Geraldo e conheça o patrimônio da cidade em um passeio virtual gratuito.
 
-**[Walk through Curvelo →](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)** Explore the historic centre of Curvelo, Minas Gerais, in first person. Switch between the city today and an imagined day in 1963, from the same spot.
+**[Walk through Curvelo in English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/)** · Explore the historic centre on foot. Compare today’s streets with an imagined day in 1963 from the same spot.
+
+**[Visita Curvelo en español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/)** · Recorre el centro histórico, entra en la antigua estación de tren y descubre las iglesias de Minas Gerais.
+
+## Cinco lugares para conhecer em Curvelo
+
+Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **Visitar**. As fotos abaixo mostram a cidade no jogo. As [fontes e estimativas](SOURCES.md#architecture) explicam como reconstruímos cada local.
+
+| Centro · Mercado Municipal | Por dentro do mercado |
+|---|---|
+| ![Entrada do mercado na Rua Barão do Rio Branco](docs/images/mercado.jpg) | ![Bancas de frutas ao longo da passagem central](docs/images/feira.jpg) |
+| **Norte · Antigo Matadouro** | **Oeste · Escola Municipal Maria Amália** |
+| ![Fachada do Espaço Multiuso, em localização estimada](docs/images/multiuso.jpg) | ![Palmeiras e portão da escola na Avenida Doutor Dalton Moreira Canabrava](docs/images/amalia.jpg) |
+| **Sul · Chaminé da Antiga Fábrica de Óleo** | **Leste · Lago Sanitária** |
+| ![Chaminé de tijolos no pátio da Avenida Antônio Olinto](docs/images/chamine.jpg) | ![Margem do lago vista da Avenida Sanitária](docs/images/lago.jpg) |
 
 ## 🧭 Take your first walk
 
@@ -17,13 +31,13 @@
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 25 extra destinations in **Hoje** and 21 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 30 extra destinations in **Hoje** and 26 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
 Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gate at **Escola Municipal Dr. Viriato Diniz Mascarenhas** to reach a classroom. Visit the tables inside **Curvelo Clube**, the shaded lobby at **Hotel Bandeirante** and the stairs of the **Coreto** in Praça Tiradentes. The [sources](SOURCES.md) explain where the models rely on interpretation.
 
-**Explore four more churches.** Open **M**, search for `Imaculada`, `Sagrada Família`, `Capela do ISA` or `Rosário`, then choose **Visitar**. Walk up the centre aisle to the altar. The game has 18 public interiors in both eras. Rosário’s façade and all four interiors are interpretations.
+**Explore four more churches.** Open **M**, search for `Imaculada`, `Sagrada Família`, `Capela do ISA` or `Rosário`, then choose **Visitar**. Walk up the centre aisle to the altar. The game has 21 public interiors in both eras. Rosário’s façade and all four interiors are interpretations.
 
 **Visit at local time.** Tap the clock beside **Hoje**, or choose **Configurações → Horário → Hora de Curvelo**. The sun and moon follow the current date in Curvelo. Choose a fixed hour to compare the two eras under the same light.
 
@@ -155,11 +169,12 @@ node scripts/play.mjs
 node scripts/languages.mjs
 ```
 
-With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (31 in **Hoje**, 27 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (36 in **Hoje**, 32 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
+- **Water** follows three lake outlines and six waterway lines. The ground levels off at the banks, then blends back into the terrain. The [reference notes](SOURCES.md#spatial-data) explain the assumed water levels and planting.
 - **Traffic:** zoom in to see arrows on 84 one-way street sections and four roundabouts checked against OpenStreetMap. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
 - **Buildings:** Microsoft and Google outlines give 19,013 roof polygons. In **Hoje**, 16,765 have satellite height estimates and 8,514 have an approximate use from the 2022 IBGE census. We matched 1,030 likely openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
 - The roof generator calculates ridges and valleys for 5,214 irregular footprints. Of these, 4,601 meet the initial type and floor criteria for tiled roofs in Hoje. Ground clearance determines which of those can be pitched. A further 24 irregular outlines stay flat after failing the geometry checks.

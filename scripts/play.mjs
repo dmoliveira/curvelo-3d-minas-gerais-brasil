@@ -149,6 +149,9 @@ async function desktop() {
   await p.locator('#set-guide').click()
   assert.match(await guide.innerText(),/Avenida Dom Pedro II · 11 m/)
   for(const [query,name] of [['coreto','Coreto da Praça Tiradentes'],
+      ['mercado municipal','Mercado Municipal'],['matadouro','Antigo Matadouro · Espaço Multiuso'],
+      ['maria amalia','Escola Municipal Maria Amália'],['chamine','Chaminé da Antiga Fábrica de Óleo'],
+      ['lago sanitaria','Lago Sanitária'],
       ['capela do isa','Capela do ISA'],['imaculada','Igreja Imaculada Conceição'],
       ['sagrada familia','Matriz Sagrada Família'],['rosario','Capela Nossa Senhora do Rosário'],
       ['don raton','Don Ratón'],['mega lanches','Mega Lanches'],['sacolao abc','Sacolão ABC'],['specially','Specially Pizzaria'],
@@ -169,7 +172,7 @@ async function desktop() {
       await p.waitForFunction(()=>document.querySelector('#guide').textContent.includes('Avenida Dom Pedro II, 14'))
       await key('m')
       await p.locator('#ruler:not(:empty)').waitFor()
-      assert.equal(await p.locator('#sights option:not([value=""])').count(),21)
+      assert.equal(await p.locator('#sights option:not([value=""])').count(),26)
       await search.fill(query)
       assert.equal(await p.locator('#matches button').count(),0)
       await p.locator('#overview').click();await key('m')
@@ -198,7 +201,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),25)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),30)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

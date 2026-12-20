@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.8.0 · Cinco passeios por Curvelo
+
+- Play in [Português (Brasil)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/). Switch in settings without leaving the street. The map accepts searches such as “city market” and “estación de tren”.
+- Walk through Mercado Municipal in Centro, the reading hall at Antigo Matadouro to the north and a classroom at Escola Maria Amália to the west. The [source notes](SOURCES.md#architecture) describe the estimated location of the northern hall and the imagined interiors.
+- Look up at the oil works chimney off Avenida Antônio Olinto in the south. Visit the eastern bank of Lago Sanitária and follow the ripples past the reeds. Three lakes now have level surfaces and six waterways appear in the streetscape.
+- See softer plaster colours and shading below the eaves. Both art styles share the same building footprints.
+- The project moved to [curvelo-3d-minas-gerais-brasil](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil). Update saved Pages links using the language links above.
+
 ## 0.7.0 · Curvelo em aquarela
 
 - Choose **Aquarela** or **Natural** under **Configurações → Estilo visual**. The illustrated view adds ink outlines, painted foliage and drifting ipê flowers. It keeps the same geography, time and weather. The screen effects require floating-point colour buffers. Devices without them retain the illustrated foliage and lighting.

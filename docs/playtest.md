@@ -1,5 +1,13 @@
 # Curvelo browser and route checks
 
+## 0.8.0 · 20 December 2026
+
+- Checked each end of the market, school and multiuse hall façades against its selected roof, and the chimney centre against the mapped monument. Checked 19,013 outlines, 167,565 roof triangles, 8,667 canopy candidates and 22,757 traffic poses. These checks measure agreement with the atlas. [Source notes](../SOURCES.md#architecture) identify the inferred matches.
+- In each era, sampled 2,999 points over 1,483.394 m in Centro with no blocked steps. All 36 arrivals in Hoje and 32 in 1963 were clear. All 21 rooms passed entry and exit at 2.8, 8.2 and 16.5 m/s in both eras. Checked the market’s second door and the approach to each new landmark.
+- Checked the surface level at the boundary vertices of all three lakes, collision on the east bank of Lago Sanitária and views of two stream crossings. Reviewed the lake in afternoon light, morning light, low-detail mode and night rain.
+- Tested Portuguese, English and Spanish in Chromium on the local production build and GitHub Pages. Checked localized landing pages, titles, canonical URLs, directions, all five new map searches, the station story and a language switch while running. The three public HTML files and sitemap matched the local build.
+- The public menu showed v0.8.0, the renamed repository link and the author credit. Run and sprint toggles, collision, navigation and settings passed with keyboard and emulated touch controls. Physical phones were not tested.
+
 ## 0.7.0 · 20 December 2026
 
 - Two offline atlas builds produced byte-identical `blocks.json`, `streets.json` and `cover.png`. Checked all 19,013 footprints, 1,030 commercial openings and 173 category signs. Rust formatting and Clippy passed.
