@@ -56,6 +56,10 @@ try{
     ['eletronica-curvelo','Eletrônica Curvelo'],
     ['gerencia-de-recursos-humanos','Gerência de Recursos Humanos'],
     ['itau','Itaú'],
+    ['pastelaria-oriental','Pastelaria Oriental'],
+    ['galeria-grao-mogol','Galeria Grão Mogol'],
+    ['loja-yan','Loja Yan'],
+    ['creditiva','Creditiva'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

@@ -289,6 +289,14 @@ export const sharedShops=[
 export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 export const squareShops=[
+  {roof:15262,edge:1,name:'Pastelaria Oriental',square:'Avenida Dom Pedro II, 525',
+    offset:0,width:3.768,depth:6.381,clearance:3.014,floor:0.057,setback:8.015,pitch:0.146},
+  {roof:15262,edge:2,name:'Galeria Grão Mogol',square:'Avenida Dom Pedro II, 529',
+    offset:0,width:2.284,depth:10.986,clearance:2.516,floor:0.068,setback:7.878,pitch:0.082},
+  {roof:15262,edge:3,name:'Loja Yan',square:'Avenida Dom Pedro II, 533',
+    offset:0.007,width:3.615,depth:6.86,clearance:3.046,floor:0.074,setback:7.215,pitch:0.134},
+  {roof:15262,edge:4,name:'Creditiva',square:'Avenida Dom Pedro II, 535',
+    offset:-0.168,width:1.827,depth:4.915,clearance:2.528,floor:0.071,setback:6.968,pitch:0.143},
   {roof:17789,edge:0,name:'Gerência de Recursos Humanos',square:'Praça Tiradentes, 541',
     offset:-2.587,width:1.831,depth:4.216,clearance:2.682,floor:0.114,setback:7.338,pitch:0.164},
   {roof:17789,edge:1,name:'Itaú',square:'Praça Tiradentes, 541',

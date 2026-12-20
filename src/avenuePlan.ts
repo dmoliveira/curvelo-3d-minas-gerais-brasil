@@ -147,7 +147,12 @@ export const avenueRoofs=[
   // MS 17789 and Open Buildings 16655. The municipal door shares
   // a single continuous upper storey with the bank at number 541.
   roof(17789,16,'b',[0,1],[[148.257,-316.07],[148.632,-323.603],[149.07,-332.432],
-    [123.84,-333.03],[123.55,-322.17],[129.65,-322.01],[129.5,-316.57]])
+    [123.84,-333.03],[123.55,-322.17],[129.65,-322.01],[129.5,-316.57]]),
+  // Close the sub-metre gap to the bank at the NE corner. Five openings
+  // under its shared canopy have very different widths and depths.
+  roof(15262,17,'b',[0,1,2,3,4],[[147.44,-299.74],[147.507,-301.08],
+    [147.7395,-305.73],[147.8585,-308.11],[148.08,-312.54],[148.25,-315.962],
+    [135.97,-315.91],[135.84,-313.11],[114.67,-314.09],[114.57,-311.92],[116.12,-301.19]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

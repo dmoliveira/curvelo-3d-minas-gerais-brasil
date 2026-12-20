@@ -17,6 +17,7 @@ export function outline(row:Building) {
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
   [16932,11.971],[-19102,11.709],[-15806,11.423], // Tradição, paired balconies and tiled wing
+  [15262,8.628], // gallery with a tall blind parapet and a single upper floor
   [17789,7.842], // continuous tiled parapet at 541
   [-4475,7.883], // low tiled house over Rota do Corpo
   [3636,4.618],[10212,6.729], // veranda on the street, upper window at the back

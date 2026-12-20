@@ -1,3 +1,4 @@
+import {galleryRoom} from './graoMogol'
 import {reception} from './tiradentes541'
 import {instruments,repair} from './raimunda'
 import {empadas,fashion} from './tok'
@@ -114,6 +115,11 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     barrier(0,.088,post,.412)
   }
   // The shop floor ends at a counter. No private rooms are accessible.
+  if(shop.name==='Galeria Grão Mogol'){
+    const end=shop.counter+.272
+    barrier(0,end,w,.228)
+    return galleryRoom(b,shop.edge,w,end,y,barrier)
+  }
   const table=b.at(0,y,shop.counter)
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
@@ -121,6 +127,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===15262)return galleryRoom(b,shop.edge,w,shop.counter,y,barrier)
   if(id===17789)return reception(b,table,shop.edge===1)
   if(shop.name==='Musilar')return instruments(b,table,barrier)
   if(shop.name==='Eletrônica Curvelo')return repair(b,table,barrier)

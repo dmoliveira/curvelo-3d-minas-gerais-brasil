@@ -21,6 +21,8 @@ const lines=[
   'TRADIÇÃO','RESTAURANTE TRADIÇÃO','Restaurante Tradição','Comida caseira','Buffet','579','577',
   'TOK FINAL','Delícias da Empada','Empadas','Rota do Corpo','Atacado & Varejo','565',
   'GERÊNCIA DE RECURSOS HUMANOS','SECRETARIA MUNICIPAL','PREFEITURA DE CURVELO','ATENDIMENTO','Itaú','541',
+  'Pastelaria','Oriental','Pastel','Yakisoba','Salgados','Pizza','GRÃO MOGOL','Loja Yan','Presentes','Infantil e adulto',
+  'Celulares','Creditiva','SOLUÇÕES EM CRÉDITO','535','529',
   'MUSILAR','Instrumentos musicais','TECHNOS','17','Délcio','REFORMA DE CALÇADOS','ELETRÔNICA CURVELO','Consertos'
 ] as const
 export type Lettering=typeof lines[number]
