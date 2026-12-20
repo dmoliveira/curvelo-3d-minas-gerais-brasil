@@ -640,7 +640,8 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       const tower=b.at(bellTower[0],0,bellTower[1])
       tower.box(cream,0,12.14,0,5.57,24.28,5.55)
       tower.box(green,0,24.12,0,6.01,.31,6.01)
-      tower.add('spire',white,0,28.19,0,7.88,8.17,7.88,pi/8)
+      tower.add('belfry',white,0,24.14,0,5.97,8.07,5.97)
+      for(let j=0;j<4;j++)tower.at(0,0,0,j*pi/2).add('gable',cream,0,25.64,2.773,5.64,3.05,.369)
       tower.box(iron,0,32.96,0,.185,1.41,.185)
       for(const [x,z,w,d,h,yaw] of conventWings){
         const wing=b.at(x,0,z,yaw)

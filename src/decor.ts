@@ -117,6 +117,22 @@ export function piercedGable(){
   return new T.ExtrudeGeometry(front,{depth:1,curveSegments:18,bevelEnabled:false}).translate(0,0,-.5)
 }
 
+// The four gables rise into the roof. The lower edge of each plane
+// runs from an eave corner to the crest of the adjacent gable.
+function belfryRoof(){
+  const vertices:number[]=[]
+  for(let j=0;j<4;j++){
+    const c=Math.cos(j*Math.PI/2),s=Math.sin(j*Math.PI/2)
+    const edge=(x:number)=>[x*c+s*.5,0,.5*c-x*s]
+    const peak=[s*.5,.373,.5*c]
+    vertices.push(...edge(-.5),...peak,0,1,0,...peak,...edge(.5),0,1,0)
+  }
+  const roof=new T.BufferGeometry()
+  roof.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  roof.computeVertexNormals()
+  return roof
+}
+
 export function decor(){
   const quad=new T.PlaneGeometry(),horizontal=quad.clone().rotateX(-Math.PI/2)
   const mosaic=encaustic()
@@ -127,6 +143,7 @@ export function decor(){
     `)
   }
   return {
+    belfry:[belfryRoof(),new T.MeshStandardMaterial({roughness:.86,side:T.DoubleSide})],
     cobogo:[lattice(),new T.MeshStandardMaterial({roughness:.86})],
     lancet:[quad,lancet()],
     marblePost:[new T.CylinderGeometry(.48,.5,1,24),veins()],
