@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
+import {base,bay,front,halfNave,rearWest,westApproach,westEnd} from './basilicaPlan'
+import {basilicaSides} from './basilicaSides'
 import {parishAisles} from './matrizNave'
 import {churchFloor} from './matrizPlan'
 import {retabulo} from './retabulo'
@@ -13,13 +15,14 @@ export type Room={
   stairs?:{width:number,run:number,landing:number}
 }
 export const churches:Room[]=[
-  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
+  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:2*halfNave,front,back:-21,floor:base,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
   {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:churchFloor,door:0,lightHeight:5.5,church:true,stairs:{width:3.63,run:.799,landing:.117}}
 ]
 
 export function inside(rooms:Room[],x:number,z:number){
   for(const room of rooms){
     const [u,v]=room.frame.local(x,z)
+    if(room.frame===basilicaFrame&&v<westEnd&&(u<rearWest||u>10.46))continue
     if(room.octagonal&&Math.abs(u)+Math.abs(v-room.back/2)>room.width/Math.SQRT2)continue
     if(Math.abs(u)<room.width/2&&v>room.back&&v<room.front)return room
   }
@@ -29,6 +32,11 @@ export function approach(rooms:Room[],x:number,z:number){
     if(!room.stairs)continue
     const {width,run,landing}=room.stairs
     const [u,v]=room.frame.local(x,z)
+    if(room.frame===basilicaFrame&&u<=-halfNave&&v<21.739){
+      const rise=westApproach(u,v)
+      if(rise>0)return rise
+      continue
+    }
     if(Math.abs(u-room.door)<width/2&&v>=room.front&&v<room.front+run+landing)
       return room.floor*clamp(1-(v-room.front-landing)/run,0,1)
   }
@@ -98,7 +106,7 @@ function altar(b:Batch,large:boolean){
     b.add('marble',large?0xfff5de:0x514b46,0,h/2,z,13-j*.22,h,.44)
     b.box(0x9b2834,0,h+.012,z,2.47,.035,.439)
   }
-  b.add('marble',cream,0,.38,-16.9,16.9,.76,8.16)
+  b.add('marble',cream,0,.38,-16.9,large?14.72:16.9,.76,8.16)
   const rear=b.at(0,.76,-19.3)
   if(large)basilicaAltarpiece(rear)
   else retabulo(rear)
@@ -163,9 +171,22 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   const wall=large?0xf4f1db:0xfff8ea
   const column=5.33
   const high=large?7:9.533
-  b.add('marble',0xfff6ea,0,-.1,0,hw*2,.2,42.6)
-  b.add('wall',wall,0,high/2,-20.86,large?hw*2:12.473,high,.34)
-  block(0,-20.86,hw*2,.36)
+  if(large){
+    const east=10.462,x=(east+rearWest)/2,w=east-rearWest
+    b.add('marble',0xfff6ea,0,-.1,(westEnd+front)/2,hw*2,.2,front-westEnd)
+    b.add('marble',0xfff6ea,x,-.1,(westEnd-21)/2,w,.2,westEnd+21)
+    b.add('wall',wall,x,high/2,-20.86,w,high,.34)
+    block(x,-20.86,w,.36)
+    for(const side of [rearWest,east]){
+      const u=side-Math.sign(side)*.17
+      b.add('wall',wall,u,(high-floor)/2,(westEnd-21)/2,.34,high+floor+.25,21+westEnd)
+      block(u,(westEnd-21)/2,.34,21+westEnd)
+    }
+  }else{
+    b.add('marble',0xfff6ea,0,-.1,0,hw*2,.2,42.6)
+    b.add('wall',wall,0,high/2,-20.86,12.473,high,.34)
+    block(0,-20.86,hw*2,.36)
+  }
   if(large){
     for(const z of [-20.85,20.85])b.add('wall',wall,0,10,z,11,6.13,.31)
     for(const x of [-8.42,0,8.42]){
@@ -195,7 +216,8 @@ export function nave(batch:Batch,walls:Walls,room:Room){
     }
     for(const z of [-11.69,1.137,12.071])chandelier(b,z,z<0?9.722:10.285)
   }else{
-    basilicaAisles(b,block,hw,wall,high,column)
+    basilicaSides(batch,block)
+    basilicaAisles(b,block,column)
     vault(b,column,9.92,2.84,0xc9ddd7)
     for(const z of [-9,1,11])chandelier(b,z,12.52)
     b.add('mosaic',0xffffff,0,.014,5.3,2.61,32.26,1,0,0,-pi/2)
@@ -206,24 +228,25 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   block(0,-19.32,12.04,4.53)
   for(const s of sides){
     block(s*3.1,-15.17,1.48,.37)
+    if(large){
+      block(s*8.841,-10.533,4.556,1.062)
+      b.add('marble',cream,s*8.841,.58,-10.533,4.556,1.16,1.062)
+      continue
+    }
     block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
     b.add('marble',cream,s*(hw+6.5)*.5,.58,-12.13,hw-6.5,1.16,2.4)
   }
 }
 
-function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,hw:number,wall:number,high:number,column:number){
+function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
   const trim=0x72947e
+  const piers=[-18.016,...Array.from({length:8},(_,j)=>westEnd+bay*j)]
   for(const s of sides){
-    b.add('wall',wall,s*(hw-.135),high/2,0,.29,high,42)
-    b.add('wood',0xaf8365,s*(hw-.31),.69,0,.16,1.38,41.5)
-    b.box(trim,s*(hw-.34),1.43,0,.21,.15,41.5)
-    block(s*(hw-.135),0,.29,42)
-    b.add('wall',wall,s*5.34,9.7,0,.31,6.68,42)
-    b.box(cream,s*8.46,6.86,0,6.13,.2,41.9)
+    b.add('wall',0xf4f1db,s*5.34,9.7,0,.31,6.68,42)
     block(s*4.55,20,2.29,2.53)
-    // The wall behind the first and last arch ends at the outside piers.
-    for(let j=0;j<=6;j++){
-      const z=-18+6*j
+    // Centre every arch over the paired lights or the portal it serves.
+    // The earlier 6 m spacing put the columns in the way of both doors.
+    for(const [j,z] of piers.entries()){
       const x=s*column,y=4.45
       const shaft=b.at(x,0,z)
       block(x,z,.9,.9)
@@ -236,33 +259,23 @@ function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,hw:number,wall:
       shaft.add('wood',oak,-s*.46,2.81,0,.12,1.44,.73)
       shaft.add('brass',gold,-s*.539,2.79,0,.068,.89,.07)
       shaft.add('brass',gold,-s*.54,2.96,0,.07,.061,.49)
-      if(j<6){
-        const arch=b.at(x,0,z+3,pi/2)
-        arch.add('arch',trim,0,y+.28,0,6.14,4.54,1.39)
-        arch.add('arch',cream,0,y+.28,.02,5.76,4.1,1.11)
-        for(let a=0;a<12;a++){
-          const theta=(a+.5)*pi/12
-          arch.box(a%2?0xe7d4b7:cream,Math.cos(theta)*2.79,y+.34+Math.sin(theta)*2.04,0,.8,.33,.72,0,Math.atan2(-2.04*Math.cos(theta),2.79*Math.sin(theta)))
-        }
-      }
-      // Windows face inward. The black leading and lit glass are two-sided in
-      // appearance because the original street-side trim remains in place.
-      const side=b.at(s*(hw-.29),0,z,-s*pi/2)
-      for(const k of sides){
-        const x=k*.75
-        side.add('lancet',j%2?0xffdaab:0xd2faff,x,3.45,.04,1.38,3.5,1)
-        side.add('arch',trim,x,4.54,.089,1.55,1.55,.68)
-        side.box(trim,x-.712,3.13,.09,.106,2.93,.095)
-        side.box(trim,x+.712,3.13,.09,.106,2.93,.095)
-        side.box(trim,x,1.7,.11,1.55,.133,.26)
-        b.add('lancet',0xfff0be,s*5.14,9.91,z+k*.76,1.21,2.86,1,-s*pi/2)
+      if(j+1===piers.length)continue
+      const width=piers[j+1]-z
+      const arch=b.at(x,0,z+width/2,pi/2)
+      arch.add('arch',trim,0,y+.28,0,width+.14,4.54,1.39)
+      arch.add('arch',cream,0,y+.28,.02,width-.24,4.1,1.11)
+      const r=width*.5-.211
+      for(let a=0;a<12;a++){
+        const angle=(a+.5)*pi/12,c=Math.cos(angle),sn=Math.sin(angle)
+        const len=Math.hypot(r*sn,2.04*c)*pi/12
+        arch.box(a%2?0xe7d4b7:cream,c*r,y+.34+sn*2.04,0,len+.028,.33,.72,0,Math.atan2(-2.04*c,r*sn))
       }
     }
-    for(let j=0;j<15;j++){
-      const z=14.1-1.63*j-(j>6?1.03:0)
-      const x=3.06*s
-      pew(b.at(x,0,z),3.19);block(x,z+.08,3.21,.69)
-      if(j>1&&j<14){
+    // Leave a clear walk from the top of the ramp and either side of
+    // the stair handrail through to the central band of hydraulic tile.
+    for(const z of [16.711,15.066,13.937,11.14,9.525,7.908,6.287,4.664,3.039,1.413,-2.037,-3.654,-5.282,-6.914,-8.534]){
+      pew(b.at(3.06*s,0,z),3.19);block(s*3.06,z+.08,3.21,.69)
+      if(z<14&&z> -8){
         pew(b.at(s*7.44,0,z),2.46);block(s*7.44,z+.08,2.48,.69)
       }
     }

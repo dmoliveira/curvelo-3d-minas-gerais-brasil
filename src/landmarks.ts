@@ -97,8 +97,6 @@ function basilica(b:Batch) {
     b.box(green,j*.5,h-.28,21.16,.48,.57,.24)
   }
   for(const s of sides) {
-    const x=s*8.48
-    b.add('roof',0xfdb787,x,9.22,0,6.87,.25,42.35,0,-s*.346)
     const tx=s*4.55
     b.box(cream,tx,8.07,20.1,2.25,16.15,2.46)
     for(const k of sides)b.box(green,tx+k*1.06,8.05,21.39,.18,16.1,.21)
@@ -108,30 +106,7 @@ function basilica(b:Batch) {
     for(const y of [1.53,7.7,12.5,15.7,16.1])b.box(green,tx,y,20.1,2.58,.23,2.93)
     for(const y of [4,9.15,13.52])portal(b,tx,y,21.35,.49,1.26,green)
     tower(b,tx,20.1,16.18,1.19,green)
-    for(let i=0;i<7;i++) {
-      const side=b.at(s*11.49,0,18-i*6,s*pi/2)
-      const high=b.at(s*5.51,0,18-i*6,s*pi/2)
-      for(const [row,h] of [[side,2.48],[high,10.12]] as const) {
-        for(const k of sides)portal(row,.76*k,h,0,1,h>4?1.86:2.65,green)
-        row.add('arch',green,0,h+2.8,.02,4,2.7,1.4)
-        row.box(green,2.6,h+1.3,0,.32,h>4?4.9:8,.58)
-        for(let n=0;n<8;n++){
-          const top=h>4?13.62:7.56
-          row.box(green,n*.75-2.7,top,0,.28,.38,.28)
-          row.add('blade',green,n*.75-2.7,top-.21,.06,.28,.45,.24)
-        }
-      }
-      if(i===1||i===4){
-        const porch=side.at(0,0,.28)
-        portal(porch,0,.22,0,2.3,3.68,green,true)
-        gable(porch,0,5.19,0,3.35,1.67,.52,green)
-        porch.box(green,0,4.15,.65,3.16,.16,1.61)
-        for(const k of sides)porch.box(green,1.42*k,2.61,.15,.2,5.16,.41)
-      }
-    }
-    for(const y of [1.22,7.73,8])b.box(green,s*11.44,y,0,.31,.18,42.29)
     b.box(green,s*11.48,4,21,.34,8,.48)
-    b.box(green,s*11.48,7.55,0,.34,.24,42)
     b.box(green,s*5.55,13.81,0,.28,.21,42)
   }
   for(const x of [-8.42,0,8.42]){
