@@ -1,4 +1,4 @@
-import survey from './streets.json'
+import survey from './streets.json' with {type:'json'}
 import type {Streets} from './places'
 
 const directed=new Set(survey.oneway),building=new Set(survey.construction)

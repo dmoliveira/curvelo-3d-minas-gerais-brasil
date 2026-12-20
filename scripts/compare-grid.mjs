@@ -3,6 +3,7 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sectorAt,sectors} from '../src/grid.ts'
+import {roadProfile} from '../src/roads.ts'
 import streets from '../public/city/streets.json' with {type:'json'}
 
 const raw=JSON.parse(await readFile(process.argv[2],'utf8'))
@@ -11,7 +12,32 @@ for(const e of raw.elements)if(e.type==='node')
   nodes.set(e.id,[(e.lon+44.43)*105450,(-18.755-e.lat)*110700])
 for(const e of raw.elements)if(e.type==='way'&&e.tags?.highway)
   osm.set('w'+e.id,[e.nodes.map(id=>nodes.get(id))])
-for(const [,line,,id] of streets.roads){
+// Check the complete runtime profile. Directions can be delivered by
+// the base map or the later street survey. Verify the vector as well
+// as the presence of an arrow on each clipped piece of one-way road.
+const tags=new Map(raw.elements.filter(e=>e.type==='way').map(e=>['w'+e.id,e.tags]))
+let directed=0
+for(const road of streets.roads){
+  const [,line,,id]=road,source=tags.get(id)
+  assert(source?.highway,'Missing source way '+id)
+  const oneWay=['1','yes','true','-1'].includes(source.oneway)||source.junction==='roundabout'&&source.oneway!=='no'
+  assert.equal(!!roadProfile(road).direction,oneWay,'Traffic direction flag on '+id)
+  if(oneWay){
+    directed++
+    const path=osm.get(id)[0],sign=source.oneway==='-1'?-1:1
+    for(let i=1;i<line.length;i++){
+      const [x,z]=line[i-1],[a,b]=line[i]
+      if(Math.hypot(a-x,b-z)<3)continue
+      const positive=path.slice(1).some(([u,v],j)=>{
+        const [p,q]=path[j],dx=u-p,dz=v-q
+        if(sign*((a-x)*dx+(b-z)*dz)<=0)return false
+        const rx=(a+x)/200-p,rz=(b+z)/200-q
+        const t=Math.max(0,Math.min(1,(rx*dx+rz*dz)/(dx*dx+dz*dz)))
+        return Math.hypot(rx-t*dx,rz-t*dz)<.025
+      })
+      assert(positive,'Reversed or misplaced segment '+i+' of '+id)
+    }
+  }
   if(!game.has(id))game.set(id,[])
   game.get(id).push(line.map(([x,z])=>[x/100,z/100]))
 }
@@ -41,6 +67,7 @@ for(const [source,other] of [[osm,game],[game,osm]]){
     }
   }
 }
+console.log(directed,'directed sections in',streets.roads.length,'road records')
 const {report,fringe}=JSON.parse(await readFile('artifacts/grid/results.json','utf8'))
 const lines=[]
 for(const {id,roofs,heights,fronts,trees,positions,shifts} of report){

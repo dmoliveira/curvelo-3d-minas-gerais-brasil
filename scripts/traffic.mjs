@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {roadProfile} from '../src/roads.ts'
 import {centroTraffic} from '../src/traffic.ts'
 import atlas from '../public/city/streets.json' with {type:'json'}
 
@@ -6,7 +7,8 @@ import atlas from '../public/city/streets.json' with {type:'json'}
 // the larger van on turns. The test uses the game's estimated street widths.
 const {routes,managed}=centroTraffic(atlas)
 const segments=[]
-for(const [width,line,,id,,direction] of atlas.roads){
+for(const road of atlas.roads){
+  const [,line,,id]=road,{w:width,direction}=roadProfile(road)
   for(let i=1;i<line.length;i++){
     if(!managed.has(`${id}:${i}`))continue
     const [a,b]=line[i-1],[c,d]=line[i]

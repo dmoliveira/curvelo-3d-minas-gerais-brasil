@@ -144,13 +144,13 @@ Roof counts assign each source record by its centre. A further 404 lie beyond th
 
 All 25 cells received a rendered street check. Additional photo checks cover the avenue medians in A5 and B3, the São Geraldo approach in C2, the Matriz and Coreto in C3, the historic tower and cemetery in C4 and the tanks and cashews in C5. See [reference notes](../SOURCES.md) for each model. An area can pass every check above while individual houses, doors, walls, signs or trees still need correction. The map check marks record play history only.
 
-Run the development server, substitute its port and use a recent Node with TypeScript support. The grid script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. To refresh the screenshots in this document, copy the 25 two-character JPEG files into `docs/grid/` after inspection. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. A later extract may show edits since this review.
+Run the development server, substitute its port and use a recent Node with TypeScript support. The grid script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. To refresh the screenshots in this document, copy the 25 two-character JPEG files into `docs/grid/` after inspection. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. Include the margin around the walking area to cover all 1,114 road records. The wider December extract supplies 23 previously missing outer sections, nine of them one-way. The comparison checks direction flags on all records and checks segment order on the 288 directed sections. Splitting the road at Viriato to distinguish Raimunda Souza Marques and Coronel Levindo Augusto Pereira gives 289 directed pieces in the browser. The test follows the same combined road data the cars and map arrows use. A later extract may show edits since this review.
 
 ```sh
 node scripts/homes.mjs
 node scripts/frontages.mjs http://127.0.0.1:5173/
 node scripts/grid.mjs http://127.0.0.1:5173/
-curl --compressed -fL 'https://api.openstreetmap.org/api/0.6/map.json?bbox=-44.445553,-18.769815,-44.411411,-18.735485' -o artifacts/grid/osm.json
+curl --compressed -fL 'https://api.openstreetmap.org/api/0.6/map.json?bbox=-44.44601,-18.77001,-44.41099,-18.73499' -o artifacts/grid/osm.json
 node scripts/compare-grid.mjs artifacts/grid/osm.json
 node scripts/explore.mjs http://127.0.0.1:5173/
 ```

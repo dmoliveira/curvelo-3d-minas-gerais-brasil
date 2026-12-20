@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {roadProfile} from './roads.ts'
 import type {Streets} from './places'
 
 // A leg follows a handoff way between two node indices (inclusive).
@@ -10,7 +11,8 @@ export function centroTraffic(atlas:Streets){
   function circuit(speed:number,cars:number,phase:number,...legs:Leg[]){
     const points:T.Vector3[]=[]
     for(const [id,from=0,until] of legs){
-      const [width,line,,,,direction]=roads.get(`w${id}`)!
+      const road=roads.get(`w${id}`)!,line=road[1]
+      const {w:width,direction}=roadProfile(road)
       const last=until??line.length-1,step=Math.sign(last-from)
       if(direction&&step<0)throw new Error(`Wrong-way traffic on w${id}`)
       const shift=direction?0:width*.2

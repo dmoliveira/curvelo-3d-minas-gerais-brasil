@@ -62,7 +62,8 @@ try{
     if(!data.oneway.every(id=>directed.some(r=>r[3]===id)))throw Error('Missing directed road')
     return [directed.length,works.length]
   })
-  assert.deepEqual(coverage,[279,12])
+  // The one-way at Viriato has one source geometry and two signed streets.
+  assert.deepEqual(coverage,[289,12])
   const report=[]
   for(const {id,x,z} of sectors){
     const {samples,ways,...row}=stats.get(id)

@@ -59,14 +59,16 @@ const ways=new Map(raw.elements.filter(e=>e.type==='way').map(e=>['w'+e.id,e]))
 const oneway=new Set()
 for(const [,path,,id,,existing] of atlas.roads){
   const source=ways.get(id)
-  if(existing||!source||(source.tags?.oneway!=='yes'&&source.tags?.junction!=='roundabout'))continue
+  if(!source?.tags?.highway)throw Error('Source map must also cover the outer road ends. Missing '+id)
+  if(existing||!(['yes','1','true','-1'].includes(source.tags.oneway)||
+    source.tags.junction==='roundabout'&&source.tags.oneway!=='no'))continue
   const points=source.nodes.map(n=>nodes.get(n))
   for(let i=1;i<path.length;i++){
     const [x,z]=path[i-1],[a,b]=path[i]
     if(Math.hypot(x-a,z-b)<3)continue
     const ok=points.slice(1).some(([u,v],j)=>{
       const [p,q]=points[j],dx=u-p,dz=v-q
-      if(dx*(a-x)+dz*(b-z)<=0)return false
+      if((source.tags.oneway==='-1'?-1:1)*(dx*(a-x)+dz*(b-z))<=0)return false
       const rx=(x+a)/200-p,rz=(z+b)/200-q
       const t=Math.min(1,Math.max(0,(rx*dx+rz*dz)/(dx*dx+dz*dz)))
       return Math.hypot(rx-dx*t,rz-dz*t)<.025
