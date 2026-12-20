@@ -1,3 +1,4 @@
+import {visits} from './venues.ts'
 import type {Pair,Streets,Viewpoint} from './places'
 
 // Ground control in local metres from the supplied ways.geojson. Two points
@@ -11,6 +12,15 @@ function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
     world:(a:number,b:number):Pair=>[east+a*c+b*s,south-a*s+b*c],
     local:(a:number,b:number):Pair=>[(a-east)*c-(b-south)*s,(a-east)*s+(b-south)*c]
   }
+}
+// Public gardens and pavements, aligned with the entrance sides.
+export const approaches={
+  imaculada:frontage([804.51,269.97],[773.14,309.08],0),
+  chapel:frontage([773.14,309.08],[742.81,325.27],0),
+  pronto:frontage([894.09,208.72],[882.75,217.53],0),
+  ubs:frontage([-879.46,1622.23],[-894.92,1607.63],0),
+  bolivar:frontage([7.97,194.70],[7.15,204.75],0),
+  celso:frontage([280.56,897.59],[287.46,943.22],0)
 }
 export function atDoor(frame:ReturnType<typeof frontage>,x:number,z:number){
   return frontage(frame.world(x-1,z),frame.world(x+1,z),0)
@@ -242,7 +252,8 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
     // A reverse view from the roundabout, looking down the avenue.
     {name:squareName,square:'Avenida Dom Pedro II',at:[131,-700],spawn:[131,-700],entry:[138,-670],pitch:.031},
     ...reservoirs,palmsStop,
-    ...(modern?stores:[])
+    ...(modern?stores:[]),
+    ...(modern?visits:[])
   ]
 }
 

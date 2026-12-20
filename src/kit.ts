@@ -1,3 +1,4 @@
+import {signs} from './venues'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor,ripples} from './surfaces'
@@ -107,8 +108,13 @@ export async function materials() {
   const categories=Object.fromEntries(Object.entries(trades).map(([code,[label,tint]])=>[
     'trade'+code,[quad,lettering(label,5,.8,'#fff9e5','#'+tint.toString(16))]
   ])) as Record<`trade${Trade}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
+  const publicSigns=Object.fromEntries([...signs].map(([id,label])=>{
+    const pale=id===16744||id===476
+    const paint=id===15599?'#244f9c':id===1296||id===3058?'#144984':'#195955'
+    return ['venue'+id,[quad,lettering(label,6,.72,pale?'#1e4778':'#fffefa',pale?'#fffefa':paint)]]
+  })) as Record<`venue${number}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const relief=reliefs()
-  const types={
+  const types=Object.assign({
     ...names,
     civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
     bell:[bellGeometry(),metal],
@@ -131,7 +137,7 @@ export async function materials() {
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]
-  } as const
+  } as const, publicSigns)
   const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
   const roof=tile.clone()
   roof.side=T.DoubleSide

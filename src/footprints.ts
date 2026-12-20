@@ -1,3 +1,4 @@
+import {sitesByRoof} from './venues.ts'
 import * as T from 'three'
 
 // scripts/buildings.py writes clockwise rings in centimetres relative to the
@@ -22,14 +23,16 @@ export function outline(row:Building) {
 
 export function profile(row:Building,modern:boolean) {
   const [,,,halfMetres,kind]=row
-  const use=modern?kind:''
+  const site=modern?sitesByRoof.get(row[2]):undefined
+  const use=site?site.kind==='supermarket'?'market':site.kind==='workshop'?'w':'p':modern?kind:''
   const shop=use==='b'||use==='market'||use==='pharmacy'||use==='bakery'
   const shed=use==='w'||modern&&[11830,18081,1308].includes(row[2])
   // Satellite height describes the whole roof, not an eaves or floor survey.
   // Unknown heights stay low. Do not project modern towers back into 1963.
-  const height=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2
-  const floors=shed?1:Math.max(1,Math.floor((height+.65)/3.3))
-  return {height,floors,shop,shed,use}
+  const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2
+  const height=site?.height??estimate
+  const floors=site?.floors??(shed?1:Math.max(1,Math.floor((height+.65)/3.3)))
+  return {height,floors,shop,shed,use,site}
 }
 
 // Categories are intentionally generic. No establishment names from CNEFE

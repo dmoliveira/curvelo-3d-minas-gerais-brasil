@@ -16,7 +16,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
+import {cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -129,9 +129,10 @@ export class Game {
     if(this.era===prefs.era)return
     const present=prefs.era==='Hoje'
     this.era=prefs.era
+    const previous=this.sights?.find(s=>s.name===this.destination.name)
     this.sights=localSights(this.city.atlas,present)
-    const store=stores.find(s=>s.name===this.destination.name)
-    if(!present&&store)this.destination={name:store.square,entry:store.entry}
+    if(!present&&previous&&!this.sights.some(s=>s.name===previous.name))
+      this.destination={name:previous.square,entry:previous.entry}
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }

@@ -1,3 +1,4 @@
+import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
@@ -35,6 +36,20 @@ for(const {roof,frame,width} of districtHalls){
     assert(corners.some(p=>Math.hypot(x-p.x,z-p.y)<.02),'front edge of '+roof)
   }
 }
+for(const [id,site] of sitesByRoof){
+  const row=records.find(r=>r[2]===id)
+  assert(row&&!modelRoofs.has(id)&&!blocks.homes[id])
+  assert.equal(profile(row,false).site,undefined)
+  assert.equal(profile(row,true).site,site)
+  if(!site.entrance)continue
+  const {edge,fraction,sign}=site.entrance
+  assert(row[5].includes(edge)&&fraction>0&&fraction<1)
+  if(sign){
+    const points=outline(row)
+    const door=points[edge].clone().lerp(points[(edge+1)%points.length],fraction)
+    assert(visits.some(v=>Math.hypot(v.at[0]-door.x,v.at[1]-door.y)<.12),'sign and stop diverged '+id)
+  }
+}
 const corner=streetRecord(records.find(row=>row[2]===13715))
 assert.equal(outline(corner).length,6)
 assert(ShapeUtils.isClockWise(outline(corner)))
@@ -59,7 +74,7 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   }
   const today=profile(row,true),past=profile(row,false)
   if(!h)assert(today.floors===1)
-  if(h>=7)assert.equal(today.height,h*.5)
+  if(h>=7)assert.equal(today.height,sitesByRoof.get(id)?.height??h*.5)
   assert.equal(past.floors,1)
   assert.equal(past.use,'')
   const windows=blocks.exposed[id]??[]

@@ -11,7 +11,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {approaches,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {palmeiras} from './palmeiras'
 import {palmsFrame,palmsGate,palmsRow,cashews} from './placement'
 import {coach,car} from './motor'
@@ -562,6 +562,47 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    if(this.era==='Hoje'){
+      const {imaculada,chapel,pronto,ubs,bolivar,celso}=approaches
+      type Frame=typeof imaculada
+      function shade(f:Frame,u:number,v:number,h:number,seed:number){
+        const [x,z]=f.world(u,v)
+        tree(b.at(x,ground(x,z),z),h,false,seed,h*.93)
+        walls.add(x,z,.33,.33)
+      }
+      function garden(f:Frame,u:number,w:number,depth:number){
+        lawn.grid(...f.world(u,depth/2+.7),w,depth,f.yaw,-.027,ground)
+        for(let i=0;i<Math.floor(w/3);i++){
+          const [a,c]=f.world(u-w/2+1.53+i*3,depth+.54)
+          hedge(b.at(a,ground(a,c),c,f.yaw),2.96,.75,87+i)
+        }
+      }
+      if(near(imaculada.east,imaculada.south,225)){
+        garden(imaculada,-4.2,37.8,7.5)
+        garden(chapel,-5.5,20,6.1)
+        for(const u of [-19,-9,3,12])shade(imaculada,u,6.5,8.6+u*.059,512+u)
+        for(const u of [-13,-3,4])shade(chapel,u,5.6,8.1,380+u)
+        walk.grid(...imaculada.world(19,6.2),4.96,12.6,imaculada.yaw,-.013,ground)
+        walk.grid(...chapel.world(10,6),4.45,12,chapel.yaw,-.013,ground)
+      }
+      if(near(pronto.east,pronto.south,205)){
+        walk.grid(...pronto.world(-2.6,6.6),4.34,13.4,pronto.yaw,-.013,ground)
+        garden(pronto,3.7,6.15,8.2)
+        shade(pronto,4.8,6.4,7.35,110)
+      }
+      if(near(ubs.east,ubs.south,185))shade(ubs,4.6,3.24,8.63,448)
+      if(near(bolivar.east,bolivar.south,185))shade(bolivar,3.2,1.7,7.4,441)
+      if(near(celso.east,celso.south,205)){
+        walk.grid(...celso.world(3.69,4.32),4.1,8.71,celso.yaw,-.013,ground)
+        for(const u of [-16,-8,-1,16])shade(celso,u,5.3,9.7+u*.1,22+u)
+        const [a,c]=celso.world(10.3,4.83)
+        const stop=b.at(a,ground(a,c),c,celso.yaw)
+        for(const dir of sides)stop.box(0x7f8380,dir*1.8,1.36,-.42,.094,2.84,.09)
+        for(let i=-11;i<=11;i++)stop.box(i%2?0xb8bdbb:0x9da3a4,i*.18,2.79,0,.18,.081,1.69,0,0,.098)
+        bench(stop)
+        walls.add(a,c,3.78,1.06,celso.yaw)
+      }
+    }
     for(const site of forecourts){
       if(!near(site.x,site.z,streetRange))continue
       parking.grid(site.x,site.z,site.length+.6,site.width+.6,site.yaw,-.045,ground)

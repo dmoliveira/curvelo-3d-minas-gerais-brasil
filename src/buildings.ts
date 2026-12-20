@@ -1,3 +1,4 @@
+import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
@@ -277,6 +278,10 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     const angle=Math.atan2(a.y-b.y,b.x-a.x)
     const side=batch.at(u,high,v,angle)
     barriers.add(u,v,width,.21,angle)
+    if(style.site){
+      venueWall(side,barriers,ground,style.site,id,i,width,h,base,floors,fronts.includes(i),angle,distance)
+      continue
+    }
     side.add('wall',id===6460?0xfff5e4:color,0,(h+base)/2,-.079,width+.13,h-base,.22)
     side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
     if(detail&&modern&&streetColors[id]){
