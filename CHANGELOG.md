@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.25.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.25.0) · Do portão em arco às sacadas do Edifício Santo Antônio
+
+- Na lateral leste da Praça Tiradentes, procure o portão branco entre o [Bradesco](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bradesco) e as [Lojas Carvalho](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-carvalho). As duas jardineiras em zigue-zague passam sobre o arco.
+- No 548, a [Rede Albatroz](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rede-albatroz) fica à esquerda e o [Sicoob União Central](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sicoob-uniao-central) à direita. Ao lado, entre no [saguão do Edifício Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=edificio-santo-antonio). Há três sacadas de vidro e mais dois andares recuados.
+- Em **Hoje**, os cinco destinos têm entradas próprias. Passe entre as vitrines, salve um favorito e volte ao balcão. A calçada acompanha as vagas, a bicicleta e o poste com transformador.
+- [Compare o jogo com o Street View](docs/avenida.md#c3--the-east-side-of-praça-tiradentes). Usamos imagens de agosto de 2025 e janeiro de 2026 para conferir a ordem das fachadas. As medidas são aproximadas e os interiores são imaginados. Curvelo 3D é uma recriação experimental com apoio de IA.
+
+![O portão, as vitrines e o Edifício Santo Antônio](docs/images/tiradentes-leste.jpg)
+
 ## [0.24.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.24.0) · Da escadaria da Matriz ao ponto de táxi
 
 - Suba os [nove degraus ao lado da torre](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-9-degraus), atravesse a nave da Matriz de Santo Antônio e saia pela [rampa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-3-degraus-e-rampa). Mais perto do altar, a outra passagem liga as escadas de [doze](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-12-degraus) e [cinco degraus](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-5-degraus). As quatro entradas aparecem em **Mapa → Outros lugares**.

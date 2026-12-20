@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Five doors facing the Coreto in v0.25.0
+
+The [eastern sidewalk](avenida.md#c3--the-east-side-of-praça-tiradentes) runs past Bradesco, the arched gate, Lojas Carvalho, Rede Albatroz, Sicoob and the lobby of Edifício Santo Antônio. These five entrances are separate stops in **Hoje**. The balcony levels, gate pattern and order of signs have street references. Room layouts and setbacks are estimates. Farther south the low shops still need individual review.
+
+![The eastern buildings facing the gardens in the game](images/tiradentes-leste.jpg)
+
 ### C3 · The Matriz block in v0.24.0
 
 Try the [two cross aisles](avenida.md#c3--four-side-doors-at-the-matriz) on foot. Looking through each side door gives a reference for the relative height of the streets. The western garden keeps three curved seats. On the east, the paving narrows beside the sacristy. In **Hoje**, follow the tables to the [taxi rank](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=ponto-de-taxi-da-matriz) and walk between the parked cars to enter the booth.

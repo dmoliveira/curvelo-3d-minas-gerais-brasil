@@ -222,6 +222,24 @@ Under the [four circular windows on Dom Pedro II](https://www.google.com/maps/@?
 
 The [regional tourism circuit](https://igrguimaraesrosa.org.br/atrativocultural/matriz-de-santo-antonio-curvelo) shows the arch, pews and chancel steps. We used those photographs to choose materials and proportions. Stair counts are estimates from the visible treads. The gradient, aisle widths, window details and furniture are game interpretations. **1963** shares the main church geometry for exploration. Its side doors and landscaping have no separate period survey.
 
+## C3 · The east side of Praça Tiradentes
+
+From the house at 570, keep the gardens on your right. This side of the square carries northbound traffic. The former beige block covered three quite different roof heights.
+
+| Compare in Street View | Walk in the game in **Hoje** |
+| --- | --- |
+| [From the trees at 570, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7518947,-44.4279412&heading=51.3&pitch=4.41&fov=75) | At [Bradesco](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bradesco), look for the folded canopy, the two different glazed openings and the blue reserved bay. |
+| [Arched grille, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7518947,-44.4279412&heading=108.81&pitch=24.02&fov=75) | The white fanlight separates the agency from [Lojas Carvalho](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-carvalho). Follow the two zigzag planter bands above the gate and the shop. |
+| [Window displays, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7519516,-44.427967&heading=122.1&pitch=5.93&fov=75) | Look for three mannequins on the left. The entrance is just right of the red pillar. Continue past the concrete pole to the white sign. |
+| [Two shops at 548, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.752038,-44.4280062&heading=116.12&pitch=12.01&fov=75) | Enter [Rede Albatroz](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rede-albatroz) on the left or [Sicoob União Central](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sicoob-uniao-central) on the right. |
+| [From the garage, August 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7521746,-44.428068&heading=53&pitch=34&fov=90) and [from the square, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7521447,-44.4281523&heading=89&pitch=14&fov=90) | Stand beside the [Edifício Santo Antônio lobby](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=edificio-santo-antonio). Count the three projecting rails and look for the grey upper wing behind the highest one. The garage is closed. |
+
+![Gate, clothing display, overhanging balconies and adjoining entrances](images/tiradentes-leste.jpg)
+
+The five arrivals aim through the doorways. Hold **W** to step inside. The first row of displays is based on the visible street fronts. The interiors, decorative lettering, counters and products are imagined. The parked vehicles illustrate the available space. They are not a live record of parking.
+
+![Original interiors in the two banks, clothing and bedding stores](images/tiradentes-vitrines.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.
