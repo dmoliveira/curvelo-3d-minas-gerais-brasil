@@ -232,3 +232,43 @@ export function azulejo(){
   }
   return mat
 }
+
+// Split fieldstone for short retaining walls. Lay it out in metres so a
+// longer return adds stones without stretching the ones at the corner.
+export function fieldstone(){
+  const mat=new T.MeshStandardMaterial({roughness:.91})
+  mat.onBeforeCompile=shader=>{
+    const varying='varying vec2 rockFace;\n'
+    shader.vertexShader=varying+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      vec3 extent=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+      vec3 wall=position*extent;
+      rockFace=abs(normal.y)>.5?wall.xz:vec2(abs(normal.x)>.5?wall.z:wall.x,wall.y);
+      rockFace+=fract(instanceMatrix[3].xz*.3421);
+    `)
+    shader.fragmentShader=varying+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 p=rockFace*vec2(3.4,5.2);
+      vec2 cell=floor(p);
+      vec2 q=fract(p);
+      float first=5.,second=5.,tone=0.;
+      for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+        vec2 n=vec2(float(i),float(j)),id=cell+n;
+        vec3 h=fract(vec3(id.xyx)*vec3(.1031,.1030,.0973));
+        h+=dot(h,h.yzx+33.33);
+        h=fract((h.xxy+h.yzz)*h.zyx);
+        vec2 r=n+.13+.74*h.xy-q;
+        float d=dot(r,r);
+        second=min(second,max(first,d));
+        if(d<first){ first=d; tone=h.z; }
+      }
+      float edge=sqrt(second)-sqrt(first);
+      float pixel=max(.001,length(fwidth(p)));
+      float mortar=1.-smoothstep(.05-pixel*.48,.05+pixel*.48,edge);
+      vec3 tint=mix(vec3(.48,.42,.39),vec3(1.24,1.25,1.24),tone);
+      tint=mix(tint,vec3(.28,.26,.24),mortar);
+      diffuseColor.rgb*=mix(tint,vec3(.83),smoothstep(.19,.85,pixel));
+    `)
+  }
+  return mat
+}

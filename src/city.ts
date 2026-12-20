@@ -1,3 +1,4 @@
+import {cornerGate} from './voluntarios'
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
@@ -435,12 +436,9 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   shelter(b.at(x,ground(x,z),z,yaw))
   walls.add(x+.29,z-.094,3.61,.72,yaw)
   walls.add(x+.31,z+2.43,.123,.123)
-  const fence=b.at(146.6,ground(146.6,-690),-690,yaw)
-  fence.add('wall',0xf8f3de,0,.94,0,24,2.12,.29)
-  fence.add('roof',0xce7351,0,2.081,0,24,.18,.56)
-  for(let i=-12;i<=12;i+=3)fence.box(0xfff7dd,i,.96,0,.35,2.23,.41)
-  walls.add(146.6,-690,24,.32,yaw)
-  hedge(fence.at(0,0,.47),23.8,1.35,584)
+  cornerGate(b,walls,walk,ground)
+  const hedgeX=150.275,hedgeZ=-680.764
+  hedge(b.at(hedgeX,ground(hedgeX,hedgeZ),hedgeZ,-1.26),12.866,1.391,584)
   northStreets(b,walls,ground)
   tree(b.at(153.91,ground(153.91,-647.62)+.4,-647.62),5.61,false,9751,6.44)
 }
@@ -1160,7 +1158,7 @@ export class City {
     if(this.era==='Hoje'&&near(143,-632,246)){
       const east=[-600.52,-589.84,-582.49]
       const west=[-599.51,-590.43,-578.86]
-      const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
+      const trees:Pair[]=[[137.5,-693.7],[139.42,-689.35],[144,-675.73],[150,-666.5],[154.02,-639.6],
         [143.204,-547.852],[143.543,-543.623],
         ...[-524.091,-517.92,-506.029,-500.458,-490.169,-485.467,-479.779,-473.597].map((z):Pair=>[marketLane.x(z)-5.641,z]),
         ...[-550.941,-545.438,-538.925,-533.69,-527.182,-522.811,-515.209,-506.854,-499.36,

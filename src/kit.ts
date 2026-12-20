@@ -3,7 +3,7 @@ import {signs} from './venues'
 import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
-import {azulejo,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
+import {azulejo,fieldstone,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
 import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
@@ -166,7 +166,7 @@ export async function materials() {
     ...decor(),...basilicaArt(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
-    brick:[cube,brick],azulejo:[cube,azulejo()],
+    brick:[cube,brick],azulejo:[cube,azulejo()],fieldstone:[cube,fieldstone()],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
