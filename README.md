@@ -5,6 +5,9 @@
 [![Latest release](https://img.shields.io/github/v/release/dmoliveira/curvelo-3d-minas-gerais-brasil?style=flat-square&color=eabd71&labelColor=172b26)](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/latest)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL_2-699981?style=flat-square&labelColor=172b26&logo=threedotjs)](https://threejs.org/)
 
+> **Versão experimental**
+> Recriamos Curvelo com a ajuda de IA. Muitos prédios ainda são diferentes dos reais. Conferir cada lugar leva tempo. A cada revisão, a cidade fica mais fiel. [Veja o que já foi conferido em cada área](docs/grid.md).
+
 **[Jogue Curvelo 3D no navegador](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)** · Caminhe pelas ruas de Curvelo, Minas Gerais, visite a Basílica de São Geraldo e conheça o patrimônio da cidade em um passeio virtual gratuito.
 
 **[Walk through Curvelo in English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/)** · Explore the historic centre on foot. Compare today’s streets with an imagined day in 1963 from the same spot.

@@ -13,6 +13,9 @@ try{
     p.on('pageerror',e=>errors.push(e.message))
     p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
     const checkEdition=async lang=>{
+      const note=await p.locator('.project-note').textContent()
+      assert(note.startsWith({'pt-BR':'Versão experimental',en:'Experimental version',es:'Versión experimental'}[lang]))
+      assert(note.includes(lang==='en'?'AI':'IA'))
       const url=await p.locator('link[hreflang="'+lang+'"]').getAttribute('href')
       assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url)
       assert.equal(await p.locator('meta[property="og:url"]').getAttribute('content'),url)

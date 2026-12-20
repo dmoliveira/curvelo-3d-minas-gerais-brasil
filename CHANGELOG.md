@@ -1,5 +1,10 @@
 # Release notes
 
+## [0.10.1](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.10.1) · Uma cidade em construção
+
+- O menu agora explica que a recriação de Curvelo é experimental, conta com ajuda de IA e ainda tem prédios diferentes dos reais. O aviso acompanha o idioma escolhido em português, inglês e espanhol.
+- Consulte a [revisão por área](docs/grid.md) para saber o que já foi comparado com mapas e fotos.
+
 ## [0.10.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.10.0) · Um passeio por 25 áreas
 
 - Abra o mapa com **M** ou pelo minimapa. O contador mostra quantas das 25 áreas você visitou neste navegador. Escolha uma delas e toque no ponto onde quer começar. Os [registros por área](docs/grid.md) incluem uma foto do jogo e os resultados da comparação com o OpenStreetMap.
