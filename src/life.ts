@@ -2,7 +2,7 @@ import * as T from 'three'
 import {Batch,pi,random,type Walls,type Materials,type Part} from './kit'
 import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
-import {car,van} from './motor'
+import {car,pickup,van} from './motor'
 import {inGarden} from './centenaryPlan'
 import {parkingSpots} from './placement'
 
@@ -130,6 +130,7 @@ function pigeon() {
 function vehicle(id:number,period:boolean) {
   const b=new Batch(),color=(period?vehicles:modern)[id%6]
   if(id%6===1)van(b,color,period)
+  else if(!period&&id%6===5)pickup(b,color)
   else car(b,color,period)
   return {b,limbs:[]}
 }
