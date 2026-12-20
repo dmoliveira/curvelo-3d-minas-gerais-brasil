@@ -86,7 +86,7 @@ export function busLane(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pa
     text.letters('ÔNIBUS',0xe2dfd0,0,0,0,1.99,2.436)
   }
   const pole:Pair=[marketLane.x(-424.539)-5.654,-424.539]
-  const west:Pair=[153.424,-394.548],east:Pair=[174.381,-395.112]
+  const west:Pair=[153.424,-394.548],east:Pair=[173.337,-397.623]
   powerLine(b,walls,ground,[pole,[marketLane.x(-427.986)+6.743,-427.986],west,east],
     [[0,2],[1,3],[2,3,true]],2)
   for(const [x,z] of [west,east]){

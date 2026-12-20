@@ -300,7 +300,7 @@ export class Life {
         if(d<2.6)this.near=actor
       }
       const [x,z]=pos
-      const ground=this.city.ground(x,z)
+      const ground=this.city.streetLevel(x,z)
       const wave=Math.sin(this.time*(dog?9:5.7)+id)*Number(!stop)
       const lift=flying?Math.sin(actor.flight*pi/6):0
       const offset=car?0:bird?lift*(5+id%4):.022*wave*wave
@@ -309,7 +309,7 @@ export class Life {
       transform.makeRotationY(actor.angle)
       if(car) {
         const u=Math.sin(actor.angle),v=Math.cos(actor.angle)
-        const slope=(this.city.ground(x-u,z-v)-this.city.ground(x+u,z+v))*.5
+        const slope=(this.city.streetLevel(x-u,z-v)-this.city.streetLevel(x+u,z+v))*.5
         transform.multiply(joint.makeRotationX(Math.atan(slope)))
       }
       transform.scale(vector.setScalar(size)).setPosition(px,ground+.018+offset,pz)

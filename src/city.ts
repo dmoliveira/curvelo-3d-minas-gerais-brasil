@@ -14,6 +14,8 @@ import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
 import {chaletGrounds} from './chale'
 import {houseGardens} from './quintais'
+import {travessia} from './travessia'
+import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
@@ -171,6 +173,10 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
+    // Individual curb cuts meet the four raised crossings by the hotel.
+    if(px>151&&px<167.54&&pz> -418.15&&pz< -378.63)continue
+    if(px>146.21&&px<152.5&&pz> -378.63&&pz< -368.84)continue
+    if(px>164.22&&px<176.46&&pz> -397.86&&pz< -386.6)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -580,6 +586,9 @@ export class City {
       this.links.push(link)
     }
   }
+  streetLevel(x:number,z:number){
+    return this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0)
+  }
   street(x:number,z:number) {
     let name='Curvelo',best=60
     for(const link of this.near){
@@ -898,6 +907,7 @@ export class City {
       hotelCars(b,walls,ground)
       villaGarden(b,walls,ground,walk,lawn,near(151,-406,96))
       busLane(b,walls,walk,ground,this.lights)
+      travessia(b,walls,ground,walk,road)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
@@ -1172,6 +1182,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
+        if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue

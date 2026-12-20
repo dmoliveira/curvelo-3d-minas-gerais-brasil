@@ -30,6 +30,7 @@ try{
     const {cartography}=await import('/src/cartography.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
+    const {decks,half,run,rise}=await import('/src/raised.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
       const obstacles=[]
@@ -39,7 +40,7 @@ try{
         for(let k=0;k<n;k++){
           const a=(x+(u-x)*k/n)/100,b=(z+(v-z)*k/n)/100
           g.city.update(a,b)
-          const height=g.city.ground(a,b)
+          const height=g.city.streetLevel(a,b)
           if(samples>0)maxStep=Math.max(maxStep,Math.abs(previous-height))
           samples++;previous=height
           if(blocked(a,b)){
@@ -50,6 +51,22 @@ try{
       }
       for(const {points,level} of g.city.lakes)for(const {x,y} of points)
         if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
+      // Cross all four raised decks in both eras. These cut through
+      // the streams of traffic and the centre-line route misses most.
+      g.city.update(161,-390)
+      for(const {x,z,c,s,length} of decks){
+        for(let at=-.65;at<length+.65;at+=.125)for(const v of [-.431,0,.431]){
+          const u=x+c*at-s*v,t=z+s*at+c*v
+          if(blocked(u,t))obstacles.push(['curb ramp',u,t])
+        }
+        const profile=t=>{
+          const a=x+c*length/2-s*t,b=z+s*length/2+c*t
+          return g.city.streetLevel(a,b)-g.city.ground(a,b)
+        }
+        for(const [t,level] of [[0,rise],[half+run/2,rise/2],[-half-run/2,rise/2],[half+run+.41,0]]){
+          if(Math.abs(profile(t)-(g.era==='Hoje'?level:0))>.001)obstacles.push(['crossing grade',x,z,t,profile(t)])
+        }
+      }
       // Check the orientation of the actual streamed sign quads. The
       // underlying map point alone cannot tell which street has the door.
       const fronts=(x,z,signs)=>{
