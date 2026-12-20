@@ -84,7 +84,7 @@ function tower(b:Batch,x:number,z:number,y:number,r:number,trim:number) {
 }
 function basilica(b:Batch) {
   gable(b,0,14,0,11.2,3.4,42.3,green)
-  for(const s of sides)b.add('roof',0xffbe91,s*2.82,15.65,-.09,6.77,.17,42.21,0,-s*.548)
+  for(const s of sides)b.add('roof',0xffbe91,s*2.82,15.86,-.09,6.85,.17,42.21,0,-s*.546)
   cross(b,0,18.04,21)
   rose(b,11.1,21.24,2.08)
   b.add('arch',green,0,11.04,21.32,6.24,6.24,1.6)

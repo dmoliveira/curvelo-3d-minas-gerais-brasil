@@ -128,6 +128,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(w/2+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
+    const [east,south]=basilicaFrame.local(px,pz)
+    if(east> -34&&east<22&&south>22&&south<48)continue
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
     const tilt=Math.atan2(ground(px-dx,pz-dz)-ground(px+dx,pz+dz),step)
     b.box(i%3?0xbab29f:0xcac1ac,px,height,pz,.18,.205,step/Math.cos(tilt)-.012,yaw,0,tilt)
@@ -209,6 +211,54 @@ function directionArrow(b:Batch,link:Link,ground:Ground){
   const stripe=b.at(a,ground(a,c)+.03,c,Math.atan2(u,v))
   stripe.box(0xf5edd6,0,0,0,.2,.012,3.1,0,0,tilt)
   for(const s of sides)stripe.box(0xf5edd6,s*.35,-.99*Math.sin(tilt),.99,.19,.012,1.38,-s*.53,0,tilt)
+}
+
+// The ways meet at the roundabout, but the asphalt also continues straight
+// across the nave. Lay markings on the level sanctuary foundation in metres.
+function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
+  const f=basilicaFrame
+  const edges:Pair[]=[[-36,20],[-24,20],[-17,22],[-11,23],[11,23],[20,22.3],[26,22.3],
+    [26,30.3],[21,30.3],[14,34],[6,44],[-1,40],[-9,34],[-19,39],[-24,42],[-36,27]]
+  road.patch(edges.map(([x,z]):Pair=>{
+    const [u,v]=f.world(x,z)
+    return [u*100,v*100]
+  }),ground,.017)
+  road.grid(...f.world(-8.3,42.5),14.2,14.2,f.yaw,.012,ground)
+  if(!modern)return
+  const paint=b.at(f.east,ground(f.east,f.south),f.south,f.yaw)
+  const white=0xfff5da,yellow=0xffbf32
+  function stripe(ax:number,az:number,bx:number,bz:number,color=white,w=.13){
+    paint.box(color,(ax+bx)/2,.032,(az+bz)/2,w,.009,Math.hypot(bx-ax,bz-az),Math.atan2(bx-ax,bz-az))
+  }
+  for(const [x,z,length,yaw] of [[23,26.27,7.5,0],[-17.8,19,5.57,pi/2-.023],[-30.8,24.1,7.5,-.025]]){
+    const crossing=paint.at(x,0,z,yaw)
+    crossing.box(0xa13834,0,.025,0,4.33,.007,length)
+    for(let n=0;n<Math.floor(length/.81);n++)
+      crossing.box(white,0,.036,-length/2+.52+n*.81,3.63,.007,.41)
+    for(const s of sides)crossing.box(yellow,s*2.22,.034,0,.13,.009,length)
+  }
+  stripe(-11,23.56,14,23.56,yellow)
+  stripe(14,23.56,20.6,22.83,yellow)
+  stripe(-11,23.56,-14,22.37,yellow)
+  // Inner edge line around the mapped bed.
+  for(let i=0;i<32;i++){
+    const a=i*pi/16,c=(i+1)*pi/16
+    stripe(-6.52+4.33*Math.sin(a),39.52+5.49*Math.cos(a),-6.52+4.33*Math.sin(c),39.52+5.49*Math.cos(c))
+  }
+  stripe(-2.6,29.22,12.3,29.22)
+  stripe(12.3,29.22,3,38.25)
+  stripe(3,38.25,-2.6,29.22)
+  // Two triangular painted exclusion zones flank the pedestrian island.
+  for(const [x,z,w,d,s] of [[12.75,29.25,7,4.51,-1],[-22,22.96,7.19,7.73,1]]){
+    stripe(x,z,x+s*w,z,yellow)
+    stripe(x,z,x,z+d,yellow)
+    stripe(x,z+d,x+s*w,z,yellow)
+    for(let i=1;i<=6;i++){
+      const t=i/7
+      stripe(x+s*w*t,z,x,z+d*t,yellow,.29)
+    }
+  }
+  for(const s of sides)stripe(-21.4,27.36+s*.104,-11.2,34.8+s*.104,yellow,.096)
 }
 
 function flowerBed(b:Batch,ring:Pair[],ground:Ground){
@@ -330,7 +380,7 @@ export class City {
     this.scene.add(group)
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
-    const woods:Pair[][]=[]
+    const woods:Pair[][]=[],groves:Pair[][]=[]
     const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
@@ -339,6 +389,8 @@ export class City {
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
       if(!wet&&ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
+      // The two wooded triangles west of São Geraldo and across the avenue.
+      if(!wet&&(inside(5100,-71100,ring)||inside(7400,-76800,ring)))groves.push(ring)
       ;(wet?water:lawn).patch(ring,ground,-.069)
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
@@ -431,6 +483,10 @@ export class City {
         }
       }
     }
+    if(near(116,-720,230)){
+      saoGeraldo(b,road,ground,this.era==='Hoje')
+      lawn.grid(...basilicaFrame.world(40,-7),16,52,basilicaFrame.yaw,-.046,ground)
+    }
     for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.stone),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
@@ -475,6 +531,27 @@ export class City {
     for(const [u,v] of this.trees){
       if(!near(u,v)||walls.blocked(u,v)||onStreet(u,v,.4))continue
       addTree(u,v,6.9+Math.cos(u*5+v)*1.7)
+    }
+    for(const [a,c,h] of [[36,9,11],[42,3,12],[39,-8,14],[45,-14,11],[35,-22,12],[41,-27,14]]){
+      const [u,v]=basilicaFrame.world(a,c)
+      if(!onStreet(u,v,1)&&!walls.blocked(u,v))addTree(u,v,h)
+    }
+    for(const ring of groves){
+      for(let i=1;i<10;i++)for(let j=-66;j<=-56;j++){
+        const seed=i*2549+j*4609,rng=random(seed)
+        const u=(i+.14+rng()*.72)*12,v=(j+.14+rng()*.72)*12
+        if(!inside(u*100,v*100,ring)||!near(u,v)||onStreet(u,v,2)||walls.blocked(u,v))continue
+        if(this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<5))continue
+        const crown=b.at(u,ground(u,v),v),h=9+rng()*6
+        crown.add('shade',0x2d3422,0,.017,0,h*.69,1,h*.65)
+        crown.add('trunk',0x503f2f,0,h*.274,0,h*.054,h*.55,h*.054)
+        const tint=[0x668954,0x87965c,0x657f57,0x899e68][Math.floor(4*rng())]
+        for(let k=0;k<7;k++){
+          const a=k*pi/3.5
+          crown.add('leaf',tint,Math.sin(a)*h*.18,h*(.62+rng()*.21),Math.cos(a)*h*.18,h*.95,h*.73,1,a+.1,.1,rng()-.8)
+        }
+        walls.add(u,v,.54,.54)
+      }
     }
     // The western woodland spans many streamed cells. Keep a stable,
     // jittered grid and generate only the nearby crowns.
