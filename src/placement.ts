@@ -1,4 +1,4 @@
-import {shelter} from './jkPlan.ts'
+import {shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb} from './jkPlan.ts'
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
@@ -22,15 +22,22 @@ export function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
 }
 // East side of Praça Voluntários da Pátria. A present-day gate encloses
 // the two front gardens. Map pins and arrivals must stay on the public side.
-export const gardenWall=frontage([141.61,-707.36],[149.376,-683.18],0,0)
+export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
+export const gardenWall=frontage(basilicaFrame.world(...lotCorner),basilicaFrame.world(22.385,73.503),0,0)
 export function outsideGate(x:number,z:number){
   const [u,v]=gardenWall.local(x,z)
-  if(u>=-.48&&u<=34.48&&v<.52&&v>=(u<32.2?-9.11:-2.59))
-    return gardenWall.world(Math.max(.2,Math.min(33.4,u)),3.145)
+  if(u>=-.48&&u<=frontPath+.48&&v<.52&&v>=-6.258)
+    return gardenWall.world(Math.max(.2,Math.min(frontPath-.4,u)),3.145)
+  const [a,c]=basilicaFrame.local(x,z)
+  if(a>lotCorner[0]&&a<jkGarage+.48&&c>lotCorner[1]-.48&&c<48.75)
+    return basilicaFrame.world(a,jkSouth(a)+1.476)
 }
 export function eastPavement(x:number,z:number){
   const [u,v]=gardenWall.local(x,z)
-  return u>=0&&u<=34&&v>=.52&&v<=9.713
+  // Include the rounded landing at the turn between the two paths.
+  if(u>=-.51&&u<=frontPath+.12&&v>=.52&&v<gateCurb)return true
+  const [a,c]=basilicaFrame.local(x,z)
+  return a>=lotCorner[0]-2.517&&a<jkGarage&&c>=jkSouth(a)&&c<=lotCorner[1]-.51
 }
 
 // Public gardens and pavements, aligned with the entrance sides.
@@ -45,7 +52,6 @@ export const approaches={
 export function atDoor(frame:ReturnType<typeof frontage>,x:number,z:number){
   return frontage(frame.world(x-1,z),frame.world(x+1,z),0)
 }
-export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
 const laneX=-halfNave-incline.width/2,flightZ=stairDoor+stair.offset
 export const basilicaEntries=[
   {name:rampName,translateLabel:true,square:'Rua Uberaba · Praça do Santuário',
@@ -77,11 +83,11 @@ export const plazaViews=[
     at:squareEdges.park.world(oldTree.x,oldTree.z),look:squareEdges.park.world(oldTree.x,oldTree.z),
     entry:squareEdges.park.world(oldTree.x+2.72,oldTree.z),spawn:squareEdges.park.world(35.386,11.36),pitch:.248},
   {name:'Travessia da Avenida JK',square:'Avenida Juscelino Kubitschek',translateLabel:true,
-    at:basilicaFrame.world(22.315,26.317),entry:basilicaFrame.world(22.315,21.29),
-    spawn:basilicaFrame.world(22.315,31.861),pitch:.244},
+    at:basilicaFrame.world(22.315,27.547),entry:basilicaFrame.world(22.315,21.29),
+    spawn:basilicaFrame.world(22.315,34.194),pitch:.244},
   {name:'Ponto de ônibus da Basílica',square:'Avenida Juscelino Kubitschek',translateLabel:true,
     at:basilicaFrame.world(shelter.x,shelter.z),entry:basilicaFrame.world(shelter.x,22.146),
-    spawn:basilicaFrame.world(49.058,31.862),look:basilicaFrame.world(24.058,10.885),pitch:.209},
+    spawn:basilicaFrame.world(49.058,34.386),look:basilicaFrame.world(24.058,10.885),pitch:.209},
   {name:'Jardim da Basílica',square:'Praça São Geraldo',translateLabel:true,
     at:squareEdges.nave.world(35.115,-5.436),entry:squareEdges.nave.world(35.115,-3.985),
     spawn:squareEdges.nave.world(34.961,1.243),pitch:.307},

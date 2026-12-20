@@ -3,11 +3,12 @@ import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
-import {jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign} from './jkPlan'
+import {jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
+  gatePoles,gateTrees,stumpAt,jkHouseSign,jkGarage,lotCorner,frontPath} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
-import {eastPavement,outsideGate,palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
+import {eastPavement,outsideGate,gardenWall,palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoDeck,coretoFrame,rowTrees,stadiums} from './placement'
 import {prefs,type Blocks,type Pair,type Streets,type Waypoint} from './places'
 import {santo,centenary,gardenPalms,island,border,centreExits,crossPath} from './centenaryPlan'
@@ -97,6 +98,22 @@ export class Cartography {
       this.squareCrowns.moveTo(x+d/2,z)
       this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
     }
+    const side=gardenWall
+    for(const [u,v,,d] of gateTrees){
+      const [x,z]=side.world(u,v)
+      solid(x,z,side.yaw,.59,.59)
+      this.squareCrowns.moveTo(x+d/2,z)
+      this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
+    }
+    solid(...side.world(...stumpAt),side.yaw,.93,.883)
+    for(const p of gatePoles)solid(...side.world(...p),0,.274,.274)
+    const [u,v]=benchStop
+    solid(...side.world(u,v-.369),side.yaw,3.61,.738)
+    solid(...side.world(u+2.41,v+.47),0,.123,.123)
+    solid(...side.world(frontPath/2,0),side.yaw,frontPath,.358)
+    solid(...side.world(frontPath,-2.333),side.yaw+Math.PI/2,4.666,.183)
+    solid(...basilicaFrame.world(...jkHouseSign),0,.074,.074)
+    solid(...basilicaFrame.world((lotCorner[0]+jkGarage)/2,lotCorner[1]),basilicaFrame.yaw,jkGarage-lotCorner[0]+.19,.386)
     for(const p of jkPoles)solid(...basilicaFrame.world(...p),0,.274,.274)
     for(const p of [jkStop,shrineSign])solid(...basilicaFrame.world(...p),0,.083,.083)
     solid(...basilicaFrame.world(shelter.x,shelter.z+.131),basilicaFrame.yaw,shelter.w,.693)

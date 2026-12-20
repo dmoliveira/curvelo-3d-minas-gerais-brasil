@@ -58,3 +58,19 @@ for(const p of [[78.502,20.281],[79.218,19.841],[79.709,19.167],[79.866,18.523],
   last=p
 }
 link(bend,[67.88,-34.48],17,'side')
+
+// Corner of JK and Praça Voluntários. One continuous beam follows the
+// two sides of the house. The pavement drops away under it on JK.
+export const lotCorner:Pair=[22.946,36.117]
+export const jkParapet=47.265
+export const jkGarage=54.032
+export const frontPath=37.388
+export const jkSouth=(x:number)=>jkKerb(x)+10.914-Math.max(0,Math.min(1,(x-79)/9))*2.914
+export const jkHouseSign:Pair=[24.08,33.644]
+export const stumpAt:Pair=[6.71,6.122]
+export const gateTrees=[
+  [14.026,6.267,6.127,7.552],[21.767,6.231,6.599,8.275],[39.192,6.284,6.256,7.287]
+]
+export const gatePoles:Pair[]=[[10.189,7.385],[37.567,7.385]]
+export const benchStop:Pair=[30.964,6.648]
+export const gateCurb=7.761

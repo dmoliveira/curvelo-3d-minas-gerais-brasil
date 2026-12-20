@@ -14,12 +14,12 @@ export function jkPavement(b:Batch,ground:Ground,walk:Surface){
   walk.grid(...f.world(47,jkKerb(47)-1.197),66.22,2.464,f.yaw-.0068,-.011,ground,1.31)
   line(14,23.56,18.734,22.962,.126,amber)
   for(let i=-4;i<=4;i++){
-    const z=26.317+i*.848
-    line(20.944,z,23.628,z+.019,.356)
+    const z=27.547+i*1.011
+    line(20.944,z,23.628,z+.019,.418)
   }
-  line(25.041,22.64,25.041,26.148,.245)
+  line(25.041,22.64,25.041,26.697,.245)
   for(const s of [-1,1])
-    line(23.713,jkKerb(23.713)+4+s*.127,85.12,jkKerb(85.12)+4+s*.127,.103,amber)
+    line(23.713,jkKerb(23.713)+4.435+s*.127,85.12,jkKerb(85.12)+4.435+s*.127,.103,amber)
   line(19.288,22.667,20.716,22.661)
   line(23.776,22.662,45.087,jkKerb(45.087)+.34)
   line(45.087,jkKerb(45.087)+.34,51.155,jkKerb(51.155)+1.933)

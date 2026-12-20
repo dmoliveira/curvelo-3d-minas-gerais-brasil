@@ -1,6 +1,8 @@
 import {jkPavement} from './jkPavement'
 import {jkStreet} from './jkStreet'
-import {jkFall,jkGarden} from './jkPlan'
+import {jkFall,jkGarden,benchStop,gateTrees} from './jkPlan'
+import {eastCorner} from './eastCorner'
+import {gardenWall} from './placement'
 import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
 import {altarFrame} from './placement'
 import {openAltar} from './openAltar'
@@ -258,6 +260,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
+    if(link.name==='Avenida Juscelino Kubitschek'&&east<88&&south>29)continue
+    if(px>129&&px<149&&pz> -707&&pz< -666&&gardenWall.local(px,pz)[1]<18)continue
     if(east> -34&&east<25.134&&south>22&&south<48)continue
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
     const tilt=Math.atan2(ground(px-dx,pz-dz)-ground(px+dx,pz+dz),step)
@@ -414,7 +418,7 @@ function palmIsland(b:Batch,walls:Walls,ring:Pair[],ground:Ground,modern:boolean
   }
 }
 
-function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
+function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground,concrete:Surface){
   walk.grid(135.41,-649.2,13.17,27,0,-.009,ground,1.4)
   road.patch([[12770,-66640],[13271,-66871],[14080,-66720],[14529,-66019],[14115,-65812],[13146,-66199]],ground,.017)
   road.patch([[14428,-66661],[15411,-66221],[15954,-66016],[15644,-65266],[14583,-65627]],ground,.017)
@@ -445,14 +449,23 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   walk.grid(155.63,-628.6,6.89,15.31,.016,-.02,ground,1.71)
   terrace(b,walls,ground)
   walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)
-  walk.grid(139.65,-686.18,3.83,10,.321,-.02,ground)
-  const x=139.6,z=-686.2,yaw=-1.25
+  const {world:at,yaw}=gardenWall
+  const [x,z]=at(...benchStop)
   shelter(b.at(x,ground(x,z),z,yaw))
-  walls.add(x+.29,z-.094,3.61,.72,yaw)
-  walls.add(x+.31,z+2.43,.123,.123)
-  cornerGate(b,walls,walk,ground)
-  const hedgeX=150.275,hedgeZ=-680.764
-  hedge(b.at(hedgeX,ground(hedgeX,hedgeZ),hedgeZ,-1.26),12.866,1.391,584)
+  const [u,v]=benchStop
+  walls.add(...at(u,v-.369),3.61,.738,yaw)
+  walls.add(...at(u+2.41,v+.47),.123,.123)
+  cornerGate(b,walls,ground)
+  eastCorner(b,walls,ground,concrete,road)
+  for(const [a,c,h,d] of gateTrees){
+    const [x,z]=at(a,c)
+    tree(b.at(x,ground(x,z),z),h,false,Math.round(a*316),d,true,2.36)
+    walls.add(x,z,.59,.59,yaw)
+  }
+  for(let j=0;j<4;j++){
+    const [x,z]=at(25.581+j*3.32,-.507)
+    hedge(b.at(x,ground(x,z),z,yaw),3.386,1.391,j+584)
+  }
   northStreets(b,walls,ground)
   tree(b.at(153.91,ground(153.91,-647.62)+.4,-647.62),5.61,false,9751,6.44)
 }
@@ -934,7 +947,7 @@ export class City {
     if(near(115,-440,159))schoolWall(b,walls,ground)
     if(near(141,-650,216)){
       forecourtGate(b,walls,ground)
-      if(this.era==='Hoje')avenue(b,walls,walk,road,ground)
+      if(this.era==='Hoje')avenue(b,walls,walk,road,ground,sidewalk)
     }
     if(this.era==='Hoje'&&near(154,-484,218)){
       const {start,finish,west,east,x:axis,yaw}=marketLane
@@ -1195,7 +1208,7 @@ export class City {
     if(this.era==='Hoje'&&near(143,-632,246)){
       const east=[-600.52,-589.84,-582.49]
       const west=[-599.51,-590.43,-578.86]
-      const trees:Pair[]=[[137.5,-693.7],[139.42,-689.35],[144,-675.73],[150,-666.5],[154.02,-639.6],
+      const trees:Pair[]=[[150,-666.5],[154.02,-639.6],
         [143.204,-547.852],[143.543,-543.623],
         ...[-524.091,-517.92,-506.029,-500.458,-490.169,-485.467,-479.779,-473.597].map((z):Pair=>[marketLane.x(z)-5.641,z]),
         ...[-550.941,-545.438,-538.925,-533.69,-527.182,-522.811,-515.209,-506.854,-499.36,

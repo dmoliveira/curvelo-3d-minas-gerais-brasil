@@ -195,7 +195,7 @@ try{
       check(clear(g.position)&&Math.abs(shop.local(...g.position)[0]+1.509)<.045,'Missed left bay')
       g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
       g.pace=pace
-      move('KeyW',10.571)
+      move('KeyW',12.904)
       const arrival=jk.local(...g.position)
       check(Math.hypot(arrival[0]-22.315,arrival[1]-21.29)<.019,'Missed zebra '+arrival)
       for(const point of [bypass[2],bypass[1],bypass[0],...bypass.slice(1),...bypass.slice().reverse().slice(1)]){

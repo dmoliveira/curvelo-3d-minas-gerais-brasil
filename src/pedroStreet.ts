@@ -1,5 +1,6 @@
 import {Matrix4} from 'three'
-import {gallery,stores} from './placement'
+import {gallery,stores,gardenWall} from './placement'
+import {gatePoles} from './jkPlan'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import {car,motorcycle} from './motor'
@@ -63,7 +64,8 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   stripe(131.78,-690.91,133.67,-691.54,.164)
   stripe(131.78,-690.91,133.84,-687.93,.164)
   stripe(133.67,-691.54,133.84,-687.93,.164)
-  stripe(133.06,-696.21,138.85,-678.85,.108)
+  // White line at the outer edge of the bus bay below the hatched nose.
+  stripe(...gardenWall.world(10.343,9.492),...gardenWall.world(37.925,9.492),.108)
   stripe(129.68,-695.36,130.52,-683.27)
   stripe(130.52,-683.27,132.22,-678.37)
   stripe(130.52,-683.27,126.4,-687.42)
@@ -124,7 +126,7 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   }
   walls.add(153.91,-647.62,1.34,1.34)
   powerLine(b,walls,ground,[
-    [135.026,-698.492],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
+    ...gatePoles.map((p):Pole=>[...gardenWall.world(...p),gardenWall.yaw+Math.PI/2]),[151.27,-650.55],[141.02,-653.32],
     [153.54,-621.56],[140.98,-623.33],
     [154.69,-592.57],[141.21,-593.03],[154.7,-567.02],[142.14,-565.91]
   ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],[6,8],[7,9],[8,9,true]])

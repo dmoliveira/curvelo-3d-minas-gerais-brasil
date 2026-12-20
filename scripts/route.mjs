@@ -30,6 +30,7 @@ try{
     const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
     const {altarFrame,plazaViews,gardenWall,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {frontPath,benchStop}=await import('/src/jkPlan.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -380,8 +381,8 @@ try{
         if(!blocked(x,z))obstacles.push(['missing island or vehicle barrier',x,z])
       }
       if(g.era==='Hoje'){
-        for(let j=0;j<=170;j++){
-          const u=j/5
+        for(let j=0;j<=Math.ceil(frontPath*5);j++){
+          const u=Math.min(j/5,frontPath)
           if(!blocked(...gardenWall.world(u,0)))obstacles.push(['gap in private fence',u])
           for(const v of [2.41,3.145,5.164]){
             const point=gardenWall.world(u,v)
@@ -390,8 +391,8 @@ try{
           }
         }
       }
-      if(g.era==='Hoje'&&!blocked(139.89,-686.294))obstacles.push('missing bus shelter bench')
-      if(blocked(138.36,-685.81))obstacles.push('blocked access to bus shelter')
+      if(g.era==='Hoje'&&!blocked(...gardenWall.world(benchStop[0],benchStop[1]-.369)))obstacles.push('missing bus shelter bench')
+      if(blocked(...gardenWall.world(benchStop[0],benchStop[1]+.716)))obstacles.push('blocked access to bus shelter')
       for(let z=-661;z<=-638;z+=.25){
         if(blocked(139.4,z))obstacles.push(['forecourt',139.4,z])
       }
