@@ -148,6 +148,7 @@ export function carvalhoRoom(b:Batch,desk:Batch,block:Block,y:number,bank:boolea
       desk.box(steel,x,1.125,0,.113,.184,.056)
       b.box(0x546971,x,1.913,-4.92,1.694,1.018,.087)
       b.add('light',ivory,x,2.588,-1.219,1.117,.102,.081)
+      b.letters('ATENDIMENTO',ivory,x,2.168,-4.864,1.322,.226)
     }
     for(let j=0;j<3;j++){
       const x=.65+j*.706
@@ -158,6 +159,24 @@ export function carvalhoRoom(b:Batch,desk:Batch,block:Block,y:number,bank:boolea
     block(1.354,-1.078,2.091,.639)
     return
   }
+  const shades=[0xd7ab69,0x9a6c58,0x586c67,0x86494b,0x9c967b,0x4e5366]
+  desk.add('wood',0x9a6851,0,1.9,-.909,7.54,1.942,.146)
+  desk.box(0xf7e6c7,0,1.918,-.822,7.48,1.823,.062)
+  for(const s of sides){
+    // Folded clothes above the counter and rounded enamel pendants.
+    for(let i=0;i<3;i++){
+      const x=s*(1.318+i*.882)
+      desk.add('wood',0x6a4a3c,x,1.62,-.552,.89,.064,.499)
+      for(let j=0;j<=i+2;j++)desk.add('body',shades[(i+j)%6],x,1.696+.106*j,-.586,.606,.105,.374)
+    }
+    desk.box(graphite,s*1.31,2.656,.133,.014,.422,.022)
+    desk.add('trunk',red,s*1.31,2.343,.133,.378,.231,.378)
+    desk.add('globe',ivory,s*1.31,2.239,.133,.17,.14,.17)
+  }
+  desk.box(red,0,1.919,-.775,1.437,.728,.071)
+  desk.letters('CAIXA',ivory,0,1.924,-.732,1.119,.457)
+  desk.box(graphite,-.73,1.323,0,.459,.313,.084)
+  desk.box(graphite,-.73,1.164,0,.164,.249,.074)
   desk.box(red,0,.468,.314,7.44,.873,.079)
   desk.letters('lojas Carvalho',ivory,0,.463,.362,2.819,.572)
   for(const [x,width] of [[-1.764,3.182],[3.013,1.171]]){

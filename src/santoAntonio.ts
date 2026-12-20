@@ -199,6 +199,17 @@ function bedding(b:Batch,desk:Batch,block:Block,y:number){
   const ladder=b.at(-2.43,y,-.926)
   for(const s of sides)ladder.add('wood',0xb39368,.385*s,1.069,0,.054,2.172,.08,0,0,-.152)
   for(let j=0;j<4;j++)ladder.add('wood',0xd0ab76,0,.615+j*.473,.068-j*.069,.784,.062,.065)
+  desk.box(blue,0,1.931,-.92,6.829,1.751,.075)
+  desk.box(red,0,1.234,-.867,6.862,.103,.093)
+  desk.letters('REDE',ivory,0,2.374,-.854,.859,.344)
+  desk.letters('ALBATROZ',ivory,0,1.889,-.854,2.675,.676)
+  for(const s of sides){
+    desk.add('wood',0xc29b70,2.239*s,1.639,-.631,1.552,.087,.641)
+    for(const x of [-.362,.362])for(let i=0;i<3;i++)
+      folded(desk.at(s*2.239+x,1.774+i*.182,-.609),colors[(i+(x<0?3:0))%6])
+    desk.add('light',ivory,s*1.784,2.926,-.082,1.304,.067,.216)
+    for(let i=0;i<3;i++)folded(desk.at(s*2.763,1.183+i*.19,.042),colors[5-i])
+  }
   desk.box(ivory,0,.521,.379,6.747,.983,.093)
   desk.letters('ALBATROZ',blue,0,.471,.438,1.979,.432)
   // The mock bed faces the windows. Leave the aisle to the counter clear.
@@ -207,6 +218,13 @@ function bedding(b:Batch,desk:Batch,block:Block,y:number){
   bed.add('body',ivory,0,.549,0,1.609,.341,2.216)
   bed.add('body',0xb6b9ce,0,.631,.229,1.71,.26,1.776)
   for(const s of sides)bed.add('body',ivory,s*.394,.852,-.815,.704,.258,.458,0,0,.318)
+  bed.add('body',0x537e84,0,.76,.717,1.736,.078,.594)
+  for(let j=-3;j<=3;j++){
+    const x=j*.217
+    bed.box(0xffeccb,x,.803,.71,.149,.013,.149,Math.PI/4)
+    bed.box(0xa56d54,x,.816,.71,.079,.014,.079,Math.PI/4)
+  }
+  for(const s of sides)bed.box(0xd9c5a7,0,.81,.716+s*.196,1.63,.013,.035)
   block(1.688,-3.51,1.735,2.219)
 }
 
