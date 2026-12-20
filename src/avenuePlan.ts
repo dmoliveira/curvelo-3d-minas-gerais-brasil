@@ -11,6 +11,10 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // On Uberaba the shop ends at the low red court wall. Keep the rear
+  // outline, leave the side gate clear and close off the veranda to its east.
+  roof(740,8,'b',[4],[[92.57,-819.89],[85.78,-819.84],[85.77,-809.75],[85.16,-807.36],
+    [85.93,-800.82],[94.61,-801.83],[93.59,-810.52],[92.64,-810.61]]),
   // South sidewalk of Joaquim Felício. Retain
   // the cream three-storey block under one roof from the butcher to 405.
   // Keep the tiny shutter and the two-storey drop before Chalé Centro.

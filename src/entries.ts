@@ -1,3 +1,4 @@
+import {craftApron,craftRoom} from './artesanato'
 import {inDiniz,onPassage,passageHeight,passage} from './dinizPassage'
 import {idealRoom} from './idealRooms'
 import {felicioRoom} from './felicioRooms'
@@ -81,13 +82,21 @@ export function insideEntry(x:number,z:number){
       continue
     }
     if(shop.name==='Habitar Imóveis'&&officeSteps(u,v))return shop
-    if(Math.abs(u)<width/2-.15&&v>=counter&&v<(shop.id===-6325?1.214:.397))return shop
+    const lip=shop.id===-6325?1.214:shop.id===740?craftApron:.397
+    if(shop.id===740&&v>0&&Math.abs(u-.702)>1.038)continue
+    if(Math.abs(u)<width/2-.15&&v>=counter&&v<lip)return shop
   }
 }
 
 export function entryFloor({id,edge,name,level,frame}:Entry,x:number,z:number,ground:Ground){
   const [u,v]=frame.local(x,z)
   if(inDiniz(id,edge))return passageHeight(edge,x,z,ground)
+  if(id===740&&v>=0){
+    const top=ground(frame.east,frame.south)+level
+    const taper=Math.max(0,Math.min(1,(1.038-Math.abs(u-.702))/.226))
+    const t=Math.min(1,Math.max(0,1-v/craftApron))*taper
+    return ground(x,z)*(1-t)+top*t
+  }
   if(name==='Habitar Imóveis'&&v>=0)
     return officeFloor(u,v,ground(frame.east,frame.south)+level,ground(x,z))
   if(id===-11100){
@@ -133,13 +142,14 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
     const jamb=shop.name?.205:office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)
-    b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
+    if(id!==740)b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
     if(shop.door){
       const [at,gap]=shop.door
       const inside=at+s*gap/2,outside=s*(w/2-jamb),pane=Math.abs(outside-inside)
       const center=(inside+outside)/2
       barrier(center,.041,pane,.155)
+      if(id===740)continue // solid jambs and real open sashes at the craft shop
       b.add('balcony',0x65808b,center,(top+y)/2,.041,pane,top-y,.039)
       b.box(0x565961,inside+s*.028,(top+y)/2,.054,.056,top-y,.109)
       for(const edge of [top-.052,y+.032])b.box(0x8b9493,center,edge,.059,pane,.069,.123)
@@ -167,6 +177,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===740)return craftRoom(b,table,y,w,barrier)
   if(id===-19436)return idealRoom(b,table,shop.edge,barrier,y,w)
   if(id===14683||id===10040||id===-10189||id===-12339||id===14017)
     return felicioRoom(b,table,id,shop.edge,w,y,barrier)

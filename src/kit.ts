@@ -8,6 +8,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood} from './aerialRoots'
+import {pottery} from './pottery'
 import {habit} from './friar'
 import {basilicaArt} from './basilicaArt'
 import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
@@ -161,7 +162,7 @@ export async function materials() {
     tent:[fabric(),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.854})],
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
-    bell:[bellGeometry(),metal],habit:[habit(),flat],
+    pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     curl:[relief.curl,flat],architrave:[relief.architrave,flat],
     ...decor(),...basilicaArt(),

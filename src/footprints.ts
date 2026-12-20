@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [740,3.574], // one tiled storey below the brick party wall on Rua Uberaba
   [14683,12.417],[-5249,4.478],[10040,10.796],[14017,7.598],[-12339,5.893],[-10189,5.778],
   [-28042,18.897], // Geraldo Diniz, four balcony slabs and a separate rooftop storey
   [-11100,10.316],[13400,9.916],[-3684,9.688],[-19931,13.093],
