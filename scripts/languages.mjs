@@ -47,6 +47,8 @@ try{
       ['Medical centre','Centro de medicina','Núcleo de Medicina'],
       ['Vet shop','Tienda veterinaria','RC Agro Pet Center'],
       ['Park pergola','Pérgola de la plaza','Pergolado da praça'],
+      ['Basilica bus stop','Parada de autobús de la basílica','Ponto de ônibus da Basílica'],
+      ['Avenida JK crossing','Cruce de la Avenida JK','Travessia da Avenida JK'],
       ['Tree with aerial roots','Árbol de raíces aéreas','Árvore de raízes aéreas'],
       ['Outdoor altar','Cruz de la plaza','Cruzeiro da Praça São Geraldo'],
       ['Plaza ramp','Rampa de la plaza','Rampa da Praça São Geraldo'],

@@ -92,6 +92,33 @@ try{
       const p=[x+(u-x)*i/100,z+(v-z)*i/100]
       check(clear(p)&&Math.abs(g.city.streetLevel(...p)-g.city.ground(...p)-rise)<.001,'Crossing '+p)
     }
+    // Check both directions at the T, including the private gate and
+    // the narrow bypass between the shelter seat and the white curb.
+    const {basilicaFrame:jk}=await import('/src/placement.ts')
+    const {jkWall,jkPoles,jkTrees,jkStop,shelter,shrineSign,jkKerb}=await import('/src/jkPlan.ts')
+    g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
+    for(const {x,z} of jkWall){
+      const p=jk.world(x,z)
+      check(g.walls.blocked(...p)&&map.obstructed(p),'Garden boundary '+[x,z])
+    }
+    for(const [x,z] of [...jkPoles,...jkTrees,jkStop,shrineSign,[shelter.x,shelter.z]]){
+      const p=jk.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'JK street furniture '+[x,z])
+    }
+    const bypass=[[13.549,21.917],[15.223,21.917],[16.281,21.289],[40.705,21.367],[42.043,22.052],
+      [46.258,22.079],[47.444,21.415],[78.037,21.682]]
+    let prev
+    for(let j=1;j<bypass.length;j++){
+      const [a,c]=bypass[j-1],[u,v]=bypass[j],n=Math.ceil(Math.hypot(u-a,v-c)/.05)
+      for(let k=0;k<=n;k++){
+        const x=a+(u-a)*k/n,z=c+(v-c)*k/n,p=jk.world(x,z),h=g.city.streetLevel(...p)
+        check(z<jkKerb(x)-.302&&clear(p),'JK pavement '+[x,z])
+        if(prev!==undefined)check(prev-h<.009&&h-prev<.001,'JK grade '+[x,z])
+        prev=h
+      }
+    }
+    const drop=g.city.streetLevel(...jk.world(...bypass[0]))-prev
+    check(drop>3.38&&drop<3.78,'JK fall '+drop)
     let trips=0
     for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
       const move=(key,metres,inside=false)=>{
@@ -166,6 +193,17 @@ try{
       move('KeyA',u+1.509,true)
       move('KeyS',2.566-v)
       check(clear(g.position)&&Math.abs(shop.local(...g.position)[0]+1.509)<.045,'Missed left bay')
+      g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
+      g.pace=pace
+      move('KeyW',10.571)
+      const arrival=jk.local(...g.position)
+      check(Math.hypot(arrival[0]-22.315,arrival[1]-21.29)<.019,'Missed zebra '+arrival)
+      for(const point of [bypass[2],bypass[1],bypass[0],...bypass.slice(1),...bypass.slice().reverse().slice(1)]){
+        const p=jk.world(...point),dx=p[0]-g.position[0],dz=p[1]-g.position[1]
+        g.yaw=Math.atan2(-dx,-dz)
+        move('KeyW',Math.hypot(dx,dz))
+        check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.018,'Hit the shelter or gate at '+point)
+      }
       trips++
     }
     const point=f.world(.557,1.486)
@@ -180,5 +218,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('JK both ways and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

@@ -1,3 +1,4 @@
+import {shelter} from './jkPlan.ts'
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
@@ -75,6 +76,12 @@ export const plazaViews=[
   {name:'Árvore de raízes aéreas',square:'Praça Voluntários da Pátria',translateLabel:true,
     at:squareEdges.park.world(oldTree.x,oldTree.z),look:squareEdges.park.world(oldTree.x,oldTree.z),
     entry:squareEdges.park.world(oldTree.x+2.72,oldTree.z),spawn:squareEdges.park.world(35.386,11.36),pitch:.248},
+  {name:'Travessia da Avenida JK',square:'Avenida Juscelino Kubitschek',translateLabel:true,
+    at:basilicaFrame.world(22.315,26.317),entry:basilicaFrame.world(22.315,21.29),
+    spawn:basilicaFrame.world(22.315,31.861),pitch:.244},
+  {name:'Ponto de ônibus da Basílica',square:'Avenida Juscelino Kubitschek',translateLabel:true,
+    at:basilicaFrame.world(shelter.x,shelter.z),entry:basilicaFrame.world(shelter.x,22.146),
+    spawn:basilicaFrame.world(49.058,31.862),look:basilicaFrame.world(24.058,10.885),pitch:.209},
   {name:'Jardim da Basílica',square:'Praça São Geraldo',translateLabel:true,
     at:squareEdges.nave.world(35.115,-5.436),entry:squareEdges.nave.world(35.115,-3.985),
     spawn:squareEdges.nave.world(34.961,1.243),pitch:.307},
