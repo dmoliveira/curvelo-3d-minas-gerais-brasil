@@ -130,6 +130,44 @@ def clean(poly, mask):
     return geo.orient_polygons(poly, exterior_cw=True)
 
 
+def infill(kept, owners, mask):
+    # Compare against final roofs. The raw Microsoft index also contains
+    # detections discarded later as duplicates or street encroachments.
+    index = geo.STRtree(kept)
+    candidates = []
+    with (RAW/"curvelo.csv").open() as stream:
+        rows = enumerate(csv.DictReader(stream), 1)
+        for line, row in sorted(rows, key=lambda p: -float(p[1]["confidence"])):
+            score = float(row["confidence"])
+            if -line in owners or line == 9251 or score < .747 or float(row["area_in_meters"]) < 28:
+                continue
+            poly = geo.transform(geo.from_wkt(row["geometry"]), local)
+            if not poly.is_valid or poly.interiors or poly.length > 400:
+                continue
+            centre = poly.centroid
+            minimum = poly.area * (.70 if score >= .844 else .85)
+            for k in sorted(index.query(poly, predicate="intersects")):
+                poly = poly.difference(kept[k].buffer(.22, join_style="mitre"))
+                if poly.area < minimum:
+                    break
+            if poly.area < minimum or poly.geom_type != "Polygon" or poly.interiors:
+                continue
+            out = clean(poly, mask)
+            if out is None or out.area < minimum or out.buffer(-1.5).is_empty or not out.contains(centre):
+                continue
+            if not index.query(out, predicate="intersects").size:
+                candidates.append((-line, out))
+    if not candidates:
+        return
+    shapes = [p for _, p in candidates]
+    support, _ = census_use(kept + shapes, len(kept))
+    accepted = []
+    for (owner, poly), height, use in zip(candidates, heights(shapes), support[len(kept):]):
+        if height and use and not any(poly.intersects(q) for q in accepted):
+            accepted.append(poly)
+            yield owner, poly, height
+
+
 def heights(polys):
     # One metre centres inside each polygon. Collect across BOTH UTM tiles
     # before taking the median, so seams don't split a building in two.
@@ -240,7 +278,7 @@ def storefronts(poly, faces, names, points):
     return result
 
 
-def census_use(polys):
+def census_use(polys, original=None):
     # One vote per point and class. Dozens of flats can share a coordinate.
     points = defaultdict(set)
     businesses = defaultdict(set)
@@ -278,9 +316,20 @@ def census_use(polys):
     tree = geo.STRtree(polys)
     queries = geo.points(local(np.array(list(points))))
     indices, distances = tree.query_nearest(queries, max_distance=6, return_distance=True)
+    # An infill candidate must own a unique level-1 point within two
+    # metres and beat the nearest established roof by at least one metre.
+    count = Counter(indices[0])
+    if original is not None:
+        old = geo.STRtree(polys[:original])
     votes = defaultdict(Counter)
     classes = list(points.values())
     for (row, i), dist in zip(indices.T, distances):
+        if original is not None:
+            if i < original or count[row] != 1 or dist > 2:
+                continue
+            pt = queries[row]
+            if pt.distance(polys[old.nearest(pt)]) < dist+1:
+                continue
         for kind in classes[row]:
             votes[i][kind] += 1/(1+dist)
     def classify(count):
@@ -290,7 +339,6 @@ def census_use(polys):
         return max(["bakery", "market", "pharmacy", *"bpwah"], key=lambda k: count[k])
     shops = defaultdict(list)
     locations = list(points)
-    count = Counter(indices[0])
     for row, i in indices.T:
         matches = businesses.get(locations[row])
         if count[row] == 1 and matches and len(matches) == 1:
@@ -367,6 +415,24 @@ def main():
         keep.add(j)
     chosen = sorted(keep)
     selected = [polys[j] for j in chosen]
+    start = len(selected)
+    proposed = list(infill(selected, {ids[j] for j in chosen}, mask))
+    # A newly competing point can withdraw the sole support for an
+    # earlier low-confidence detection. Resolve the conflict in favour
+    # of the established roof and repeat the join on the final set.
+    trial, _ = census_use(selected + [p for _, p, _ in proposed])
+    lost = [polys[j] for i, j in enumerate(chosen)
+            if (j in adjacent or (ids[j] < 0 and scores[ids[j]] < .844)) and not trial[i]]
+    for owner, poly, h in proposed:
+        if any(poly.distance(p) <= 8 for p in lost):
+            continue
+        adjacent.add(len(ids))
+        chosen.append(len(ids))
+        ids.append(owner)
+        polys.append(poly)
+        height.append(h)
+        selected.append(poly)
+    print(f"{len(selected)-start} additional census-supported roofs")
     buildings = geo.STRtree(selected)
     # A candidate removed during de-duplication cannot own a final point.
     uses, shops = census_use(selected)
@@ -374,7 +440,7 @@ def main():
         if j in adjacent:
             if not uses[idx] or not height[j] or len(buildings.query(polys[j], predicate="intersects")) != 1:
                 raise ValueError(f"Unverified adjacent outline {ids[j]}")
-    print(f"{len(keep & adjacent)} adjacent outlines")
+    print(f"{len(keep & adjacent)} original adjacent outlines")
     names = [upper(n) for w, _, n, *_ in atlas["roads"] if w >= 4]
     fronts = {}
     cells = defaultdict(list)

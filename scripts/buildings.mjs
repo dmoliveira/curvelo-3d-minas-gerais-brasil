@@ -94,7 +94,8 @@ for(const {roof,edge,frame,way,width,depth} of parishes){
   }
   assert(Math.abs(Math.min(...points.map(p=>frame.local(p.x,p.y)[1]))+depth)<.3)
 }
-for(const id of [-23449,-26621]){
+// Sample the supplemental joins on both sides of each grid axis.
+for(const id of [-23449,-26621,-21310,-5525,-21696,-8019]){
   const row=records.find(r=>r[2]===id)
   assert(row&&row[3]&&row[4]&&row[5].length,'lost the supported adjoining roof '+id)
 }
