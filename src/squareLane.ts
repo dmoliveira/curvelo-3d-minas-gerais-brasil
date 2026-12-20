@@ -111,6 +111,17 @@ export function squareLane(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
       if(j<n)moto(side(z+.584)+offset,z+.584,offset>0?1.099:pi+1.099,j+(n===7?5:0))
     }
   }
+  // The motorcycles on the west side give way to a line of parked
+  // cars. Leave gaps along the two footpaths leading out of the park.
+  const angle=pi-Math.atan2(13.46,37.78)
+  for(const [z,paint] of [[-351.161,0xeceae1],[-345.781,0x444b52],
+    [-340.692,0x989b98],[-335.586,0x282c2e],[-327.271,0xdedecf],[-322.116,0x51575a]]){
+    const x=side(z)-3.094
+    const auto=b.at(x,ground(x,z)+.021,z,angle)
+    car(auto,paint,false)
+    auto.add('shade',dark,0,.016,0,2.45,1,4.75)
+    walls.add(x,z,1.824,4.093,angle)
+  }
   // Short rank outside the school, parallel parking around the corner.
   for(let i=0;i<=9;i++){
     const x=240.618+i*1.269,z=-379.636+i*.129

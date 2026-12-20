@@ -85,7 +85,8 @@ export function westPark(b:Batch,walls:Walls,ground:Ground,walk:Surface,lights:P
     walls.add(x,z,1.824,4.093,a)
   }
   for(const [z,dx,color] of [[-342.561,-2.41,0x30353a],[-333.57,-2.426,tin],
-    [-357.93,3.03,0xcacac3],[-345.231,3.03,0x777f84]]){
+    [-362.817,3.03,0xcacac3],[-357.537,3.031,0x303e4a],[-345.231,3.03,0x777f84],
+    [-333.748,2.976,0xeeeae1],[-328.833,2.977,tin],[-323.273,2.979,0x414745]]){
     park(axis(z)+dx,z,yaw,color)
   }
   for(const [x,c] of [[141.559,0x434a4e],[131.505,0xdfddd2],[123.762,tin],[116.044,0x454f53],[110.64,0xf7f3dc]]){
