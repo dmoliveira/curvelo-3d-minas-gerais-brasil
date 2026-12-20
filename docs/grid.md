@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The centenary garden in v0.29.0
+
+Two mapped pieces of grass left a gap in the path between the taxi booth and Rua Joaquim Felício. The pavement now continues around the island. [Walk past the two monuments](avenida.md#c3--the-centenary-garden) to compare the sight lines with the avenue and Sica Pio. The tests follow both curbs and the transverse paths, go around the marker and check vehicle corners against the garden. The dates on the marker belong to the history of Curvelo. The precise installation date of the sculpture is still open.
+
+![The marker and the figure in the game](images/centenario.jpg)
+
 ### C3 · The three doors in v0.28.0
 
 A long outline south of the red crossing hid the stair door and joined unrelated shopfronts. The seven sections now meet along shared edges. [Follow the six new arrivals](avenida.md#c3--the-three-doors-at-446) to check the windows, the separate entrances and the two routes through the showroom. The sidewalk sweep covers both streets. The direct walk from the map tests each arrival separately.

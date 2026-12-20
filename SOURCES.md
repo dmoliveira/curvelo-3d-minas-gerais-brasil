@@ -62,6 +62,10 @@ Use the [January 2026 comparison views](docs/avenida.md#c3--the-three-doors-at-4
 
 The reference is for visual comparison. The model uses the local map, roof outlines, code-built geometry, type and original illustrations. No panorama imagery is bundled. The interiors are interpretations limited to public-facing areas.
 
+## Two monuments behind the Matriz
+
+The local OSM snapshot contains the grass polygons [558565159](https://www.openstreetmap.org/way/558565159) and [558565160](https://www.openstreetmap.org/way/558565160). The [municipal history of the flag and arms](https://curvelo.mg.gov.br/bandeira-e-brasao-do-municipio-de-curvelo) identifies the centenary of city status in 1975 and Santo Antônio as patron. The [January 2026 views](docs/avenida.md#c3--the-centenary-garden) show the dates, statue, plantings and the paving between them. The walk and map share an estimated outline. The sculpture, palms and marker are original meshes. The marker's fine print and the wording on the statue's plaque could not be resolved. Both objects appear only in Hoje.
+
 ## Public grounds in Tibira
 
 * The [municipal directory](https://pmagil.curvelo.mg.gov.br/pmAgilNet/Default.aspx) gives Rua João Evangelista, 120 for Cemitério das Palmeiras. [Way 261412063](https://www.openstreetmap.org/way/261412063) defines the perimeter. The [street approach](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.761270,-44.428444&heading=172&pitch=4&fov=104) and [overhead view](https://www.google.com/maps/@?api=1&map_action=map&center=-18.762160,-44.42833&zoom=18&basemap=satellite) inform the north gate, palms, blue-trimmed wall and two long paths. The game uses anonymous memorials in approximate rows, replacing generic roof records 2406, 4545, 8612 and 13603. It includes no personal inscriptions or surveyed burial locations.

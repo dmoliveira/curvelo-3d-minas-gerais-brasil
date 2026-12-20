@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.29.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.29.0) · Do marco à imagem de Santo Antônio
+
+- Em **Hoje**, comece no [Marco do Centenário](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=marco-do-centenario). As datas de 1875 e 1975 ficam na face voltada para a avenida. O círculo de tijolos tem uma saída para cada lado da praça.
+- Siga para o sul entre as palmeiras. No fim do canteiro está a [Imagem de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=imagem-de-santo-antonio) com o Menino, o terço e um pequeno cesto de flores sobre o pedestal.
+- Corrigimos a curva da calçada, a faixa na pista oeste e as placas de direção. O mapa mostra os dois caminhos e as seis palmeiras. Os dois monumentos aceitam favoritos.
+- [Veja os ângulos de comparação de janeiro de 2026](docs/avenida.md#c3--the-centenary-garden). A reconstrução com ajuda de IA continua experimental. As medidas são estimativas. O texto miúdo da placa e as coordenadas na pedra ficaram sem transcrição.
+
+![O marco, a imagem e os dois caminhos](docs/images/centenario.jpg)
+
 ## [0.28.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.28.0) · As três entradas do 446
 
 - Em **Hoje**, atravesse a faixa vermelha na esquina da Rua Sica Pio Fernandes. Entre nas [Casas Bahia](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casas-bahia) pela escada de três degraus. Ao lado dos televisores, vire à esquerda para sair por uma das duas portas laterais.

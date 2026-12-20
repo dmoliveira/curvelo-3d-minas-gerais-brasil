@@ -303,6 +303,19 @@ Cross Rua Sica Pio Fernandes from Vamos Sorrir. The two streets meet at a clippe
 
 The visible openings, fixtures and order along each wall guide the models. Widths, the number of stair treads inside, circulation beyond the shopfronts and individual displays are estimates. The parked vehicles describe a moment on the street. The game uses an eye-level camera, below the panorama camera.
 
+## C3 · The centenary garden
+
+Behind the Matriz, pass the taxi booth and follow the west side of the island. A short line of stepping stones leads onto the brick circle. From the inscription you can see the upper windows on the corner of Sica Pio Fernandes. Continue past the second group of palms and walk round the end of the island. Turn back towards the church for the front of the statue.
+
+| January 2026 comparison | What to look for in Hoje |
+| --- | --- |
+| [Facing the circle from the west](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529296,-44.4286039&heading=64.29&pitch=5.91&fov=65) and [closer view](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529296,-44.4286039&heading=61.03&pitch=0.65&fov=32) | [Marco do Centenário](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=marco-do-centenario). Two horizontal joints, two dates, one written face. The short footing is darker than the stone. |
+| [Looking back from the shops](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529341,-44.4283992&heading=280.12&pitch=6.1&fov=80) and [towards the taxi booth](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529341,-44.4283992&heading=312.66&pitch=8.79&fov=80) | Two groups of three palms. The taller crowns are on the church side. The walk across the narrow end bends past the flower bed. |
+| [South approach](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531839,-44.4285106&heading=353.44&pitch=9.1&fov=68) and [the overhead sign](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531839,-44.4285106&heading=7.6&pitch=9&fov=24) | The road splits around the island. There is a red crossing on the west side and a green and blue sign over the opposite lane. |
+| [Side of the pedestal](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531007,-44.4284764&heading=319.65&pitch=6&fov=60) and [detail of the figure](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531007,-44.4284764&heading=319.5&pitch=12&fov=18) | [Imagem de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=imagem-de-santo-antonio). A flower basket, the child's outstretched arms and the loop of beads. The lines on the small plaque indicate layout only. |
+
+[![The garden as seen from both sidewalks](images/centenario.jpg)](images/centenario.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.
