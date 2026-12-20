@@ -316,6 +316,21 @@ Behind the Matriz, pass the taxi booth and follow the west side of the island. A
 
 [![The garden as seen from both sidewalks](images/centenario.jpg)](images/centenario.jpg)
 
+## C3 · Geraldo Diniz
+
+From the statue, cross the west side of Dom Pedro II. The building at the blue corner has two entrances with the same name. Start at the [stair on Joaquim Felício](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=edificio-geraldo-diniz) and try this short walk in both directions.
+
+| January 2026 comparison | What to look for in Hoje |
+| --- | --- |
+| [From across the avenue](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531007,-44.4284764&heading=272&pitch=23&fov=78) and [number 429](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531374,-44.4286366&heading=336&pitch=0&fov=18) | Four peach upper floors. The pale balconies turn twice above the diagonal entrance to [Rabello Calçados](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rabello-calcados). The 4, 2 and 9 climb up the blue pier. |
+| [Along Joaquim Felício](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531588,-44.4287913&heading=336.16&pitch=2.42&fov=75) | Stand beside the motorbikes facing the shops. From right to left there is a long bench, a black sign with orange letters at [Corlaite](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=corlaite), the pink sign and striped dresses at [Ellen Modinha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ellen-modinha) and the stair door. |
+| [Other side of the stair](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531585,-44.42889&heading=354.71&pitch=-0.08&fov=75) and [close view of the steps](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531585,-44.42889&heading=16&pitch=-5.7&fov=27) | From the entrance walk west past [help!](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=help), [Kase](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=kase) and [Triska](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=triska). Return to the blue banner, step over the black strip and pass the directory on your right. |
+| [Facing the other way in](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7528634,-44.4286842&heading=248.17&pitch=-0.5&fov=31) and [the upper windows](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7530125,-44.4284417&heading=251.41&pitch=12.8&fov=69) | At the [Irineu door](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ed-geraldo-diniz-irineu) turn right from inside the building. [Vitrine do Jeans](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=vitrine-do-jeans) and [Tecno Loja Outlet](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tecno-loja-outlet) are on the way back to the shoe shop. [Agibank](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=agibank) is in the opposite direction. |
+
+The two entrances can be seen from the street. Their connection upstairs, the return flight and the inside of each shop are artistic interpretations. The walk does not imply public access to private property.
+
+[![The balconies, two shop rows and the stair in the game](images/diniz.jpg)](images/diniz.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

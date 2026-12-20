@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.30.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.30.0) · Duas entradas no Geraldo Diniz
+
+- Em **Hoje**, o prédio da [Rabello Calçados, 429](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rabello-calcados) ganha quatro andares de varandas que contornam a esquina. Separamos a torre das lojas baixas que dividiam o mesmo telhado no mapa.
+- Há onze novos pontos de partida. Entre no [Edifício Geraldo Diniz pela Joaquim Felício](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=edificio-geraldo-diniz), suba ao lado do corrimão e desça até a [porta da Irineu](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ed-geraldo-diniz-irineu). As duas entradas aparecem na rua. A passagem entre elas é uma interpretação para o jogo.
+- Procure os vestidos da [Ellen](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ellen-modinha), a fachada da [Corlaite](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=corlaite) e a vitrine da [Tecno Loja](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tecno-loja-outlet). A calçada agora acompanha a quina, o banco, o ponto de mototáxi e o bicicletário.
+- Duas novas voltas de carro passam pela Joaquim Felício. Corrigimos manobras que invadiam o canteiro e as vagas. [Compare C3 com as vistas de janeiro de 2026](docs/avenida.md#c3--geraldo-diniz). O jogo é experimental, criado com apoio de IA. As dimensões são estimativas e os interiores são imaginados.
+
+![As varandas, as lojas e a escada do Geraldo Diniz](docs/images/diniz.jpg)
+
 ## [0.29.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.29.0) · Do marco à imagem de Santo Antônio
 
 - Em **Hoje**, comece no [Marco do Centenário](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=marco-do-centenario). As datas de 1875 e 1975 ficam na face voltada para a avenida. O círculo de tijolos tem uma saída para cada lado da praça.
