@@ -1,6 +1,6 @@
 import {chromium} from 'playwright'
 import {mkdir} from 'node:fs/promises'
-const base=process.argv[2]||'http://127.0.0.1:46039/WorldCurvelo3D/'
+const base=process.argv[2]||'http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/'
 await mkdir('docs/images',{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try {

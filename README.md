@@ -1,11 +1,13 @@
 # ![Curvelo — Minas Gerais, Brasil](docs/images/curvelo.jpg)
 
-[![Play on GitHub Pages](https://img.shields.io/badge/Play-Curvelo-eabd71?style=flat-square&labelColor=172b26&logo=github)](https://dmoliveira.github.io/WorldCurvelo3D/)
-[![Pages workflow](https://img.shields.io/github/actions/workflow/status/dmoliveira/WorldCurvelo3D/pages.yml?branch=main&label=Pages&style=flat-square&labelColor=172b26)](https://github.com/dmoliveira/WorldCurvelo3D/actions/workflows/pages.yml)
-[![Latest release](https://img.shields.io/github/v/release/dmoliveira/WorldCurvelo3D?style=flat-square&color=eabd71&labelColor=172b26)](https://github.com/dmoliveira/WorldCurvelo3D/releases/latest)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-Curvelo-eabd71?style=flat-square&labelColor=172b26&logo=github)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)
+[![Pages workflow](https://img.shields.io/github/actions/workflow/status/dmoliveira/curvelo-3d-minas-gerais-brasil/pages.yml?branch=main&label=Pages&style=flat-square&labelColor=172b26)](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/actions/workflows/pages.yml)
+[![Latest release](https://img.shields.io/github/v/release/dmoliveira/curvelo-3d-minas-gerais-brasil?style=flat-square&color=eabd71&labelColor=172b26)](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/latest)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL_2-699981?style=flat-square&labelColor=172b26&logo=threedotjs)](https://threejs.org/)
 
-**[Walk through Curvelo →](https://dmoliveira.github.io/WorldCurvelo3D/)** Explore the historic centre of Curvelo, Minas Gerais, in first person. Switch between the city today and an imagined day in 1963, from the same spot.
+**[Jogue Curvelo 3D no navegador](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)** · Caminhe pelas ruas de Curvelo, Minas Gerais, visite a Basílica de São Geraldo e conheça o patrimônio da cidade em um passeio virtual gratuito.
+
+**[Walk through Curvelo →](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/)** Explore the historic centre of Curvelo, Minas Gerais, in first person. Switch between the city today and an imagined day in 1963, from the same spot.
 
 ## 🧭 Take your first walk
 
@@ -127,8 +129,8 @@ On a phone, move with the left stick and drag the scene to look. Tap **Correr** 
 Use Node.js 24 and npm. The game includes the prepared atlas, models, textures, fonts and music.
 
 ```sh
-git clone https://github.com/dmoliveira/WorldCurvelo3D.git
-cd WorldCurvelo3D
+git clone https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil.git
+cd curvelo-3d-minas-gerais-brasil
 npm ci
 npm run dev
 ```
@@ -137,7 +139,7 @@ Open the local URL printed by Vite. To check a production build at the same path
 
 ```sh
 npm run build
-npm run preview -- --host 127.0.0.1 --port 46039 --strictPort --base /WorldCurvelo3D/
+npm run preview -- --host 127.0.0.1 --port 46039 --strictPort --base /curvelo-3d-minas-gerais-brasil/
 ```
 
 In a second terminal, check traffic geometry and play through the production build. Browser screenshots go to `artifacts/`.
@@ -169,6 +171,6 @@ With the **development** server running, `node scripts/route.mjs http://127.0.0.
 
 Both eras use the modern street plan. The 2026 municipal inventory, local photographs and the Virgínia restoration drawings informed the architecture. The 1963 scene and accessible interiors are interpretations. The city data includes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Microsoft Global ML Building Footprints, Google Open Buildings, IBGE CNEFE and terrain from Mapzen and USGS.
 
-[Sources, rights and assumptions](SOURCES.md) · [Playtest log](docs/playtest.md) · [Release notes](CHANGELOG.md) · [GitHub releases](https://github.com/dmoliveira/WorldCurvelo3D/releases)
+[Sources, rights and assumptions](SOURCES.md) · [Playtest log](docs/playtest.md) · [Release notes](CHANGELOG.md) · [GitHub releases](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases)
 
 Made by **Diego Marinho**.

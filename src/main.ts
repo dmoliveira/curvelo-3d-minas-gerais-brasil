@@ -210,7 +210,7 @@ function open(name:string) {
       <p>Contornos de Microsoft Global ML Building Footprints e Google Open Buildings. Alturas estimadas por satélite (Google, 2023) e usos aproximados com dados do IBGE (CNEFE, 2022). Fachadas, andares, interiores e acessos são interpretações.</p>
       <p>Copas estimadas a partir de CHMv2, Meta e WRI (2026), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Imagens de origem © 2016 Vantor.</p>
       <p>Arte de abertura: Codex. Música: “Volta à praça”, renderizada com FluidSynth.</p>
-      <a class="source" href="https://github.com/dmoliveira/WorldCurvelo3D/blob/main/SOURCES.md" target="_blank">Fontes e licenças</a>`);break
+      <a class="source" href="https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/blob/main/SOURCES.md" target="_blank">Fontes e licenças</a>`);break
     case 'pause':show('Jornada pausada',`<div class="choices">
       <button class="gold" data-open="close"><i data-i="Play"></i>Continuar</button>
       <button data-open="map">Mapa da cidade</button>

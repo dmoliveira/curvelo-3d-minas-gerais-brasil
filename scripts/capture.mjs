@@ -1,7 +1,7 @@
 import {chromium} from 'playwright'
 import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const base=process.argv[2]||'http://127.0.0.1:46039/WorldCurvelo3D/'
+const base=process.argv[2]||'http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/'
 const {version}=JSON.parse(await readFile('package.json'))
 await mkdir('artifacts',{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -16,7 +16,7 @@ try {
   await page.goto(base)
   await page.evaluate(()=>document.fonts.ready)
   assert.equal(await page.locator('#version').textContent(),`v${version}`)
-  assert.equal(await page.locator('footer a').getAttribute('href'),'https://github.com/dmoliveira/WorldCurvelo3D')
+  assert.equal(await page.locator('footer a').getAttribute('href'),'https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil')
   assert.match(await page.locator('footer').innerText(),/Made by Diego Marinho/)
   await shot('home')
   await page.setViewportSize({width:390,height:844})
