@@ -2,8 +2,9 @@ import {Matrix4} from 'three'
 import {gallery,stores} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
-import type {Pair} from './places'
 import {car,motorcycle} from './motor'
+
+type Pole=[number,number,number?] // east, south, optional rotation of the crossarms
 
 const chalk=0xfff7e0,ochre=0xf2a323
 // Short paint strips sit just above the sampled road, including on the
@@ -24,9 +25,9 @@ export function markings(b:Batch,ground:Ground){
 // Use the same concrete poles for the feeder, the lower bundle and
 // the shorter street crossing. A parabolic drop keeps the wires taut
 // at each attachment, even when adjacent bases differ in elevation.
-export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pair[],spans:[number,number,boolean?][],existing=0){
-  for(const [x,z] of points.slice(existing)){
-    const pole=b.at(x,ground(x,z),z)
+export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pole[],spans:[number,number,boolean?][],existing=0){
+  for(const [x,z,yaw] of points.slice(existing)){
+    const pole=b.at(x,ground(x,z),z,yaw)
     pole.add('post',0x99988f,0,4.58,0,.259,9.46,.259)
     pole.add('post',0xfff9e6,0,.837,0,.313,1.78,.313)
     pole.box(0x6f6354,0,8.92,0,2.246,.139,.134)
@@ -38,17 +39,18 @@ export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pair[],spans:
     walls.add(x,z,.274,.274)
   }
   for(const [from,to,cross] of spans){
-    const [x,z]=points[from],[u,v]=points[to]
-    const dx=u-x,dz=v-z,span=Math.hypot(dx,dz)
-    const n=Math.ceil(span/3),step=span/n,angle=Math.atan2(dx,dz)
+    const [x,z,r=0]=points[from],[u,v,s=0]=points[to]
     const a=ground(x,z),c=ground(u,v)
     for(const [delta,h,dia] of [[-.93,9.179,.029],[0,9.179,.029],[.93,9.179,.029],[-.22,6.76,.057],[.22,7.08,.038]]){
       if(cross&&h>8)continue
+      const ax=x+delta*Math.cos(r),az=z-delta*Math.sin(r)
+      const dx=u+delta*Math.cos(s)-ax,dz=v-delta*Math.sin(s)-az
+      const span=Math.hypot(dx,dz),n=Math.ceil(span/3),step=span/n,angle=Math.atan2(dx,dz)
       const sag=Math.min(span/39,1.1)*(h>8?.57:1)
       const y=(t:number)=>a+(c-a)*t+h-4*t*(1-t)*sag
       for(let j=0;j<n;j++){
         const p=y(j/n),q=y((j+1)/n),t=(j+.5)/n
-        b.box(0x312d2b,x+dx*t+delta,(p+q)/2,z+dz*t,dia,dia,Math.hypot(step,p-q)+.007,angle,0,Math.atan2(p-q,step))
+        b.box(0x312d2b,ax+dx*t,(p+q)/2,az+dz*t,dia,dia,Math.hypot(step,p-q)+.007,angle,0,Math.atan2(p-q,step))
       }
     }
   }

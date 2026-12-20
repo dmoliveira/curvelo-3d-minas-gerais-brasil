@@ -18,6 +18,7 @@ import {travessia} from './travessia'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
+import {squareLane} from './squareLane'
 import {salesRamp} from './department'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
@@ -920,8 +921,17 @@ export class City {
     }
     if(this.era==='Hoje'&&near(196,-381,213)){
       travessia(b,walls,ground,walk,road)
+      squareLane(b,walls,ground,this.lights)
       salesRamp(b,walls,ground)
       arcadeGarden(b,walls,walk,lawn,ground,near(225,-355,112))
+      const {frame}=streetFrame(7353,2)
+      const [u,v]=frame.world(10.67,.727)
+      bench(b.at(u,ground(u,v),v,frame.yaw))
+      walls.add(u,v,2.193,.671,frame.yaw)
+      for(const [x,z,h,d] of [[175.62,-396.426,5.279,4.845],[232.951,-395.769,6.691,7.621]]){
+        tree(b.at(x,ground(x,z),z),h,false,Math.round(x*20),d,near(x,z,112))
+        walls.add(x,z,.39,.39)
+      }
       tree(b.at(222.206,ground(222.206,-352.266),-352.266),6.142,false,3636,5.312,near(222,-352,106))
       walls.add(222.206,-352.266,.313,.313,-.342)
     }
@@ -1050,7 +1060,8 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)
+        &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{

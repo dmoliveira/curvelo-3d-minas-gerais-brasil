@@ -1,0 +1,129 @@
+import {Matrix4} from 'three'
+import type {Batch,Walls} from './kit'
+import type {Ground} from './landmarks'
+import type {Pair} from './places'
+import {markings,powerLine} from './pedroStreet'
+import {busSign} from './busStop'
+import {car,motorcycle} from './motor'
+import {streetFrame} from './placement'
+
+const pi=Math.PI,steel=0x9ea39e,chalk=0xfffbec,dark=0x26292e
+const bus:Pair=[214.416,-384.32],corner:Pair=[233.86,-381.965]
+const transformer:Pair=[227.571,-364.093]
+const side=(z:number)=>z< -353.92?226.82-(z+378.15)*8.63/24.23:218.19-(z+353.92)*13.46/37.78
+const curb=(x:number)=>-387.805+(x-179.38)*.11679
+
+function services(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
+  const line=pi/2-.116
+  powerLine(b,walls,ground,[[173.337,-397.623],[179.04,-388.411,.982],[201.23,-385.88,line],
+    [...bus,line],[222.17,-383.4,line],[...corner,line],[...transformer,-.343]],
+    [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6,true]],1)
+  for(const [x,z,yaw] of [[201.23,-385.88,-.116],[...transformer,-1.914]]){
+    const p=b.at(x,ground(x,z),z,yaw)
+    p.box(steel,0,7.314,1.273,.092,2.79,.116,0,0,1.12)
+    p.add('body',steel,0,7.931,2.649,.45,.175,.891)
+    p.add('light',0xffeac7,0,7.863,2.684,.327,.093,.616)
+    lights.push([x+2.684*Math.sin(yaw),z+2.684*Math.cos(yaw)])
+  }
+  for(const [x,z,c] of [[...bus,0x477165],[...transformer,0x82867f]]){
+    const p=b.at(x,ground(x,z),z)
+    p.box(0x474e49,0,7.441,0,1.449,.092,.118)
+    p.add('post',c,.537,7.714,0,.66,1.019,.66)
+    for(const h of [7.226,7.323,8.082,8.231])p.add('post',0x3c5148,.537,h,0,.722,.043,.722)
+    for(const k of [-1,1])p.add('post',dark,.537+k*.178,8.339,0,.051,.296,.051)
+    p.add('ring',dark,.32,5.996,0,.629,.732,.896)
+  }
+  const [x,z]=corner
+  const name=b.at(x,ground(x,z),z,-.106)
+  for(let i=0;i<2;i++){
+    const sign=name.at(0,2.811+i*.336,0,-i*pi/2)
+    sign.box(0x345777,.8,0,0,1.378,.316,.056)
+    for(const d of [-1,1]){
+      const face=sign.at(.8,0,d*.034,d>0?0:pi)
+      face.letters(i?'R. Sete de Setembro':'R. Des. Barata',chalk,0,0,0,1.292,.176)
+    }
+  }
+  busSign(b.at(bus[0],ground(...bus),bus[1],1.133).at(0,.258,.178),0x235d98)
+  const mark=markings(b,ground)
+  mark(196.87,curb(196.87)+.063,199.373,curb(199.373)+2.435,.158)
+  mark(199.373,curb(199.373)+2.435,214.214,curb(214.214)+2.435,.158)
+  mark(214.214,curb(214.214)+2.435,215.314,curb(215.314)+.162,.158)
+  const text=b.at(209.62,ground(209.62,curb(209.62)+1.233)+.048,curb(209.62)+1.233,line)
+  text.transform.multiply(new Matrix4().makeRotationX(-pi/2))
+  text.letters('ÔNIBUS',0xece8d8,0,0,0,1.891,2.796)
+}
+
+export function bicycle(b:Batch,color:number){
+  for(const s of [-1,1]){
+    const z=.532*s
+    b.add('ring',dark,0,.34,z,.685,.685,.73,pi/2)
+    b.add('ring',steel,0,.34,z,.597,.597,.278,pi/2)
+    for(let i=0;i<9;i++)b.box(steel,0,.34,z,.009,.568,.011,0,0,i*pi/9)
+    b.add('rim',steel,0,.34,z,1.74,.172,.171)
+    b.add('brass',steel,.107*s,.291+s*.096,-.142,.15,.026,.038)
+    b.add('brass',steel,.06*s,.984,.367,.251,.026,.036)
+    b.box(dark,.244*s,.984,.367,.142,.041,.043)
+  }
+  for(const [a,h,z,y] of [[-.532,.34,-.214,.769],[-.532,.34,-.142,.291],[-.142,.291,-.232,.858],
+    [-.142,.291,.302,.739],[-.214,.769,.301,.808],[.532,.34,.277,.933],[.277,.933,.367,.984]]){
+    b.box(color,0,(y+h)/2,(a+z)/2,.038,.039,Math.hypot(y-h,z-a)+.025,0,0,Math.atan2(h-y,z-a))
+  }
+  b.add('body',dark,0,.861,-.205,.213,.069,.261)
+  b.add('ring',steel,.045,.291,-.142,.213,.213,.562,pi/2)
+}
+
+function cycleRack(b:Batch,walls:Walls,ground:Ground){
+  const {frame:f}=streetFrame(7353,1)
+  const [x,z]=f.world(0,1.89)
+  const rack=b.at(x,ground(x,z),z,f.yaw)
+  for(const s of [-1,1]){
+    rack.box(steel,s*1.551,.391,0,.057,.851,.053)
+    rack.box(steel,0,.508+s*.282,0,3.135,.059,.065)
+  }
+  for(let j=-4;j<=4;j++)rack.add('ring',steel,j*.309,.277,0,.559,.596,.733,pi/2)
+  bicycle(rack.at(-.272,0,-.451,pi/2-.078),0x773c32)
+  walls.add(x,z,3.184,.473,f.yaw)
+  walls.add(...f.world(-.272,1.44),1.786,.521,f.yaw)
+  const side=streetFrame(7353,0).frame
+  const [u,v]=side.world(-.683,.623)
+  const rail=b.at(u,ground(u,v),v,side.yaw)
+  for(let i=-2;i<=2;i++)rail.box(steel,1.355*i,.511,0,.052,1.129,.051)
+  for(let i=0;i<3;i++)rail.box(steel,0,.398+.327*i,0,5.465,.046,.053)
+  walls.add(u,v,5.461,.067,side.yaw)
+}
+
+export function squareLane(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
+  services(b,walls,ground,lights)
+  cycleRack(b,walls,ground)
+  const mark=markings(b,ground)
+  const colors=[0x222725,0x982b24,0x33353b,0xe0dbcb,0x383437,0x263042,0x8e2023]
+  const moto=(x:number,z:number,angle:number,id:number)=>{
+    const yaw=angle+Math.sin(id*8.31)*.134
+    motorcycle(b.at(x,ground(x,z)+.018,z,yaw),colors[id%colors.length])
+    walls.add(x,z,.69,1.86,yaw)
+  }
+  // The two opposing ranks begin beyond the painted ramp. They
+  // leave the gate and the driveway at 570 free of parked vehicles.
+  for(const [start,offset,n] of [[-359.374,3.062,4],[-361.917,-3.146,7]]){
+    for(let j=0;j<=n;j++){
+      const z=start+1.184*j,x=side(z)+offset
+      mark(x-1.038,z-.529,x+1.038,z+.529,.081)
+      if(j<n)moto(side(z+.584)+offset,z+.584,offset>0?1.099:pi+1.099,j+(n===7?5:0))
+    }
+  }
+  // Short rank outside the school, parallel parking around the corner.
+  for(let i=0;i<=9;i++){
+    const x=240.618+i*1.269,z=-379.636+i*.129
+    mark(x+.157,z-1.042,x-.157,z+1.042,.081)
+    if(i<9)moto(x+.629,z+.077,pi-.155,8+i)
+  }
+  const parked=b.at(230.944,ground(230.944,-393.878)+.012,-393.878,-.087)
+  car(parked,0xbcbdb6,false)
+  parked.add('shade',dark,0,.016,0,2.489,1,4.989)
+  walls.add(230.944,-393.878,1.824,4.093,-.087)
+  moto(230.466,-388.812,1.137,3)
+  for(const [x,z,yaw] of [[231.281,-398.642,2.14],[231.183,-397.213,1.719]]){
+    bicycle(b.at(x,ground(x,z),z,yaw),z< -396?0x633632:0x45639a)
+    walls.add(x,z,.544,1.788,yaw)
+  }
+}

@@ -41,13 +41,17 @@ function busStop(b:Batch,walls:Walls,ground:Ground){
   walls.add(x,z,3.862,.663,yaw)
   const u=hotelCurb(z+2.876)-.373,p=b.at(u,ground(u,z+2.876),z+2.876,pi-.381)
   p.add('post',metal,0,1.294,0,.076,2.719,.076)
+  busSign(p)
+  walls.add(u,z+2.876,.076,.076)
+}
+
+export function busSign(p:Batch,metal=0x313130){
   p.box(metal,0,2.343,0,.552,.84,.052)
   p.box(white,0,2.428,.026,.488,.554,.019)
   p.add('body',metal,0,2.444,.051,.339,.349,.044)
   p.box(white,0,2.474,.086,.267,.136,.027)
   for(const s of [-1,1])p.box(white,s*.113,2.327,.087,.048,.046,.017)
   p.letters('ÔNIBUS',white,0,2.044,.047,.43,.144)
-  walls.add(u,z+2.876,.076,.076)
 }
 
 function stand(b:Batch,walls:Walls,ground:Ground){
