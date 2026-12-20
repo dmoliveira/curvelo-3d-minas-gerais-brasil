@@ -180,6 +180,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(px>164.22&&px<176.46&&pz> -397.86&&pz< -386.6)continue
     // Four crossings, the small station island and the wider bus bay.
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue
+    if(px>=239.954&&px<264.075&&pz> -375&&pz< -368)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -661,7 +662,12 @@ export class City {
     }
     for(const site of forecourts){
       if(!near(site.x,site.z,streetRange))continue
-      parking.grid(site.x,site.z,site.length+.6,site.width+.6,site.yaw,-.045,ground)
+      if(site.roof===14382&&this.era==='Hoje'){
+        // One continuous apron across the service bays. The pale strip
+        // at the west end joins the dropped curb along the park side.
+        parking.patch([[22587,-36271],[22911,-37318],[23641,-37364],[25512,-37124],
+          [26421,-37028],[26409,-36695],[25812,-36067],[25131,-35953],[24453,-35846],[23219,-35879]],ground,.019)
+      }else parking.grid(site.x,site.z,site.length+.6,site.width+.6,site.yaw,-.045,ground)
       if(this.era==='Hoje')pumps(b,walls,ground,site,near(site.x,site.z,92))
     }
     if(near(176,792,276)){
@@ -1189,7 +1195,7 @@ export class City {
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
-        if(px>170&&px<258&&pz> -408&&pz< -355)continue
+        if(px>170&&px<264.1&&pz> -408&&pz< -355)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue

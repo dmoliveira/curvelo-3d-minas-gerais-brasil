@@ -120,7 +120,11 @@ export const avenueRoofs=[
   // -13261 and 8358 both square off the yellow building. Cut back
   // that one corner for the main door between the two blue piers.
   roof(8358,16,'b',[0,1,2],[[234.645,-398.13],[233.91,-386.668],[236.722,-383.688],
-    [248.859,-383.256],[249.15,-391.112],[255.084,-390.891],[255.33,-397.343]])
+    [248.859,-383.256],[249.15,-391.112],[255.084,-390.891],[255.33,-397.343]]),
+  // Behind the forecourt, the recess between -12769 and 17861
+  // is the edge of the service wing. The wash projects towards Barata.
+  roof(-12769,14,'b',[0,2,3],[[263.733,-365.113],[259.159,-365.507],[259.169,-365.129],
+    [255.196,-365.422],[251.667,-365.68],[251.331,-359.629],[263.822,-359.269]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

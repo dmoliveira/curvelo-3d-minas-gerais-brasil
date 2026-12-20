@@ -291,7 +291,9 @@ export const squareShops=[
   {roof:845,edge:1,name:'Nelliu’s Lanches',square:'Rua Sete de Setembro, 5',
     offset:-2.431,width:6.178,depth:2.957,clearance:2.79,floor:.142,setback:8.61,pitch:.058},
   {roof:8358,edge:1,name:'Auto Escola do Povo',square:'Rua Sete de Setembro, 4',
-    offset:0,width:2.419,depth:4.942,clearance:2.509,floor:.099,setback:9.78,pitch:.201}
+    offset:0,width:2.419,depth:4.942,clearance:2.509,floor:.099,setback:9.78,pitch:.201},
+  {roof:-12769,edge:3,name:'Posto São Geraldo',square:'Rua Desembargador Barata, 10',
+    offset:-.01,width:3.038,depth:3.984,clearance:2.643,floor:.09,setback:10.228,pitch:.127}
 ]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.

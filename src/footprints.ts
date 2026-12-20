@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [-12769,7.116], // car wash, oil change and station office
   [8358,8.264], // two floors, lower grille and balcony on the corner
   [845,4.47], // shared low roof around the corner to Rua Sete de Setembro
   [7353,13.917], // upper glazing, deep fascia and two wing walls

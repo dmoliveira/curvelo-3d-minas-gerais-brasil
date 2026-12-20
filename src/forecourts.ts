@@ -1,3 +1,4 @@
+import {petrolCanopy} from './posto'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import type {Pair} from './places'
@@ -14,7 +15,7 @@ function canopy(roof:number,x:number,z:number,yaw:number,length:number,width:num
 const green=0x137457,gold=0xffb62b,paper=0xfff9e9
 export const forecourts=[
   canopy(14610,-633.58,42.43,1.54,16.3,9.75,2,0xbf352b,0x274483), // B3, Rua Afonso Pena
-  canopy(14382,241.38,-366.68,-.05,19.1,8.85,2,green,gold), // C3, Praça Tiradentes
+  canopy(14382,241.38,-366.68,-.05,19.1,8.85,3,green,gold), // C3, Praça Tiradentes
   canopy(13027,390.72,-278.14,.817,23.1,7.55,3,green,gold), // C3, Rua João Pinheiro
   canopy(15143,1294.33,-325.87,-.032,24.67,9.6,3,green,gold) // E3, Av. Bias Fortes
 ]
@@ -22,6 +23,7 @@ export const canopyIds=new Set(forecourts.map(site=>site.roof))
 
 export function pumps(batch:Batch,walls:Walls,ground:Ground,site:typeof forecourts[number],close:boolean){
   const {x,z,yaw,length,width,accent,stripe,world,islands}=site
+  if(site.roof===14382)return petrolCanopy(batch,walls,ground,site,close)
   const b=batch.at(x,0,z,yaw)
   const top=Math.max(...site.corners.map(([u,v])=>ground(u,v)))+5.47
   b.box(paper,0,top-.24,0,length,.48,width)

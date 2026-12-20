@@ -1,3 +1,4 @@
+import {workBay} from './posto'
 import {entryShell,shopsByRoof} from './entries'
 import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
@@ -291,6 +292,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
       continue
     }
     barriers.add(u,v,width,.21,angle)
+    if(modern&&detail&&id===-12769&&(i===0||i===2)){
+      const foot=ground(u,v)-high
+      workBay(side.at(0,foot,0),width,h-foot,i===0,distance<80,barriers,angle)
+      continue
+    }
     if(style.site){
       venueWall(side,barriers,ground,style.site,id,i,width,h,base,floors,fronts.includes(i),angle,distance)
       continue

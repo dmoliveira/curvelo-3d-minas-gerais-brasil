@@ -1,3 +1,4 @@
+import {stationOffice} from './posto'
 import {drivingDesk} from './autoescola'
 import {officeFloor,officeSteps,propertyDesk,lunchBar} from './sete'
 import {departmentStore} from './department'
@@ -107,6 +108,10 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===-12769){
+    for(const s of [-1,1])barrier(1.01*s,.086,.696,.109)
+    return stationOffice(b,table)
+  }
   if(id===8358)return drivingDesk(b,table)
   if(shop.name==='Habitar Imóveis')return propertyDesk(b,table,barrier,y,ground)
   if(shop.name==='Nelliu’s Lanches')return lunchBar(b,table,barrier,ground)
