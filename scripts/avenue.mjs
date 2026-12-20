@@ -36,6 +36,17 @@ try{
     }finally{await p.keyboard.up('w')}
     console.log(slug,'linked walk inside OK')
   }
+  await visit('ponto-de-taxi-da-matriz')
+  assert.equal(await p.locator('#sights').inputValue(),'Ponto de Táxi da Matriz')
+  await p.locator('#visit').click()
+  await p.locator('#world').waitFor()
+  await p.keyboard.down('w')
+  try{await indoors()}finally{await p.keyboard.up('w')}
+  assert.equal(await p.locator('#street').innerText(),'Ponto de Táxi da Matriz')
+  await p.keyboard.down('s')
+  try{await p.waitForFunction(()=>!document.querySelector('#region')?.textContent.includes('Interior imaginado'))}
+  finally{await p.keyboard.up('s')}
+  console.log('Taxi booth entry and exit OK')
   await visit('casa-luciano')
   assert.equal(await p.locator('#sights').inputValue(),'Casa Luciano')
   await p.locator('#visit').click()

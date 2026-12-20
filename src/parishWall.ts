@@ -20,7 +20,7 @@ export function parishWall(b:Batch,walls:Walls,ground:Ground){
     walls.add(x,z,.44,.421,yaw)
   }
 
-  function panel(a:Pair,c:Pair,bench=false,finish=false){
+  function panel(a:Pair,c:Pair,bench=false,finish=false,recess=.55){
     const dx=c[0]-a[0],dz=c[1]-a[1]
     const yaw=Math.atan2(-dz,dx),length=Math.hypot(dx,dz)
     const y0=ground(...a),y1=ground(...c)
@@ -43,7 +43,7 @@ export function parishWall(b:Batch,walls:Walls,ground:Ground){
     if(bench){
       const points:Pair[]=[a]
       for(let i=1;i<=10;i++){
-        const t=i/10,sag=2.199*t*(1-t)
+        const t=i/10,sag=4*recess*t*(1-t)
         const p:Pair=[a[0]+dx*t-sag*Math.sin(yaw),a[1]+dz*t-sag*Math.cos(yaw)]
         line(points.at(-1)!,p,true)
         points.push(p)

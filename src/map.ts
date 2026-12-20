@@ -93,6 +93,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Ponto de Táxi da Matriz':['taxi rank','taxi stand','parada de taxis'],
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
     'Fazendo a Festa':['Party shop','Tienda de fiestas'],
     'Sacolão Santo Antônio':['Greengrocer','Frutería'],

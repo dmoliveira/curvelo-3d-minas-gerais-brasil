@@ -20,7 +20,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {avenueStops,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {avenueStops,taxiView,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -277,7 +277,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
-    const open=this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)
+    const open=this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
@@ -451,6 +451,11 @@ export class Game {
       return
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)
+    if(this.era==='Hoje'&&inBooth(x,z)){
+      el('street').textContent=taxiView.name
+      el('region').textContent=t('Interior imaginado · Saia pela entrada')
+      return
+    }
     if(shop&&shop.frame.local(x,z)[1]<0){
       el('street').textContent=shop.name||avenueStops.find(stop=>stop.roof===shop.id)!.name
       el('region').textContent=t('Interior imaginado · Saia pela entrada')

@@ -13,6 +13,7 @@ const plaster=0xe2ab63,stone=0xe8bd83,dark=0x423d36
 const cm=([x,z]:Pair):Pair=>[x*100,z*100]
 const atWall=(v:number)=>13.603-.10435*v
 const edge=(v:number)=>f.world(atWall(v),v)
+export const gardenCorner=edge(-30.76)
 const bound=(k:number)=>Math.max(0,Math.min(k,1))
 
 // The topsoil rises toward the foundations. Leave a lower lip at the
@@ -145,9 +146,9 @@ function westGarden(b:Batch,walls:Walls,lawn:Surface,ground:Ground,lights:Pair[]
   const centre=wing(b,walls,ground,chapel,1)
   const rear=wing(b,walls,ground,chapel,-1)
   const front=wall(north.at(-1)!,centre.at(-1)!,[9.388,6.178,3.254,.024],[3])
-  const back=wall(rear.at(-1)!,edge(-30.76),[-11.673,-14.757,-18.148,-21.588,-24.776,-27.79],[2,5])
+  const back=wall(rear.at(-1)!,gardenCorner,[-11.673,-14.757,-18.148,-21.588,-24.776,-27.79],[2,5])
   lawn.patch([...north.slice(0,-1),...front,...centre.slice(0,-1).reverse()].map(cm),grass,0,.814)
-  lawn.patch([...rear.slice(0,-1),...back,f.world(9,-30.76)].map(cm),grass,0,.919)
+  lawn.patch([...rear.slice(0,-1),...back,f.world(9.766,-30.76),f.world(9.766,-21.015),f.world(9,-21.015)].map(cm),grass,0,.919)
   for(const [u,v,h,r] of [[11.502,-10.652,3.138,2.103],[11.558,-13.958,3.232,2.375],[11.721,-17.479,3.453,2.245]]){
     const [x,z]=f.world(u,v)
     const root=b.at(x,grass(x,z),z,h)

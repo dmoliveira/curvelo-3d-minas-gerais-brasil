@@ -25,7 +25,8 @@ import {arcadeGarden} from './arcade'
 import {squareLane} from './squareLane'
 import {streetTree} from './streetTree'
 import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
-import {matrizGarden,parishTrees} from './matrizGarden'
+import {parishRank} from './matrizRank'
+import {matrizGarden,parishTrees,gardenCorner} from './matrizGarden'
 import {civicGarden} from './civicGarden'
 import {westLane,westPark} from './westPark'
 import {salesRamp} from './department'
@@ -39,7 +40,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {approaches,chapels,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {inBooth,approaches,chapels,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {palmeiras} from './palmeiras'
 import {streetFrame,palmsFrame,palmsGate,palmsRow,cashews} from './placement'
 import {coach,car} from './motor'
@@ -209,6 +210,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue
     if(px>=239.954&&px<264.075&&pz> -375&&pz< -368)continue
     if(pz>=-313.8&&pz< -265&&Math.abs(px-churchCurb(pz))<4.097)continue
+    if(px>154&&px<184.4&&pz>=-265&&pz< -251.84)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -439,18 +441,6 @@ function flowerBed(b:Batch,ring:Pair[],ground:Ground){
 }
 function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[],modern:boolean){
   bandstandGarden(b,walls,ground,lights,modern)
-  // The two small garden islands south of the chancel are separate
-  // from the broad park north of the Matriz.
-  for(const x of [163,173.7]){
-    const fence=b.at(x,ground(x,-255),-255)
-    fence.box(0xfff2da,0,.28,0,7.8,.52,.32)
-    fence.box(0xdbae6e,0,.58,0,7.9,.11,.41)
-    for(let i=-2;i<=2;i++){
-      fence.box(0xe3b979,i*1.92,.53,0,.33,1.06,.39)
-      fence.box(0xfff5e1,i*1.92,1.08,0,.44,.13,.46)
-    }
-    walls.add(x,-255,7.9,.41)
-  }
   for(const [x,z,h] of [[163.649,-323.64,3.286],[164.057,-327.62,3.241],[178.17,-355.32,3.214]]){
     palm(b.at(x,ground(x,z),z),h)
     walls.add(x,z,.38,.38)
@@ -591,6 +581,7 @@ export class City {
     }
   }
   streetLevel(x:number,z:number){
+    if(this.era==='Hoje'&&inBooth(x,z))return this.ground(x,z)+.117
     return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0))
   }
   street(x:number,z:number) {
@@ -953,6 +944,7 @@ export class City {
         walls.add(x,z,.288,.288)
       }
       const bank=matrizGarden(b,walls,ground,walk,lawn,this.lights,this.era==='Hoje')
+      parishRank(b,walls,ground,bank,gardenCorner,walk,lawn,parking,this.era==='Hoje')
       for(const [u,v,h,d] of parishTrees){
         const [x,z]=matrizFrame.world(u,v)
         tree(b.at(x,bank(x,z),z),h,false,Math.round(x*41),d,near(x,z,126))
@@ -1184,7 +1176,7 @@ export class City {
       if(!near(u,v,95)||nearNave(u,v)||onStreet(u,v,.32))continue
       palm(b.at(u,ground(u,v),v),h);walls.add(u,v,.36,.36)
     }
-    for(const [u,v] of [[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31],[159,-247]]) {
+    for(const [u,v] of [[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31]]) {
       if(!near(u,v))continue
       const planter=b.at(u,ground(u,v),v)
       planter.add('post',0xa8896a,0,.22,0,2.96,.58,2.96)
@@ -1197,11 +1189,11 @@ export class City {
       }
       walls.add(u,v,2.66,2.66)
     }
-    for(const [u,v] of [[-7,388],[-7,407],[104,4],[106,-22],[161,-261],[181,-263],[64,-11],[27,-13],[47,2],[248,664],[261,668],[-10,478],[68,640],[97,644]]) {
+    for(const [u,v] of [[-7,388],[-7,407],[104,4],[106,-22],[64,-11],[27,-13],[47,2],[248,664],[261,668],[-10,478],[68,640],[97,644]]) {
       if(!near(u,v))continue
       lamp(b.at(u,ground(u,v),v));walls.add(u,v,.24,.24);this.lights.push([u,v])
     }
-    for(const [u,v,angle] of [[97,-699,1.23],[105,-691,1.67],[101,-681,.72],[90,-688,2.74],[-3,387,-1.57],[87,3,pi],[58,-11,pi],[184,-250,0]]) {
+    for(const [u,v,angle] of [[97,-699,1.23],[105,-691,1.67],[101,-681,.72],[90,-688,2.74],[-3,387,-1.57],[87,3,pi],[58,-11,pi]]) {
       if(!near(u,v))continue
       bench(b.at(u,ground(u,v),v,angle));walls.add(u,v,2.13,.56,angle)
     }

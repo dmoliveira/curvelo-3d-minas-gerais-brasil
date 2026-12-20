@@ -40,6 +40,18 @@ export const conventWings=[
   [24.23,-33.25,7.78,9.22,7.84,-.052],
   [17.48,-15.02,3.86,12.18,7.82,-.052]
 ]
+// Kiosk behind the sacristy. The small white door opens onto the
+// Travessa. Preserve a straight walk from the gap in the taxi rank.
+export const taxiBooth=frontage([164.114,-258.02],[165.936,-258.116],.839)
+export const taxiView={
+  name:'Ponto de Táxi da Matriz',square:'Travessa da Praça Tiradentes',
+  entry:taxiBooth.world(0,.216),at:taxiBooth.world(0,0),spawn:taxiBooth.world(0,7.615),pitch:.061
+}
+export function inBooth(x:number,z:number){
+  if(x<163.85||x>166.16||z< -259.732||z> -257.91)return false
+  const [u,v]=taxiBooth.local(x,z)
+  return Math.abs(u)<.792&&Math.abs(v)<.844
+}
 // The twin towers are on the north edge of w261098605. Left to right
 // from the square is east to west, with the chancel toward City Hall.
 export const matrizFrame=frontage([180.13,-310.69],[161.38,-309.67],21)
@@ -363,6 +375,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,
+    ...(modern?[taxiView]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({
