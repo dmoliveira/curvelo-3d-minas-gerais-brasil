@@ -242,8 +242,8 @@ export class Life {
     walk([80,370],[77,431],5)
     walk([242,657],[266,658],4)
     let count=0
-    for(const {x,z,u,v,w,l,localTraffic} of this.city.near) {
-      if(w<5||l<24||count>32)continue
+    for(const {x,z,u,v,w,l,localTraffic,works} of this.city.near) {
+      if(works||w<5||l<24||count>32)continue
       const side=rng()>.5?1:-1
       const point=(n:number,d:number):Pair=>[x+(n*u+side*d*v)/l,z+(n*v-side*d*u)/l]
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)

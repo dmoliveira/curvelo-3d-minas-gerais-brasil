@@ -1,4 +1,6 @@
 import {basin,shoreline,grassyBanks} from './water'
+import {roadProfile} from './roads'
+import {skyline} from './skyline'
 import {Meadow} from './meadow'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
@@ -122,7 +124,7 @@ function bench(b:Batch) {
   }
 }
 
-type Link={x:number,z:number,u:number,v:number,w:number,l:number,name:string|null,dirt:boolean,oneway:boolean,localTraffic:boolean,crossing?:number,parking?:boolean}
+type Link={x:number,z:number,u:number,v:number,w:number,l:number,name:string|null,dirt:boolean,divided:boolean,works:boolean,oneway:boolean,localTraffic:boolean,crossing?:number,parking?:boolean}
 // Interpreted crossing locations projected onto the centre lines at the
 // cinema, city hall, parish church and main entrance to the station.
 const crossings:Record<string,Pair>={
@@ -518,11 +520,13 @@ export class City {
     this.trees=rowTrees(atlas)
     this.fields=stadiums(atlas)
     this.traffic=centroTraffic(atlas)
-    for(const [w,pts,name,id,surface,direction] of atlas.roads) for(let i=1;i<pts.length;i++){
+    for(const road of atlas.roads)for(let i=1;i<road[1].length;i++){
+      const [,pts,name,id,surface]=road
+      const {w,divided,works,direction}=roadProfile(road)
       const x=pts[i-1][0]/100,z=pts[i-1][1]/100,u=pts[i][0]/100-x,v=pts[i][1]/100-z,l=Math.hypot(u,v)
       if(l<=.1)continue
-      const localTraffic=!direction&&!this.traffic.managed.has(`${id}:${i}`)
-      const link:Link={x,z,u,v,w,l,name,oneway:!!direction,localTraffic,dirt:['unpaved','dirt','ground','sand'].includes(surface??'')}
+      const localTraffic=!direction&&!works&&!this.traffic.managed.has(`${id}:${i}`)
+      const link:Link={x,z,u,v,w,l,name,divided,works,oneway:!!direction,localTraffic,dirt:works||['unpaved','dirt','ground','sand'].includes(surface??'')}
       const target=crossings[id]
       if(target&&distanceTo(link,...target)<1.3){
         link.crossing=((target[0]-x)*u+(target[1]-z)*v)/l
@@ -553,7 +557,7 @@ export class City {
     this.scene.add(group)
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
-    const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
+    const blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
@@ -795,15 +799,31 @@ export class City {
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
+    if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
       const angle=Math.atan2(u,v)
       const args=[a+u/2,c+v/2] as const
       if(!dirt)sidewalk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
-      const surface=dirt?earth:w<=2?walk:road
+      const surface=dirt?earth:w<=2?walk:link.name==='Avenida Othon Bezerra de Mello'?blocksRoad:road
+      if(link.divided&&l>15){
+        // Left shoulder of the one-way carriageway, clear of junctions.
+        const count=Math.ceil(l/3),step=l/count
+        for(let j=1;j<count-1;j++){
+          const t=(j+.5)/count,side=w/2+1.02
+          const px=a+u*t+v*side/l,pz=c+v*t-u*side/l
+          if(!near(px,pz,149)||onStreet(px,pz,.39))continue
+          lawn.grid(px,pz,2.09,step+.03,angle,.027,ground)
+          if(v>0&&j%6===3&&!walls.blocked(px,pz)&&near(px,pz,108)){
+            const seed=Math.round(px*11+pz)
+            tree(b.at(px,ground(px,pz)+.025,pz),3.05+Math.abs(seed%5)*.19,false,seed,2.65,false)
+            walls.add(px,pz,.17,.17)
+          }
+        }
+      }
       surface.grid(...args,w,l+1.35,angle,w<=2?-.018:.009,ground,2.5)
       if(link.crossing!==undefined&&this.era==='Hoje')crosswalk(b,link,ground,road)
-      if(!dirt&&w>=6&&l>=8&&this.era==='Hoje'&&distanceTo(link,x,z)<110)
+      if(!dirt&&w>=5&&l>=8&&this.era==='Hoje'&&distanceTo(link,x,z)<110)
         kerbs(b,link,ground,this.near,x,z)
       // Double yellow stripes follow the grade up from João Camilo.
       if(link.name==='Avenida Dom Pedro II'&&c< -555&&c+v< -555&&this.era==='Hoje'&&distanceTo(link,x,z)<135){
@@ -818,7 +838,7 @@ export class City {
         }
         continue
       }
-      if(!dirt&&w>=6&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
+      if(!dirt&&w>=5&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
         if(link.oneway){directionArrow(b,link,ground);continue}
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
@@ -839,7 +859,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046)
     }
-    for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
@@ -977,7 +997,7 @@ export class City {
     }
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w}=link
-      if(w<5||link.dirt)continue
+      if(w<5||link.dirt||link.divided)continue
       const rng=random(Math.round(449*a+c))
       for(let n=10;n<l-7;n+=14.5){
         const side=rng()<.5?1:-1

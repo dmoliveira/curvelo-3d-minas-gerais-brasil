@@ -50,6 +50,19 @@ try{
   await page.locator('#play').click()
   await page.locator('#world').waitFor()
   await page.addStyleTag({content:'#hint,#interact{display:none!important}'})
+  const coverage=await page.evaluate(async()=>{
+    const game=window.testGame
+    const {default:data}=await import('/src/streets.json')
+    const {roadProfile}=await import('/src/roads.ts')
+    const roads=game.city.atlas.roads
+    const directed=roads.filter(r=>roadProfile(r).direction)
+    const works=roads.filter(r=>roadProfile(r).works)
+    if(game.city.links.some(l=>(l.works&&(!l.dirt||l.localTraffic))||(l.oneway&&l.localTraffic)))
+      throw Error('Incompatible road or traffic mode')
+    if(!data.oneway.every(id=>directed.some(r=>r[3]===id)))throw Error('Missing directed road')
+    return [directed.length,works.length]
+  })
+  assert.deepEqual(coverage,[279,12])
   const report=[]
   for(const {id,x,z} of sectors){
     const {samples,ways,...row}=stats.get(id)

@@ -83,7 +83,7 @@ Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-br
 | **Capela do ISA** | **Inside the chapel** |
 | ![Rose window and side tower](docs/images/isa.jpg) | ![Patterned aisle and stained glass](docs/images/nave-isa.jpg) |
 | **Nossa Senhora do Rosário · interpretation** | **Praça Tiradentes** |
-| ![An interpretation of the chapel on Rua Fênix](docs/images/rosario.jpg) | ![Bandstand, palms and Matriz seen from the south](docs/images/jardim.jpg) |
+| ![An interpretation of the chapel on Rua Fênix](docs/images/rosario.jpg) | ![Bandstand, palms and Matriz looking south from the northern garden](docs/images/jardim.jpg) |
 
 Compare the side bell tower, the adjoining tiled roofs and the junction with the [sanctuary’s aerial view](https://www.basilicasaogeraldo.org.br/historia). The elevated angle below uses a test camera. The station end can be reached on foot from the platform.
 
@@ -195,13 +195,13 @@ node scripts/languages.mjs
 node scripts/favorites.mjs
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (37 in **Hoje**, 33 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (40 in **Hoje**, 36 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
 - **Water** follows three lake outlines and six waterway lines. The ground levels off at the banks, then blends back into the terrain. The [reference notes](SOURCES.md#spatial-data) explain the assumed water levels and planting.
-- **Traffic:** zoom in to see arrows on 84 one-way street sections and four roundabouts checked against OpenStreetMap. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
+- **Traffic:** the game uses 279 directed road sections, including 191 checked against the December 2026 OpenStreetMap extract. Zoom in for arrows. Dashed brown lines mark roads mapped as under construction. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
 - **Buildings:** Microsoft and Google outlines give 19,064 roof polygons. In **Hoje**, 16,816 have satellite height estimates and 8,550 have an approximate use from the 2022 IBGE census. We matched 1,035 likely openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
 - The roof generator calculates ridges and valleys for 5,264 irregular footprints. Of these, 4,645 meet the initial type and floor criteria for tiled roofs in Hoje. Ground clearance determines which of those can be pitched. A further 25 irregular outlines stay flat after failing the geometry checks.
 - The [Meta and WRI canopy map](https://registry.opendata.aws/dataforgood-fb-forestsv2/) supplied estimated heights for 8,664 possible crowns. The renderer leaves space around entrances and applies the same modern vegetation estimates to 1963.

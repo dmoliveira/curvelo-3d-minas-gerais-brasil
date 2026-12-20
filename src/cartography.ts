@@ -1,3 +1,4 @@
+import {roadProfile} from './roads'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {streetRecord,outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
@@ -15,6 +16,7 @@ function path(points:Pair[]){
 export class Cartography {
   cells=new Map<string,Path2D>()
   roads=new Map<number,Path2D>()
+  construction=new Path2D()
   streets=new Map<string,Path2D>()
   arrows:{x:number,z:number,yaw:number}[]=[]
   parks=new Path2D()
@@ -101,10 +103,13 @@ export class Cartography {
     this.sites.arc(...chimneyCentre,1.62,0,2*Math.PI)
     this.sites.moveTo(coretoCentre[0]+3.3,coretoCentre[1])
     this.sites.arc(...coretoCentre,3.3,0,2*Math.PI)
-    for(const [width,line,name,,,direction] of atlas.roads){
+    for(const road of atlas.roads){
+      const [,line,name]=road
+      const {w:width,direction,works}=roadProfile(road)
       if(!this.roads.has(width))this.roads.set(width,new Path2D())
       const trace=path(line)
-      this.roads.get(width)!.addPath(trace)
+      if(works)this.construction.addPath(trace)
+      else this.roads.get(width)!.addPath(trace)
       if(name){
         if(!this.streets.has(name))this.streets.set(name,new Path2D())
         this.streets.get(name)!.addPath(trace)
@@ -193,6 +198,9 @@ export class Cartography {
       const color=width>=8?'#a0a991':width>=5?'#798e80':'#557365'
       stroke(p,color,Math.max(width,.85/scale))
     }
+    ctx.setLineDash([9,5])
+    stroke(this.construction,'#c89660',Math.max(4,1/scale))
+    ctx.setLineDash([])
     // Several mapped grass islands are narrower than the estimated road width.
     ctx.fillStyle='#477b53';ctx.fill(this.lawns)
     ctx.fillStyle='#a88661';ctx.fill(this.recreation)
