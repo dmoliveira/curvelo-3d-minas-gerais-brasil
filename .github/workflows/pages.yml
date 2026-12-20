@@ -25,8 +25,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5
+      # A rerun may still see the previous attempt's upload.
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       - uses: actions/deploy-pages@v4
         id: release
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
