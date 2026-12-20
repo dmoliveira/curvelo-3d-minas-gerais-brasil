@@ -160,6 +160,7 @@ try{
     ['protege-jp','Protege JP'],
     ['nucleo-de-medicina','Núcleo de Medicina'],
     ['rc-agro-pet-center','RC Agro Pet Center'],
+    ['secretaria-e-loja-da-basilica','Secretaria e Loja da Basílica'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
