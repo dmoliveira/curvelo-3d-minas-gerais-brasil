@@ -111,6 +111,7 @@ export async function materials() {
   const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
   const roof=tile.clone()
   roof.side=T.DoubleSide
+  roof.vertexColors=true
   return {types,concrete,stone,paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>

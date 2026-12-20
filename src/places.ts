@@ -1,3 +1,4 @@
+import type {HipPlan} from './roofs'
 import type {Building,Front} from './footprints'
 import {basilicaFrame,cinemaFrame,hallFrame,hallEntrance,matrizFrame,stationFrame} from './placement'
 import {version} from '../package.json'
@@ -109,6 +110,6 @@ export async function data<T>(file:string):Promise<T> {
 }
 let atlas: Promise<Streets> | undefined
 export const streets = () => atlas ??= data<Streets>('streets')
-export type Blocks = {terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
+export type Blocks = {hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined
 export const blocks = () => buildings ??= data<Blocks>('blocks')

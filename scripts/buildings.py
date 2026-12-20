@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["shapely==2.2.0", "numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2"]
+# dependencies = ["shapely==2.2.0", "numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2", "py-straight-skeleton==0.1.0"]
 # ///
 """Join roof outlines to the Curvelo street plan, Open Buildings and CNEFE.
 
@@ -22,6 +22,8 @@ import numpy as np
 import rasterio
 import shapely as geo
 from pyproj import Transformer
+
+from roof_plans import plan_roofs
 
 RAW = Path(".handoff")
 STAGE = Path("target/atlas")
@@ -398,7 +400,7 @@ def main():
         raise ValueError("Missing hand-modelled roof")
     print(f"{sum(map(len, fronts.values()))} storefronts across {len(fronts)} roofs")
     print(Counter(kind for entries in fronts.values() for _, _, kind in entries))
-    result = {"cells": cells, "fronts": fronts, "terrain": source["terrain"]}
+    result = {"cells": cells, "fronts": fronts, "hips": plan_roofs(cells), "terrain": source["terrain"]}
     (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
     shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")
 

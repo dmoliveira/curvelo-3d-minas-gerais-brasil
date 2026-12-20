@@ -1,5 +1,6 @@
 import {Horizon,streetRange} from './horizon'
-import {building,Roofs} from './buildings'
+import {building} from './buildings'
+import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
@@ -562,13 +563,13 @@ export class City {
         return Math.abs(a)<w/2+12+r&&Math.abs(c)<d/2+5+r
       })
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
-    const tiles=new Roofs(),slabs=new Roofs()
+    const tiles=new Roofs(true),slabs=new Roofs()
     for(let i=cx-2;i<=cx+2;i++) for(let j=cz-2;j<=cz+2;j++) {
       for(const record of this.blocks.cells[`${i}:${j}`]??[]) {
         const [px,pz,id]=record
         const distance=Math.hypot(px/100-x,pz/100-z)
         if(distance>=streetRange||modelRoofs.has(id))continue
-        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id])
+        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id],this.blocks.hips?.[id])
       }
     }
     group.add(this.horizon.mesh(this.blocks,ground,x,z,this.era==='Hoje'))

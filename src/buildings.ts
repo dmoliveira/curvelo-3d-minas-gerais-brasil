@@ -1,4 +1,4 @@
-import * as T from 'three'
+import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {frontageBays,outline,profile,trades,type Building,type Front,type Trade} from './footprints'
 import {bayCount,paneCount,shopByRoof,type Store} from './placement'
@@ -7,50 +7,6 @@ import type {Ground} from './landmarks'
 const walls=[0xebb784,0xffedce,0xe6ebdc,0xf0d18e,0x8bb5ad,0xd9a48b,0xa4b8bd,0xfff5de]
 const trims=[0x445d51,0x744437,0x354f5a,0x447886,0x926343,0x9e5639]
 const cream=0xf2e8d1
-
-// Each hipped roof ends on the actual four wall corners. Keep the ridge
-// parallel to the long sides, including where the block is slightly skewed.
-export class Roofs {
-  vertices:number[]=[]
-  uv:number[]=[]
-  triangle(a:T.Vector2,b:T.Vector2,c:T.Vector2,y:number,rise=0) {
-    this.vertices.push(a.x,y,a.y,b.x,y,b.y,c.x,y+rise,c.y)
-    this.uv.push(a.x,-a.y,b.x,-b.y,c.x,-c.y)
-  }
-  cover(points:T.Vector2[],top:number,maxRise:number) {
-    if(maxRise>0&&points.length===4){
-      let [a,b,c,d]=points
-      if(a.distanceTo(b)>b.distanceTo(c))[a,b,c,d]=[b,c,d,a]
-      const width=(a.distanceTo(b)+c.distanceTo(d))*.5
-      const u=a.clone().lerp(b,.5),v=c.clone().lerp(d,.5)
-      const inset=Math.min(.48,width*.42/u.distanceTo(v))
-      const p=u.clone().lerp(v,inset),q=v.clone().lerp(u,inset)
-      // A folded or deeply concave quadrilateral needs the full triangulator.
-      if([p,q].every(r=>points.every((s,i)=>{
-        const end=points[(i+1)%4]
-        return (end.x-s.x)*(r.y-s.y)<(end.y-s.y)*(r.x-s.x)
-      }))){
-        const rise=Math.min(1.5,width*.15,maxRise),y=top-rise
-        this.triangle(a,b,p,y,rise);this.triangle(b,c,q,y,rise)
-        this.triangle(q,p,b,top,-rise);this.triangle(c,d,q,y,rise)
-        this.triangle(d,a,p,y,rise);this.triangle(p,q,d,top,-rise)
-        return rise
-      }
-    }
-    for(const [a,b,c] of T.ShapeUtils.triangulateShape(points,[]))
-      this.triangle(points[c],points[b],points[a],top)
-    return 0
-  }
-  mesh(material:T.Material) {
-    const geometry=new T.BufferGeometry()
-    geometry.setAttribute('position',new T.Float32BufferAttribute(this.vertices,3))
-    geometry.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-    geometry.computeVertexNormals()
-    const mesh=new T.Mesh(geometry,material)
-    mesh.castShadow=mesh.receiveShadow=true
-    return mesh
-  }
-}
 
 function windowBay(side:Batch,x:number,y:number,w:number,h:number,trim:number,detail:boolean) {
   side.add('window',0x739198,x,y,.066,w,h,.12)
@@ -202,7 +158,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Use one shell for the map, collision edges, pitched eaves and street bays.
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
-                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[]) {
+                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan) {
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
   const style=profile(record,modern),store=modern?shopByRoof.get(id):undefined
@@ -213,7 +169,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const roof=tiled?tiles:slabs
   // Fit an estimated ridge over the centre, keeping the uphill eave clear.
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
-  const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0)
+  const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
   const h=top-rise-high,base=low-high-.72
   const color=floors>3?0xe8e2d4:walls[seed%walls.length],trim=trims[seed%trims.length]
   const detail=distance<125
