@@ -17,6 +17,7 @@ import {houseGardens} from './quintais'
 import {travessia} from './travessia'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
+import {arcadeGarden} from './arcade'
 import {salesRamp} from './department'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
@@ -920,6 +921,9 @@ export class City {
     if(this.era==='Hoje'&&near(196,-381,213)){
       travessia(b,walls,ground,walk,road)
       salesRamp(b,walls,ground)
+      arcadeGarden(b,walls,walk,lawn,ground,near(225,-355,112))
+      tree(b.at(222.206,ground(222.206,-352.266),-352.266),6.142,false,3636,5.312,near(222,-352,106))
+      walls.add(222.206,-352.266,.313,.313,-.342)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){

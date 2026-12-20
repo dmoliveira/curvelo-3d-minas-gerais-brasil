@@ -124,7 +124,12 @@ export const avenueRoofs=[
   // Behind the forecourt, the recess between -12769 and 17861
   // is the edge of the service wing. The wash projects towards Barata.
   roof(-12769,14,'b',[0,2,3],[[263.733,-365.113],[259.159,-365.507],[259.169,-365.129],
-    [255.196,-365.422],[251.667,-365.68],[251.331,-359.629],[263.822,-359.269]])
+    [255.196,-365.422],[251.667,-365.68],[251.331,-359.629],[263.822,-359.269]]),
+  // One low veranda and the taller rear wing at 570. Restore the
+  // angled setback and leave a driveway before the next block.
+  roof(3636,10,'h',[0],[[231.86,-359.43],[228.18,-350.19],[232.48,-348.50],[236.16,-357.74]]),
+  roof(10212,14,'h',[0],[[236.33,-356.57],[232.81,-344.67],[248.07,-340.21],
+    [250.44,-348.24],[244.3,-350.03],[245.45,-353.91]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
