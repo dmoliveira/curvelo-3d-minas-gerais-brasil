@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The east side of the avenue in v0.17.0
+
+[Facing the shops at 662 and 650](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=sitios-e-quintais), look left for the two gardens. To the right is a stone wall around the chalet. The [reference walk](avenida.md#c3--across-from-the-school) covers roofs 2802, 1209, 11921 and 16928. Both the porch steps and the bend in the sidewalk are included in walking checks.
+
+![The two gardens, gate and chalet](images/quintais.jpg)
+
 ### C3 · From the shops to Viriato in v0.16.0
 
 [Enter Beco Manuel Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=beco-manuel-rocha) between the purple shop and the school wall. From the avenue, walk west to Rua Doutor Viriato Mascarenhas Gonzaga. Turn right to see the paired windows of Edifício Ágata. The [two street entrances](avenida.md#c3--beco-manuel-rocha) and the shop thresholds are tested separately from the 25-area street comparison below. The comparison still uses the unmodified OSM network.

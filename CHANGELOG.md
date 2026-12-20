@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.17.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.17.0) · Do outro lado do Liceu
+
+- Em C3, veja a casa de cor ocre atrás da grade e suba os cinco degraus da varanda ao lado. Os portões das garagens e a porta da casa ficam fechados.
+- Sob as duas sacadas e o frontão com abertura circular, entre no [Sítios e Quintais, no 662](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sitios-e-quintais) ou no [Atacadão do Brás, no 650](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=atacadao-do-bras). Os balcões, as prateleiras e as araras são interpretações.
+- Passe pelas vagas de moto e siga o muro de pedra do chalé. As árvores junto à guia deixam o caminho livre até a curva da Praça Tiradentes.
+- Os carros da avenida agora contornam a Matriz e voltam pela rotatória de São Geraldo. O teste percorre a volta inteira com uma van nas duas épocas.
+- [Compare quatro fachadas com as vistas de janeiro de 2026](docs/avenida.md#c3--across-from-the-school). O jogo é experimental. Alturas, recuos e detalhes por trás das copas continuam aproximados.
+
+![As lojas em frente ao Liceu](docs/images/bras.jpg)
+![A varanda e o chalé](docs/images/quintais.jpg)
+
 ## [0.16.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.16.0) · O beco ao lado do Liceu
 
 - Entre no [Beco Manuel Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=beco-manuel-rocha), entre o Liceu e o Ponto do Açaí. Siga o piso sextavado até a Rua Doutor Viriato Mascarenhas Gonzaga. A busca também aceita Silveira Lobo e a grafia Manoel.
