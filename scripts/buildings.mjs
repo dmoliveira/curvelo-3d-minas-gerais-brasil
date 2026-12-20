@@ -1,7 +1,7 @@
 import {piercedGable} from '../src/decor.ts'
 import {sharedShops,streetFrame} from '../src/placement.ts'
 import {Mesh,Raycaster,Vector3} from 'three'
-import {alley,avenueRoads,levindo,raimunda,viriato} from '../src/avenueRoads.ts'
+import {alley,avenueRoads,barata,levindo,raimunda,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
@@ -71,6 +71,10 @@ assert.deepEqual(hotelSide[1][1],[10141,-37315])
 assert.deepEqual(hotelSide[1][1],westSide[1][0])
 assert.deepEqual([...hotelSide[1],westSide[1][1]],streets.roads.find(row=>row[3]==='w509922113')[1])
 assert(hotelSide[5]==='oneway'&&westSide[5]==='oneway')
+const [barataStart,barataEnd]=['w261098679','w159181357'].map(id=>updated.roads.find(r=>r[3]===id))
+assert(barataStart[2]===barata&&barataEnd[2]===barata)
+assert.deepEqual(barataStart[1][1],[22682,-37815])
+assert.deepEqual(barataStart[1][0],barataEnd[1][0])
 assert.equal(new Set(updated.roads.map(row=>row[2]).filter(Boolean)).size,491)
 assert.equal(updated.roads.filter(row=>row[2]===viriato).length,2)
 assert.equal(streets.roads.filter(row=>row[2]==='Rua Silveira Lobo').length,2)

@@ -75,6 +75,7 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual] of [['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga'],
+      ['R. Des. Barata','Rua Desembargador Barata'],
       ['R. Raim Marq.','Rua Raimunda Souza Marques'],['Rua Levindo Augusto Pereira','Rua Coronel Levindo Augusto Pereira'],
       ['Beco Manuel Rocha','Beco Manuel Rocha'],['Beco Manoel Rocha','Beco Manuel Rocha']]){
       await p.locator('#search').fill(name)

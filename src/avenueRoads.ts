@@ -6,11 +6,12 @@ import type {Streets} from './places'
 export const beco='Beco Manuel Rocha'
 export const viriato='Rua Doutor Viriato Mascarenhas Gonzaga'
 export const raimunda='Rua Raimunda Souza Marques'
+export const barata='Rua Desembargador Barata'
 export const levindo='Rua Coronel Levindo Augusto Pereira'
 export const roadAliases:Record<string,string>={
   'Rua Silveira Lobo':viriato,'Rua Dr. Viriato Mascarenhas Gonzaga':viriato,
   'Beco Manoel Rocha':beco,'Rua Levindo Augusto Pereira':levindo,
-  'Rua Cel. Levindo Augusto Pereira':levindo,'R. Raim Marq.':raimunda
+  'R. Des. Barata':barata,'Rua Cel. Levindo Augusto Pereira':levindo,'R. Raim Marq.':raimunda
 }
 export const alley:Streets['roads'][number]=[
   2.78,[[8850,-44655],[15607,-45038]],beco,'ibge-095-020-003','paving_stones'
@@ -24,6 +25,10 @@ export function avenueRoads(atlas:Streets):Streets{
     // Dr. Viriato Mascarenhas Gonzaga for the current address.
     if(id==='w1502712073'||id==='w375220641')
       roads.push([width,line,viriato,id,surface,dir])
+    // Addresses 11 through 45 use Barata on both sides of this block.
+    // Its eastern endpoint is already the head of the named section.
+    else if(id==='w261098679')
+      roads.push([width,line,barata,id,surface,dir])
     // Sector 095 faces 022-003 and 021-002 meet at Viriato. Keep
     // the original travel direction and join on the very same node.
     else if(id==='w509922113'){
