@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.10.0 · Um passeio por 25 áreas
+
+- Abra o mapa com **M** ou pelo minimapa. O contador mostra quantas das 25 áreas você visitou neste navegador. Escolha uma delas e toque no ponto onde quer começar. Os [registros por área](docs/grid.md) incluem uma foto do jogo e os resultados da comparação com o OpenStreetMap.
+- Em C3, as portas da Matriz de Santo Antônio agora se abrem para o norte. O coreto fica no jardim em frente à igreja, com a escada voltada para a Avenida Dom Pedro II. Favoritos salvos pelo nome acompanham a mudança. Vistas pessoais continuam na posição escolhida.
+- Visite a Caixa d’Água da Copasa, entre pelo portão do Cemitério das Palmeiras e procure os dois reservatórios na Rua Lino de Oliveira. Veja também os cajueiros ao lado da academia ao ar livre.
+- Aves cruzam o céu em pequenos bandos durante o dia. Nos trechos de campo, a vegetação acompanha os dados do ESA WorldCover e o capim se move com o vento na qualidade alta.
+- A revisão das ruas acrescentou sentidos de circulação em 191 trechos. As vias em obras aparecem tracejadas no mapa. Avenidas ganharam canteiros e postes nos locais identificados.
+
 ## 0.9.0 · Da praça para a avenida
 
 - Escolha **Praça Voluntários da Pátria** no mapa para começar de costas para a basílica. Passe pelo abrigo verde e pelas palmeiras, atravesse a Rua João Camilo de Oliveira e siga pela Avenida Dom Pedro II. A nova rosácea de São Geraldo pode ser vista de dentro e de fora da igreja.

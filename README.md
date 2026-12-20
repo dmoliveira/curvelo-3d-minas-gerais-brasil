@@ -23,9 +23,17 @@ No menu, abra o **Mapa da cidade**. Toque numa rua ou pesquise o nome dela e esc
 
 [Veja também a esquina com a Rua João Camilo de Oliveira](docs/images/esquina.jpg) e [como comparamos esse trecho com a avenida](SOURCES.md#são-geraldo-to-avenida-dom-pedro-ii).
 
+## Explore as 25 áreas de Curvelo
+
+Abra o mapa com **M** ou toque no minimapa. Toque no contador da grade para ver as áreas que já visitou. Experimente **C2** para São Geraldo ou **C3** para a Praça Tiradentes. Em dias sem chuva, olhe para o céu para ver os bandos de aves.
+
+![Vista do jardim ao norte da Matriz, com o coreto à esquerda e aves sobre a praça](docs/images/jardim.jpg)
+
+[Veja uma rua de cada área](docs/grid.md#street-views). Em **C4**, procure a **Caixa d’Água da Copasa** e o **Cemitério das Palmeiras**. Em **C5**, visite os **Reservatórios do Tibira**.
+
 ## Guarde até dez lugares
 
-Abra o mapa com **M** ou toque no minimapa. Toque no contador da grade para ver as áreas que já visitou. Experimente **C2** para São Geraldo ou **C3** para a Praça Tiradentes. Em dias sem chuva, olhe para o céu para ver os bandos de aves. Marque a estrela de um ponto ou escolha **Favoritos → Salvar onde estou** para guardar também a direção do olhar. Toque no nome de um favorito para voltar, no lápis para mudar o nome ou na lixeira para liberar espaço. Os favoritos ficam neste navegador e são compartilhados entre os três idiomas. Pontos a menos de dois metros um do outro contam como o mesmo lugar.
+Marque a estrela de um ponto ou escolha **Favoritos → Salvar onde estou** para guardar também a direção do olhar. Toque no nome de um favorito para voltar, no lápis para mudar o nome ou na lixeira para liberar espaço. Os favoritos ficam neste navegador e são compartilhados entre os três idiomas. Pontos a menos de dois metros um do outro contam como o mesmo lugar.
 
 ![Mapa com três favoritos em Curvelo](docs/images/favoritos.jpg)
 
@@ -133,6 +141,12 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 | ![Map of the six stops](docs/images/mapa.jpg) | ![Search result for the municipal archive](docs/images/busca.jpg) |
 | **Matriz de Santo Antônio** | **Coreto da Praça Tiradentes** |
 | ![The clock and twin towers of the Matriz](docs/images/matriz.jpg) | ![The separate ochre and white bandstand](docs/images/coreto.jpg) |
+| **C4 · Caixa d’Água da Copasa** | **C5 · Reservatórios do Tibira** |
+| ![Historic reservoir behind the white and blue wall on Antônio Olinto](docs/images/copasa.jpg) | ![Elevated white tank beside the lower round tank](docs/images/tibira.jpg) |
+| **C4 · Rua João Evangelista** | **C5 · Rua Desembargador Elias Pinto** |
+| ![Palm-lined cemetery gate](docs/images/palmeiras.jpg) | ![Cashews and parking beside the outdoor gym](docs/images/cajueiros.jpg) |
+| **B3 · Avenida Othon Bezerra de Mello** | **E5 · Rua Forquilha** |
+| ![Planted median and power line](docs/images/othon.jpg) | ![Unpaved road across the fields](docs/images/forquilha.jpg) |
 | **Avenida Dom Pedro II, 14** | **Avenida Antônio Olinto, 229** |
 | ![Produce display at Sacolão ABC](docs/images/sacolao.jpg) | ![Specially Pizzaria on the ground floor](docs/images/special.jpg) |
 | **Praça de Esportes** | **Ginásio Coberto** |
@@ -193,6 +207,7 @@ node scripts/capture.mjs
 node scripts/play.mjs
 node scripts/languages.mjs
 node scripts/favorites.mjs
+node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
 With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (40 in **Hoje**, 36 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.

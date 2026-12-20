@@ -157,6 +157,7 @@ async function desktop() {
       ['don raton','Don Ratón'],['mega lanches','Mega Lanches'],['sacolao abc','Sacolão ABC'],['specially','Specially Pizzaria'],
       ['curvelo clube','Curvelo Clube'],['liceu','Antigo Liceu Mineiro'],['bandeirante','Hotel Bandeirante'],
       ['viriato diniz','Escola Municipal Dr. Viriato Diniz Mascarenhas'],
+      ['copasa','Caixa d’Água da Copasa'],['tibira','Reservatórios do Tibira'],['cemiterio','Cemitério das Palmeiras'],
       ['newton correa','Acervo Municipal Newton Corrêa'],['salvo filho','Estádio Paulo Salvo Filho'],['fonte luminosa','Fonte Luminosa · Leque']]){
     await key('m')
     await p.locator('#ruler:not(:empty)').waitFor()
@@ -172,7 +173,7 @@ async function desktop() {
       await p.waitForFunction(()=>document.querySelector('#guide').textContent.includes('Avenida Dom Pedro II, 14'))
       await key('m')
       await p.locator('#ruler:not(:empty)').waitFor()
-      assert.equal(await p.locator('#sights option:not([value=""])').count(),27)
+      assert.equal(await p.locator('#sights option:not([value=""])').count(),30)
       await search.fill(query)
       assert.equal(await p.locator('#matches button').count(),0)
       await p.locator('#overview').click();await key('m')
@@ -201,7 +202,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),31)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),34)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

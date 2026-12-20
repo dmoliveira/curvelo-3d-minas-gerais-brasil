@@ -1,5 +1,12 @@
 # Curvelo browser and route checks
 
+## 0.10.0 · 20 December 2026
+
+- Checked the north-facing Matriz entrance, west-facing Coreto approach and GPS-derived centre against the park polygon. Walked 2,999 samples in each direction along the Centro route, all 40 modern and 36 historical arrivals and the main cemetery path. All 42 room and era combinations passed entry and exit at three speeds.
+- [All 25 map areas](grid.md) passed 222 street landings with no shifts over 10 cm. The road comparison checked 230,691 samples against the same OpenStreetMap way IDs in both directions. The maximum difference rounds to 0.007 m. This measures projection and import consistency.
+- Checked the production build, Rust formatting and Clippy, all 19,064 roof records, 168,445 roof triangles, the two vegetation masks, 8,664 crown candidates, 22,757 vehicle poses and flock timing, weather visibility and travel.
+- On GitHub Pages, Chromium passed the desktop and emulated touch playthroughs, including the three added map stops, grid travel, saved progress after language changes, ten favourites, running, sprinting, interiors and the three localized landing pages. Tested on Apple Metal. Physical phones remain untested.
+
 ## 0.9.0 · 20 December 2026
 
 - Compared the rebuilt atlas with the previous 19,013 source records. All previous outlines and height values were retained. The new 51 have independent height and census support. Inspected street views of example additions on Rua Bom Despacho, Rua Vênus Galupo, Rua Coronel José Brígido and Rua Senhor dos Passos. Rebuilding with the exposed wall table preserved all other atlas fields.

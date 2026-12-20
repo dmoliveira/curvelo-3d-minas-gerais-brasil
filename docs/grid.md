@@ -2,6 +2,18 @@
 
 Open the map and select the grid counter. North is up. Columns run west to east, rows north to south. The 25 rectangles measure 720 × 760 m each and cover the 3.6 × 3.8 km playable area. **C2** includes the São Geraldo approach. **C3** includes the Matriz and both ends of Praça Tiradentes. The game credits a visit when the player enters the area, including by map travel.
 
+## Street views
+
+Select a picture for the full view. Each was taken at one of the tested street positions in that area. North is at the top of this index. Cameras follow the streets, so their headings vary.
+
+| A | B | C | D | E |
+|---|---|---|---|---|
+| **A1**<br>[![Curvelo](grid/A1.jpg)](grid/A1.jpg) | **B1**<br>[![Rua Pedro Américo](grid/B1.jpg)](grid/B1.jpg) | **C1**<br>[![Rua Colorado](grid/C1.jpg)](grid/C1.jpg) | **D1**<br>[![Rua Açucena](grid/D1.jpg)](grid/D1.jpg) | **E1**<br>[![Rua Furnas](grid/E1.jpg)](grid/E1.jpg) |
+| **A2**<br>[![Rua Capri](grid/A2.jpg)](grid/A2.jpg) | **B2**<br>[![Rua Álvares Cabral](grid/B2.jpg)](grid/B2.jpg) | **C2**<br>[![Rua Santo Antônio da Estrada](grid/C2.jpg)](grid/C2.jpg) | **D2**<br>[![Rua Magnólia](grid/D2.jpg)](grid/D2.jpg) | **E2**<br>[![Curvelo](grid/E2.jpg)](grid/E2.jpg) |
+| **A3**<br>[![Curvelo](grid/A3.jpg)](grid/A3.jpg) | **B3**<br>[![Rua Luiz Eusébio](grid/B3.jpg)](grid/B3.jpg) | **C3**<br>[![Avenida Dom Pedro II](grid/C3.jpg)](grid/C3.jpg) | **D3**<br>[![Rua Major Felicíssimo Viana](grid/D3.jpg)](grid/D3.jpg) | **E3**<br>[![Rua Angico](grid/E3.jpg)](grid/E3.jpg) |
+| **A4**<br>[![Curvelo](grid/A4.jpg)](grid/A4.jpg) | **B4**<br>[![Avenida Othon Bezerra de Mello](grid/B4.jpg)](grid/B4.jpg) | **C4**<br>[![Rua Cândido de Oliveira](grid/C4.jpg)](grid/C4.jpg) | **D4**<br>[![Rua São Romão](grid/D4.jpg)](grid/D4.jpg) | **E4**<br>[![Rua Geraldo Mascarenhas](grid/E4.jpg)](grid/E4.jpg) |
+| **A5**<br>[![Rua Santos Dumont](grid/A5.jpg)](grid/A5.jpg) | **B5**<br>[![Rua Chile](grid/B5.jpg)](grid/B5.jpg) | **C5**<br>[![Praça Antônio Gabriel Diniz Júnior](grid/C5.jpg)](grid/C5.jpg) | **D5**<br>[![Rua Nova Canaã](grid/D5.jpg)](grid/D5.jpg) | **E5**<br>[![Rua Forquilha](grid/E5.jpg)](grid/E5.jpg) |
+
 ## Street and building checks · 20 December 2026
 
 Each row compares street centre lines with a [map extract](https://www.openstreetmap.org/copyright) © OpenStreetMap contributors, ODbL. Samples run both ways at intervals of at most 2 m, including segment ends. Each sample is compared with the nearest segment of the same way ID in the other dataset. The small differences reflect rounding to centimetres. Shared ways count in each area they cross. These numbers measure agreement with OSM, which is also the source of the street plan. They say nothing about real-world surveying errors, road widths, lane markings or missing OSM features.
@@ -38,9 +50,9 @@ Roof counts assign each source record by its centre. A further 404 lie beyond th
 
 ## Review and reproduction
 
-All 25 cells received a rendered street check. The C2 São Geraldo approach and C3 Matriz, Coreto and northern gardens have additional street and aerial references. An area can pass every check above while individual houses, doors, walls, signs or trees still need correction. The map check marks record play history only.
+All 25 cells received a rendered street check. Additional photo checks cover the avenue medians in A5 and B3, the São Geraldo approach in C2, the Matriz and Coreto in C3, the historic tower and cemetery in C4 and the tanks and cashews in C5. See [reference notes](../SOURCES.md) for each model. An area can pass every check above while individual houses, doors, walls, signs or trees still need correction. The map check marks record play history only.
 
-Run the development server, substitute its port and use a recent Node with TypeScript support. The first script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. A later extract may show edits since this review.
+Run the development server, substitute its port and use a recent Node with TypeScript support. The first script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. To refresh the screenshots in this document, copy the 25 two-character JPEG files into `docs/grid/` after inspection. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. A later extract may show edits since this review.
 
 ```sh
 node scripts/grid.mjs http://127.0.0.1:5173/

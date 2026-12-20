@@ -111,7 +111,10 @@ try{
       ['feira','Mercado Municipal',[0,-1.5,0,-20,.069]],
       ['telhados','Rua Santa Helena',[1040,-395,1070,-412,-.7,27]],
       ['cobogo','Rua Major Mendes',[974.58,-373.734,966.69,-372.41,.065]],
-      ['jardim','Praça Tiradentes',[175,-365,178,-315,.126]],
+      ['jardim','Praça Tiradentes',[175,-365,178,-315,.196]],
+      ['othon','Avenida Othon Bezerra de Mello',[-859,-74,-840,-40,.18]],
+      ['forquilha','Rua Forquilha',[1532,1318,1548,1330,.04]],
+      ['cajueiros','Rua Desembargador Elias Pinto',[302.3,1099,299,1066,.068]],
       ['aquarela','Antiga Estação Ferroviária',null,'Manhã'],
       ['natural','Antiga Estação Ferroviária',null,'Manhã','Sol','Natural'],
       ['imaculada','Igreja Imaculada Conceição'],
@@ -136,6 +139,14 @@ try{
         }else g.travel(view)
         // Elevated inspection angles are test-only.
         if(pose?.[5])g.height=pose[5]
+        // Advance a repeatable flight to mid-pass for the plaza photograph.
+        if(name==='Praça Tiradentes'){
+          const {Flock}=await import('/src/birds.ts')
+          g.scene.remove(g.flock.mesh)
+          g.flock=new Flock(()=>.75)
+          g.scene.add(g.flock.mesh)
+          g.flock.update(10.22,g.camera.position.clone().set(pose[0],g.city.ground(pose[0],pose[1])+1.62,pose[1]),g.yaw,true)
+        }
         g.resume()
         for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)
       },{name,pose,time,weather,style})
