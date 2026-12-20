@@ -36,6 +36,27 @@ try{
     }finally{await p.keyboard.up('w')}
     console.log(slug,'linked walk inside OK')
   }
+  for(const kind of ['escada','rampa']){
+    await visit('basilica-'+kind+'-da-rua-uberaba')
+    await p.locator('#visit').click()
+    await p.locator('#world').waitFor()
+    if(kind==='rampa')await p.waitForFunction(()=>document.querySelector('#hint')?.textContent.includes('com D'))
+    await p.keyboard.press('Shift')
+    await p.keyboard.down('w')
+    try{
+      if(kind==='rampa'){
+        await p.waitForFunction(()=>document.querySelector('#region')?.textContent==='Entrada lateral · Rua Uberaba')
+        await p.keyboard.up('w')
+        await p.keyboard.down('d')
+      }
+      await p.waitForFunction(()=>document.querySelector('#street')?.textContent==='Basílica de São Geraldo'&&
+        document.querySelector('#region')?.textContent.includes('2 na Rua Uberaba'))
+    }finally{
+      await p.keyboard.up('w')
+      await p.keyboard.up('d')
+    }
+    console.log('Rua Uberaba '+kind+' linked walk inside OK')
+  }
   await visit('ponto-de-taxi-da-matriz')
   assert.equal(await p.locator('#sights').inputValue(),'Ponto de Táxi da Matriz')
   await p.locator('#visit').click()

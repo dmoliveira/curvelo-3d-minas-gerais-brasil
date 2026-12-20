@@ -21,7 +21,8 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {onLanding} from './basilicaPlan'
+import {basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -279,7 +280,11 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
-    const open=this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView
+    if(place.name===basilicaEntries[0].name){
+      this.hint(mobile?'Suba a rampa e vire à direita para entrar.':'Suba a rampa com W e entre pela direita com D.',5500)
+      return
+    }
+    const open=place.name===basilicaEntries[1].name||this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
@@ -458,6 +463,7 @@ export class Game {
     const facingActor=near&&((x-near.pos[0])*Math.sin(this.yaw)+(z-near.pos[1])*Math.cos(this.yaw))>.7*distance(near.pos,this.position)
     this.target=nearest<8?id:Math.abs(this.pitch)<.94&&!facingActor?aimed:-1
     if(this.room?.frame===matrizFrame||matrizEntries.some(p=>distance(p.entry,this.position)<4.5))this.target=4
+    if(this.room?.frame===basilicaFrame||basilicaEntries.some(p=>distance(p.entry,this.position)<4.5))this.target=5
     if(this.target>=0)id=this.target
     const prompt=el('interact')
     prompt.hidden=this.target<0&&!near
@@ -467,7 +473,13 @@ export class Game {
     if(this.room){
       el('street').textContent=this.room.name
       el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':
+        this.room.frame===basilicaFrame?'Interior imaginado · 3 saídas na praça e 2 na Rua Uberaba':
         this.room.frame===matrizFrame?'Interior imaginado · 4 saídas laterais':'Interior imaginado · Saia pela entrada')
+      return
+    }
+    if(this.target===5&&onLanding(...basilicaFrame.local(x,z))){
+      el('street').textContent=places[5].name
+      el('region').textContent=t('Entrada lateral · Rua Uberaba')
       return
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)

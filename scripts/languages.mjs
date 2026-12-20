@@ -37,6 +37,8 @@ try{
     await p.locator('#home [data-open=map]').click()
     await p.locator('#sights:enabled').waitFor()
     for(const [en,es,place] of [
+      ['Rua Uberaba ramp','Rampa de la Rua Uberaba','Basílica · Rampa da Rua Uberaba'],
+      ['Rua Uberaba steps','Escalera de la Rua Uberaba','Basílica · Escada da Rua Uberaba'],
       ['3 steps and ramp','3 escalones y rampa','Matriz · 3 degraus e rampa'],
       ['12 steps','12 escalones','Matriz · 12 degraus'],
       ['Saint Gerard square','Plaza de San Gerardo','Praça Voluntários da Pátria'],

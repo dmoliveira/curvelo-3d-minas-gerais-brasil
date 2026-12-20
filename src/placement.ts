@@ -1,3 +1,4 @@
+import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
 import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
@@ -30,6 +31,15 @@ export function atDoor(frame:ReturnType<typeof frontage>,x:number,z:number){
   return frontage(frame.world(x-1,z),frame.world(x+1,z),0)
 }
 export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
+const laneX=-halfNave-incline.width/2,flightZ=stairDoor+stair.offset
+export const basilicaEntries=[
+  {name:rampName,translateLabel:true,square:'Rua Uberaba · Praça do Santuário',
+    at:basilicaFrame.world(laneX,16.637),entry:basilicaFrame.world(laneX,rampDoor),
+    spawn:basilicaFrame.world(laneX,23.847),pitch:.091},
+  {name:stairName,translateLabel:true,square:'Rua Uberaba · Praça do Santuário',
+    at:basilicaFrame.world(-12.886,stairDoor),entry:basilicaFrame.world(-11.6,flightZ),
+    spawn:basilicaFrame.world(-17.934,flightZ),pitch:.143}
+]
 // Projecting square of OSM w550186474, checked against roof 8076.
 // Each wing is [centre x, centre z, width, depth, eaves, yaw] in church
 // coordinates. The attached eastern house follows Open Buildings row 9251.
@@ -460,7 +470,7 @@ export const avenueStops=[
 
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
-    ...matrizEntries,
+    ...matrizEntries,...basilicaEntries,
     ...(modern?[taxiView,...gardenViews]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},

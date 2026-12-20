@@ -6,7 +6,7 @@ import {inCity,nearestStreet,pin} from './arrivals'
 import {t,waypointLabel} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
-import {matrizEntries,lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
+import {basilicaEntries,matrizEntries,lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
 
 export const mapPanel=`
   <div class="map-frame">
@@ -85,7 +85,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   index.set('Praça da Estação',places[0])
   index.set('Cine Virgínia',places[2])
   index.set('Edifício Sede Prefeito Olavo de Matos',places[3])
-  const sideEntries=new Set<Waypoint>(matrizEntries)
+  const sideEntries=new Set<Waypoint>([...matrizEntries,...basilicaEntries])
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   // Keep the address list separate. One street can have many destinations
@@ -93,6 +93,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Basílica · Rampa da Rua Uberaba':['Rampa da Basílica','Basilica ramp','Rampa de la basílica'],
+    'Basílica · Escada da Rua Uberaba':['Escada da Basílica','Basilica steps','Escalera de la basílica'],
     'A Ideal Modas':['Bicicletas','A Ideal','Bikes','Bicicletas e roupas'],
     'Drogaria Cristina':['Farmácia 394','Drogaria e Perfumaria Cristina','Pharmacy','Farmacia'],
     'Monfarma':['Farmácia de manipulação','Farmácia 405','Compounding pharmacy','Farmacia magistral'],

@@ -65,6 +65,60 @@ try{
           test(check(-6.123)===0&&check(-1.102)>1.27,'also opens from inside')
           test(check(9)===0,'closes on departure')
         }
+        if(name==='Basílica de São Geraldo'){
+          const {basilicaEntries}=await import('/src/placement.ts')
+          const {halfNave,base,stair,stairDoor,rampDoor,onLanding,reach,incline}=await import('/src/basilicaPlan.ts')
+          const at=(u,v)=>{
+            const p=frame.world(u,v)
+            if(g.walls.blocked(...p)||g.city.walls.blocked(...p))return NaN
+            return (inside([room],...p)?roomFloor(room,...p):approach(g.sites.rooms,...p))
+              +g.city.streetLevel(...p)-g.city.ground(frame.east,frame.south)
+          }
+          g.city.update(frame.east,frame.south)
+          const axis=-halfNave-incline.width/2
+          test(Number.isNaN(at(-halfNave-incline.width,rampDoor)),'ramp outside rail')
+          test(Number.isNaN(at(axis,incline.stop)),'ramp end rail')
+          test(Number.isNaN(at(-halfNave-reach/2,stairDoor)),'stair centre rail')
+          for(const t of [-1,0,1]){
+            let last=0
+            for(let z=incline.from+.5;z>=rampDoor;z-=.05){
+              const h=at(axis+t*.32,z)
+              if(!(Math.abs(last-h)<.013)){test(false,'ramp height '+z+' '+h);break}
+              last=h
+            }
+            test(Math.abs(last-base)<.001,'ramp level')
+            const side=t===0?rampDoor:stairDoor+t*stair.offset
+            last=base
+            for(let i=0;i<Math.round((t===0?-axis:halfNave+reach+.335)*20);i++){
+              const h=at(-i/20,side)
+              if(!(Math.abs(h-last)<.033)){
+                test(false,'cross aisle and door '+side+' '+i+' '+h)
+                break
+              }
+              last=h
+            }
+            test(Math.abs(last-(t===0?base:0))<.001,'landing meets pavement')
+          }
+          for(const [pace,speed] of [2.8,8.2,16.5].entries()){
+            for(const [i,view] of basilicaEntries.entries()){
+              test(g.sights.some(p=>p.name===view.name),'map shortcut '+view.name)
+              g.travel(view)
+              g.pace=pace
+              const frames=d=>Math.round(d*60/speed)
+              if(!i){
+                advance('KeyW',frames(14))
+                test(onLanding(...local()),'stop at ramp return '+speed)
+              }
+              const start=local()[0],n=frames(-start)
+              advance(i?'KeyW':'KeyD',n)
+              test(Math.abs(local()[0])<.16&&inside([room],...g.position)===room,'to centre aisle '+view.name+' '+speed)
+              advance(i?'KeyS':'KeyA',n)
+              if(!i)advance('KeyS',frames(11.819))
+              test(Math.abs(local()[0]-start)<.06&&Math.abs(local()[1]-frame.local(...view.spawn)[1])<.19,'exit '+view.name+' '+speed)
+            }
+          }
+          g.pace=0
+        }
         if(name==='Matriz de Santo Antônio'){
           const {riser,stairsAtMatriz,treadEnd,eastRamp,towerDoor}=await import('/src/matrizPlan.ts')
           const datum=g.city.ground(frame.east,frame.south),level=datum+room.floor
