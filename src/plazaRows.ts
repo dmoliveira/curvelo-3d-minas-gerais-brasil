@@ -48,3 +48,8 @@ export function northWalk(x:number,z:number){
   const [u,v]=uberaba.local(x,z)
   return u>3&&u<84&&v>-6.26&&v< -2.61
 }
+
+// Closed terraces and side yards share their map and collision extents.
+export const northPlots:[number,number,number,number][]=[
+  [39.567,-5.186,15.214,2.175]
+]

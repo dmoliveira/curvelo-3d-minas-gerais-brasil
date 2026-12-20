@@ -69,6 +69,7 @@ try{
   finally{await p.keyboard.up('s')}
   console.log('Taxi booth entry and exit OK')
   for(const [slug,name] of [
+    ['casa-dos-idosos','Casa dos Idosos'],
     ['casa-luciano','Casa Luciano'],
     ['cruzeiro-da-praca-sao-geraldo','Cruzeiro da Praça São Geraldo'],
     ['rampa-da-praca-sao-geraldo','Rampa da Praça São Geraldo'],

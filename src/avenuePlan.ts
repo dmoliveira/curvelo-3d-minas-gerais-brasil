@@ -11,6 +11,8 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The Casa dos Idosos fronts a small fenced terrace.
+  roof(11836,16,'b',[0],[[56.79,-798.76],[69.65,-800.27],[68.43,-810.09],[54.59,-809.67]]),
   // The deep navy balcony projects over the sales floor entrance at 49.
   roof(5619,16,'b',[1],[[66.68,-823.58],[70.32,-800.53],[84.4,-802.19],[79.65,-825.5]]),
   // On Uberaba the shop ends at the low red court wall. Keep the rear

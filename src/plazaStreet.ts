@@ -9,7 +9,7 @@ import {squareTables} from './raised'
 import {markings,powerLine} from './pedroStreet'
 import {car,motorcycle,pickup} from './motor'
 import {sides} from './plazaPlan'
-import {diagonal,portal,uberaba,northPoles,seats,squareTrees,seedlings,imageSeat,type Edge} from './plazaRows'
+import {diagonal,portal,uberaba,northPoles,northPlots,seats,squareTrees,seedlings,imageSeat,type Edge} from './plazaRows'
 
 const stone=0xede7d9,iron=0x353b3e,steel=0x878982,paint=0xf5edda,amber=0xe6ad42
 const charcoal=0x29333b,mist=0xe8e5de,silver=0xa4a19d
@@ -210,6 +210,7 @@ function northFootway(b:Batch,walls:Walls,ground:Ground,walk:Surface,close:boole
   edging(b,ground,uberaba,4.039,4.615,-3.254,-3.079)
   for(const [a,c] of [[4.615,13.34],[16.748,25.021],[26.987,57.719],[61.84,83.34]])
     edging(b,ground,uberaba,a,c,-3.079,-3.079)
+  for(const [x,z,w,d] of northPlots)walls.add(...uberaba.world(x,z),w,d,uberaba.yaw)
   powerLine(b,walls,ground,northPoles.map(p=>[...uberaba.world(...p),uberaba.yaw+pi/2]),[[0,1],[1,2]])
   const [corner,middle,last]=northPoles.map(p=>{
     const [x,z]=uberaba.world(...p)

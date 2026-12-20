@@ -1,3 +1,4 @@
+import {casaDosIdosos} from './idosos'
 import {safetyFront} from './protege'
 import {craftFront} from './artesanato'
 import {cornerHouse,shelterHouse} from './squareHomes'
@@ -46,7 +47,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
-  740:0xfff7e9,5619:0x23345f,
+  11836:0x90c9e7,740:0xfff7e9,5619:0x23345f,
   13400:0xe5c096,[-3684]:0xe0ac9e,
   [-19436]:0xd9d2bd,
   14683:0xede3ca,10040:0xc5675b,14017:0xe3d9bf,[-5249]:0xe3ddc7,[-10189]:0xf0e6d2,[-12339]:0xebdfc8,
@@ -330,7 +331,9 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===5619){
+  if(id===11836){
+    if(edge===0)casaDosIdosos(b,w,h,close)
+  }else if(id===5619){
     safetyFront(b,edge,w,h,close)
   }else if(id===740){
     if(edge===4)craftFront(b,w,h,close,ground)
