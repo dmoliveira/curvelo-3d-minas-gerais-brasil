@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["shapely==2.2.0", "numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2", "py-straight-skeleton==0.1.0"]
+# dependencies = ["shapely==2.2.0", "numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2", "py-straight-skeleton==0.1.0", "scipy==1.17.1"]
 # ///
 """Join roof outlines to the Curvelo street plan, Open Buildings and CNEFE.
 
@@ -23,6 +23,7 @@ import rasterio
 import shapely as geo
 from pyproj import Transformer
 
+from canopy import canopy
 from roof_plans import plan_roofs
 
 RAW = Path(".handoff")
@@ -34,6 +35,7 @@ TILES = {
 }
 INPUTS = {
     **TILES,
+    "CHM-2110220221.tif": "27ec4b36915830c93ffb1059bbb46004a6f564ced9aeb9e644cbc4f5d80277c9",
     "curvelo.csv": "0b29e38bd12969800a15cbc24dd29fdf73930503b4cb52a7fc6841666781b3c0",
     "3120904_CURVELO.zip": "32328db433cc4894410beabe35b29f58fe06470840b88e56ea5075594f62a799",
 }
@@ -400,7 +402,8 @@ def main():
         raise ValueError("Missing hand-modelled roof")
     print(f"{sum(map(len, fronts.values()))} storefronts across {len(fronts)} roofs")
     print(Counter(kind for entries in fronts.values() for _, _, kind in entries))
-    result = {"cells": cells, "fronts": fronts, "hips": plan_roofs(cells), "terrain": source["terrain"]}
+    trees = canopy(RAW/"CHM-2110220221.tif", atlas, buildings, OUTPUT/"cover.png")
+    result = {"canopy": trees, "cells": cells, "fronts": fronts, "hips": plan_roofs(cells), "terrain": source["terrain"]}
     (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
     shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")
 

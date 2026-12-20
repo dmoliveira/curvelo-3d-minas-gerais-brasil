@@ -57,32 +57,30 @@ function palm(b:Batch,h:number){
     }
   }
 }
-function tree(b:Batch,h:number,flower:boolean,seed:number) {
+// Height is the top of the crown. Keep trunks, forks and the layered
+// foliage on the same axes at both levels of detail.
+function tree(b:Batch,h:number,flower:boolean,seed:number,d=h*1.03,near=true){
   const rng=random(seed)
-  const bark=0x5a402e
-  b.add('shade',0x302d1f,0,.026,0,h*.41,1,h*.39)
-  const hue=[0x8aaa6a,0xa9b678,0x86a857,0x9c9c6e,0x729259][Math.abs(seed)%5]
-  b.add('trunk',bark,0,h*.242,0,h*.083,h*.53,h*.083)
-  for(let i=0;i<9;i++) {
-    const a=i*2.4, fork=b.at(0,0,0,a)
-    const y=.3+rng()*.25
-    fork.add('trunk',bark,h*.095,h*y,0,h*.038,h*.36,h*.038,0,-.67)
-    const reach=.201+Math.sin(seed+2*i)*.064
-    const crown=fork.at(h*reach,h*(y+.31+Math.cos(seed+i)*.041),0)
-    for(let j=0;j<4;j++) {
-      const width=h*(.53+rng()*.26)
-      crown.add(flower?'ipe':'leaf',flower?0xffcf72:hue,0,rng()*.9,0,width,width,1,rng()+j*pi/4,rng()-.85,rng()-.5)
+  const bark=0x59402e
+  const hue=new T.Color(flower?0xffc565:[0x779555,0x90aa64,0x88aa51,0xa4ad59,0x659863,0x649057][Math.abs(seed)%6])
+  const width=clamp(d*.055,.18,.67),base=h*(.23+.1*rng())
+  b.add('trunk',bark,0,h*.289,0,width,h*.62,width)
+  if(near)b.add('shade',0x302d1f,0,.018,0,d*.67,1,d*.66)
+  for(let i=0;i<(near?8:4);i++){
+    const fork=b.at(0,0,0,i*2.4+seed%5)
+    const r=i===0?0:d*(.16+.135*rng())
+    const y=i===0?h*.77:h*(.52+.21*rng())
+    if(near&&i){
+      const dy=y-base-h*.102
+      fork.add('trunk',bark,r*.5,base+dy*.5,0,width*.47,Math.hypot(dy,r)+.04,width*.47,0,-Math.atan2(r,dy))
     }
+    const color=hue.clone().multiplyScalar(i===0?1.19:.62+.45*rng())
+    const w=near?d*(.54+rng()*.16):d*.91
+    const height=near?h*(i===0?.51:.43+.16*rng()):h*.67
+    const cluster=fork.at(r,y,0)
+    for(let j=0;j<(near?3:2);j++)
+      cluster.add(flower?'ipe':'leaf',color,0,0,0,w,height,1,j*pi/3+.47*rng(),rng()*.5-.32,rng()-.5)
   }
-}
-// Point-in-polygon in the atlas's centimetre coordinates.
-function inside(x:number,z:number,ring:Pair[]){
-  let hit=false
-  for(let i=1;i<ring.length;i++){
-    const [a,b]=ring[i-1],[c,d]=ring[i]
-    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)hit=!hit
-  }
-  return hit
 }
 function lamp(b:Batch) {
   const iron=0x25332e
@@ -393,7 +391,6 @@ export class City {
     this.scene.add(group)
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
-    const woods:Pair[][]=[],groves:Pair[][]=[]
     const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
@@ -404,8 +401,6 @@ export class City {
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
       if(!wet&&ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
-      // The wooded triangles around São Geraldo and the park behind the Matriz.
-      if(!wet&&(inside(5100,-71100,ring)||inside(7400,-76800,ring)||inside(18100,-34500,ring)))groves.push(ring)
       ;(wet?water:lawn).patch(ring,ground,-.069)
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
@@ -450,7 +445,6 @@ export class City {
           else fitness(b,walls,ground,id)
         }
       }else if(kind==='wood'){
-        woods.push(ring)
         lawn.patch(ring,ground,-.064)
       }else lawn.patch(ring,ground,-.062)
     }
@@ -555,11 +549,10 @@ export class City {
         return [u*100,v*100]
       })
       lawn.patch(ring,ground,-.046)
-      groves.push(ring)
     }
     for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
-    group.add(floor.mesh(this.m.stone),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
+    group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     const reserved=(u:number,v:number,r:number)=>
       parishes.some(({frame,width,depth,apron})=>{
@@ -620,39 +613,6 @@ export class City {
       if(walls.blocked(u,v))continue
       addTree(u,v,6.9+Math.cos(u*5+v)*1.7)
     }
-    for(const [a,c,h] of [[36,9,11],[39,-8,14],[35,-22,12]]){
-      const [u,v]=basilicaFrame.world(a,c)
-      if(!onStreet(u,v,1)&&!walls.blocked(u,v))addTree(u,v,h)
-    }
-    for(const ring of groves){
-      const cols=ring.map(p=>Math.floor(p[0]/1200)),rows=ring.map(p=>Math.floor(p[1]/1200))
-      const lastCol=Math.max(...cols),lastRow=Math.max(...rows)
-      for(let i=Math.min(...cols);i<=lastCol;i++)for(let j=Math.min(...rows);j<=lastRow;j++){
-        const seed=i*2549+j*4609,rng=random(seed)
-        const u=(i+.14+rng()*.72)*12,v=(j+.14+rng()*.72)*12
-        if(!inside(u*100,v*100,ring)||!near(u,v)||onStreet(u,v,2)||walls.blocked(u,v))continue
-        if(this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<5))continue
-        const crown=b.at(u,ground(u,v),v),h=9+rng()*6
-        crown.add('shade',0x2d3422,0,.017,0,h*.69,1,h*.65)
-        crown.add('trunk',0x503f2f,0,h*.274,0,h*.054,h*.55,h*.054)
-        const tint=[0x668954,0x87965c,0x657f57,0x899e68][Math.floor(4*rng())]
-        for(let k=0;k<7;k++){
-          const a=k*pi/3.5
-          crown.add('leaf',tint,Math.sin(a)*h*.18,h*(.62+rng()*.21),Math.cos(a)*h*.18,h*.95,h*.73,1,a+.1,.1,rng()-.8)
-        }
-        walls.add(u,v,.54,.54)
-      }
-    }
-    // The western woodland spans many streamed cells. Keep a stable,
-    // jittered grid and generate only the nearby crowns.
-    for(const ring of woods){
-      for(let i=Math.floor(x/18)-9;i<=Math.floor(x/18)+9;i++)
-        for(let j=Math.floor(z/18)-9;j<=Math.floor(z/18)+9;j++){
-          const rng=random(i*7781+j*2539),u=(i+rng())*18,v=(j+rng())*18
-          if(!near(u,v)||!inside(u*100,v*100,ring)||onStreet(u,v,2)||walls.blocked(u,v))continue
-          addTree(u,v,9+rng()*6,rng()<.07)
-        }
-    }
     for(const [u,v,h,fl] of [
       [96,-696,14,0],[136,-736,8,0],
       [100,-728,8,1],[84,-735,12,0],[80,-704,11,0],[95,-675,8,1],
@@ -707,7 +667,19 @@ export class City {
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
         if(n%3<1){lamp(b.at(px,ground(px,pz),pz));this.lights.push([px,pz])}
-        else addTree(px,pz,5.2+rng()*4.9,rng()<.15)
+      }
+    }
+    // OSM rows and hand-placed garden details take precedence. The canopy
+    // product locates crowns, so reserve additional space at every entrance.
+    for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
+      for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
+        const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
+        if(dist>234||nearNave(u,v)||reserved(u,v,1.35))continue
+        if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
+        if(dist<155&&walls.blocked(u,v))continue
+        const seed=a*419+c*39
+        tree(b.at(u,ground(u,v),v),h*.1,seed%29===0,seed,d*.1,dist<80)
+        if(dist<155)walls.add(u,v,.48,.48)
       }
     }
     group.add(b.build(this.m))

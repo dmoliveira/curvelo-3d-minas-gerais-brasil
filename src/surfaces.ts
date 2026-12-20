@@ -79,3 +79,29 @@ export function asphalt(material:T.MeshStandardMaterial){
   }
   return rain
 }
+
+// Forecourts, pavements and roads have their own surfaces. Only blend the
+// base terrain. Surface emits metre UVs (east, north), PNG row zero is north.
+export function gardenFloor(stone:T.MeshStandardMaterial,turf:T.Texture,cover:T.Texture){
+  const material=stone.clone()
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.canopy={value:cover}
+    shader.uniforms.turf={value:turf}
+    shader.fragmentShader='uniform sampler2D canopy,turf;\n'+shader.fragmentShader
+      .replace('#include <map_fragment>',`
+        #include <map_fragment>
+        vec2 metres=vMapUv*3.6;
+        vec2 atlas=(metres+1640.)/vec2(3600.,3800.);
+        float density=texture2D(canopy,atlas).r;
+        vec3 lawn=texture2D(turf,metres*.25).rgb;
+        float edge=smoothstep(.025,.52,density+.3*(lawn.g-.26));
+        vec3 grass=lawn*mix(vec3(1.55,.99,.68),vec3(.61,.76,.64),density);
+        diffuseColor.rgb=mix(diffuseColor.rgb,grass,edge);
+      `)
+      .replace('#include <normal_fragment_maps>',`
+        #include <normal_fragment_maps>
+        normal=normalize(mix(normal,nonPerturbedNormal,edge*.82));
+      `)
+  }
+  return material
+}

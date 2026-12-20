@@ -1,5 +1,5 @@
 import {trades,type Trade} from './footprints'
-import {asphalt,glazing} from './surfaces'
+import {asphalt,glazing,gardenFloor} from './surfaces'
 import {bellGeometry,decor,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -30,12 +30,12 @@ export async function materials() {
     for(const texture of [map,normalMap,orm])texture?.repeat.setScalar(1/scale)
     return new T.MeshStandardMaterial({map,normalMap,aoMap:orm,roughnessMap:orm,roughness:orm?1:.87})
   }
-  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,brick,soil,turf,wood,marble,terracotta,pavers]=await Promise.all([
+  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,brick,soil,turf,wood,marble,terracotta,pavers,cover]=await Promise.all([
     surface('stone',3.6),surface('white_plaster_02',3.1),surface('telha',2),
     surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),load('casas'),
     surface('tijolo',1.6),surface('terra',3),load('grama'),
     surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85),
-    surface('brick_pavement_02',3.2)
+    surface('brick_pavement_02',3.2),loader.loadAsync('./city/cover.png')
   ])
   wood.roughness=.61
   marble.roughness=.46
@@ -114,7 +114,7 @@ export async function materials() {
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
-  return {types,concrete,stone,paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
+  return {types,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

@@ -20,3 +20,4 @@ if [ ! -f curvelo.csv ]; then
         LC_ALL=C awk -F, 'NR==1 || ($1 >= -18.77 && $1 <= -18.735 && $2 >= -44.446 && $2 <= -44.411)' > curvelo.csv.part
     mv curvelo.csv.part curvelo.csv
 fi
+fetch 'https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/2110220221.tif' CHM-2110220221.tif

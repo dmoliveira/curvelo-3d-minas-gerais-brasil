@@ -17,6 +17,7 @@ export class Cartography {
   arrows:{x:number,z:number,yaw:number}[]=[]
   parks=new Path2D()
   trees=new Path2D()
+  canopy=new Map<string,Path2D>()
   lawns=new Path2D()
   pitches=new Path2D()
   recreation=new Path2D()
@@ -38,6 +39,14 @@ export class Cartography {
     for(const [id,kind,ring] of atlas.plots){
       // The gym is tagged as a pitch, but the roof is visible from above.
       if(id!=='w550313158')surfaces[kind].addPath(path(ring))
+    }
+    for(const [cell,crowns] of Object.entries(blocks.canopy)){
+      const tile=new Path2D()
+      for(const [x,z,,d] of crowns){
+        tile.moveTo(x+.5+d/20,z+.5)
+        tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
+      }
+      this.canopy.set(cell,tile)
     }
     for(const [u,v] of rowTrees(atlas)){
       this.trees.moveTo(u+2.7,v)
@@ -120,7 +129,13 @@ export class Cartography {
     const a=w/(2*scale)+96,b=h/(2*scale)+96
     for(let i=Math.floor((x-a)/128);i<=Math.floor((x+a)/128);i++){
       for(let j=Math.floor((z-b)/128);j<=Math.floor((z+b)/128);j++){
-        const tile=this.cells.get(`${i}:${j}`)
+        const key=`${i}:${j}`
+        const trees=scale>=.55&&this.canopy.get(key)
+        if(trees){
+          ctx.fillStyle='#387458';ctx.fill(trees)
+          ctx.fillStyle=mini?'#566c5d':'#40554b'
+        }
+        const tile=this.cells.get(key)
         if(tile)ctx.fill(tile)
       }
     }
