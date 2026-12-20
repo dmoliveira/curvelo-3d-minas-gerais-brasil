@@ -713,7 +713,11 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   old.add(rails.build(m))
   const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
     matriz(b);nave(b,walls,churches[1])
-    for(const s of sides)barrier(walls,matrizFrame)(s*5.75,-21.33,6.61,.72)
+    const block=barrier(walls,matrizFrame)
+    for(const s of sides){
+      block(s*5.75,-21.33,6.61,.72)
+      block(s*3.34,22.17,.744,.744)
+    }
   })
   for(const plan of parishes){
     const {east,south,yaw}=plan.frame

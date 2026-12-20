@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
-import {matrizEntry} from './matriz'
+import {retabulo} from './retabulo'
+import {matrizEntry,matrizDoorsInside} from './matriz'
 import {basilicaFrame,matrizFrame} from './placement'
 
 type Frame=typeof basilicaFrame
@@ -90,7 +91,6 @@ function vault(b:Batch,r:number,y:number,rise:number,color:number){
 }
 
 function altar(b:Batch,large:boolean){
-  const trim=large?0x789985:0xdbac6c
   for(let j=0;j<5;j++){
     const h=.152*(j+1),z=-11.1-j*.4
     b.add('marble',large?0xfff5de:0x514b46,0,h/2,z,13-j*.22,h,.44)
@@ -98,50 +98,33 @@ function altar(b:Batch,large:boolean){
   }
   b.add('marble',cream,0,.38,-16.9,16.9,.76,8.16)
   const rear=b.at(0,.76,-19.3)
-  rear.box(0xf6edd9,0,3.92,0,11.72,7.84,.43)
-  rear.add('disk',trim,0,5.14,.25,4.96,4.92,1)
-  rear.box(trim,0,2.57,.25,4.96,5.15,.09)
-  for(const r of [5.22,5.67,6.03]){
-    rear.add('arch',r===5.67?cream:gold,0,5.14,.39,r,r,.75)
-    for(const k of sides)rear.box(r===5.67?cream:gold,k*r*.46,2.56,.35,.15,5.13,.21)
-  }
-  for(const s of sides){
-    for(let n=0;n<3;n++){
-      const x=s*(3.23+n*.98),height=6.18-.35*n
-      rear.add('marblePost',0xfffff9,x,height/2,.61,.6,height,.6)
-      for(const end of [0,height-.14])for(let j=0;j<4;j++)
-        rear.add('post',j%2===0?gold:cream,x,end+.11*j,.61,.97-.08*j,.125,.97-.08*j)
-      for(let i=-2;i<=2;i++)rear.add('gilding',gold,x+.138*i,height+.26,.96,.116,.32,.14,0,-.14*i)
-      for(const y of [1.2,3.1,5])rear.add('gilding',gold,x,y,.935,.13,.23,.12)
-    }
-    for(let j=0;j<3;j++)rear.box(j===1?gold:cream,s*4.27,6.83+j*.19,.53,3.68,.22,1.26,0,-s*.077)
-    for(let i=0;i<2;i++){
-      rear.add('ring',gold,s*(3+i*1.53),7.49-i*.09,.72,.9,.84,1)
-      rear.add('blade',trim,s*(3+i*1.53),7.47-i*.09,.73,.35,.51,.25)
-    }
-    rear.add('arch',gold,s*3.19,7.3,.51,1.66,1.55,.7)
-  }
-  // Gilded rays behind the carved cross.
-  for(let i=0;i<48;i++){
-    const a=i*pi/24
-    rear.add('brass',i%2?0xd5a35a:0xf9d585,Math.sin(a)*1.4,4.6+Math.cos(a)*1.49,.44,
-      .052,i%2?1.55:1.18,.061,0,-a)
-  }
-  rear.add('disk',0xf7cf78,0,4.6,.49,1.78,1.78,1)
-  rear.add('ring',gold,0,4.6,.54,1.9,1.9,.92)
-  for(const [w,h,d,c] of [[.29,4.43,.65,0x623423],[.13,4.29,.79,gold]]){
-    rear.box(c,0,4.03,d,w,h,.2)
-    rear.box(c,0,4.67,d,2.51,w,.2)
-  }
-  for(let i=0;i<3;i++)rear.add('marble',cream,0,.23+i*.45,1.09,7.7-i*1.25,.47,2.2-i*.54)
-  rear.add('brass',gold,0,1.91,1.08,1.22,1.25,.88)
-  rear.add('arch',gold,0,2.49,1.4,1.3,.93,.7)
+  if(large)basilicaAltarpiece(rear)
+  else retabulo(rear)
   const altar=b.at(0,.76,-14.37)
-  altar.add('marble',cream,0,.62,0,3.64,1.25,1.36)
+  if(large){
+    altar.add('marble',cream,0,.62,0,3.64,1.25,1.36)
+    altar.box(0x789985,0,.88,.75,1.11,.94,.13)
+    altar.add('brass',gold,0,.9,.83,.06,.63,.05)
+    altar.add('brass',gold,0,1.02,.83,.36,.064,.05)
+  }else{
+    altar.add('marble',0xfffaf5,0,.6,0,2.34,1.13,1.044)
+    for(const [w,h,y,z,c] of [[3.97,.113,.077,.011,cream],[2.26,.946,.642,.521,gold],[2.17,.873,.642,.553,cream],[4.01,.076,1.16,0,gold]])
+      altar.box(c,0,y,z,w,h,z>0?.06:1.387)
+    for(const s of sides){
+      for(const k of [1.331,1.714]){
+        altar.add('marblePost',cream,s*k,.622,.418,.251,1.122,.251)
+        for(const y of [.111,.205,1.013,1.112])altar.add('post',gold,s*k,y,.418,.32,.073,.32)
+      }
+      for(let j=0;j<3;j++)altar.add('arch',gold,s*(.313+j*.33),.722,.617,.311,.445,.55)
+      altar.box(gold,s*.946,.616,.616,.042,.613,.044)
+    }
+    altar.add('disk',gold,0,.63,.61,.56,.56,1)
+    altar.add('ring',cream,0,.63,.62,.411,.411,1)
+    for(let i=0;i<8;i++)altar.add('blade',0xfff7cd,0,.63,.638,.047,.364,.036,0,i*pi/8)
+    altar.box(0xffffff,0,1.182,.726,4.01,.226,.052)
+    for(let i=-10;i<=10;i++)altar.add('ring',cream,i*.189,1.078,.732,.183,.115,.33)
+  }
   altar.box(0xfff5e2,0,1.31,0,4.03,.18,1.56)
-  altar.box(large?trim:0xa93843,0,.88,.75,1.11,.94,.13)
-  altar.add('brass',gold,0,.9,.83,.06,.63,.05)
-  altar.add('brass',gold,0,1.02,.83,.36,.064,.05)
   for(const s of sides){
     for(let j=0;j<4;j++){
       const x=s*(2.55+j*.37),y=1.23+j*.13
@@ -190,6 +173,7 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   }else{
     const {gap,lintel}=matrizEntry
     opening(batch,0,20.91,18,10,gap,lintel,wall)
+    matrizDoorsInside(batch.at(0,0,20.726,pi))
     // Thin whitewashed central panel between the two cream towers.
     for(const k of sides)batch.box(0xfffaef,k*(11+gap)/4,5,21.097,(11-gap)/2,10,.032)
     batch.box(0xfffaef,0,(10+lintel)/2,21.097,gap,10-lintel,.032)
@@ -277,4 +261,46 @@ export function nave(batch:Batch,walls:Walls,room:Room){
     block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
     b.add('marble',cream,s*(hw+6.5)*.5,.58,-12.13,hw-6.5,1.16,2.4)
   }
+}
+
+function basilicaAltarpiece(rear:Batch){
+  const trim=0x789985
+  rear.box(0xf6edd9,0,3.92,0,11.72,7.84,.43)
+  rear.add('disk',trim,0,5.14,.25,4.96,4.92,1)
+  rear.box(trim,0,2.57,.25,4.96,5.15,.09)
+  for(const r of [5.22,5.67,6.03]){
+    rear.add('arch',r===5.67?cream:gold,0,5.14,.39,r,r,.75)
+    for(const k of sides)rear.box(r===5.67?cream:gold,k*r*.46,2.56,.35,.15,5.13,.21)
+  }
+  for(const s of sides){
+    for(let n=0;n<3;n++){
+      const x=s*(3.23+n*.98),height=6.18-.35*n
+      rear.add('marblePost',0xfffff9,x,height/2,.61,.6,height,.6)
+      for(const end of [0,height-.14])for(let j=0;j<4;j++)
+        rear.add('post',j%2===0?gold:cream,x,end+.11*j,.61,.97-.08*j,.125,.97-.08*j)
+      for(let i=-2;i<=2;i++)rear.add('gilding',gold,x+.138*i,height+.26,.96,.116,.32,.14,0,-.14*i)
+      for(const y of [1.2,3.1,5])rear.add('gilding',gold,x,y,.935,.13,.23,.12)
+    }
+    for(let j=0;j<3;j++)rear.box(j===1?gold:cream,s*4.27,6.83+j*.19,.53,3.68,.22,1.26,0,-s*.077)
+    for(let i=0;i<2;i++){
+      rear.add('ring',gold,s*(3+i*1.53),7.49-i*.09,.72,.9,.84,1)
+      rear.add('blade',trim,s*(3+i*1.53),7.47-i*.09,.73,.35,.51,.25)
+    }
+    rear.add('arch',gold,s*3.19,7.3,.51,1.66,1.55,.7)
+  }
+  // Gilded rays behind the carved cross.
+  for(let i=0;i<48;i++){
+    const a=i*pi/24
+    rear.add('brass',i%2?0xd5a35a:0xf9d585,Math.sin(a)*1.4,4.6+Math.cos(a)*1.49,.44,
+      .052,i%2?1.55:1.18,.061,0,-a)
+  }
+  rear.add('disk',0xf7cf78,0,4.6,.49,1.78,1.78,1)
+  rear.add('ring',gold,0,4.6,.54,1.9,1.9,.92)
+  for(const [w,h,d,c] of [[.29,4.43,.65,0x623423],[.13,4.29,.79,gold]]){
+    rear.box(c,0,4.03,d,w,h,.2)
+    rear.box(c,0,4.67,d,2.51,w,.2)
+  }
+  for(let i=0;i<3;i++)rear.add('marble',cream,0,.23+i*.45,1.09,7.7-i*1.25,.47,2.2-i*.54)
+  rear.add('brass',gold,0,1.91,1.08,1.22,1.25,.88)
+  rear.add('arch',gold,0,2.49,1.4,1.3,.93,.7)
 }

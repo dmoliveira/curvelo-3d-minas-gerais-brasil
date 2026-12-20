@@ -176,11 +176,47 @@ function entrance(b:Batch){
   b.add('blade',stone,0,9.584,.358,.401,.61,.411)
 }
 
+// Pair both sides of the door. Keep the two casements, central oval
+// and fanlight on the same axes as the north elevation.
+export function matrizDoorsInside(b:Batch){
+  for(const s of sides){
+    const bay=b.at(3.56*s,0,0)
+    bay.box(light,0,7.644,.035,1.483,2.907,.128)
+    bay.add('light',0xffe8bd,0,7.64,.115,1.09,2.56,.051)
+    for(const x of [-.266,0,.266])bay.box(frame,x,7.64,.171,.044,2.561,.073)
+    for(const y of [7.28,8.12,8.85])bay.box(frame,0,y,.181,1.13,.069,.071)
+    bay.box(paint,0,6.217,.13,1.71,.168,.342)
+    b.box(0x623a24,s*1.296,2.04,.041,.202,4.161,.124)
+    b.box(light,s*1.457,2.24,.072,.17,4.481,.213)
+  }
+  b.add('disk',light,0,8.012,.093,1.546,1.971,1)
+  b.add('ring',stone,0,8.012,.12,1.635,2.071,1.31)
+  for(const x of [-.334,0,.334])b.box(frame,x,8.012,.155,.055,1.66,.045)
+  b.box(frame,0,8.012,.155,1.364,.055,.044)
+  b.box(0x623a24,0,4.166,.059,2.791,.23,.142)
+  b.add('fanlight',0xffdc9a,0,4.262,.088,2.434,.966,1)
+  b.add('arch',stone,0,4.263,.107,2.839,1.273,1.214)
+  for(const x of [-.81,-.4,0,.4,.81])b.box(0x694333,x,4.419,.133,.052,.353,.071)
+}
+
+function pottedPalm(b:Batch){
+  b.add('trunk',0x806453,0,.338,0,.742,.652,.742,0,0,pi)
+  b.add('post',0xb3977a,0,.665,0,.819,.096,.819)
+  b.add('post',0x493528,0,.703,0,.693,.062,.693)
+  for(let j=0;j<3;j++){
+    const stalk=b.at((j-1)*.104,0,0,2.4*j)
+    const h=1.23+j*.137
+    stalk.add('trunk',0x826137,0,(h+.687)/2,0,.078,h-.687,.076)
+    for(let i=0;i<9;i++)stalk.add('frond',i%2?0x517628:0x7d922e,0,h,0,.235,.315,.211,2.41*i+j,.08+i*.115)
+  }
+}
+
 export function matrizFront(b:Batch){
   const face=b.at(0,0,21.12)
   for(const s of sides){
     tower(b.at(s*shaft,0,19),s)
     choir(face.at(s*3.56,0,0),true)
+    pottedPalm(face.at(s*3.34,0,1.05))
   }
   entrance(face)
   pediment(face)

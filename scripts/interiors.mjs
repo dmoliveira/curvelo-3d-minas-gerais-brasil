@@ -50,6 +50,12 @@ try{
             test(!g.walls.blocked(...point)&&!g.city.walls.blocked(...point),'through aisle to the second door')
           }
         }
+        if(name==='Matriz de Santo Antônio'){
+          for(const s of [-1,1]){
+            test(g.walls.blocked(...frame.world(3.34*s,22.17)),'planter at the portal')
+            test(!g.walls.blocked(...frame.world(.66*s,22.17)),'entrance between the palms')
+          }
+        }
         if(name==='Antigo Liceu Mineiro'){
           const [x,z]=frame.world(8,4.15)
           g.city.update(x,z)
