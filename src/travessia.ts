@@ -137,7 +137,11 @@ export function travessia(b:Batch,walls:Walls,ground:Ground,walk:Surface,road:Su
   for(const z of [-376.304,-369.508])edge(b,ground,146.21,z,151.438,z,true)
   const left=(z:number)=>westLane.x(z)-westLane.west
   edge(b,ground,151.438,-369.508,152.79,-367.33,true)
-  edge(b,ground,left(-367.33),-367.33,left(-280.826),-280.826,true)
+  // Lower the kerb at 487, leaving a level approach to the sliding doors.
+  for(const [a,c] of [[-367.33,-271.11],[-267.06,-237.94]])edge(b,ground,left(a),a,left(c),c,true)
+  edge(b,ground,left(-237.94),-237.94,145.823,-236.949,true)
+  edge(b,ground,145.823,-236.949,144.523,-236.836,true)
+  edge(b,ground,144.523,-236.836,142.296,-237.711,true)
   // Double yellow opens into a chevron. The red table has its own
   // white stop line on the approach from São Geraldo.
   for(const s of [-1,1]){

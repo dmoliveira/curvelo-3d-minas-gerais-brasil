@@ -34,18 +34,19 @@ function rack(b:Batch,walls:Walls,ground:Ground){
 function feeder(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const start:Pair=[152.206,-365.517],end:Pair=[151.306,-340.182]
   const bank:Pair=[149.736,-313.069],hall:Pair=[148.056,-282.161]
+  const garden:Pair=[axis(-251.58)-3.496,-251.58]
   powerLine(b,walls,ground,[[153.424,-394.548],[...start,yaw],[...end,yaw],
     [150.969,-368.992,1.5642],[127.889,-369.768,1.5642],[113.675,-369.921,1.5642],
-    [...bank,yaw],[...hall,yaw]],
-    [[0,1],[1,2],[1,3,true],[3,4],[4,5],[2,6],[6,7]],1)
-  for(const [x,z] of [start,end,hall]){
+    [...bank,yaw],[...hall,yaw],[...garden,yaw]],
+    [[0,1],[1,2],[1,3,true],[3,4],[4,5],[2,6],[6,7],[7,8]],1)
+  for(const [x,z] of [start,end,hall,garden]){
     const pole=b.at(x,ground(x,z),z,yaw)
     pole.box(tin,1.176,7.35,0,2.69,.082,.082,0,.486)
     pole.add('body',tin,2.674,7.984,0,.971,.153,.421)
     pole.add('light',0xffebc8,2.741,7.916,0,.713,.089,.305)
     lights.push([x+2.741*Math.cos(yaw),z-2.741*Math.sin(yaw)])
   }
-  for(const [x,z] of [bank,hall]){
+  for(const [x,z] of [bank,hall,garden]){
     const p=b.at(x,ground(x,z),z,yaw)
     for(let j=0;j<4;j++)p.add('ring',ink,.317+j*.027,5.581,-.14,.673+j*.037,.843,.588,0,.71)
     for(let j=0;j<5;j++)p.add('post',ink,0,3.194+j*.686,0,.31,.041,.31)
@@ -97,6 +98,7 @@ export function westPark(b:Batch,walls:Walls,ground:Ground,walk:Surface,lights:P
   rack(b,walls,ground)
   feeder(b,walls,ground,lights)
   rank(b,walls,ground)
+  civicParking(b,walls,ground)
   const park=(x:number,z:number,a:number,color:number)=>{
     const auto=b.at(x,ground(x,z)+.018,z,a)
     car(auto,color,false)
@@ -105,6 +107,7 @@ export function westPark(b:Batch,walls:Walls,ground:Ground,walk:Surface,lights:P
   }
   for(const [z,dx,color] of [[-342.561,-2.41,0x30353a],[-333.57,-2.426,tin],
     [-328.74,-2.37,0x44464d],[-321.566,-2.354,0xa4a5ab],[-296.817,-2.323,0xedeae2],[-287.167,-2.327,0x7c8181],
+    [-278.786,-2.36,tin],[-273.77,-2.316,0xc5c7c1],[-265.68,-2.325,0x565c64],[-260.977,-2.321,0x33343a],
     [-362.817,3.03,0xcacac3],[-357.537,3.031,0x303e4a],[-345.231,3.03,0x777f84],
     [-333.748,2.976,0xeeeae1],[-328.833,2.977,tin],[-323.273,2.979,0x414745]]){
     park(axis(z)+dx,z,yaw,color)
@@ -173,4 +176,40 @@ function verge(b:Batch,walls:Walls,ground:Ground){
   for(const s of [-1,1])bin.add('post',0x3c5d41,s*.282,.521,0,.049,1.046,.051)
   bin.add('arch',0x3c5d41,0,1.041,0,.621,.561,.654)
   walls.add(binX,binZ,.591,.439,luciano.frame.yaw)
+}
+
+// Separate row by the southern travessa. A break between the two
+// groups of bikes lines up with the concrete pole and the garden path.
+function civicParking(b:Batch,walls:Walls,ground:Ground){
+  const mark=markings(b,ground)
+  const z0=-258.66,step=1.019,last=z0+17*step
+  mark(axis(z0)-1.105,z0+.22,axis(last)-1.105,last+.22,.087,white)
+  for(let j=0;j<=17;j++){
+    const z=z0+j*step,x=axis(z)-2.193
+    mark(x-1.036,z-.19,x+1.083,z+.22,.063,white)
+    if(j===7||j===17)continue
+    const a=1.381+.059*Math.cos(j*4.296)
+    const paint=[0x26262a,0xd6d7d0,0x94211d,0x343840,0x273659,0x9b3730,0xcac8ba,0x42434a][j%8]
+    motorcycle(b.at(x,ground(x,z)+.025,z+.51,a),paint)
+    walls.add(x,z+.51,.671,1.849,a)
+  }
+  for(const z of [-258.151,-240.891]){
+    const x=axis(z)-3.473,p=b.at(x,ground(x,z)+.052,z,yaw+Math.PI)
+    p.add('post',0x626865,0,1.451,0,.051,2.97,.051)
+    if(z< -250){
+      p.box(0x3a3a37,0,2.39,0,.458,1.146,.055)
+      p.box(0xf3eade,0,2.39,.037,.421,1.098,.029)
+      p.add('disk',0x364a54,0,2.654,.062,.361,.361,1)
+      p.box(0xb84f3b,0,2.061,.061,.409,.105,.014)
+    }else{
+      p.add('disk',0x42413f,0,2.597,0,.576,.576,1)
+      p.add('disk',0xb73325,0,2.597,.021,.569,.569,1)
+      p.add('disk',white,0,2.597,.043,.462,.462,1)
+      p.box(ink,-.062,2.539,.058,.054,.222,.035)
+      p.box(ink,.003,2.627,.058,.176,.058,.034)
+      p.add('gable',ink,.119,2.628,.064,.167,.102,.037,0,-Math.PI/2)
+      p.box(0xb73325,0,2.597,.086,.055,.521,.024,0,Math.PI/4)
+    }
+    walls.add(x,z,.109,.109)
+  }
 }

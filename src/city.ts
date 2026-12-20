@@ -22,6 +22,7 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {squareLane} from './squareLane'
+import {civicGarden} from './civicGarden'
 import {westLane,westPark} from './westPark'
 import {salesRamp} from './department'
 import {villaGarden} from './villa'
@@ -55,7 +56,7 @@ const foundations=[
 const reservedLots=[
   [...chimneyCentre,7,12],[164,1192,13,14],
   ...facades.map(({frame})=>[frame.east,frame.south,7,12]),
-  [116,-745,17,26],[-25,405,9,49],[136,-6,26,16],[172,-288,11,23],[132,-273,15,17],
+  [116,-745,17,26],[-25,405,9,49],[136,-6,26,16],[172,-288,11,23],[132,-273,15,17],[137,-249,10,11],
   [...coretoCentre,5,5],[121,-710,35,21],[55,-25,33,33],[-6,397,16,47],[170,-320,7,21],[175,-340,13,3],
   [5,479,17,23],[...gymCentre,26,22],[...sportsCentre,40,42],...neighbours.map(n=>n.bounds)
 ]
@@ -163,9 +164,10 @@ function bench(b:Batch) {
 
 type Link={x:number,z:number,u:number,v:number,w:number,l:number,name:string|null,dirt:boolean,divided:boolean,works:boolean,oneway:boolean,localTraffic:boolean,crossing?:number,parking?:boolean}
 // Interpreted crossing locations projected onto the centre lines at the
-// cinema, city hall, parish church and main entrance to the station.
+// cinema and the main entrance to the station. The frontage at 487
+// has a row of parking bays. The Matriz crossing is on the Travessa.
 const crossings:Record<string,Pair>={
-  w123296162:[97,-9],w261098016:[151,-273],w1018658463:[-12,397.4]
+  w123296162:[97,-9],w1018658463:[-12,397.4]
 }
 function distanceTo(link:Link,x:number,z:number) {
   const {x:a,z:b,u,v,l}=link
@@ -197,7 +199,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(px>151&&px<167.54&&pz> -418.15&&pz< -378.63)continue
     if(px>146.21&&px<152.5&&pz> -378.63&&pz< -368.84)continue
     if(px>164.22&&px<176.46&&pz> -397.86&&pz< -386.6)continue
-    if(px>146.8&&px<152.7&&pz> -369.7&&pz< -280.79)continue
+    if(px>145.03&&px<152.7&&pz> -369.7&&pz< -233.17)continue
     if(px>159.3&&px<160.69&&pz> -369.1&&pz< -365.33)continue
     // Four crossings, the small station island and the wider bus bay.
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue
@@ -283,6 +285,7 @@ function directionArrow(b:Batch,link:Link,ground:Ground){
   let at=l-13
   if(crossing!==undefined&&Math.abs(at-crossing)<6)at=12
   const a=x+u*at/l,c=z+v*at/l
+  if(link.name==='Avenida Dom Pedro II'&&c> -281&&c< -253)return
   const tilt=Math.atan2(ground(a-u/l,c-v/l)-ground(a+u/l,c+v/l),2)
   const stripe=b.at(a,ground(a,c)+.03,c,Math.atan2(u,v))
   stripe.box(0xf5edd6,0,0,0,.2,.012,3.1,0,0,tilt)
@@ -913,6 +916,11 @@ export class City {
       travessia(b,walls,ground,walk,road)
       squareLane(b,walls,ground,this.lights)
       westPark(b,walls,ground,walk,this.lights)
+      civicGarden(b,walls,walk,lawn,ground)
+      for(const [x,z,h,d] of [[136.53,-251.741,11.791,12.41],[131.041,-254.413,6.44,5.974]]){
+        tree(b.at(x,ground(x,z),z),h,false,6103,d,near(x,z,126))
+        walls.add(x,z,h*.054,h*.054)
+      }
       for(const [z,h,d] of [[-362.79,4.47,4.44],[-357.746,4.29,4.117],[-347.057,5.36,5.21]]){
         const u=westLane.x(z)-3.421
         tree(b.at(u,ground(u,z),z),h,false,Math.round(-z*8),d,near(u,z,91))
@@ -1190,7 +1198,7 @@ export class City {
       }
       walls.add(u,v,2.66,2.66)
     }
-    for(const [u,v] of [[-7,388],[-7,407],[104,4],[106,-22],[161,-261],[181,-263],[64,-11],[145,-249],[27,-13],[47,2],[248,664],[261,668],[-10,478],[68,640],[97,644]]) {
+    for(const [u,v] of [[-7,388],[-7,407],[104,4],[106,-22],[161,-261],[181,-263],[64,-11],[27,-13],[47,2],[248,664],[261,668],[-10,478],[68,640],[97,644]]) {
       if(!near(u,v))continue
       lamp(b.at(u,ground(u,v),v));walls.add(u,v,.24,.24);this.lights.push([u,v])
     }
@@ -1209,6 +1217,7 @@ export class City {
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
+        if(px>120&&px<149&&pz> -308&&pz< -233)continue
         if(px>170&&px<264.1&&pz> -408&&pz< -355)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue

@@ -77,8 +77,10 @@ try{
     sidewalk(eastPark,1,-369,-318,5.82)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
-    sidewalk(westLane,-1,-365.85,-281,5.496)
+    sidewalk(westLane,-1,-365.85,-237.95,5.496)
     sidewalk(westLane,1,-367.75,-319,6.652)
+    sidewalk({east:0,x:u=>-258.451+(u-130)*.071},1,125,146,1.723,true)
+    sidewalk({west:4.596,x:u=>-260.83+(u-114.3)*26.38/23.54},-1,118,137.8,7.456,true)
     sidewalk(southWalk,1,109,148,4.897,true)
     // Keep the garden's two promenades open, including the seats
     // and trees at the end of each path by the Travessa.
