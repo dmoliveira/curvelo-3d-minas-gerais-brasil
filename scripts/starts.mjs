@@ -58,12 +58,14 @@ try{
     assert.match(await p.locator('#visit').textContent(),/Começar aqui/)
     await press('#visit')
     await p.locator('#world').waitFor()
-    const position=()=>p.evaluate(()=>{
+    const position=(named=false)=>p.evaluate(named=>{
       const g=window.walk
       const [x,z]=g.position
-      return {x,z,ok:g.destination.custom&&!g.walls.blocked(x,z)&&!g.city.walls.blocked(x,z)
+      const arrival=named?!g.destination.custom&&x===g.destination.spawn[0]&&z===g.destination.spawn[1]
+        :g.destination.custom
+      return {x,z,ok:arrival&&!g.walls.blocked(x,z)&&!g.city.walls.blocked(x,z)
         &&g.city.lakes.every(lake=>lake.bank(x,z)>0)}
-    })
+    },named)
     const start=await position()
     assert(start.ok)
     await press('#mini')
@@ -74,7 +76,11 @@ try{
     assert((await position()).ok)
     await press('#mini')
     await ready()
-    for(const [name,actual] of [['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga'],
+    for(const [name,actual] of [
+      ['Rua Uberaba, 1','RC Agro Pet Center'],['Rua Juvenal Gonzaga, 132','RC Agro Pet Center'],
+      ['Rua Uberaba, 21','Núcleo de Medicina'],['Rua Uberaba, 39','Casa dos Idosos'],
+      ['Rua Uberaba, 49','Protege JP'],['Rua Uberaba, 65','Cooperativa Dedo de Gente'],
+      ['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga'],
       ['R. Des. Barata','Rua Desembargador Barata'],
       ['R. Raim Marq.','Rua Raimunda Souza Marques'],['Rua Levindo Augusto Pereira','Rua Coronel Levindo Augusto Pereira'],
       ['Beco Manuel Rocha','Beco Manuel Rocha'],['Beco Manoel Rocha','Beco Manuel Rocha']]){
@@ -82,7 +88,9 @@ try{
       await p.locator('#search').press('Enter')
       await press('#visit')
       assert.equal(await p.evaluate(()=>window.walk.destination.name),actual)
-      assert((await position()).ok)
+      // Numbered addresses lead to the modelled door, street-only
+      // queries to a free custom pin near the centre of that street.
+      assert((await position(name.includes(', '))).ok,name)
       await press('#mini')
       await ready()
     }

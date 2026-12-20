@@ -93,6 +93,11 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Cooperativa Dedo de Gente':['Artesanato','Dedo de Gente','Craft cooperative','Cooperativa artesanal'],
+    'Protege JP':['EPI','Equipamentos de proteção','Safety equipment','Equipo de protección'],
+    'Casa dos Idosos':['Praça São Geraldo, 39','SSVP','Senior home mural','Mural del hogar de ancianos'],
+    'Núcleo de Medicina':['Clissof','Medical centre','Centro de medicina'],
+    'RC Agro Pet Center':['Rua Uberaba, 1','Rua Juvenal Gonzaga, 132','Agro Pet','Veterinário','Vet shop','Tienda veterinaria'],
     'Pergolado da praça':['Pérgola','Pergola','Pergolado','Jardim da praça'],
     'Árvore de raízes aéreas':['Raízes','Aerial roots','Raíces aéreas','Juvenal Gonzaga'],
     'Cruzeiro da Praça São Geraldo':['Altar da praça','Cruz da praça','Outdoor altar','Cruz de la plaza','Palco da praça'],
