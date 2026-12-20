@@ -157,4 +157,44 @@ export function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
   flags(b)
   officeEquipment(services)
   beds(b,block)
+  southernOffice(b,block)
+}
+
+// The gable end visible from the southern travessa has a high vent,
+// a recessed ribbon of offices and a garden wrapping around the corner.
+function southernOffice(b:Batch,block:Block){
+  const wall=b.at(-10.815,0,0,-pi/2)
+  wall.box(0xeeeadd,-11.065,6.525,.072,22.276,13.433,.149)
+  wall.box(frame,-11.117,13.202,.061,22.396,.172,.246)
+  wall.box(0x585f60,-1.448,10.301,.163,1.823,.532,.09)
+  for(let i=0;i<10;i++)wall.box(0x969c90,-2.243+i*.177,10.311,.217,.022,.533,.027)
+  ribbon(wall,-10.742,9.83,15.197,2.857,15,2)
+  for(const x of [-3.113,-6.153,-9.193,-12.233,-15.273,-18.313])
+    wall.box(frame,x,9.721,.46,.212,3.143,.51)
+  for(const x of [-5.68,-13.137]){
+    wall.box(0xd1cbc0,x,7.74,.652,.88,.807,.795)
+    wall.add('disk',0x666556,x,7.74,1.079,.599,.599,1)
+    for(let j=-3;j<=3;j++)wall.box(0xa39f94,x+j*.084,7.739,1.097,.027,.638,.038)
+  }
+  const start=-17.661,end=3.265
+  // The stone cap continues down the path. The low planting against
+  // the front inscription leaves the lettering visible from across the road.
+  wall.box(0x7b6656,(start+end)/2,.117,1.434,end-start,.563,2.946)
+  wall.box(0x799453,(start+end)/2,.391,1.411,end-start-.078,.091,2.814)
+  for(let j=0;j<34;j++){
+    const x=start+(j+.5)*(end-start)/34
+    wall.box([0x9e8267,0x8b7460,0x796452][j%3],x,.151,2.911,.591,.444,.048,0,.023*(j%3-1))
+  }
+  wall.box(0xc8ae90,(start+end)/2,.423,2.923,end-start+.076,.109,.262)
+  wall.box(0xc8ae90,end,.415,1.412,.155,.139,2.93)
+  block(-12.249,(start+end)/2,2.926,end-start)
+  for(const [u,v,d,tone] of [[1.605,1.168,1.57,0x829943],[-.394,.795,3.415,0x52734b],
+    [-2.039,1.741,1.224,0x587638],[-7.134,1.107,2.406,0x455e34],[-12.678,.786,2.711,0x46622d]]){
+    const shrub=wall.at(u,.43,v)
+    shrub.add('trunk',0x685039,0,.816,0,.137,1.684,.146)
+    for(let j=0;j<5;j++)
+      shrub.add('leaf',tone,0,.44+d*.466,0,d*1.092,d,1,j*.645,.077*Math.cos(3.43*j+v))
+  }
+  for(let i=-2;i<=2;i++)for(let j=0;j<3;j++)
+    wall.add('leaf',0x4d6d3f,1.56+i*.376,.747,1.186+j*.244,1.022,.883,1,j*.978)
 }
