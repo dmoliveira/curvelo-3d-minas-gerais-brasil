@@ -97,7 +97,7 @@ export const covers = [5,0,2]
 export const distance = (a:Pair,b:Pair) => Math.hypot(a[0]-b[0],a[1]-b[1])
 export const defaults = {
   quality: matchMedia('(pointer:coarse)').matches ? 'Leve' : 'Alta',
-  time:'Tarde', weather:'Sol', era:'Hoje',bob:!matchMedia('(prefers-reduced-motion:reduce)').matches,
+  style:'Aquarela',time:'Tarde', weather:'Sol', era:'Hoje',bob:!matchMedia('(prefers-reduced-motion:reduce)').matches,
   sensitivity:1, volume:.38, english:false, minimap:true,
 }
 export type Preferences = typeof defaults

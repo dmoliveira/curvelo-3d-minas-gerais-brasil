@@ -1,3 +1,4 @@
+import {Blossoms} from './aquarela'
 import {Optics} from './optics'
 import {approach,inside,roomFloor,furnishLights,type Room} from './rooms'
 import * as T from 'three'
@@ -27,6 +28,7 @@ export class Game {
   camera=new T.PerspectiveCamera(65,1,.06,840)
   renderer:T.WebGLRenderer
   optics?:Optics
+  blossoms=new Blossoms()
   sun=new T.DirectionalLight()
   sky=new T.HemisphereLight(0xfffaff,0xffd9af)
   lamps=Array.from({length:3},()=>new T.PointLight(0xffbe7b,0,28))
@@ -89,7 +91,7 @@ export class Game {
     this.dome=skyDome(m.sky)
     this.scene.environment=m.sky
     this.scene.fog=new T.FogExp2(0xffe4bf,.007)
-    this.scene.add(this.dome,this.sky,this.sun,this.sun.target,...this.lamps)
+    this.scene.add(this.blossoms.mesh,this.dome,this.sky,this.sun,this.sun.target,...this.lamps)
     this.sun.castShadow=true
     const shadow=this.sun.shadow
     Object.assign(shadow.camera,{near:2,far:221,left:-55,right:55,top:55,bottom:-55})
@@ -181,8 +183,12 @@ export class Game {
     this.lightDirection.copy(key)
     this.scene.environmentRotation.y=Math.atan2(-sun.x,-sun.z)
     this.scene.environmentIntensity=.128+day*(wet?.53:.37)
+    const painted=prefs.style==='Aquarela'
+    this.m.illustrate(painted)
     this.sky.intensity=.435+day*(wet?.95:.49)
     this.sky.color.set(0x8ba6f8).lerp(new T.Color(0xe5efff),day)
+    this.sky.groundColor.set(painted?0xffc7a1:0xffd9af)
+    if(painted)this.sky.color.lerp(new T.Color(0x91c9ff),.56)
     this.sun.intensity=(.56+moonlight*.52)*night+day*(wet?.84:3.42+high*1.05)
     this.sun.color.copy(sunColor)
     this.m.types.lancet[1].color.setScalar(.19+day*1.5)
@@ -215,12 +221,13 @@ export class Game {
     const budget=Math.sqrt(3_200_000/Math.max(1,innerWidth*innerHeight))
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5,budget))
     this.renderer.setSize(innerWidth,innerHeight,false)
-    if(prefs.quality==='Alta'&&this.renderer.extensions.has('EXT_color_buffer_float')){
-      this.optics??=new Optics(this.renderer)
-    }else if(this.optics){
+    const detailed=prefs.quality==='Alta'
+    const enabled=(detailed||prefs.style==='Aquarela')&&this.renderer.extensions.has('EXT_color_buffer_float')
+    if(this.optics&&(!enabled||this.optics.detailed!==detailed)){
       this.optics.dispose()
       this.optics=undefined
     }
+    if(enabled)this.optics??=new Optics(this.renderer,detailed)
   }
   travel(index:number|Viewpoint) {
     const place=typeof index==='number'?places[index]:index
@@ -421,6 +428,7 @@ export class Game {
       this.room=room
     }
     const indoors=!!room||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
+    this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
     if(distance(this.position,this.lastShadow)>14){
@@ -468,7 +476,7 @@ export class Game {
     this.compass()
     this.mini.draw(this.position,this.yaw,this.destination)
     if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
-    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible)
+    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,prefs.style==='Aquarela')
     else this.renderer.render(this.scene,this.camera)
     this.frame=requestAnimationFrame(this.draw)
   }

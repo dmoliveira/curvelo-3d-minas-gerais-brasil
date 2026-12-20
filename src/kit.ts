@@ -1,3 +1,4 @@
+import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor} from './surfaces'
 import {bellGeometry,decor,reliefs} from './decor'
@@ -114,7 +115,12 @@ export async function materials() {
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
-  return {types,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
+  const brush=[paintedLeaves(),paintedLeaves(true)]
+  function illustrate(active:boolean){
+    types.leaf[1].map=active?brush[0]:leaves
+    types.ipe[1].map=active?brush[1]:flowers
+  }
+  return {types,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

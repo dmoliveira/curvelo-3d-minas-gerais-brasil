@@ -346,6 +346,7 @@ export class City {
   last:Pair=[Infinity,Infinity]
   era=''
   lights:Pair[]=[]
+  bloom:number[][]=[]
   clearViews:Pair[]
   trees:Pair[]
   fields:ReturnType<typeof stadiums>
@@ -394,6 +395,7 @@ export class City {
     const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
+    this.bloom=[]
     // Extend the 20 m elevation grid beneath the low-detail skyline.
     floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
@@ -592,6 +594,7 @@ export class City {
     }
     const addTree=(u:number,v:number,h:number,flower=false)=>{
       if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37))return
+      if(flower)this.bloom.push([u,ground(u,v),v,h,h*1.03])
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
     }
@@ -678,6 +681,7 @@ export class City {
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39
+        if(seed%29===0)this.bloom.push([u,ground(u,v),v,h*.1,d*.1])
         tree(b.at(u,ground(u,v),v),h*.1,seed%29===0,seed,d*.1,dist<80)
         if(dist<155)walls.add(u,v,.48,.48)
       }

@@ -54,7 +54,12 @@ export function skyDome(texture:T.Texture) {
         vec3 v=normalize(ray);
         float a=atan(v.z,v.x)-atan(solar.z,solar.x);
         vec2 uv=vec2(fract(a/6.2831853+.247),.5+asin(max(-.028,v.y))/.3e1);
-        vec3 clouds=texture2D(sky,uv).rgb;
+        // The azimuth wraps at the panorama seam. Differentiate the
+        // short arc across it to avoid a vertical line of low mip levels.
+        vec2 du=dFdx(uv),dv=dFdy(uv);
+        du.x-=round(du.x);
+        dv.x-=round(dv.x);
+        vec3 clouds=textureGrad(sky,uv,du,dv).rgb;
         float r=dot(v,solar);
         float sunDistance=length(v-solar);
         vec3 warm=mix(vec3(1.35,.72,.38),vec3(1.12,1.,.93),high);

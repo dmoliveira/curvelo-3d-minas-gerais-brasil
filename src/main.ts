@@ -150,6 +150,7 @@ function settings() {
   const range=(key:keyof typeof prefs,min=0,max=1)=>`<input id="${key}" type="range" min="${min}" max="${max}" value="${prefs[key]}" step=".01">`
   const check=(key:keyof typeof prefs)=>`<input id="${key}" type="checkbox" ${prefs[key]?'checked':''}>`
   show('Configurações',[
+    row('Estilo visual',select('style',['Aquarela','Natural'])),
     row('Qualidade gráfica',select('quality',['Leve','Alta'])),
     row('Época',select('era',['Hoje','1963'])),
     row('Horário',select('time',['Hora de Curvelo','Manhã','Meio-dia','Tarde','Noite'])),
