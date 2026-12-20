@@ -1,5 +1,11 @@
 # Release notes
 
+## [0.14.1](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.14.1) · Abertura da cidade em conexões instáveis
+
+- Se um arquivo da cidade falhar ao abrir o mapa ou iniciar a caminhada, o jogo faz mais uma tentativa de buscar só aquele arquivo.
+- Se uma textura de parede, piso ou folhagem continuar indisponível, o jogo usa uma cor, um relevo neutro ou folhas pintadas. A caminhada pode começar mesmo assim. O mapa, os modelos e o céu ainda precisam carregar.
+- Testamos a recuperação com falhas simuladas no mapa, na rosácea de São Geraldo e no reboco, além da falta de quatro texturas ao mesmo tempo.
+
 ## [0.14.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.14.0) · Do toldo verde ao Super Minas
 
 - Continue pela Dom Pedro II depois da Rua Desembargador Fleury. À direita, as pastilhas azuis marcam a [lanchonete do toldo verde](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lanchonete-do-toldo-verde). Entre, veja o balcão de café e volte à calçada pelo vão entre as mesas.
