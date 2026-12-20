@@ -22,7 +22,7 @@ try{
     g.pause()
     const {cartography}=await import('/src/cartography.ts')
     const {altarFrame:f,plazaViews}=await import('/src/placement.ts')
-    const {diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees}=await import('/src/plazaRows.ts')
+    const {diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees,northPoles,northPlots}=await import('/src/plazaRows.ts')
     const {rise,squareTables}=await import('/src/raised.ts')
     const {arcade,deck,lane,parkObstacles,stageBarriers}=await import('/src/plazaPlan.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
@@ -49,6 +49,23 @@ try{
     for(const [f,x,z] of [...seats,...squareTrees,[portal,...imageSeat],...seedlings.map(p=>[uberaba,...p])]){
       const p=f.world(x,z)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Furniture '+p)
+    }
+    for(const [x,z] of [...northPoles,...northPlots]){
+      const p=uberaba.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Street furniture '+p)
+    }
+    // Walk between the whitewashed poles and the closed gates, without
+    // drifting out onto the carriageway, even at the longest sprint step.
+    const north=[[73.669,-3.889],[69.11,-3.975],[68.326,-3.619],[43.814,-3.618],
+      [35.511,-3.859],[33.665,-3.859],[32.74,-3.647],[7.072,-3.647],
+      [5.787,-3.918],[4.211,-3.918],[2.868,-4.151]]
+    for(const [i,p] of north.entries()){
+      if(!i)continue
+      const [u,v]=north[i-1],steps=Math.ceil(Math.hypot(u-p[0],v-p[1])/.046)
+      for(let j=0;j<=steps;j++){
+        const x=u+(p[0]-u)*j/steps,z=v+(p[1]-v)*j/steps
+        check(clear(uberaba.world(x,z)),'Blocked footway on Uberaba '+[x,z])
+      }
     }
     for(const [x,z] of parkObstacles){
       const p=diagonal.world(x,z)
@@ -98,6 +115,14 @@ try{
         move('KeyW',Math.hypot(dx,dz))
         check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'Blocked approach to '+p)
       }
+      g.travel({...linked,custom:true,spawn:uberaba.world(...north[0])})
+      g.pace=pace
+      for(const q of north.slice(1)){
+        const p=uberaba.world(...q),dx=p[0]-g.position[0],dz=p[1]-g.position[1]
+        g.yaw=Math.atan2(-dx,-dz)
+        move('KeyW',Math.hypot(dx,dz))
+        check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'Missed sidewalk on Rua Uberaba '+q)
+      }
       trips++
     }
     const point=f.world(.557,1.486)
@@ -112,5 +137,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('Old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('Rua Uberaba footway, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

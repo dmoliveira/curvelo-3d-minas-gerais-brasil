@@ -76,8 +76,8 @@ export const plazaViews=[
     at:squareEdges.park.world(oldTree.x,oldTree.z),look:squareEdges.park.world(oldTree.x,oldTree.z),
     entry:squareEdges.park.world(oldTree.x+2.72,oldTree.z),spawn:squareEdges.park.world(35.386,11.36),pitch:.248},
   {name:'Casa dos Idosos',square:'Rua Uberaba, 39 · Praça São Geraldo',
-    at:squareEdges.rear.world(39.27,-6.165),entry:squareEdges.rear.world(39.27,-3.47),
-    spawn:squareEdges.rear.world(39.27,1.147),look:squareEdges.rear.world(40.177,-6.165),pitch:.238}
+    at:squareEdges.rear.world(39.27,-6.382),entry:squareEdges.rear.world(39.27,-3.47),
+    spawn:squareEdges.rear.world(39.27,1.147),look:squareEdges.rear.world(40.177,-6.382),pitch:.238}
 ]
 // Projecting square of OSM w550186474, checked against roof 8076.
 // Each wing is [centre x, centre z, width, depth, eaves, yaw] in church
@@ -361,6 +361,8 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:1214,edge:2,name:'RC Agro Pet Center',square:'Rua Uberaba, 1 · Rua Juvenal Gonzaga, 132',
+    offset:0,width:8.062,depth:5.391,clearance:2.585,floor:0.097,setback:5.454,pitch:0.065,door:[1.91,1.423]},
   {roof:214,edge:5,name:'Núcleo de Medicina',square:'Rua Uberaba, 21',
     offset:0,width:5.85,depth:5.726,clearance:2.961,floor:0.121,setback:9.41,pitch:0.166,door:[-0.913,1.675]},
   {roof:5619,edge:1,name:'Protege JP',square:'Rua Uberaba, 49',

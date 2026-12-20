@@ -4,6 +4,8 @@ import * as T from 'three'
 // Each cell is a mask. Ink colour comes from the vertices and the width
 // of the panel is set in metres by the individual frontage.
 const lines=[
+  'RC','AGRO PET CENTER','ASSISTÊNCIA VETERINÁRIA','MÉDICO VETERINÁRIO',
+  'ACESSÓRIOS','RAÇÕES','VACINAS','132','134',
   'NÚCLEO DE MEDICINA','21','CLISSOF','SERVIÇOS',
   'Casa dos Idosos','39','SSVP',
   'PROTEGE JP','EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL','49','101','102','KALIPSO','3M','VOLK','MARLUVAS','sayro','BOTAS','PROTEÇÃO',
@@ -66,6 +68,7 @@ export function letteringSheet(){
   ctx.fillStyle='white'
   cells.forEach(([column,row],text)=>{
     ctx.save()
+    if(text==='RC')ctx.font='56px serif'
     if(text==='MEGA BEEF'||text==='Monfarma')ctx.font='bold 56px serif'
     if(text==='Casa dos Idosos'||text==='Cabocla'||text==='Modas'||text==='BSW'||text==='H fashion')ctx.font='italic bold 56px serif'
     if(text==='HOTEL'||text==='Cristina'||text==='A Ideal')ctx.font='italic bold 56px sans-serif'

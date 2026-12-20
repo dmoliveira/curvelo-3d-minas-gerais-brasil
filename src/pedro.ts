@@ -1,3 +1,4 @@
+import {agroPet} from './agroPet'
 import {clinicWall} from './nucleo'
 import {casaDosIdosos} from './idosos'
 import {safetyFront} from './protege'
@@ -48,6 +49,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
+  1214:0xf6ce71,[-9118]:0xebe4d9,
   214:0xf1e7d9,11836:0x90c9e7,740:0xfff7e9,5619:0x23345f,
   13400:0xe5c096,[-3684]:0xe0ac9e,
   [-19436]:0xd9d2bd,
@@ -332,7 +334,9 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===214){
+  if(id===1214){
+    agroPet(b,edge,w,h,close)
+  }else if(id===214){
     clinicWall(b,edge,w,h,close,ground)
   }else if(id===11836){
     if(edge===0)casaDosIdosos(b,w,h,close)

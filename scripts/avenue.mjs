@@ -159,6 +159,7 @@ try{
     ['cooperativa-dedo-de-gente','Cooperativa Dedo de Gente'],
     ['protege-jp','Protege JP'],
     ['nucleo-de-medicina','Núcleo de Medicina'],
+    ['rc-agro-pet-center','RC Agro Pet Center'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [1214,5.086],[-9118,3.479],
   [214,6.978],[11836,7.22],[5619,7.847],
   [740,3.574], // one tiled storey below the brick party wall on Rua Uberaba
   [14683,12.417],[-5249,4.478],[10040,10.796],[14017,7.598],[-12339,5.893],[-10189,5.778],

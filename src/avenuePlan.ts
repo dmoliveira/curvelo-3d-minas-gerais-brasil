@@ -11,11 +11,15 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The hipped roof turns the corner from the pet shop into house 134.
+  // Keep the little rear extension below it and leave the side gate clear.
+  roof(1214,10,'h',[1,2],[[35.93,-806.21],[27.06,-805.16],[27.63,-793.62],[36.49,-794.66]]),
+  roof(-9118,7,'h',[],[[30.6,-805.62],[38.99,-806.64],[38.67,-812.54],[30.25,-812.47]]),
   // Step back the right wing at the Núcleo de Medicina behind its lawn.
   roof(214,16,'b',[3,5],[[52.68,-800.93],[49.31,-822.8],[39.49,-821.31],[42.44,-798.35],
     [46.71,-798.85],[46.55,-800.22]]),
   // The Casa dos Idosos fronts a small fenced terrace.
-  roof(11836,16,'b',[0],[[56.79,-798.76],[69.65,-800.27],[68.43,-810.09],[54.59,-809.67]]),
+  roof(11836,16,'b',[0],[[56.77,-798.98],[69.63,-800.49],[68.43,-810.09],[54.59,-809.67]]),
   // The deep navy balcony projects over the sales floor entrance at 49.
   roof(5619,16,'b',[1],[[66.68,-823.58],[70.32,-800.53],[84.4,-802.19],[79.65,-825.5]]),
   // On Uberaba the shop ends at the low red court wall. Keep the rear

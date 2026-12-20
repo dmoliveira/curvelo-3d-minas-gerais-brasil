@@ -9,7 +9,8 @@ export type Edge=typeof diagonal
 // pruned ones follow the two curbs, with a gap at the two crossings.
 type Tree=[Edge,number,number,number,number]
 export const squareTrees:Tree[]=[
-  [uberaba,3.591,-4.853,7.441,8.69],
+  [uberaba,3.591,-4.853,7.441,8.69],[uberaba,.641,-12.414,8.185,8.65],
+  [uberaba,-1.832,-20.224,7.87,8.96],
   [diagonal,-10.164,-6.249,6.82,7.43],[uberaba,21.82,9.29,6.245,7.67],
   [diagonal,.272,-6.24,5.63,6.23],[diagonal,9.26,-6.16,6.35,6.46],
   [diagonal,19.46,-6.228,6.868,7.72],[diagonal,29.12,-6.17,7.138,7.74],
@@ -42,7 +43,7 @@ export function inSquare(x:number,z:number){
 
 // The poles stand immediately behind the continuous north curb, even
 // where the street centreline is split at the T facing the sanctuary.
-export const northPoles:Pair[]=[[5.168,-3.331],[34.427,-3.432],[69.612,-3.369]]
+export const northPoles:Pair[]=[[5.168,-3.331],[34.427,-3.251],[69.612,-3.369]]
 export function northWalk(x:number,z:number){
   if(x<25||x>109||z< -806||z> -789)return false
   const [u,v]=uberaba.local(x,z)
@@ -51,7 +52,8 @@ export function northWalk(x:number,z:number){
 
 // Closed terraces and side yards share their map and collision extents.
 export const northPlots:[number,number,number,number][]=[
-  [39.567,-5.186,15.214,2.175],
+  [15.092,-10.312,3.473,11.656],
+  [39.567,-5.407,15.214,2.175],
   [21.026,-4.242,8.356,.197],[29.517,-4.242,4.562,.197],
   [21.963,-6.856,3.601,.826],[28.757,-8.175,2.491,.826],
   [31.788,-7.158,.192,5.924],[16.964,-7.471,.221,6.499],
