@@ -3,7 +3,7 @@ import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {outline} from './footprints'
 import {lobby,type Plan} from './publicRooms'
 import {barrier,type Room} from './rooms'
-import {amalia,atDoor,facades,hallFrame,hallRoof} from './placement'
+import {amalia,atDoor,facades,hallFrame,hallRoof,liceuDoor} from './placement'
 import type {Blocks} from './places'
 
 const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
@@ -87,55 +87,93 @@ function school(b:Batch,block:Block){
   }
 }
 
-// EAU 39. Three upstairs bays, dark timber eaves, ochre window surrounds
-// and an open veranda with a fretted apron, as pictured in the inventory.
+// EAU 39. The three upstairs openings and white lacework are in the
+// courtyard. Along Dom Pedro II the same building has six ground bays.
 function liceu(b:Batch,block:Block){
-  const trim=0xbd8343
-  pitched(b,0,7.26,-6,14.64,2.16,12.36)
-  pitched(b.at(4.22,0,-14.94),0,7.26,0,6.2,1.22,5.92)
-  for(const y of [3.74,7.18])b.box(y<1?0x6d6257:wood,0,y,.064,14.72,.22,.26)
-  for(const x of [-4.66,0,4.66]){
-    b.box(trim,x,5.57,.14,2.14,2.77,.26)
-    sash(b,x,5.58,.3,1.62,2.27,wood)
-    b.box(trim,x,7,.18,2.41,.16,.36)
-    for(const s of sides)b.box(wood,x+s*.4,5.39,.51,.73,1.87,.08)
-  }
-  for(const x of [-.85,3.52]){
-    b.box(trim,x,1.8,.11,2.19,3.02,.21)
-    if(x===-.85)sash(b,x,2.13,.25,1.74,2.05,wood)
-    else for(const s of sides){
-      b.box(wood,x+s*.45,1.72,.28,.86,2.87,.15)
-      b.add('glass',0x35546a,x+s*.45,2.86,.4,.74,.49,.051)
-      b.box(0x885035,x+s*.45,1.38,.4,.69,2.05,.1)
+  const trim=0xc39252,beam=0x483034,cream=0xfff9ef
+  pitched(b,0,7.26,-7.28,11.91,1.42,14.62)
+  pitched(b.at(-8.91,0,-11.51,pi/2),0,7.26,0,6.18,1.11,5.94)
+  // Oiled timber fascia and the closed leaves visible under the transoms.
+  const shutter=(face:Batch,x:number,level:number,tall=false,open=false)=>{
+    const h=tall?2.94:2.24,y=level+(tall?1.81:2.16)
+    face.box(trim,x,y,.164,1.59,h+.24,.23)
+    face.box(beam,x,y,.294,1.32,h,.097)
+    face.add('glass',open?0x161a20:0x403e42,x,y,.363,1.16,h-.13,.06)
+    face.box(beam,x,y+h/2-.48,.413,1.21,.062,.063)
+    face.box(trim,x,y+h/2+.13,.17,1.73,.13,.32)
+    face.box(beam,x,y+h/2+.211,.235,1.81,.067,.3)
+    for(const s of sides){
+      face.box(beam,x+s*.194,y+h/2-.24,.408,.034,.41,.037)
+      if(open)continue
+      face.add('wood',beam,x+s*.291,y-.211,.421,.566,h-.62,.065)
+      for(let k=0;k<2;k++)face.box(0x644037,x+s*.291,y-.211+(k-.5)*(h-.63)/2,.457,.422,(h-.93)/2,.04)
     }
+    if(!tall)face.box(trim,x,y-h/2-.095,.228,1.78,.136,.36)
   }
+  for(const y of [3.74,7.19])b.box(beam,0,y,.08,11.98,.21,.22)
+  for(const x of [-4.05,-.66,3.32])shutter(b,x,3.51,false,x===3.32)
+  shutter(b,-4.01,0,true)
+  shutter(b,-.57,0)
   for(const s of sides){
-    b.box(trim,-4.69+s*1.035,1.76,.139,.27,3.18,.28)
-    b.add('wood',wood,-4.69+s*.89,1.61,-.63,.115,2.61,1.23)
+    b.box(trim,liceuDoor+s*1.035,1.76,.1,.23,3.18,.25)
+    b.add('wood',beam,liceuDoor+s*.89,1.61,-.63,.115,2.61,1.23)
+    b.box(beam,s*5.81,3.65,.06,.27,7.32,.25)
   }
-  b.box(trim,-4.69,3.23,.14,2.34,.28,.28)
-  block(-3.58,2.44,.16,.16)
-  for(const [x,w] of [[-12.14,9.58],[9.24,3.86]]){
-    b.box(0xada694,x,.36,.15,w,.9,.4)
-    b.box(white,x,.85,.15,w+.14,.14,.48)
-    rails(b,x,.14,.9,w,1.19,Math.round(w/.18),wood)
-    block(x,.14,w,.47)
+  b.box(trim,liceuDoor,3.29,.12,2.3,.22,.28)
+  b.box(beam,liceuDoor,3.44,.13,2.43,.095,.32)
+  const front=b.at(5.94,0,-7.3,pi/2)
+  front.box(beam,0,7.16,.147,14.99,.24,.54)
+  front.box(0xb29986,0,.14,.17,14.65,.54,.2)
+  for(const s of sides)front.box(beam,s*7.17,3.6,.139,.29,7.32,.24)
+  for(let i=0;i<6;i++)shutter(front,(i-2.5)*2.314,0,i===3)
+  rails(front,1.157,.61,.22,1.87,.97,15,cream)
+  for(const s of sides)rails(front.at(1.157+s*.945,0,.41,pi/2),0,0,.22,.4,.97,3,cream)
+
+  // The covered walkway is open at the right-hand door. Keep posts
+  // outside both the 1.87 m opening and its straight path from the yard.
+  b.add('terracotta',0xbd9570,0,.105,1.09,11.91,.28,2.24)
+  b.add('roof',0xe4ac81,0,3.65,1.16,12.37,.16,2.92,0,0,.17)
+  b.box(beam,0,3.38,2.51,12.39,.25,.19)
+  for(const x of [-5.81,-3.12,-.36,1.88,4.37,5.8]){
+    b.box(beam,x,1.81,2.14,.128,3.19,.139)
+    for(const s of sides)b.box(beam,x+s*.21,2.84,2.15,.075,.73,.085,0,-s*.7)
+    block(x,2.14,.136,.14)
   }
-  for(const x of [-6.7,6.7])b.box(white,x,3.64,.13,.34,7.3,.36)
-  b.box(0xaba498,0,.13,1.3,14.83,.37,2.73)
-  b.add('roof',0xffdec9,0,3.66,1.33,15.04,.15,3.54,0,0,.17)
-  b.box(wood,0,3.34,2.91,15.06,.21,.19)
-  for(let j=0;j<5;j++)b.box(wood,j*3.58-7.16,1.83,2.44,.16,3.21,.16)
-  for(let j=0;j<49;j++){
-    const x=(j-24)*.301
-    for(const s of sides)b.box(wood,x+s*.076,3.12,2.86,.055,.35,.08,0,s*.73)
-    b.add('ball',wood,x,2.99,2.86,.109,.112,.106)
+  for(let i=-19;i<=19;i++){
+    const x=i*.31
+    for(const s of sides)b.box(cream,x,3.054,2.485,.047,.394,.063,0,s*.764)
+    b.add('ball',cream,x,2.886,2.488,.104,.105,.087)
   }
-  for(const [x,w] of [[-6.25,2.15],[2.19,10.13]]){
-    rails(b,x,2.42,.25,w,.89,Math.ceil(w/.16),white)
-    block(x,2.42,w,.15)
+  for(const [x,w] of [[-1.96,7.68],[5.09,1.43]]){
+    rails(b,x,2.14,.25,w,.82,Math.ceil(w/.127),cream)
+    b.box(beam,x,1.11,2.14,w,.086,.135)
+    block(x,2.14,w,.15)
   }
-  for(let j=0;j<3;j++)b.box(0xb3a69b,-4,.04+j*.08,3-j*.25,2.55,.12,.32)
+  for(let j=0;j<3;j++)b.box(0xb3a69b,liceuDoor,.036+j*.08,2.66-j*.23,2.27,.081,.29)
+  b.box(0xb5a698,0,-.087,6.19,11.92,.27,8.17)
+  // Capped wall on the west, white metal fence on a low plinth at east.
+  for(let i=0;i<10;i++){
+    const z=.52+i*1.026,h=3.78-.051*i+.19*Math.cos(i*1.02)
+    b.add('wall',cream,-5.88,h/2-.18,z,.25,h+.36,1.03)
+    b.box(trim,-5.88,h,z,.32,.095,1.036,0,0,.051+.19*Math.sin(i*1.02))
+  }
+  block(-5.88,5.13,.25,10.26)
+  const fence=b.at(5.96,0,0,pi/2)
+  for(const [v,w] of [[1.34,2.62],[6.93,2.5],[9.24,2.03]]){
+    fence.box(cream,-v,.19,0,w,.61,.28)
+    fence.box(trim,-v,.51,0,w,.12,.32)
+    const bars=Math.ceil(w/.159)
+    rails(fence,-v,0,.51,w,1.54,bars,cream)
+    for(let i=0;i<=bars;i++)fence.add('spire',cream,-v+w*(i/bars-.5),2.129,0,.089,.193,.089)
+    block(5.96,v,.32,w)
+  }
+  for(const v of [.1,2.62,5.68,8.2,10.25]){
+    fence.box(cream,-v,1.14,0,.4,2.37,.415)
+    fence.box(trim,-v,2.27,0,.53,.145,.51)
+    fence.box(beam,-v,2.39,0,.592,.102,.581)
+  }
+  fence.box(0x284c8c,-5.68,1.71,.231,.397,.231,.036)
+  fence.letters('651',white,-5.68,1.71,.255,.326,.175)
 }
 
 // EAU 09. A ribbon of glazing curves round the right-hand end. The deep
@@ -368,8 +406,8 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     13816:{kind:'club',x:-2.21,z:-2.43,edge:6,width:9.44,depth:11.33,height:3.77,gap:2.14,
       paint:0xe0b573,floor:.79,stairs:{width:3.79,run:1.67,landing:3.73}},
     8272:{kind:'classroom',x:13.46,z:-5.12,edge:13,width:8.29,depth:12,height:3.84,gap:2.12,paint:0xffebd0},
-    2329:{kind:'liceu',x:0,z:0,edge:0,width:14.64,depth:11.77,height:3.42,gap:1.94,door:-4.69,
-      paint:0xffe1ac,floor:.32,stairs:{width:2.2,run:.89,landing:2.31}},
+    2329:{kind:'liceu',x:0,z:0,edge:5,width:11.87,depth:14.55,height:3.51,gap:1.87,door:liceuDoor,
+      paint:0xfff5e8,floor:.25,stairs:{width:2.25,run:.6,landing:2.11}},
     2408:{kind:'hotel',x:-.72,z:-7.36,edge:-1,width:14.1,depth:11.14,height:4.1,gap:1.82,door:-1.95,paint:0xffebc6}
   }
   for(const {frame,id,name} of [...facades,{frame:hallFrame,id:14884,name:'Prefeitura Municipal'}]){

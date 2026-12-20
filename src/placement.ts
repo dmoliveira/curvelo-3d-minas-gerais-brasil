@@ -90,13 +90,17 @@ export const gymCentre:Pair=[93,665.5]
 
 // Front edge in local metres. The school and hotel corners follow the
 // clipped roof. The club edge spans the recessed court of its shared roof.
+// The avenue runs along the east wall. The open veranda and teaching
+// room are reached through the gate, on edge 5 overlooking the south yard.
+export const liceuFrame=frontage([137.28,-433.11],[149.15,-433.39],0)
+export const liceuDoor=3.1
 export const facades=[
   {id:13816,name:'Curvelo Clube',square:'Praça Benedito Valadares, 235',
    frame:frontage([10.41,-19.27],[10.88,-34.18],0),spawn:[29,-24.35],door:[-2.21,3.91],pitch:.074},
   {id:8272,name:'Escola Municipal Dr. Viriato Diniz Mascarenhas',square:'Praça Cesário Alvim, 271',
    frame:frontage([-8.68,-614.25],[-1.45,-632.10],0),spawn:[16,-616],door:[11.15,1.05],pitch:.10},
   {id:2329,name:'Antigo Liceu Mineiro',square:'Avenida Dom Pedro II, 651',
-   frame:frontage([149.15,-433.39],[148.81,-448],0),spawn:[168,-437],door:[-3.85,3.4],pitch:.147},
+   frame:liceuFrame,spawn:liceuFrame.world(2.44,9.55),door:[liceuDoor,3.12],pitch:.322},
   {id:2408,name:'Hotel Bandeirante',square:'Avenida Dom Pedro II, 615',
    frame:frontage([151.35,-378.67],[152.69,-397.00],0),spawn:[171,-383.72],door:[-2.67,.76],pitch:.107},
 ] satisfies {id:number,name:string,square:string,frame:ReturnType<typeof frontage>,spawn:Pair,door:Pair,pitch:number}[]
@@ -281,7 +285,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
       return {name,square,entry,at:[lot.bounds[0],lot.bounds[1]] as Pair,spawn:lot.spawn,pitch:lot.pitch}
     }),
     ...facades.map(({id,name,square,frame,spawn,door,pitch})=>({
-      name,square,at:frame.world(0,-4),look:id===8272?frame.world(13.46,-5.12):id===2329?frame.world(-4.69,0):frame.world(door[0],0),
+      name,square,at:frame.world(0,-4),look:id===8272?frame.world(13.46,-5.12):frame.world(door[0],0),
       entry:frame.world(...door),spawn,pitch
     })),
     ...stadiums(atlas).map(lot=>lot.view),

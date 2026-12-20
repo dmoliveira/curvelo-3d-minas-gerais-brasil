@@ -207,6 +207,10 @@ for(const [x,z] of hallRoof)assert(hallFrame.local(x/100,z/100)[1]<.01)
 // A new source order or a clipped frontage must not displace the model.
 for(const {id,frame} of facades){
   const points=outline(records.find(row=>row[2]===id))
+  if(id===2329){
+    assert(frame.world(0,7)[1]>frame.south+6.99,'Liceu veranda faces the southern courtyard')
+    assert(points.every(p=>frame.local(p.x,p.y)[1]<.02),'rear of the Liceu')
+  }
   const edge=points.map(p=>frame.local(p.x,p.y)).filter(([,z])=>Math.abs(z)<1.1)
   assert(edge.some(([x])=>x>2)&&edge.some(([x])=>x< -2),'front corners '+id)
 }

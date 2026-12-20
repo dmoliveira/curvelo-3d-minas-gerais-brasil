@@ -12,7 +12,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
-  13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
+  13928:0xfff8e3,13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
   [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae,
@@ -288,7 +288,18 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if((id===13715||id===18081)&&(edge===0||edge===1)||id===1308&&(edge===1||edge===2)){
+  if(id===13928){
+    // The tiled gatehouse closes the south end of the schoolyard.
+    const ochre=0xbf934d
+    b.box(ochre,0,.175,.08,w,.49,.22)
+    for(const s of [-1,1])b.box(ochre,s*(w/2-.118),h/2,.075,.215,h,.196)
+    if(edge===1)grille(b,0,1.654,1.51,1.16,close)
+    if(edge===2){
+      for(const x of [-1.99,.07])grille(b,x,1.694,1.34,1.22,close)
+      b.box(ochre,2.48,1.34,.12,1.69,2.68,.194)
+      for(const s of [-1,1])b.add('wood',0x583632,2.48+s*.354,1.27,.236,.69,2.53,.084)
+    }
+  }else if((id===13715||id===18081)&&(edge===0||edge===1)||id===1308&&(edge===1||edge===2)){
     office(b,id,w,h,edge,close)
   }else if(id===13715&&edge===4){
     officeReturn(b,w,h,close)

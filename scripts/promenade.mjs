@@ -61,6 +61,7 @@ try{
     for(const s of [-1,1]){
       sidewalk(galleryLane,s,-638,-563,s<0?7.81:10.98)
       sidewalk(marketLane,s,-551,-467,s<0?7.74:10.69)
+      sidewalk(marketLane,s,-447,-424,s<0?7.64:10.69)
     }
     return rows
   })

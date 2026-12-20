@@ -50,6 +50,14 @@ try{
             test(!g.walls.blocked(...point)&&!g.city.walls.blocked(...point),'through aisle to the second door')
           }
         }
+        if(name==='Antigo Liceu Mineiro'){
+          const [x,z]=frame.world(8,4.15)
+          g.city.update(x,z)
+          const clear=(a,b)=>!g.walls.blocked(...frame.world(a,b))&&!g.city.walls.blocked(...frame.world(a,b))
+          for(let a=8.2;a>door;a-=.1)test(clear(a,4.15),'gate to courtyard')
+          for(let b=4.15;b>=-.75;b-=.1)test(clear(door,b),'court through veranda')
+          test(!clear(5.96,1.3)&&!clear(5.96,7),'school fence')
+        }
         if(name==='Museu da Cidade'){
           const z=back*.53
           test(g.walls.blocked(...frame.world(0,z)),'bell pedestal collision')

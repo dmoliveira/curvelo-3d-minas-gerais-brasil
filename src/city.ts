@@ -999,7 +999,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<166&&v< -466&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<170&&v< -399&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -1038,6 +1038,16 @@ export class City {
         const seed=Math.round(-v*11)
         tree(b.at(u,ground(u,v),v),5.62+(seed%9)*.164,false,seed,6.92,near(u,v,101))
         walls.add(u,v,.44,.44)
+      }
+    }
+    // The crown map misses the pruned canopies in front of the Liceu.
+    // Leave the entrance at 651 between the last two trunks.
+    if(this.era==='Hoje'&&near(150,-438,180)){
+      for(const [z,h,d] of [[-444.52,5.72,6.36],[-436.52,5.4,6.07],[-426.31,5.84,6.51]]){
+        const u=marketLane.x(z)-5.676
+        if(walls.blocked(u,z))continue
+        tree(b.at(u,ground(u,z),z),h,false,Math.round(-z*9),d,near(u,z,105))
+        walls.add(u,z,.41,.41)
       }
     }
     if(near(187,-345,335)){
@@ -1118,7 +1128,7 @@ export class City {
         const side=rng()<.5?1:-1
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
-        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -466)continue
+        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -399)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
