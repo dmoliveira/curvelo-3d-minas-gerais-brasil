@@ -20,6 +20,32 @@ function windowBay(side:Batch,x:number,y:number,w:number,h:number,trim:number,de
   side.box(cream,x,y+h/2+.07,.13,w+.22,.17,.35)
 }
 
+// On a bend the perpendicular from the wall midpoint may miss the road.
+// Use only the central portion cleared by the offline visibility check.
+// Keep these secondary walls free of speculative doors and business signs.
+function sideLights(b:Batch,width:number,h:number,floors:number,trim:number,seed:number,close:boolean){
+  const n=clamp(Math.round(width/5.1),1,5),span=width*.68/n,step=h/floors
+  const lattice=seed%5===0
+  const w=Math.min(lattice?1.46:1.78,span*.65)
+  for(let i=0;i<n;i++){
+    const x=(i-(n-1)/2)*span
+    for(let j=0;j<floors;j++){
+      const high=j===0&&(seed%3===0||lattice)
+      const height=Math.min(high?.69:1.45,step*.48)
+      const y=step*j+Math.min(high?2.21:1.78,step*.64)
+      windowBay(b,x,y,w,height,trim,close)
+      if(!close)continue
+      if(high&&lattice)b.add('cobogo',0xc27652,x,y,.26,w,height,.14)
+      else if(high){
+        for(const s of [-1,1])b.add('glass',0x82999b,x,y+s*height*.24,.204,w-.08,height*.49,.049,0,0,-.42)
+      }else{
+        for(let k=-2;k<=2;k++)b.box(trim,x+w*k*.163,y,.225,.03,height,.04)
+        b.box(trim,x,y-.15,.225,w,.038,.041)
+      }
+    }
+  }
+}
+
 function shutter(side:Batch,span:number,h:number,trim:number){
   const tall=Math.min(h,4.1)
   side.box(0x384142,0,tall/2,.09,span-.36,tall,.18)
@@ -228,7 +254,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Use one shell for the map, collision edges, pitched eaves and street bays.
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
-                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan) {
+                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[]) {
   record=streetRecord(record)
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
@@ -284,6 +310,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     }
     if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined,
       modern&&frontsByUse?frontsByUse.filter(([edge])=>edge===i):[],distance<65)
+    if(detail&&modern&&!front&&floors<=2&&exposed?.includes(i))
+      sideLights(side,width,h,floors,trim,seed+i,distance<58)
     if(floors===1||(!front&&floors<3))continue
     const count=clamp(Math.floor(width/3),1,14)
     const w=width/count,step=h/floors

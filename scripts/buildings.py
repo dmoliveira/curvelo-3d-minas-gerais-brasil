@@ -25,6 +25,7 @@ from pyproj import Transformer
 
 from canopy import canopy
 from roof_plans import plan_roofs
+from sides import exposed_walls
 
 RAW = Path(".handoff")
 STAGE = Path("target/atlas")
@@ -469,7 +470,12 @@ def main():
     print(f"{sum(map(len, fronts.values()))} storefronts across {len(fronts)} roofs")
     print(Counter(kind for entries in fronts.values() for _, _, kind in entries))
     trees = canopy(RAW/"CHM-2110220221.tif", atlas, buildings, OUTPUT/"cover.png")
-    result = {"canopy": trees, "cells": cells, "fronts": fronts, "hips": plan_roofs(cells), "terrain": source["terrain"]}
+    custom = MODEL_ROOFS | {13715, 18081, 1308, 5274, 11830, 850, 8174, 4309, 1397, 9211, 6460,
+                            5269, 3675, 4984, 17282, 17523, 17792, 15410, 13816, 8272, 2329, 2408}
+    exposed = exposed_walls(cells, atlas, buildings, custom)
+    print(f"{sum(map(len, exposed.values()))} exposed side walls on {len(exposed)} roofs")
+    result = {"canopy": trees, "cells": cells, "exposed": exposed, "fronts": fronts,
+              "hips": plan_roofs(cells), "terrain": source["terrain"]}
     (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
     shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")
 

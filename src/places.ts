@@ -126,6 +126,6 @@ export async function data<T>(file:string):Promise<T> {
 let atlas: Promise<Streets> | undefined
 export const streets = () => atlas ??= data<Streets>('streets')
 // Per 128 m cell, integer pixel edges (east, south), height and diameter in decimetres.
-export type Blocks = {canopy:Record<string,[number,number,number,number][]>,hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
+export type Blocks = {exposed?:Record<number,number[]>,canopy:Record<string,[number,number,number,number][]>,hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined
 export const blocks = () => buildings ??= data<Blocks>('blocks')

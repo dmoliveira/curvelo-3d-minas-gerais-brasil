@@ -23,7 +23,7 @@ assert.equal(outline(corner).length,6)
 assert(ShapeUtils.isClockWise(outline(corner)))
 assert.equal(ShapeUtils.triangulateShape(outline(corner),[]).length,4)
 assert.deepEqual(outline(corner).slice(4,6).map(p=>p.toArray()),[[141.33,-623.14],[141.09,-636.35]])
-let signs=0,openings=0,multiple=0
+let signs=0,openings=0,multiple=0,exposed=0
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   const [x,z,id,h,use,faces]=row
@@ -45,6 +45,13 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(h>=7)assert.equal(today.height,h*.5)
   assert.equal(past.floors,1)
   assert.equal(past.use,'')
+  const windows=blocks.exposed[id]??[]
+  assert.equal(windows.length,new Set(windows).size)
+  for(const edge of windows){
+    assert(!faces.includes(edge)&&today.floors<=2&&!today.shed&&!modelRoofs.has(id))
+    assert(points[edge].distanceTo(points[(edge+1)%points.length])>=4.5-1e-6)
+    exposed++
+  }
   const entries=blocks.fronts[id]??[]
   if(entries.length>1)multiple++
   for(const [edge,tick,kind] of entries){
@@ -121,4 +128,5 @@ for(const {roof,edge,at,entry} of stores){
 assert(ids.size>18000&&heights>15000&&fronts>12000&&additions>300&&known>7500&&tall>0)
 assert(openings>1000&&signs>150&&multiple>100)
 assert(Object.keys(blocks.fronts).every(id=>ids.has(+id)))
-console.log({roofs:ids.size,openings,signs,multiple,additions,heights,fronts,known,tall})
+assert(Object.keys(blocks.exposed).every(id=>ids.has(+id)))
+console.log({roofs:ids.size,openings,signs,multiple,additions,heights,fronts,known,tall,exposed})
