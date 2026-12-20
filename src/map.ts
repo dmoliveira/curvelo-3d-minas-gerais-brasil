@@ -1,4 +1,4 @@
-import {roadAliases} from './avenueRoads'
+import {alley,beco,roadAliases} from './avenueRoads'
 import {explored} from './exploration'
 import {sectors,sectorAt,west,east,north,south,cellWidth,cellHeight} from './grid'
 import {favorites} from './favorites'
@@ -90,6 +90,11 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
     'Fazendo a Festa':['794','Party shop','Tienda de fiestas'],
     'Sacolão Santo Antônio':['Greengrocer','Frutería'],
+    'Bom Paladar':['689','Restaurant','Restaurante'],
+    'Hortifruti Central':['Produce','Verdulería'],
+    'Mais Celular':['Cell phones','Teléfonos'],
+    'Casa de Carnes Rocha':['675','Butcher','Carnicería'],
+    'Ponto do Açaí':['Açaí bar','Jugos'],
     'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
@@ -496,13 +501,21 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   canvas.onlostpointercapture=e=>{pointers.delete(e.pointerId);tap=undefined}
   resize()
   if(linkedPlace&&!player){
-    // Resolve only registered viewpoints. Ignore unknown URLs and never
-    // turn a query parameter into an arbitrary spawn point or HTML.
+    // Resolve registered viewpoints and named streets only. Positions
+    // always come from the local atlas, never from URL coordinates.
     const slug=(s:string)=>normalize(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
     const requested=slug(linkedPlace)
     const match=(p:Viewpoint)=>!!requested&&slug(p.name)===requested
     const current=[...places,...sights].find(match)
+    const road=Array.from(index).find(([key,p])=>p.road&&inCity(p.entry)&&slug(key)===requested)?.[1]
     if(current)focus(current)
+    else if(road?.name===beco){
+      // Start by the opening on Dom Pedro II and face the full passage.
+      const [west,east]=alley[1].map(fromCM)
+      const spawn:Pair=[east[0]*.9+west[0]*.1,east[1]*.9+west[1]*.1]
+      const entrance:Viewpoint={...road,entry:spawn,spawn,look:west,pitch:.036,custom:true}
+      focus(entrance)
+    }else if(road)focus(road)
     else if(prefs.era==='1963'){
       const modern=localSights(atlas,true).find(match)
       if(modern){

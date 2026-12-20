@@ -30,6 +30,17 @@ try{
     }finally{await p.keyboard.up('w')}
     console.log(name,'linked walk inside OK')
   }
+  await visit('beco-manuel-rocha')
+  assert.equal(await p.locator('#search').inputValue(),'Beco Manuel Rocha')
+  await p.locator('#visit').click()
+  await p.locator('#world').waitFor()
+  await p.keyboard.press('Shift')
+  await p.keyboard.down('w')
+  try{
+    for(const road of ['Beco Manuel Rocha','Rua Doutor Viriato Mascarenhas Gonzaga'])
+      await p.waitForFunction(road=>document.querySelector('#street')?.textContent===road,road)
+  }finally{await p.keyboard.up('w')}
+  console.log('Linked walk through Beco Manuel Rocha to Viriato OK')
   const shops=[['fazendo-a-festa','Fazendo a Festa'],['bar-do-zalem','Bar do Zalem'],['sacolao-santo-antonio','Sacolão Santo Antônio'],
     ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas'],
     ['embalabem','EmbalaBEM'],['bom-paladar','Bom Paladar'],['hortifruti-central','Hortifruti Central'],
