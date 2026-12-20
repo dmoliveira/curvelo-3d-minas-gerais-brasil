@@ -93,6 +93,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Marco do Centenário':['1875','1975','Centennial monument','Centenary marker','Monumento del centenario'],
+    'Imagem de Santo Antônio':['Estátua de Santo Antônio','Saint Anthony statue','Estatua de San Antonio'],
     'Ponto de Táxi da Matriz':['taxi rank','taxi stand','parada de taxis'],
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
     'Lojas Americanas':['Avenida Dom Pedro II, 484','Americanas','Department store','Tienda por departamentos'],

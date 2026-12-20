@@ -4,7 +4,8 @@ import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoDeck,coretoFrame,rowTrees,stadiums} from './placement'
-import type {Blocks,Pair,Streets,Waypoint} from './places'
+import {prefs,type Blocks,type Pair,type Streets,type Waypoint} from './places'
+import {santo,centenary,gardenPalms,island,border,centreExits,crossPath} from './centenaryPlan'
 
 // The main map and the HUD share these paths. Map coordinates are local
 // metres (east, south); projection and rounding happen only in the Rust atlas.
@@ -25,6 +26,11 @@ export class Cartography {
   canopy=new Map<string,Path2D>()
   plaza=new Path2D()
   lawns=new Path2D()
+  memorials=new Path2D()
+  median=new Path2D()
+  grass=new Path2D()
+  footpaths=new Path2D()
+  palms=new Path2D()
   pitches=new Path2D()
   recreation=new Path2D()
   markings=new Path2D()
@@ -42,6 +48,24 @@ export class Cartography {
       if(!wet&&isTiradentes(ring))this.plaza.addPath(path(ring))
     }
     for(const bed of parkBeds)this.lawns.addPath(path(bed))
+    for(const site of [centenary,santo]){
+      const block=new Path2D(),{at,width:w,depth:d,yaw}=site
+      block.rect(-w/2,-d/2,w,d)
+      this.memorials.addPath(block,new DOMMatrix().translate(...at).rotate(-yaw*180/Math.PI))
+    }
+    for(const p of island)this.median.lineTo(...p)
+    for(const p of border)this.grass.lineTo(...p)
+    this.median.closePath()
+    this.grass.closePath()
+    for(const p of crossPath)this.footpaths.lineTo(...p)
+    for(const p of centreExits){
+      this.footpaths.moveTo(...p)
+      this.footpaths.lineTo(...centenary.at)
+    }
+    for(const [x,z] of gardenPalms){
+      this.palms.moveTo(x+1.32,z)
+      this.palms.arc(x,z,1.32,0,Math.PI*2)
+    }
     const surfaces={
       grass:this.lawns,pitch:this.pitches,parking:this.parking,fountain:this.water,swimming_pool:this.water,
       wood:this.parks,stadium:this.grounds,fitness_station:this.recreation,playground:this.recreation
@@ -182,7 +206,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
-    if(inside(this.water)||inside(this.sites))return true
+    if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&inside(this.memorials))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
       const tile=this.cells.get(i+':'+j)
@@ -237,6 +261,16 @@ export class Cartography {
     ctx.setLineDash([])
     // Several mapped grass islands are narrower than the estimated road width.
     ctx.fillStyle='#477b53';ctx.fill(this.lawns)
+    if(prefs.era==='Hoje'){
+      ctx.fillStyle='#bda984';ctx.fill(this.median)
+      ctx.fillStyle='#558357';ctx.fill(this.grass)
+      stroke(this.footpaths,'#bda984',1.02)
+      ctx.beginPath()
+      ctx.arc(...centenary.at,centenary.radius,0,2*Math.PI)
+      ctx.fillStyle='#bb8961';ctx.fill()
+      ctx.fillStyle='#fff0cf';ctx.fill(this.memorials)
+      ctx.fillStyle='#305f3c';ctx.fill(this.palms)
+    }
     ctx.fillStyle='#a88661';ctx.fill(this.recreation)
     if(scale>=.55){
       ctx.fillStyle='#295e42';ctx.fill(this.trees)

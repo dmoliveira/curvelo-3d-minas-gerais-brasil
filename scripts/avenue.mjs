@@ -47,13 +47,19 @@ try{
   try{await p.waitForFunction(()=>!document.querySelector('#region')?.textContent.includes('Interior imaginado'))}
   finally{await p.keyboard.up('s')}
   console.log('Taxi booth entry and exit OK')
-  await visit('casa-luciano')
-  assert.equal(await p.locator('#sights').inputValue(),'Casa Luciano')
-  await p.locator('#visit').click()
-  await p.locator('#world').waitFor()
-  await p.waitForFunction(()=>document.querySelector('#street')?.textContent==='Casa Luciano')
-  assert.doesNotMatch(await p.locator('#region').innerText(),/Interior imaginado/)
-  console.log('Casa Luciano exterior viewpoint OK')
+  for(const [slug,name] of [
+    ['casa-luciano','Casa Luciano'],
+    ['imagem-de-santo-antonio','Imagem de Santo Antônio'],
+    ['marco-do-centenario','Marco do Centenário']
+  ]){
+    await visit(slug)
+    assert.equal(await p.locator('#sights').inputValue(),name)
+    await p.locator('#visit').click()
+    await p.locator('#world').waitFor()
+    await p.waitForFunction(name=>document.querySelector('#street')?.textContent===name,name)
+    assert.doesNotMatch(await p.locator('#region').innerText(),/Interior imaginado/)
+    console.log(name,'exterior viewpoint OK')
+  }
   await visit('beco-manuel-rocha')
   assert.equal(await p.locator('#search').inputValue(),'Beco Manuel Rocha')
   await p.locator('#visit').click()

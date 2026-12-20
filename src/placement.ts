@@ -1,3 +1,4 @@
+import {gardenViews} from './centenaryPlan.ts'
 import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
 import {avenueRoofs} from './avenuePlan.ts'
@@ -420,7 +421,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,
-    ...(modern?[taxiView]:[]),
+    ...(modern?[taxiView,...gardenViews]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({

@@ -37,7 +37,9 @@ try{
     const {approach,churches}=await import('/src/rooms.ts')
     const {coretoFrame,matrizFrame,matrizEntries,taxiView,taxiBooth}=await import('/src/placement.ts')
     const {parkGate}=await import('/src/parkRise.ts')
-    const {decks,sicaTable,half,run,rise,painted,churchTable}=await import('/src/raised.ts')
+    const {decks,sicaTable,half,run,rise,painted:parkStripes,felicioStripes,churchTable}=await import('/src/raised.ts')
+    const painted=[...parkStripes,...felicioStripes]
+    const {gardenViews,centenary,santo,gardenPalms,centreExits,crossPath}=await import('/src/centenaryPlan.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
       const obstacles=[]
@@ -365,12 +367,38 @@ try{
           if(blocked(...p))obstacles.push(['taxi booth access',u,v])
         }
       }
+      g.city.update(...santo.at)
+      const figures=g.city.scenery.getObjectByName('habit')?.count??0
+      if(figures!==(g.era==='Hoje'?1:0))obstacles.push(['saint in wrong era',figures])
+      if(g.era==='Hoje'){
+        for(const [x,z] of [...gardenPalms,santo.at,centenary.at]){
+          if(!blocked(x,z))obstacles.push(['island object without collision',x,z])
+        }
+        const pass=([x,z],[u,v])=>{
+          const l=Math.hypot(u-x,v-z)
+          for(let t=0;t<=1;t+=.125/l)for(const d of [-.25,0,.25]){
+            const a=x+t*(u-x)+d*(z-v)/l,c=z+t*(v-z)+d*(u-x)/l
+            if(blocked(a,c))obstacles.push(['garden path',a,c])
+          }
+        }
+        for(let i=1;i<crossPath.length;i++)pass(crossPath[i-1],crossPath[i])
+        const [x,z]=centenary.at
+        for(const [u,v] of centreExits)pass([u,v],[x+.255*(u-x),z+.255*(v-z)])
+        for(let i=0;i<64;i++){
+          const a=i*Math.PI/32
+          if(blocked(x+2.967*Math.cos(a),z+2.967*Math.sin(a)))obstacles.push(['centenary circle',i])
+        }
+        pass([150.685,-209.749],[154.945,-210.654])
+        pass([151.77,-229.55],[150.9,-213.19])
+        pass([151.82,-229.55],[152.969,-247.52])
+        pass([163.664,-231.13],[171.216,-248.514])
+      }
       const views=[...places,...g.sights]
       for(const {name,entry,spawn} of views){
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,taxiView,...matrizEntries,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,taxiView,...gardenViews,...matrizEntries,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -461,7 +489,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?110:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?112:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {
