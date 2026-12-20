@@ -116,6 +116,8 @@ export async function materials() {
   const relief=reliefs()
   const types=Object.assign({
     ...names,
+    veterinaria:[quad,lettering('Clínica veterinária',6,.76,'#fff5dd','#ca6036')],
+    ferragens:[quad,lettering('MUNDO DAS FERRAGENS',6,.73,'#252827','#f7f5ee')],
     civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
     bell:[bellGeometry(),metal],
     ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],

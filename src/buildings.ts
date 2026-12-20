@@ -2,7 +2,7 @@ import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
-import {streetRecord,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
+import {aguaBoa,streetRecord,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
 import {bayCount,paneCount,shopByRoof,type Store} from './placement'
 import {houseFront} from './houses'
 import type {Ground} from './landmarks'
@@ -257,6 +257,10 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
                          ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[],homes?:HomeFront[]) {
+  if(modern&&record[2]===12411&&record[5].includes(14)){
+    for(const part of aguaBoa(record))building(batch,barriers,tiles,slabs,part,ground,true,distance)
+    return
+  }
   record=streetRecord(record)
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
@@ -270,7 +274,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
   const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
   const h=top-rise-high,base=low-high-.72
-  const color=(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
+  const color=(modern&&id===12411&&(floors===5?0xf5e7d4:0xfffcf2))||
+    (modern&&(id===1108||id===12609)&&0xeee7d9)||(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
   const detail=distance<125
   for(let i=0;i<points.length;i++){
     const a=points[i],b=points[(i+1)%points.length]
@@ -315,9 +320,38 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
           side.box(0x6e3d29,dx-width*.5,h-.168,.097,.081,.133,.387)
       }
     }
+    if(modern&&front&&id===12411){
+      apartmentFront(side,width,h,base,floors,ground,detail)
+      continue
+    }
+    if(modern&&detail&&front&&id===6635){
+      hardware(side,width,h,base)
+      continue
+    }
+    if(modern&&detail&&front&&id===12293){
+      // Orange veterinary shopfront under a dark fascia on Joaquim Felício.
+      const panel=side.at(0,ground(u,v)-high,0)
+      panel.box(0x404745,0,1.97,.116,width,4.06,.276)
+      panel.box(0xcf6634,.99,1.6,.27,width-2.52,3.19,.111)
+      panel.add('window',0x374648,-width/2+1.31,1.57,.308,2.02,3.15,.154)
+      panel.add('veterinaria',cream,.99,2.16,.337,6.63,.84,1)
+      for(const s of [-1,1])panel.box(0x7b4536,.99+s*3.55,1.64,.339,.082,3.32,.064)
+      panel.box(0x4c5554,0,3.98,.43,width,.103,1.06)
+      continue
+    }
     if(detail&&front&&matched){
       const home=homes.find(([edge])=>edge===i)
-      if(home)houseFront(side,width,h/floors,ground,home,seed+i,distance<65,style.use==='a')
+      if(home&&(id===12609||id===1108)){
+        const door=home[1]-width/2,dir=door>0?-1:1
+        const g=side.at(0,ground(u,v)-high,0)
+        const gate=id===12609?4.08:3.53
+        g.box(0xefe4ce,0,1.36,.176,width,2.84,.32)
+        g.box(0x998b72,door,1.21,.348,1.12,2.42,.17)
+        g.box(cream,0,2.81,.15,width+.08,.137,.66)
+        const x=door+dir*(gate/2+1.12)
+        g.box(0xd7cdbb,x,1.31,.348,gate,2.62,.172)
+        for(let k=0;k<=17;k++)g.box(0xafa693,x+gate*(k/17-.5),1.31,.446,.024,2.62,.046)
+      }else if(home)houseFront(side,width,h/floors,ground,home,seed+i,distance<65,style.use==='a')
       else sideLights(side,width,h/floors,1,trim,seed+i,distance<58)
     }else if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined,
       modern&&frontsByUse?frontsByUse.filter(([edge])=>edge===i):[],distance<65)
@@ -337,6 +371,12 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
         const dx=(k+.5)*w-width/2
         windowBay(side,dx,y+step*.54,Math.min(2.15,w*.68),step*.47,trim,front)
       }
+      if(modern&&id===12609&&primary&&j===1){
+        side.box(cream,0,y,.52,width,.17,1.09)
+        side.add('glass',0x82a1a2,0,y+.52,1.01,width-.3,.99,.064)
+        side.add('roof',0xa2583c,0,h+.03,.54,width+.47,.16,1.46,0,0,.19)
+        for(let k=-2;k<=2;k++)side.box(cream,k*(width-.22)/4,y+.53,1.019,.103,1.09,.106)
+      }
       if(primary&&floors>=3&&width>=6){
         const balcony=Math.min(width-.3,12)
         side.box(cream,0,y,.59,balcony,.18,1.32)
@@ -353,5 +393,66 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
         for(let k=-1;k<=1;k++)side.box(trim,k*(balcony/2-.05),y+.5,1.21,.07,1.02,.077)
       }
     }
+  }
+}
+
+// On Pacífico Mascarenhas the street level has a pair of open blue bays,
+// a shared lintel and narrower businesses on either side.
+function hardware(b:Batch,w:number,h:number,base:number){
+  const blue=0x205897
+  b.box(0xe4dac6,0,(h+base)/2,.045,w,h-base,.11)
+  b.box(blue,0,(h+base)/2,.123,6.73,h-base,.19)
+  for(const s of [-1,1]){
+    shutter(b.at(s*(w+6.73)/4,0,.08),(w-6.73)/2,3.01,0x85857e)
+    b.add('window',0x38484a,s*1.59,1.54,.233,2.66,3.15,.1)
+    b.box(0x393834,s*1.59,.75,.29,2.66,1.49,.096)
+  }
+  b.add('ferragens',cream,0,3.48,.34,6.09,.73,1)
+  b.box(cream,0,3.92,.54,7.04,.128,1.32)
+  if(h>4.51)b.box(0x6b91aa,0,h-.31,.233,6.8,.12,.14)
+}
+
+function apartmentFront(b:Batch,w:number,h:number,base:number,floors:number,ground:Ground,detail:boolean){
+  const tan=floors===5,green=0x7a986e,brick=0xb78669,white=0xfffdf0
+  const m=b.transform.elements
+  const level=(x:number)=>ground(m[12]+m[0]*x,m[14]+m[2]*x)-m[13]-.065
+  const step=h/floors
+  if(floors===1){
+    if(detail)shutter(b,w*.71,Math.min(h,2.78),0x2c6185)
+    return
+  }
+  if(!tan){
+    b.box(green,0,h-.54,.065,w,1.14,.1)
+    for(const dir of [-1,1])b.box(green,dir*w*.291,h*.49,.066,2.23,h*.972,.118)
+  }else{
+    for(const dir of [-1,1]){
+      b.box(brick,dir*(w/2-.61),h/2,.08,1.21,h,.17)
+      b.box(cream,dir*4.26,h/2,.42,.44,h,.83)
+    }
+  }
+  for(let j=1;j<floors;j++){
+    const y=step*j
+    for(const dir of [-1,1]){
+      windowBay(b,dir*w*.291,y+step*.48,2.02,1.26,white,detail)
+      windowBay(b,dir*1.18,y+step*.48,tan?1.79:1.03,tan?2.27:1.12,white,detail)
+      if(detail&&!tan)for(let i=-3;i<=3;i++)b.box(white,dir*w*.291,y+step*.48+i*.16,.21,2,.148,.057)
+    }
+    if(!tan)continue
+    b.box(brick,0,y+.28,.91,6.98,.86,.22)
+    b.box(white,0,y,.52,7.05,.14,1.22)
+    b.add('glass',0x7e9392,0,y+.94,.91,6.92,.48,.076)
+    for(const i of [-1,0,1])b.box(white,i*3.44,y+.96,.923,.076,.52,.096)
+    b.box(white,0,y+1.21,.91,7.02,.065,.086)
+  }
+  if(!detail)return
+  const low=level(0),gate=tan?-w*.383:w/2-1.52
+  b.box(white,0,(base+step)/2,.2,w,step-base,.419)
+  if(!tan)b.box(green,0,low+1,.419,w,1.09,.119)
+  b.box(0x485054,gate,level(gate)+1.24,.485,1.45,2.53,.16)
+  b.box(white,gate,level(gate)+2.52,.58,1.97,.17,.62)
+  for(const x of tan?[-3.6,1.25,6.08]:[-2.71]){
+    const span=tan?4.55:5.46
+    b.box(tan?0xede5d7:0x8a908d,x,level(x)+1.31,.48,span,2.68,.2)
+    for(let i=1;i<22;i++)b.box(tan?0xc8bfae:0x676e6d,x+span*(i/22-.5),level(x)+1.31,.61,.038,2.67,.062)
   }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
 import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
-import {streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
+import {reviewedHeights,aguaBoa,streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -50,6 +50,13 @@ for(const [id,site] of sitesByRoof){
     assert(visits.some(v=>Math.hypot(v.at[0]-door.x,v.at[1]-door.y)<.12),'sign and stop diverged '+id)
   }
 }
+const block=records.find(r=>r[2]===12411)
+const parts=aguaBoa(block)
+assert.deepEqual(parts.map(p=>profile(p,true).floors),[4,5,1])
+const area=record=>ShapeUtils.area(outline(record))
+assert(parts.every(r=>area(r)<0))
+assert(Math.abs(area(block)-parts.reduce((sum,r)=>sum+area(r),0))<.2)
+assert.deepEqual([1108,12609,6635,12293].map(id=>profile(records.find(r=>r[2]===id),true).floors),[2,2,1,1])
 const corner=streetRecord(records.find(row=>row[2]===13715))
 assert.equal(outline(corner).length,6)
 assert(ShapeUtils.isClockWise(outline(corner)))
@@ -74,7 +81,7 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   }
   const today=profile(row,true),past=profile(row,false)
   if(!h)assert(today.floors===1)
-  if(h>=7)assert.equal(today.height,sitesByRoof.get(id)?.height??h*.5)
+  if(h>=7)assert.equal(today.height,sitesByRoof.get(id)?.height??reviewedHeights.get(id)??h*.5)
   assert.equal(past.floors,1)
   assert.equal(past.use,'')
   const windows=blocks.exposed[id]??[]

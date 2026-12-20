@@ -21,6 +21,37 @@ export function outline(row:Building) {
   return points
 }
 
+// Floor counts visible from the public street. Preserve every raw height
+// for the atlas checks and leave the historic scene alone.
+export const reviewedHeights=new Map([
+  [1108,6.8],[12609,7.1], // two-storey homes, including tiled eaves
+  [6635,4.95],[12293,4.6] // shopfronts below parapets
+])
+
+const sections=new WeakMap<Building,Building[]>()
+// One 37 m outline spans two blocks on Água Boa and the projecting
+// service wing. Cut the front and back edges at the same local station.
+// The union still matches the original map polygon.
+export function aguaBoa(row:Building){
+  const cached=sections.get(row)
+  if(cached)return cached
+  const [x,z,id]=row,p=outline(row)
+  const a=p[14],axis=p[0].clone().sub(a).normalize()
+  const station=(v:T.Vector2)=>v.clone().sub(a).dot(axis)
+  const split=19.5
+  const front=a.clone().addScaledVector(axis,split)
+  const back=p[2].clone().lerp(p[1],(split-station(p[2]))/(station(p[1])-station(p[2])))
+  const make=(height:number,use:Use,faces:number[],vertices:T.Vector2[]):Building=>
+    [x,z,id,height*2,use,faces,...vertices.flatMap(v=>[Math.round(v.x*100)-x,Math.round(v.y*100)-z])]
+  const parts=[
+    make(13.5,'a',[0],[a,front,back,...p.slice(2,6)]),
+    make(16.5,'a',[0],[front,p[0],p[1],back]),
+    make(3.5,'w',[7],p.slice(5))
+  ]
+  sections.set(row,parts)
+  return parts
+}
+
 export function profile(row:Building,modern:boolean) {
   const [,,,halfMetres,kind]=row
   const site=modern?sitesByRoof.get(row[2]):undefined
@@ -30,7 +61,7 @@ export function profile(row:Building,modern:boolean) {
   // Satellite height describes the whole roof, not an eaves or floor survey.
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2
-  const height=site?.height??estimate
+  const height=site?.height??(modern?reviewedHeights.get(row[2]):undefined)??estimate
   const floors=site?.floors??(shed?1:Math.max(1,Math.floor((height+.65)/3.3)))
   return {height,floors,shop,shed,use,site}
 }
