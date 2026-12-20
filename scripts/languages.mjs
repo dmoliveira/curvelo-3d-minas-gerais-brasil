@@ -12,7 +12,19 @@ try{
     p.setDefaultTimeout(20000)
     p.on('pageerror',e=>errors.push(e.message))
     p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+    const checkEdition=async lang=>{
+      const url=await p.locator('link[hreflang="'+lang+'"]').getAttribute('href')
+      assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url)
+      assert.equal(await p.locator('meta[property="og:url"]').getAttribute('content'),url)
+      const schema=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())
+      assert.equal(schema.inLanguage,lang)
+      assert.equal(schema.url,url)
+      assert.equal(schema.description,await p.locator('meta[name=description]').getAttribute('content'))
+      assert.match(await p.title(),lang==='en'?/Virtual walking tour/:lang==='es'?/Paseo virtual/:/Passeio virtual/)
+      assert.equal(new URL(p.url()).pathname,new URL(url).pathname)
+    }
     await p.goto(base+code+'/')
+    await checkEdition(code)
     assert.equal(await p.locator('html').getAttribute('lang'),code)
     assert.equal(await p.locator('#language').inputValue(),code)
     assert.equal(await p.locator('#play').textContent(),start)
@@ -21,6 +33,18 @@ try{
     await p.keyboard.press('Escape')
     await p.locator('#home [data-open=map]').click()
     await p.locator('#sights:enabled').waitFor()
+    for(const [en,es,place] of [
+      ['municipal market','mercado municipal','Mercado Municipal'],
+      ['former slaughterhouse','antiguo matadero','Antigo Matadouro · Espaço Multiuso'],
+      ['maria amalia school','escuela maria amalia','Escola Municipal Maria Amália'],
+      ['oil factory chimney','chimenea de la fabrica de aceite','Chaminé da Antiga Fábrica de Óleo'],
+      ['sanitaria lake','laguna sanitaria','Lago Sanitária']
+    ]){
+      await p.locator('#search').fill(code==='en'?en:es)
+      await p.locator('#search').press('Enter')
+      assert.equal(await p.locator('#sights').inputValue(),place)
+      assert(await p.locator('#visit').isVisible())
+    }
     await p.locator('#search').fill(term)
     await p.locator('#search').press('Enter')
     await p.locator('#visit').click()
@@ -34,6 +58,7 @@ try{
     await p.keyboard.press('Escape')
     await p.locator('dialog [data-open=settings]').click()
     await p.locator('#game-language').selectOption('pt-BR')
+    await checkEdition('pt-BR')
     assert.equal(await p.locator('#heading').textContent(),'Configurações')
     await p.locator('dialog [data-open=close]').click()
     assert.equal(await p.locator('#pace').textContent(),'Correndo')
@@ -41,6 +66,7 @@ try{
     assert.equal(await p.locator('#play').textContent(),'Iniciar jornada')
     await p.setViewportSize({width:390,height:844})
     await p.locator('#language').selectOption(code)
+    await checkEdition(code)
     assert.equal(await p.locator('#play').textContent(),start)
     await p.reload()
     assert.equal(await p.locator('#language').inputValue(),code)

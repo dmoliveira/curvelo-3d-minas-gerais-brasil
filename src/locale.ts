@@ -1,3 +1,4 @@
+import editions from './editions.json'
 import messages from './messages.json'
 
 export type Language='pt-BR'|'en'|'es'
@@ -38,11 +39,26 @@ export function localize(root:HTMLElement,from:Language='pt-BR'){
   }
 }
 
+function updateMetadata(){
+  const {title,description,locale}=editions[language]
+  const link=document.querySelector<HTMLLinkElement>('link[hreflang="'+language+'"]')
+  const canonical=document.querySelector<HTMLLinkElement>('link[rel=canonical]')!
+  const url=link?.href??canonical.href
+  canonical.href=url
+  document.title=title
+  for(const [key,text] of Object.entries({title,description,locale,url}))
+    document.querySelector<HTMLMetaElement>('meta[property="og:'+key+'"]')!.content=text
+  document.querySelector<HTMLMetaElement>('meta[name=description]')!.content=description
+  const schema=document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]')!
+  schema.textContent=JSON.stringify({...JSON.parse(schema.textContent!),url,description,inLanguage:language})
+}
+
 export function setLanguage(next:string,remember=true){
   const previous=language
   language=languages.find(key=>key===next)??'pt-BR'
   document.documentElement.lang=language
   if(remember)localStorage.setItem('curvelo-language',language)
+  if(language!==previous)updateMetadata()
   localize(document.body,previous)
   const picker=document.querySelector<HTMLSelectElement>('#language')!
   picker.value=language

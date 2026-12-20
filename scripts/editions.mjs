@@ -1,18 +1,17 @@
 // Emit crawlable translated menus. Each edition shares the root game files.
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import editions from '../src/editions.json' with {type:'json'}
 import messages from '../src/messages.json' with {type:'json'}
 const page=await readFile('dist/index.html','utf8')
 const root=page.match(/<link rel="canonical" href="([^"]+)"/)[1]
-const locales=[
-  ['pt-BR',root],
-  ['en',root+'en/', 'Curvelo 3D | Virtual walking tour of Minas Gerais, Brazil',
-    'Walk the streets of Curvelo in 3D. Visit the Basilica of São Geraldo and the old railway station, then compare today’s city with an imagined day in 1963.'],
-  ['es',root+'es/', 'Curvelo 3D | Paseo virtual por Curvelo, Minas Gerais, Brasil',
-    'Explora Curvelo en 3D. Visita la Basílica de São Geraldo y la antigua estación de tren. Compara la ciudad de hoy con una recreación de 1963.']
-]
+const locales=Object.keys(editions).map(lang=>[lang,lang==='pt-BR'?root:root+lang+'/'])
+const pt=editions['pt-BR']
+if(!page.includes('<title>'+pt.title+'</title>')||!page.includes('name="description" content="'+pt.description+'"'))
+  throw new Error('Portuguese search metadata in index.html and editions.json must agree')
 const links=[...locales,['x-default',root]].map(([lang,url])=>
   `<link rel="alternate" hreflang="${lang}" href="${url}">`).join('\n    ')
-for(const [i,[lang,url,title,description]] of locales.entries()){
+for(const [i,[lang,url]] of locales.entries()){
+  const {title,description,locale}=editions[lang]
   const path='dist/'+url.slice(root.length)
   let html=page.replace('</head>',links+'\n  </head>')
   if(i){
@@ -23,9 +22,9 @@ for(const [i,[lang,url,title,description]] of locales.entries()){
     html=head.replace('<base href="./">','<base href="../">')
       .replace('lang="pt-BR"',`lang="${lang}"`)
       .replace(/<title>[^<]+/,'<title>'+title)
-      .replaceAll(head.match(/<meta name="description" content="([^"]+)"/)[1],description)
+      .replaceAll(pt.description,description)
       .replace(/(<meta property="og:title" content=")[^"]+/, '$1'+title)
-      .replace('content="pt_BR"',`content="${i===1?'en_US':'es_ES'}"`)
+      .replace('content="pt_BR"',`content="${locale}"`)
       .replace('rel="canonical" href="'+root,'rel="canonical" href="'+url)
       .replace('property="og:url" content="'+root,'property="og:url" content="'+url)
       .replace('"url":"'+root,'"url":"'+url)

@@ -1,0 +1,17 @@
+{
+  "pt-BR": {
+    "locale": "pt_BR",
+    "title": "Curvelo 3D | Passeio virtual em Curvelo, Minas Gerais, Brasil",
+    "description": "Explore as ruas e praças de Curvelo em 3D. Entre na Basílica de São Geraldo, visite a antiga estação e compare a cidade de hoje com uma recriação de 1963."
+  },
+  "en": {
+    "locale": "en_US",
+    "title": "Curvelo 3D | Virtual walking tour of Minas Gerais, Brazil",
+    "description": "Walk the streets of Curvelo in 3D. Visit the Basilica of São Geraldo and the old railway station, then compare today’s city with an imagined day in 1963."
+  },
+  "es": {
+    "locale": "es_ES",
+    "title": "Curvelo 3D | Paseo virtual por Curvelo, Minas Gerais, Brasil",
+    "description": "Explora Curvelo en 3D. Visita la Basílica de São Geraldo y la antigua estación de tren. Compara la ciudad de hoy con una recreación de 1963."
+  }
+}
