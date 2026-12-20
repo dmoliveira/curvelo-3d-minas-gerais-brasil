@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
+import {stores,type Store} from './placement'
 
 export const pi=Math.PI
 export const clamp=T.MathUtils.clamp
@@ -68,7 +69,13 @@ export async function materials() {
     for(let j=0;j<uv.count;j++)uv.setXY(j,(i%2)*.5+.006+uv.getX(j)*.488,i<2?.506+uv.getY(j)*.489:.006+uv.getY(j)*.488)
     return [geo,frontages[shop?1:0]] as const
   }
+  // Prepare the four small fascia textures once. Rebuilding the streamed
+  // scenery only allocates new instances, exactly like the house panels.
+  const names=Object.fromEntries(stores.map(shop=>[
+    'shop'+shop.node,[quad,lettering(shop.name,6,.79,'#fff8de','#'+shop.trim.toString(16))]
+  ])) as Record<`shop${Store['node']}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const types={
+    ...names,
     ...coachwork(),
     brick:[cube,brick],
     house0:panel(0),house1:panel(1),house2:panel(2),house3:panel(3),
@@ -130,7 +137,7 @@ export class Batch {
   }
 }
 
-export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:number,h:number,angle=0,ink='#2e302a',bg:string|null='#f8dfac') {
+function lettering(text:string,w:number,h:number,ink:string,bg:string|null) {
   const sheet=document.createElement('canvas')
   // Individual letters of the cinema sign need much smaller textures than
   // full-width banners. Keep the same drawing coordinates for both.
@@ -149,7 +156,11 @@ export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:
   ctx.fillText(text,512,height*.55,950)
   const map=new T.CanvasTexture(sheet)
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-  const obj=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,alphaTest:bg?0:.4}))
+  return new T.MeshBasicMaterial({map,alphaTest:bg?0:.4})
+}
+
+export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:number,h:number,angle=0,ink='#2e302a',bg:string|null='#f8dfac') {
+  const obj=new T.Mesh(new T.PlaneGeometry(w,h),lettering(text,w,h,ink,bg))
   obj.rotation.y=angle;obj.position.set(x,y,z)
   parent.add(obj)
   return obj

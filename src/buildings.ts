@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Batch,clamp,Walls} from './kit'
 import {outline,profile,type Building,type Use} from './footprints'
+import {bayCount,paneCount,shopByRoof,type Store} from './placement'
 import type {Ground} from './landmarks'
 
 const walls=[0xebb784,0xffedce,0xe6ebdc,0xf0d18e,0x8bb5ad,0xd9a48b,0xa4b8bd,0xfff5de]
@@ -61,13 +62,13 @@ function windowBay(side:Batch,x:number,y:number,w:number,h:number,trim:number,de
   side.box(cream,x,y+h/2+.07,.13,w+.22,.17,.35)
 }
 
-function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:number) {
+function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:number,shop?:Store) {
   // Use the existing painted panels only for a matching type of business.
   const sign=use==='market'||use==='bakery'||use==='pharmacy'?signs[use]:null
   if(sign&&width>4.5){
     side.add(sign,0xffffff,0,h/2,.145,width,h,1)
   }else{
-    const n=Math.max(2,Math.round(width/1.42)),bay=width/n
+    const n=paneCount(width),bay=width/n
     const glass=h*.75
     side.box(0x252c2f,0,glass/2,.055,width-.22,glass,.13)
     for(let j=0;j<n;j++) {
@@ -78,26 +79,41 @@ function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:numb
     side.box(cream,0,glass*.83,.218,width-.17,.061,.063)
     side.box(0xdab576,-width/2+bay-.24,1.21,.265,.048,.59,.077)
     side.box(trim,0,h*.875,.19,width,h*.25,.45)
-    side.box(cream,0,h-.14,.43,width,.057,.04)
+    if(shop){
+      side.add(`shop${shop.node}`,0xffffff,0,h*.878,.429,Math.min(width-.09,7.3),h*.225,1)
+      if(shop.roof===13606){
+        // Keep the produce display in the window and off the pavement.
+        for(let row=0;row<2;row++)for(let i=0;i<4;i++){
+          const dx=(i-1)*width*.18,y=.38+row*.53
+          side.box(0x8f5938,dx,y,.24,width*.17,.29,.16)
+          for(let j=0;j<5;j++)side.add('ball',[0xe8af29,0x70973a,0xd24626][(i+row)%3],
+            dx+(j-2)*width*.03,y+.17,.24,.247,.218,.23)
+        }
+      }
+    }else side.box(cream,0,h-.14,.43,width,.057,.04)
   }
   const y=h*.75
   side.box(cream,0,y,.68,width+.04,.14,1.43)
+  if(shop){
+    for(let i=0;i<11;i++)side.box(i%2?cream:trim,(i-5)*width/11,y-.094,1.44,width/11,.23,.079)
+  }
   side.box(trim,0,y-.09,1.375,width,.2,.09)
   if(seed%3===0)for(const k of [-1,1])
     side.add('light',0xffedbf,k*width*.3,y-.085,.85,.58,.036,.21)
 }
 
 function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,modern:boolean,
-                {floors,shop,shed,use}:ReturnType<typeof profile>,primary:boolean){
+                {floors,shop,shed,use}:ReturnType<typeof profile>,primary:boolean,store?:Store){
   const trim=trims[seed%trims.length],m=side.transform.elements
   const step=top/floors
-  const bays=clamp(Math.round(width/(shed?6:8)),1,10),span=width/bays
+  const bays=bayCount(width,shed),span=width/bays
   for(let i=0;i<bays;i++){
     const x=(i+.5)*span-width/2
     const level=ground(m[12]+x*m[0],m[14]+x*m[2])-m[13]-.08
     const h=Math.min(step-level-.14,4.25)
     const bay=side.at(x,level,0)
-    if(shop)business(bay,span,h,trim,i===0?use:'b',seed+i)
+    if(store?.bay===i)business(bay,span,h,store.trim,'b',seed+i,store)
+    else if(shop)business(bay,span,h,trim,i===0?use:'b',seed+i)
     else if(shed){
       const tall=Math.min(h,4.1)
       bay.box(0x555952,0,tall/2,.09,span-.56,tall,.18)
@@ -132,7 +148,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
                          ground:Ground,modern:boolean,distance:number) {
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
-  const style=profile(record,modern)
+  const style=profile(record,modern),store=modern?shopByRoof.get(id):undefined
   const {height,floors,shop,shed}=style
   const groundLevels=points.map(p=>ground(p.x,p.y))
   const high=Math.max(...groundLevels),low=Math.min(...groundLevels)
@@ -155,7 +171,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     if(width<2.4)continue
     const front=fronts.includes(i)
     const primary=i===fronts[0]
-    if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary)
+    if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined)
     if(floors===1||(!front&&floors<3))continue
     const count=clamp(Math.floor(width/3),1,14)
     const w=width/count,step=h/floors

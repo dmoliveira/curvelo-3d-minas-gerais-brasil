@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {modelRoofs,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {outline,profile} from '../src/footprints.ts'
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
 // The browser downloads no census points, establishment names or raw rasters.
 // Test the shipped data directly, without the large offline inputs.
 const ids=new Set()
+const records=Object.values(blocks.cells).flat()
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   const [x,z,id,h,use,faces]=row
@@ -41,9 +42,18 @@ assert(Math.hypot(hallEntrance[0]-144.2,hallEntrance[1]+268.9)<1)
 for(const [x,z] of hallRoof)assert(hallFrame.local(x/100,z/100)[1]<.01)
 // A new source order or a clipped frontage must not displace the model.
 for(const {id,frame} of facades){
-  const points=outline(Object.values(blocks.cells).flat().find(row=>row[2]===id))
+  const points=outline(records.find(row=>row[2]===id))
   const edge=points.map(p=>frame.local(p.x,p.y)).filter(([,z])=>Math.abs(z)<1.1)
   assert(edge.some(([x])=>x>2)&&edge.some(([x])=>x< -2),'front corners '+id)
+}
+for(const {roof,edge,at,entry} of stores){
+  const row=records.find(r=>r[2]===roof)
+  assert(row[5].includes(edge),'storefront must face the street')
+  const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
+  const dot=(at[0]-a.x)*(b.x-a.x)+(at[1]-a.y)*(b.y-a.y)
+  const cross=(at[0]-a.x)*(b.y-a.y)-(at[1]-a.y)*(b.x-a.x)
+  assert(dot>0&&dot<a.distanceToSquared(b)&&Math.abs(cross)<.001,'sign belongs to this wall')
+  assert((entry[0]-at[0])*(b.y-a.y)<(entry[1]-at[1])*(b.x-a.x),'entrance faces outwards')
 }
 assert(ids.size>18000&&heights>15000&&fronts>12000&&additions>300&&known>7500&&tall>0)
 console.log({roofs:ids.size,additions,heights,fronts,known,tall})

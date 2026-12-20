@@ -111,7 +111,34 @@ export function rowTrees(atlas:Streets){
   return trees
 }
 
-export function localSights(atlas:Streets):(Viewpoint & {at:Pair,square:string})[]{
+// Public OpenStreetMap nodes, matched by street and number to CNEFE.
+// Project each point onto its street edge, then select the nearest shop bay.
+// See SOURCES.md for the dates, approximate placement and ODbL attribution.
+export const bayCount=(width:number,shed=false)=>Math.max(1,Math.min(10,Math.round(width/(shed?6:8))))
+export const paneCount=(width:number)=>Math.max(2,Math.round(width/1.42))
+function storefront(roof:number,edge:number,a:Pair,b:Pair,point:Pair,setback=12.8){
+  const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)
+  const count=bayCount(len),along=((point[0]-a[0])*dx+(point[1]-a[1])*dz)/(len*len)
+  const bay=Math.max(0,Math.min(count-1,Math.floor(along*count)))
+  const frame=frontage(a,b,0,(bay+.5)/count)
+  const span=len/count,door=span/(2*paneCount(span))-span/2
+  const at=frame.world(0,0)
+  return {roof,edge,bay,at,look:at,spawn:frame.world(0,setback),entry:frame.world(door,1.3),pitch:.079}
+}
+export const stores=[
+  {node:13755104895,name:'Don Ratón',square:'Avenida Dom Pedro II, 835',trim:0x8a3729,
+   ...storefront(13715,4,[141.33,-623.14],[141.09,-636.35],[140.96,-621.71])},
+  {node:13993197569,name:'Sacolão ABC',square:'Avenida Dom Pedro II, 14',trim:0x236348,
+   ...storefront(13606,3,[100.55,188.91],[99.88,212.51],[100.86,210.24],20.5)},
+  {node:13993228956,name:'Mega Lanches',square:'Rua Visconde de Ouro Preto, 55',trim:0x963916,
+   ...storefront(18199,3,[-13.26,266.27],[-14.03,251.18],[-13.55,257.96])},
+  {node:13993197563,name:'Specially Pizzaria',square:'Avenida Antônio Olinto, 229',trim:0x582636,
+   ...storefront(14485,10,[79.18,461.16],[78.48,488.70],[82.34,464.81],17.4)}
+] as const
+export type Store=typeof stores[number]
+export const shopByRoof=new Map<number,Store>(stores.map(s=>[s.roof,s]))
+
+export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     {name:'Coreto da Praça Tiradentes',square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:[coretoCentre[0],coretoCentre[1]-5],spawn:[169.6,-214.4],pitch:.083},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
@@ -127,7 +154,8 @@ export function localSights(atlas:Streets):(Viewpoint & {at:Pair,square:string})
     ...facades.map(({name,square,frame,spawn,door,pitch})=>({
       name,square,at:frame.world(0,-4),look:frame.world(0,0),entry:frame.world(...door),spawn,pitch
     })),
-    ...stadiums(atlas).map(lot=>lot.view)
+    ...stadiums(atlas).map(lot=>lot.view),
+    ...(modern?stores:[])
   ]
 }
 

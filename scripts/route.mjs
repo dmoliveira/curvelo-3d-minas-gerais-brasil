@@ -21,7 +21,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
-    const {stationFrame,cinemaFrame,facades}=await import('/src/placement.ts')
+    const {stationFrame,cinemaFrame,facades,stores}=await import('/src/placement.ts')
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
@@ -46,7 +46,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[3].name||facades.some(f=>f.name===name)){
+        if(name===places[3].name||[...facades,...stores].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -57,6 +57,11 @@ try{
             }
           }
         }
+      }
+      for(const store of stores){
+        g.city.update(...store.spawn)
+        const panel=g.city.scenery.getObjectByName('shop'+store.node)
+        if((g.era==='Hoje')!==(panel?.count===1))obstacles.push([store.name,'sign in '+g.era])
       }
       // Crossing the gallery, entering the cinema and leaving the train
       // platform must remain possible after reorienting these buildings.
@@ -86,7 +91,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,22)
+    assert.equal(result.viewpoints,result.era==='Hoje'?26:22)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

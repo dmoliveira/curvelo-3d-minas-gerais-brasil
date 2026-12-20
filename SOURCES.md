@@ -24,6 +24,19 @@ The atlas contains 18,960 roof outlines. An outbuilding may have its own outline
 
 To rebuild, put the original handoff in `.handoff/Curvelo/atlas/`, install Rust and uv, run `bash scripts/fetch-buildings.sh` and then `npm run atlas`. The fetch streams a 1.17 GB regional archive and keeps only the local rows, two height tiles and the municipal ZIP. The import checks input digests and street clearances. Run `node scripts/buildings.mjs` to test the packaged atlas without any raw data.
 
+## Present-day storefronts
+
+On 20 December 2026 we compared public OpenStreetMap business points with the 2022 CNEFE establishment descriptions. For four businesses the name, street and number agreed and a roof edge faced the same street. The [placement table](src/placement.ts) projects each point onto that edge and selects a bay. Names and positions are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+| OpenStreetMap node | Address | Microsoft roof |
+|---|---|---|
+| [Don Ratón](https://www.openstreetmap.org/node/13755104895) | Avenida Dom Pedro II, 835 | 13715 |
+| [Sacolão ABC](https://www.openstreetmap.org/node/13993197569) | Avenida Dom Pedro II, 14 | 13606 |
+| [Mega Lanches](https://www.openstreetmap.org/node/13993228956) | Rua Visconde de Ouro Preto, 55 | 18199 |
+| [Specially Pizzaria](https://www.openstreetmap.org/node/13993197563) | Avenida Antônio Olinto, 229 | 14485 |
+
+The OSM point and the census coordinate can lie several metres apart. A single roof can span several shops. Lettering, colours, awnings, displays and the precise bay are artistic choices. The records do not confirm present occupancy. Only **Hoje** shows these shops. Switching to 1963 preserves the selected address for navigation.
+
 ## Architecture
 
 * [2026 municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf): EAU 04 (station), 17, 21–23 (railway neighbours), 01 (Matriz), 02 (Basílica), 06 (cinema), 08 (school), 09 (Curvelo Clube), 25 (Coreto) and 39 (former Liceu). The inventory uses Praça Voluntários da Pátria for the basilica; the map also indexes Praça do Santuário. [Railway history](https://www.estacoesferroviarias.com.br/efcb_mg_linhacentro/curvelo.htm) by Ralph Giesbrecht.

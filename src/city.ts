@@ -2,7 +2,7 @@ import {building,Roofs} from './buildings'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -234,12 +234,13 @@ export class City {
   last:Pair=[Infinity,Infinity]
   era=''
   lights:Pair[]=[]
-  viewpoints:Pair[]
+  clearViews:Pair[]
   trees:Pair[]
   fields:ReturnType<typeof stadiums>
   traffic:ReturnType<typeof centroTraffic>
   constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,public ground:Ground) {
-    this.viewpoints=[...places,...localSights(atlas)].map(p=>p.spawn)
+    // Keep generated poles and trees clear of the visits and shop signs.
+    this.clearViews=[...places,...localSights(atlas,true)].map(p=>p.spawn).concat(stores.map(s=>s.at))
     this.trees=rowTrees(atlas)
     this.fields=stadiums(atlas)
     this.traffic=centroTraffic(atlas)
@@ -466,7 +467,7 @@ export class City {
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
-        if(this.viewpoints.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
+        if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
         if(n%3<1){lamp(b.at(px,ground(px,pz),pz));this.lights.push([px,pz])}
         else addTree(px,pz,5.2+rng()*4.9,rng()<.15)
       }

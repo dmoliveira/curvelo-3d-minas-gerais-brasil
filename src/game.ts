@@ -7,7 +7,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {basilicaFrame,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {basilicaFrame,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -82,7 +82,7 @@ export class Game {
     shadow.camera.updateProjectionMatrix()
     shadow.normalBias=.033;shadow.bias=-.00019;shadow.radius=2.35
     this.city=new City(this.scene,m,blocks,atlas,elevation(blocks.terrain))
-    this.sights=localSights(atlas)
+    this.sights=localSights(atlas,prefs.era==='Hoje')
     this.mini=new Minimap(this.city)
     this.life=new Life(this.city)
     const rng=random(14), positions=[]
@@ -105,6 +105,9 @@ export class Game {
     if(this.era===prefs.era)return
     const present=prefs.era==='Hoje'
     this.era=prefs.era
+    this.sights=localSights(this.city.atlas,present)
+    const store=stores.find(s=>s.name===this.destination.name)
+    if(!present&&store)this.destination={name:store.square,entry:store.entry}
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }

@@ -1,5 +1,5 @@
 import {cartography} from './cartography'
-import {blocks,distance,places,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
+import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
 import {localSights,sportsName} from './placement'
 
 export const mapPanel=`
@@ -49,7 +49,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   index.set('Praça da Estação',places[0])
   index.set('Museu da Cidade',places[0])
   index.set('Cine Virgínia',places[2])
-  const sights=localSights(atlas)
+  const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   for(const sight of sights){
     index.set(sight.name,sight)
