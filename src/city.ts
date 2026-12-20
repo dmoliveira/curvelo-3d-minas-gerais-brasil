@@ -23,6 +23,8 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {squareLane} from './squareLane'
+import {streetTree} from './streetTree'
+import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
 import {matrizGarden,parishTrees} from './matrizGarden'
 import {civicGarden} from './civicGarden'
 import {westLane,westPark} from './westPark'
@@ -206,6 +208,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // Four crossings, the small station island and the wider bus bay.
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue
     if(px>=239.954&&px<264.075&&pz> -375&&pz< -368)continue
+    if(pz>=-313.8&&pz< -265&&Math.abs(px-churchCurb(pz))<4.097)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -943,6 +946,12 @@ export class City {
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
+      churchPaving(b,walls,ground,plaza,lawn,this.lights,this.era==='Hoje')
+      for(const [z,h,d] of forecourtTrees){
+        const x=churchCurb(z)-.71
+        streetTree(b.at(x,ground(x,z)+.061,z),h,d,Math.round(-z*7),z< -301,near(x,z,119))
+        walls.add(x,z,.288,.288)
+      }
       const bank=matrizGarden(b,walls,ground,walk,lawn,this.lights,this.era==='Hoje')
       for(const [u,v,h,d] of parishTrees){
         const [x,z]=matrizFrame.world(u,v)
