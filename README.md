@@ -30,6 +30,10 @@ Na **Rua João Camilo de Oliveira**, a entrada laranja da lavanderia fica à esq
 
 [![Saída de São Geraldo, lavanderia, pátio e motos na farmácia](docs/images/joao-camilo.jpg)](docs/avenida.md)
 
+Na subida, procure a [passagem da galeria do 835](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=don-raton). Em frente ficam os degraus do Espaço Livre. Mais adiante, o arco ao lado da [Fazendo a Festa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=fazendo-a-festa) leva a um portão de madeira. Atravesse a rua para visitar o [Bar do Zalem](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bar-do-zalem) e o [Sacolão Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sacolao-santo-antonio). Os três balcões são acessíveis em **Hoje**. Imaginamos os interiores.
+
+[![Passagem da galeria, terraço do Espaço Livre, arco e sacolão](docs/images/galeria.jpg)](docs/avenida.md#c3--galeria-at-835)
+
 | Ao sair da praça | Na subida da avenida |
 | --- | --- |
 | ![Canteiro de palmeiras e abrigo de ônibus](docs/images/avenida.jpg) | ![Copas podadas e faixa dupla da avenida](docs/images/arvores.jpg) |
@@ -223,17 +227,18 @@ node scripts/capture.mjs
 node scripts/play.mjs
 node scripts/languages.mjs
 node scripts/favorites.mjs
+node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (52 in **Hoje**, 36 in **1963**). Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (55 in **Hoje**, 36 in **1963**). Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
 - **Water** follows three lake outlines and six waterway lines. The ground levels off at the banks, then blends back into the terrain. The [reference notes](SOURCES.md#spatial-data) explain the assumed water levels and planting.
 - **Traffic:** the game uses 279 directed road sections, including 191 checked against the December 2026 OpenStreetMap extract. Zoom in for arrows. Dashed brown lines mark roads mapped as under construction. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
-- **Buildings:** Microsoft and Google outlines give 19,064 roof polygons. In **Hoje**, 16,816 have satellite height estimates and 8,550 have an approximate use from the 2022 IBGE census. We matched 2,421 probable residential entrances to 2,230 roofs within the walking limits. We also matched 1,035 likely retail openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
+- **Buildings:** The source atlas contains 19,064 Microsoft and Google roof polygons. Street-level corrections in [the avenue plan](src/avenuePlan.ts) are applied separately at load time. In **Hoje**, 16,816 have satellite height estimates and 8,550 have an approximate use from the 2022 IBGE census. We matched 2,421 probable residential entrances to 2,230 roofs within the walking limits. We also matched 1,035 likely retail openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
 - The roof generator calculates ridges and valleys for 5,264 irregular footprints. Of these, 4,645 meet the initial type and floor criteria for tiled roofs in Hoje. Ground clearance determines which of those can be pitched. A further 25 irregular outlines stay flat after failing the geometry checks.
 - The [Meta and WRI canopy map](https://registry.opendata.aws/dataforgood-fb-forestsv2/) supplied estimated heights for 8,664 possible crowns. The renderer leaves space around entrances and applies the same modern vegetation estimates to 1963.
 - **Three.js:** the browser builds nearby streets, buildings and foliage, and simulates walking at 60 fixed steps per second. Detailed buildings extend to 245 m from the centre of the loaded area. A single mesh carries simplified walls and roof outlines out to 640 m on the elevation grid. Sun shadows, environment reflections and normal maps use WebGL 2. The illustrated menu is separate from the real-time 3D scene.

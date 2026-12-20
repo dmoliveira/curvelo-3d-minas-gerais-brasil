@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.13.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.13.0) · Da galeria do 835 à esquina da Fleury
+
+- [Abra o mapa no 835](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=don-raton) e escolha **Começar aqui**. O letreiro do Don Ratón agora fica sobre a passagem da galeria. Em frente, suba os degraus do terraço do Espaço Livre.
+- Na subida da Dom Pedro II, procure a varanda amarela, o Sabor no Pão, a oficina de placas e as duas sacadas acima da loja de tintas. [Veja a galeria no jogo](docs/images/galeria.jpg).
+- Perto do ponto de mototáxi, a [Fazendo a Festa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=fazendo-a-festa) fica antes da Rua Coronel Canabrava. O arco ao lado dá acesso a uma passagem com portão ao fundo. [Veja a esquina pelos dois lados](docs/images/fleury.jpg).
+- Do outro lado do cruzamento, visite o [Bar do Zalem](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bar-do-zalem) e o [Sacolão Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sacolao-santo-antonio). Em **Hoje**, entre nos três comércios, caminhe até o balcão e salve a vista nos favoritos.
+- Os links abrem o mapa com o lugar selecionado. Verificamos as entradas, a volta pelos favoritos e a troca de época. Também corrigimos o caso em que uma van podia encobrir a chegada ao mapa.
+- A reconstrução é experimental. As [comparações com as ruas de C2 e C3](docs/avenida.md) explicam as escolhas. Os interiores são imaginados. Alturas, enfeites, árvores e vagas continuam aproximados.
+
 ## [0.12.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.12.0) · Da Praça São Geraldo à João Camilo
 
 - Em **Hoje**, abra o mapa com **M** e procure **Praça Voluntários da Pátria**. Saia de costas para a basílica e siga pela Avenida Dom Pedro II até a [esquina com a Rua João Camilo de Oliveira](docs/images/joao-camilo.jpg).

@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Galeria and Fleury in v0.13.0
+
+[Start at the gallery](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=don-raton), walk south and find the red crossing on your right. The [bar](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=bar-do-zalem) and [grocer](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=sacolao-santo-antonio) are past it. The [yellow shop](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=fazendo-a-festa) comes just before it. These game images show the crossing, clipped corner, bar and twin windows. [Compare them with the public street references](avenida.md#the-canabrava-corner).
+
+![Four views from the game around Desembargador Fleury](images/fleury.jpg)
+
 ## Street views
 
 Select a picture for the full view. Each was taken at one of the tested street positions in that area. North is at the top of this index. Cameras follow the streets, so their headings vary.

@@ -10,6 +10,8 @@ The [walking comparison](docs/avenida.md) lists individual viewpoints, roof IDs 
 
 Microsoft roof 13715 had a narrow return across the visible parking forecourt. The six-sided replacement uses the first four vertices and adjusts the last two toward Open Buildings outline 5177. The [street plan](src/avenuePlan.ts) reconciles the gallery and the tiled house using the same local Open Buildings extract as the importer. A negative ID refers to a one-based row in the extract. The small gaps, thresholds and interpolated corners are estimates. Map, collision walls and distant geometry share the revision. The original source record is unchanged. Both eras share this ground plan, with the individual façade details limited to Hoje.
 
+In C3 the visual review continues through [the gallery, bakery and veranda](docs/avenida.md#c3--galeria-at-835) to [the crossing with Fleury and Canabrava](docs/avenida.md#the-canabrava-corner). Street View establishes the order of the storefronts along each pavement. Open Buildings rows 14169, 6325, 19907 and 13142 supply evidence of separate roofs and extensions. We inferred the corner cuts, driveway width, recesses, levels of the three walk-in counters and parking offsets from the map and street context. No private floor plan was available.
+
 The second island follows the small triangular lawn on OSM way 558563774. The palms, roadside planting, shelter, markings and parked vehicles are illustrative. Their positions, sizes and colours are estimates. Reducing the flat zone south of the sanctuary allows the terrain grid to shape the climb from the roundabout earlier.
 
 ## Public grounds in Tibira
