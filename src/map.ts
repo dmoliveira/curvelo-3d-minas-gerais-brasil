@@ -38,7 +38,7 @@ export const mapPanel=`
 type Player={position:Pair,yaw:number,pitch:number,destination:Waypoint,room?:{name:string},city:{street:(x:number,z:number)=>string}}
 type Label={name:string,at:Pair,angle:number,length:number,major:boolean}
 const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n))
-const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').trim()
+const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[,\s]+/g,' ').trim()
 const fromCM=([x,z]:Pair):Pair=>[x/100,z/100]
 const names=['Estação','Leque e Palco','Cine Virgínia','Prefeitura','Matriz','Basílica']
 // Replace the handoff's approximate road-node arrivals with model entrances.
@@ -86,23 +86,26 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   index.set('Cine Virgínia',places[2])
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
+  // Keep the address list separate. One street can have many destinations
+  // and even an identical number on two different streets (e.g. 615).
+  const addresses:[string,Waypoint][]=[]
+  for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
-    'Fazendo a Festa':['794','Party shop','Tienda de fiestas'],
+    'Fazendo a Festa':['Party shop','Tienda de fiestas'],
     'Sacolão Santo Antônio':['Greengrocer','Frutería'],
-    'Bom Paladar':['689','Restaurant','Restaurante'],
+    'Bom Paladar':['Restaurant','Restaurante'],
     'Hortifruti Central':['Produce','Verdulería'],
     'Mais Celular':['Cell phones','Teléfonos'],
-    'Casa de Carnes Rocha':['675','Butcher','Carnicería'],
+    'Casa de Carnes Rocha':['Butcher','Carnicería'],
     'Ponto do Açaí':['Açaí bar','Jugos'],
-    'Sítios e Quintais':['662','Pet Shop','Tienda de mascotas'],
-    'Atacadão do Brás':['650','Clothes','Ropa'],
-    'Posto São Geraldo':['Posto Petrobras','Rua Desembargador Barata, 10','Lavamania','Lubrax','Fuel station','Gasolinera'],
-    'Auto Escola do Povo':['Autoescola do Povo','Rua Sete de Setembro, 4','Driving school','Autoescuela'],
-    'Habitar Imóveis':['614','Caixa Aqui','Real estate','Inmobiliaria'],
-    'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Rua Sete de Setembro, 5','Snack bar','Cafetería'],
-    'Magazine Luiza':['Magalu','Praça Tiradentes, 615','Department store','Grandes almacenes'],
-    'Hotel Bandeirante':['Avenida Dom Pedro II, 615'],
+    'Sítios e Quintais':['Pet Shop','Tienda de mascotas'],
+    'Atacadão do Brás':['Clothes','Ropa'],
+    'Posto São Geraldo':['Posto Petrobras','Lavamania','Lubrax','Fuel station','Gasolinera'],
+    'Auto Escola do Povo':['Autoescola do Povo','Driving school','Autoescuela'],
+    'Habitar Imóveis':['Caixa Aqui','Real estate','Inmobiliaria'],
+    'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Snack bar','Cafetería'],
+    'Magazine Luiza':['Magalu','Department store','Grandes almacenes'],
     'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
@@ -421,17 +424,27 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     selected=undefined;more.value='';hideActions();redraw()
     // "Salvo Filho" names both a stadium and a street. Offer the visit
     // first, while a precise street query still selects that street.
+    const numbered=/\d/.test(query)
     const rank=([name,target]:[string,Waypoint])=>{
       const value=normalize(name)
-      return value===query?-1:value.indexOf(query)+(canVisit(target)?0:100)
+      if(value===query)return -2
+      if(numbered&&name.endsWith(', '+query))return -1
+      return value.indexOf(query)+(canVisit(target)?0:100)
     }
-    const matches=Array.from(index).filter(([name])=>normalize(name).includes(query))
+    const candidates=Array.from(index)
+    if(numbered)candidates.push(...addresses)
+    const matches=candidates.filter(([name])=>normalize(name).includes(query))
       .sort((a,b)=>rank(a)-rank(b))
       .filter(([,target],i,all)=>all.findIndex(([,other])=>other===target)===i).slice(0,6)
     results.hidden=false
     results.replaceChildren(...matches.map(([name,p])=>{
       const button=document.createElement('button')
-      button.textContent=normalize(p.name).includes(query)?p.name:name
+      if(numbered&&name!==p.name){
+        button.textContent=p.name
+        const address=document.createElement('small')
+        address.textContent=name
+        button.append(address)
+      }else button.textContent=normalize(p.name).includes(query)?p.name:name
       button.onclick=()=>focus(p)
       return button
     }))

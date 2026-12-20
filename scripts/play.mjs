@@ -49,6 +49,16 @@ async function desktop() {
   await p.mouse.up()
   await p.evaluate(()=>new Promise(requestAnimationFrame))
   assert.notEqual(await snapshot(),beforePan)
+  await p.locator('#search').fill('615')
+  const destinations=await p.locator('#matches button').allTextContents()
+  assert.deepEqual(destinations.sort(),['Hotel BandeiranteAvenida Dom Pedro II, 615','Magazine LuizaPraça Tiradentes, 615'])
+  for(const [q,name] of [['dom pedro ii 615','Hotel Bandeirante'],['praca tiradentes, 615','Magazine Luiza'],
+      ['Desembargador Barata 10','Posto São Geraldo'],['Rua Sete de Setembro, 5','Nelliu’s Lanches']]){
+    await p.locator('#search').fill(q)
+    await p.locator('#search').press('Enter')
+    assert.equal(await p.locator('#sights').inputValue(),name)
+  }
+  await p.locator('#search').fill('')
   await p.locator('#search').pressSequentially('dom pedro ii')
   await p.locator('#matches button').filter({hasText:'Avenida Dom Pedro II'}).click()
   assert(await p.locator('#visit').isVisible())
@@ -211,6 +221,11 @@ async function phone() {
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
   assert.equal(await p.locator('#sights option:not([value=""])').count(),65)
+  await p.locator('#search').fill('615')
+  const result=p.locator('#matches button').filter({hasText:'Praça Tiradentes, 615'})
+  assert(await result.evaluate(b=>b.scrollWidth<=b.clientWidth))
+  await result.tap()
+  assert.equal(await p.locator('#sights').inputValue(),'Magazine Luiza')
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()
