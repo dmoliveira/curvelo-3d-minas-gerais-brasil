@@ -911,7 +911,7 @@ export class City {
     }
     if(this.era==='Hoje'&&near(196,-381,213)){
       travessia(b,walls,ground,walk,road)
-      squareLane(b,walls,ground,this.lights)
+      squareLane(b,walls,ground,this.lights,walk)
       westPark(b,walls,ground,walk,this.lights)
       civicGarden(b,walls,walk,lawn,ground)
       for(const [x,z,h,d] of [[136.53,-251.741,11.791,12.41],[131.041,-254.413,6.44,5.974]]){

@@ -5,7 +5,8 @@ import type {Pair} from './places'
 import {markings,powerLine} from './pedroStreet'
 import {busSign} from './busStop'
 import {car,motorcycle} from './motor'
-import {streetFrame} from './placement'
+import type {Surface} from './city'
+import {frontage,streetFrame} from './placement'
 
 const pi=Math.PI,steel=0x9ea39e,chalk=0xfffbec,dark=0x26292e
 const bus:Pair=[214.416,-384.32],corner:Pair=[233.86,-381.965]
@@ -92,7 +93,76 @@ function cycleRack(b:Batch,walls:Walls,ground:Ground){
   walls.add(u,v,5.461,.067,side.yaw)
 }
 
-export function squareLane(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
+// A blue pavement symbol and the same small symbol on the sign.
+// Render it in the sign's vertical plane or face up on the asphalt.
+function accessible(b:Batch,r:number,tilt=0){
+  const white=0xf4f3e9
+  const detail=(part:'box'|'ring'|'disk',x:number,y:number,w:number,h:number,z=0,angle=0)=>
+    b.add(part,white,x*r,(y*Math.cos(tilt)-z*Math.sin(tilt))*r,
+      (y*Math.sin(tilt)+z*Math.cos(tilt))*r,w*r,h*r,.027*r,0,angle,tilt)
+  b.box(0x3f688f,0,0,0,r,r,.012*r,0,0,tilt)
+  detail('ring',-.095,-.122,.551,.551,.019)
+  detail('disk',-.119,.329,.167,.167,.031)
+  detail('box',-.079,.153,.088,.311,.028,.223)
+  detail('box',.063,.137,.287,.078,.028)
+  detail('box',.091,-.039,.334,.092,.028)
+  detail('box',.282,-.166,.089,.338,.028,.411)
+  detail('box',.376,-.311,.166,.082,.028,.279)
+}
+
+function easternFront(b:Batch,walls:Walls,ground:Ground,walk:Surface){
+  const f=frontage([218.19,-353.92],[204.73,-316.14],0,0)
+  const north=f.yaw-pi/2,south=f.yaw+pi/2
+  const surface=(u:number,v:number,yaw=f.yaw,up=.022)=>{
+    const [x,z]=f.world(u,v)
+    return b.at(x,ground(x,z)+up,z,yaw)
+  }
+  // The walk tapers from number 570 to the garage. Road width is
+  // eight metres. Measure the remaining width to each outer wall.
+  walk.patch([[4.48,-4.02],[44.074,-4.02],[44.044,-5.21],[24.201,-5.79],[4.48,-6.618]]
+    .map(([u,v]):Pair=>{const [x,z]=f.world(u,v);return [x*100,z*100]}),ground,.013,1.47)
+  const pole=f.world(24.508,-4.294)
+  powerLine(b,walls,ground,[[...transformer,-.343],[...pole,south]],[[0,1]],1)
+  const box=surface(24.508,-4.294,south)
+  box.add('body',0x7c8382,-.457,7.596,0,.772,.898,.933)
+  for(let i=-4;i<=4;i++)box.box(0x4b5354,-.443+i*.066,7.598,.469,.036,.696,.168)
+  for(const i of [-1,0,1]){
+    box.add('post',dark,-.433+i*.244,8.195,.169,.109,.341,.103)
+    box.add('ring',dark,-.182,6.347+i*.061,0,.696,.7,.636)
+  }
+  const mark=markings(b,ground)
+  for(const u of [4.86,10.515,15.972,20.823,22.551,27.54,33.75,39.356]){
+    mark(...f.world(u,-3.949),...f.world(u,-1.996),.067,0xd0cdc1)
+    mark(...f.world(u-.337,-1.996),...f.world(u+.337,-1.996),.081,0xd0cdc1)
+  }
+  accessible(surface(7.774,-2.917,south,.038),1.237,-pi/2)
+  for(const u of [8.952,30.641,38.619]){
+    const sign=surface(u,-4.152,south+.24)
+    sign.add('post',steel,0,1.373,0,.057,2.846,.057)
+    sign.box(0x4b5050,0,2.367,0,.493,.877,.054)
+    sign.box(chalk,0,2.366,.03,.462,.841,.034)
+    sign.add('ring',u<9?0x987e34:0xb6312a,0,2.521,.067,.396,.396,.27)
+    sign.letters('E',dark,0,2.521,.083,.162,.241)
+    sign.letters('ROTATIVO',dark,0,2.066,.069,.391,.1)
+    if(u<9||u>38)accessible(sign.at(-.095,2.217,.062),.152)
+    walls.add(...f.world(u,-4.152),.075,.075)
+  }
+  // A staggered row on this side, interrupted by the arched gate
+  // and the entrance to the garage. The other kerb has its own row.
+  for(const [u,color] of [[18.263,0xeeeae2],[24.653,0xe6e5dc],[30.826,0xf4f1e6],[36.964,0x282c32]]){
+    const auto=surface(u,-2.993,north)
+    car(auto,color,false)
+    auto.add('shade',dark,0,.014,0,2.29,1,4.792)
+    walls.add(...f.world(u,-2.993),1.832,4.109,north)
+  }
+  motorcycle(surface(22.062,-3.052,f.yaw+.072),0x696a6a)
+  walls.add(...f.world(22.062,-3.052),.687,1.849,f.yaw+.072)
+  bicycle(surface(31.869,-4.044,south-.07),0x3a494f)
+  walls.add(...f.world(31.869,-4.044),.455,1.76,south-.07)
+}
+
+export function squareLane(b:Batch,walls:Walls,ground:Ground,lights:Pair[],walk:Surface){
+  easternFront(b,walls,ground,walk)
   services(b,walls,ground,lights)
   cycleRack(b,walls,ground)
   const mark=markings(b,ground)

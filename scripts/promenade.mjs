@@ -73,8 +73,9 @@ try{
     sidewalk({east:0,x:t=>231.47-(t+386.067)*.0871},1,-398,-384,2.218)
     sidewalk({west:0,x:u=>-381.298+(u-235.671)*.1041},-1,233,252,2.034,true)
     const eastPark={west:4.253,east:4.255,
-      x:t=>t< -353.92?226.82-(t+378.15)*8.63/24.23:218.19-(t+353.92)*13.46/37.78}
-    sidewalk(eastPark,1,-369,-318,5.82)
+      x:t=>t< -353.92?226.82-(t+378.15)*8.63/24.23:
+           t< -316.14?218.19-(t+353.92)*13.46/37.78:204.73-(t+316.14)*14.3/38.12}
+    sidewalk(eastPark,1,-369,-310.625,5.82)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)
@@ -95,7 +96,7 @@ try{
     for(const era of ['Hoje','1963']){
       if(era!==g.era)g.switchEra()
       let walks=0
-      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[159,-283],[167,-256]]){
+      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256]]){
         g.city.update(...p)
         g.life.populate(p)
         for(const actor of g.life.actors){
