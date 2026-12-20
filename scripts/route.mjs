@@ -29,7 +29,7 @@ try{
     const {sideDoors,stairsRise}=await import('/src/showroom.ts')
     const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
-    const {streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {gardenWall,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -374,6 +374,17 @@ try{
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){
         if(!blocked(x,z))obstacles.push(['missing island or vehicle barrier',x,z])
       }
+      if(g.era==='Hoje'){
+        for(let j=0;j<=170;j++){
+          const u=j/5
+          if(!blocked(...gardenWall.world(u,0)))obstacles.push(['gap in private fence',u])
+          for(const v of [2.41,3.145,5.164]){
+            const point=gardenWall.world(u,v)
+            if(blocked(...point)||map.obstructed(point)||!map.openSpace(point))
+              obstacles.push(['east pavement',u,v])
+          }
+        }
+      }
       if(g.era==='Hoje'&&!blocked(139.89,-686.294))obstacles.push('missing bus shelter bench')
       if(blocked(138.36,-685.81))obstacles.push('blocked access to bus shelter')
       for(let z=-661;z<=-638;z+=.25){
@@ -534,6 +545,18 @@ try{
     g.city.update(...g.position)
     g.switchEra()
     if(blocked(...g.position))throw new Error('Player trapped inside the fitness station on return to Hoje')
+    for(const u of [2.312,10.965,22.407,31.719]){
+      const p=gardenWall.world(u,-3.193)
+      if(!map.obstructed(p))throw Error('Pin behind the gate at '+p)
+      g.travel({name:'Jardim',spawn:p,entry:p,pitch:.03,custom:true})
+      if(blocked(...g.position)||map.obstructed(g.position))throw Error('Trapped by a fence after travel')
+      g.switchEra()
+      g.position=p
+      g.city.update(...p)
+      g.switchEra()
+      if(blocked(...g.position)||map.obstructed(g.position)||!map.openSpace(g.position))
+        throw Error('Trapped inside a garden on return to Hoje')
+    }
     return [modern,past]
   })
   for(const result of results) {

@@ -3,7 +3,7 @@ import {roadProfile} from './roads'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
-import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
+import {eastPavement,outsideGate,palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoDeck,coretoFrame,rowTrees,stadiums} from './placement'
 import {prefs,type Blocks,type Pair,type Streets,type Waypoint} from './places'
 import {santo,centenary,gardenPalms,island,border,centreExits,crossPath} from './centenaryPlan'
@@ -216,7 +216,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
-    if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&inside(this.memorials))return true
+    if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||outsideGate(x,z)))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
       const tile=this.cells.get(i+':'+j)
@@ -225,6 +225,7 @@ export class Cartography {
     return false
   }
   openSpace([x,z]:Pair){
+    if(prefs.era==='Hoje'&&eastPavement(x,z))return true
     return [this.parks,this.plaza,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
   }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){

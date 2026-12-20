@@ -18,6 +18,19 @@ export function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
     local:(a:number,b:number):Pair=>[(a-east)*c-(b-south)*s,(a-east)*s+(b-south)*c]
   }
 }
+// East side of Praça Voluntários da Pátria. A present-day gate encloses
+// the two front gardens. Map pins and arrivals must stay on the public side.
+export const gardenWall=frontage([141.61,-707.36],[149.376,-683.18],0,0)
+export function outsideGate(x:number,z:number){
+  const [u,v]=gardenWall.local(x,z)
+  if(u>=-.48&&u<=34.48&&v<.52&&v>=(u<32.2?-9.11:-2.59))
+    return gardenWall.world(Math.max(.2,Math.min(33.4,u)),3.145)
+}
+export function eastPavement(x:number,z:number){
+  const [u,v]=gardenWall.local(x,z)
+  return u>=0&&u<=34&&v>=.52&&v<=9.713
+}
+
 // Public gardens and pavements, aligned with the entrance sides.
 export const approaches={
   imaculada:frontage([804.51,269.97],[773.14,309.08],0),

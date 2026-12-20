@@ -1,13 +1,12 @@
 import type {Surface} from './city'
 import {pi,type Batch,type Walls} from './kit'
 import type {Ground} from './landmarks'
-import {frontage} from './placement'
+import {gardenWall as f} from './placement'
 import {markings} from './pedroStreet'
 import type {Pair} from './places'
 
 // Along the east pavement, +X points towards João Camilo and +Z
 // towards the palm island. The front wall turns back towards JK.
-const f=frontage([141.61,-707.36],[149.376,-683.18],0,0)
 const iron=0x574e3f,brass=0x9f8866,stone=0xc6bdb1,cream=0xfff7e5
 
 function screen(b:Batch,width:number,bottom:number,top:number,solid=false){
