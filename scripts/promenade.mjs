@@ -90,6 +90,44 @@ try{
     // and trees at the end of each path by the Travessa.
     sidewalk({east:0,x:t=>169.342-(t+321.1)*.054},1,-363,-318,3.968)
     sidewalk({east:0,x:t=>185.379-(t+324.1)*.051},1,-328,-318,3.294)
+    const {matrizFrame:f}=await import('/src/placement.ts')
+    const {towerDoor}=await import('/src/matrizPlan.ts')
+    for(const era of ['Hoje','1963']){
+      if(era!==g.era)g.switchEra()
+      let walks=0
+      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[159,-283],[167,-256]]){
+        g.city.update(...p)
+        g.life.populate(p)
+        for(const actor of g.life.actors){
+          if(actor.kind!=='person')continue
+          const {from:[x,z],to:[u,v],length}=actor
+          const n=Math.ceil(length/.059)
+          for(let i=0;i<=n;i++){
+            const a=x+(u-x)*i/n,c=z+(v-z)*i/n
+            if(g.city.walls.blocked(a,c)||g.walls.blocked(a,c))
+              throw new Error('Pedestrian walks through scenery in '+era+' at '+[a,c])
+          }
+          walks++
+        }
+      }
+      if(walks<6)throw new Error('No pedestrian coverage')
+      console.log(era+' · '+walks+' unobstructed pedestrian paths')
+      // One slow render frame covers 1.8975 m at sprint speed. Stop at
+      // the east wall but cross the full distance in the open aisle.
+      g.city.update(f.east,f.south)
+      g.pace=2
+      g.keys.add('KeyW')
+      g.yaw=f.yaw-Math.PI/2
+      for(const [u,v,open] of [[-10.116,3.638,false],[-2.41,towerDoor.v,true]]){
+        g.position=f.world(u,v)
+        g.step(.115)
+        const [stop]=f.local(...g.position)
+        if(open?Math.abs(stop-u-16.5*.115)>.001:stop> -9.24||stop<u+.15)
+          throw new Error('Unexpected sprint distance at '+[u,v,stop])
+      }
+      g.keys.clear()
+      g.pace=0
+    }
     return rows
   })
   for(const {side,start,end,failures} of results)

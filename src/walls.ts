@@ -16,7 +16,8 @@ export class Walls {
     this.items.push(wall)
     // Index the entire rotated wall including the 32 cm walking radius.
     // A query needs just one bucket, even along a diagonal street.
-    const dx=Math.abs(c)*w+Math.abs(s)*d,dz=Math.abs(s)*w+Math.abs(c)*d
+    // Allow an extra 8 cm on each local axis for pedestrian path sampling.
+    const dx=Math.abs(c)*w+Math.abs(s)*d+.114,dz=Math.abs(s)*w+Math.abs(c)*d+.114
     for(let u=tile(x-dx);u<=tile(x+dx);u++){
       for(let v=tile(z-dz);v<=tile(z+dz);v++){
         const index=key(u,v),list=this.tiles.get(index)
@@ -31,11 +32,12 @@ export class Walls {
     const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
     this.closed.push({west:Math.min(...xs),east:Math.max(...xs),north:Math.min(...zs),south:Math.max(...zs),ring})
   }
-  blocked(x:number,z:number){
+  blocked(x:number,z:number,passing=false){
+    const pad=passing?.08:0
     const list=this.tiles.get(key(tile(x),tile(z)))
     if(list)for(const a of list){
       const dx=x-a.x,dz=z-a.z
-      if(Math.abs(dx*a.c-dz*a.s)<a.w&&Math.abs(dx*a.s+dz*a.c)<a.d)return true
+      if(Math.abs(dx*a.c-dz*a.s)<a.w+pad&&Math.abs(dx*a.s+dz*a.c)<a.d+pad)return true
     }
     for(const {west,east,north,south,ring} of this.closed){
       if(x<west||x>east||z<north||z>south)continue

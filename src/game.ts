@@ -112,7 +112,7 @@ export class Game {
     this.city=new City(this.scene,m,blocks,atlas,elevation(blocks.terrain))
     this.sights=localSights(atlas,prefs.era==='Hoje')
     this.mini=new Minimap(this.city)
-    this.life=new Life(this.city)
+    this.life=new Life(this.city,this.walls)
     const rng=random(14), positions=[]
     for(let i=0;i<1300;i++){
       const x=rng()*30-15,y=rng()*18-9,z=rng()*30-15
@@ -412,12 +412,18 @@ export class Game {
     const ds=dt*speed/Math.max(1,Math.hypot(sx,sz))
     const cos=Math.cos(this.yaw),sin=Math.sin(this.yaw)
     const [x,z]=this.position
-    const u=clamp(x+(cos*sx+sin*sz)*ds,west,east)
-    const v=clamp(z+(cos*sz-sin*sx)*ds,north,south)
+    // A slow frame at sprint speed can cover a doorway or a thin wall.
+    // Sweep in short steps, preserving the same total distance on open ground.
+    const dx=(cos*sx+sin*sz)*ds,dz=(cos*sz-sin*sx)*ds
+    const steps=Math.ceil(Math.hypot(dx,dz)/.201)
     const blocked=(a:number,b:number)=>this.walls.blocked(a,b)||this.city.walls.blocked(a,b)
       ||(prefs.era==='1963'&&this.sites.coaches.blocked(a,b))
-    if(!blocked(u,z))this.position[0]=u
-    if(!blocked(this.position[0],v))this.position[1]=v
+    for(let i=0;i<steps;i++){
+      const u=clamp(this.position[0]+dx/steps,west,east)
+      const v=clamp(this.position[1]+dz/steps,north,south)
+      if(!blocked(u,this.position[1]))this.position[0]=u
+      if(!blocked(this.position[0],v))this.position[1]=v
+    }
     this.vy-=11.5*dt
     this.height=Math.max(0,this.height+this.vy*dt)
     if(!this.height){

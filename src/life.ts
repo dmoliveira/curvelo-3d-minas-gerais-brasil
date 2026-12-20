@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {Batch,pi,random,type Materials,type Part} from './kit'
+import {Batch,pi,random,type Walls,type Materials,type Part} from './kit'
 import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
 import {car,van} from './motor'
@@ -151,7 +151,7 @@ export class Life {
   arriving=false
   anchor:Pair=[Infinity,Infinity]
   era=''
-  constructor(public city:City){
+  constructor(public city:City,private sites:Walls){
     city.scene.add(this.root)
     this.stream=new Stream(this.root,city.m)
     const c=document.createElement('canvas');c.width=c.height=64
@@ -177,11 +177,26 @@ export class Life {
       this.actors.push(actor)
       return actor
     }
+    // A clear pair of endpoints can straddle a tree, a parked car or a
+    // curved seating bay. Walk the longest continuous free stretch of each
+    // path. The extra 8 cm on either side covers the sampling interval.
     const walk=(a:Pair,b:Pair,count:number)=>{
-      for(let i=0;i<count;i++) {
-        const shift=(i%3)*.64
-        const offset=([x,z]:Pair):Pair=>[x+shift,z+shift]
-        put('person',offset(a),offset(b),.82+rng()*.58,(i/count+.08)%1/2+(i%2)*.5)
+      const length=distance(a,b),n=Math.ceil(length/.154)
+      const far=distance(a,player)>153&&distance(b,player)>153
+      for(let i=0;i<count;i++){
+        const speed=.82+rng()*.58
+        if(far||n<1)continue
+        const shift=(i%3)*.64,x=a[0]+shift,z=a[1]+shift
+        const dx=(b[0]-a[0])/n,dz=(b[1]-a[1])/n
+        let start=0,end=-1,first=0
+        for(let j=0;j<=n;j++){
+          const u=x+dx*j,v=z+dz*j
+          if(this.city.walls.blocked(u,v,true)||this.sites.blocked(u,v,true)){
+            first=j+1
+          }else if(j-first>end-start){start=first;end=j}
+        }
+        if((end-start)*length/n<3.21)continue
+        put('person',[x+dx*start,z+dz*start],[x+dx*end,z+dz*end],speed,(i/count+.08)%1/2+(i%2)*.5)
       }
     }
     walk([108,-718],[131,-720],7)
@@ -193,7 +208,10 @@ export class Life {
     walk([48,-7],[94,-6],7)
     walk([171.9,-322.2],[172.8,-359],5)
     walk([166.67,-341.625],[178.89,-340.45],3)
-    walk([160,-257],[177,-257],3)
+    walk([157.74,-256.543],[176.811,-257.655],1)
+    walk([176.283,-257.421],[160.671,-256.542],1)
+    walk([158.343,-310.174],[155.912,-260.119],1)
+    walk([190.756,-299.274],[184.645,-282.461],1)
     for(const {frame,side,w,d} of this.city.fields){
       walk(frame.world(side*(w/2+2),-22),frame.world(side*(w/2+2),22),5)
       walk(frame.world(-20,d/2+3),frame.world(20,d/2+3),3)
@@ -223,7 +241,7 @@ export class Life {
       const point=(n:number,d:number):Pair=>[x+(n*u+side*d*v)/l,z+(n*v-side*d*u)/l]
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)
       if(distance(a,player)>120&&distance(b,player)>120)continue
-      if(!this.city.walls.blocked(...a)&&!this.city.walls.blocked(...b))walk(a,b,2)
+      walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
         const lane=(n:number,k:number)=>{
