@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · Sete de Setembro in v0.39.0
+
+[Walk past the three verandas](avenida.md#c2--varandas-da-jk). The sidewalk now continues from the workshop around the garden wall and down the side street. The player can walk, run and sprint both ways past the trees. The houses stay closed.
+
+![Twin gables, the raised window at 42, the garden terrace and the flowering vine as seen from the street](images/varandas-jk.jpg)
+
 ### C2 · South of JK in v0.38.0
 
 [Walk from the stone wall to the bus shelter](avenida.md#c2--south-side-of-jk). The corner now has a continuous footway, an inner gate and a forked tree beside the first lamp. Downhill, number 20 and the shed have separate frontages. Check the two balconies, four shutter leaves and two garage doors.

@@ -90,6 +90,19 @@ Start on the [south pavement](https://dmoliveira.github.io/curvelo-3d-minas-gera
 
 The public walk stops at the gate. The backs of the houses, rooms behind the glass, depth of the shed and height of the walls are approximate.
 
+## C2 · Varandas da JK
+
+From [the turn at Praça Voluntários](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=esquina-da-jk), turn around and head downhill past the workshop. A tall white gate is the first sign of the houses. The south pavement wraps around the [terrace garden](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=jardim-da-sete-de-setembro). For the best view of [number 42](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=varandas-da-jk), start across the avenue.
+
+| January 2026 street view | In the game |
+| --- | --- |
+| [White railings and twin peaks](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483597,-44.4280556&heading=169.23&pitch=7.98&fov=75) | The first roof overlaps the second. The narrow gate opens onto a raised yard. |
+| [Number 42](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483434,-44.4279577&heading=176.68&pitch=10.29&fov=75) and [the view downhill](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483597,-44.4280556&heading=119.65&pitch=2.38&fov=75) | A cut trunk at the kerb, stone panels around a slatted garage door, a side gate on the slope and a diamond grille above it. |
+| [The corner house](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483277,-44.4278653&heading=167.93&pitch=7.48&fov=75) | Two chairs beneath a low flat roof. A forked tree partly hides the front garden. |
+| [Turning into Sete de Setembro](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.748359,-44.4277074&heading=221.68&pitch=6.69&fov=75) and [looking back](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484339,-44.42771&heading=282.99&pitch=5.83&fov=75) | The wall turns past a bright shrub. Look back for the pink vine and the small gate. |
+
+These are street views of private homes. Pins inside the gardens move to the pavement. The widths of the side yards, the roofs behind the ridge lines and the plants are estimates.
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.

@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.39.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.39.0) · Das varandas da JK à Sete de Setembro
+
+- Comece em [Varandas da JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=varandas-da-jk). Atrás da grade branca aparecem dois telhados lado a lado. No número 42, procure o portão na subida e a faixa de pedras ao redor da garagem.
+- Siga em direção à árvore de troncos divididos. A varanda baixa tem duas cadeiras. Vire à direita para ver o [jardim da Sete de Setembro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=jardim-da-sete-de-setembro) e a trepadeira sobre o muro.
+- A calçada contorna a esquina nas duas direções. Ao marcar uma casa no mapa, você chega ao lado de fora do portão. As duas partidas estão disponíveis em português, inglês e espanhol. A busca aceita **Av. JK, 42**.
+- O passeio com ajuda de IA continua experimental. Usamos vistas de janeiro de 2026 como referência. A altura das casas, os fundos e a vegetação são estimativas. As fachadas do lado oposto ainda estão em revisão.
+- Compare [quatro cenas do jogo](docs/images/varandas-jk.jpg) com [as referências da rua](docs/avenida.md#c2--varandas-da-jk).
+
 ## [0.38.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.38.0) · Da JK ao abrigo da Praça Voluntários
 
 - Comece na [esquina da JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=esquina-da-jk). Suba ao lado das quatro grades, vire à esquerda no fim do muro de pedra e passe pelo tronco cortado. A calçada segue até o [abrigo da Praça Voluntários](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=abrigo-da-praca-voluntarios) a caminho da Matriz.
