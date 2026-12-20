@@ -50,6 +50,12 @@ Na bifurcação, pare junto à banca azul e olhe para os cobogós do [Hotel Band
 
 [![O abrigo de ônibus, a casa dos arcos e a travessia até a praça](docs/images/travessia.jpg)](docs/avenida.md#c3--the-hotel-corner)
 
+Digite `615` no mapa para ver o hotel na avenida e a loja na praça. Procure também por `Dom Pedro II 615` ou `Praça Tiradentes, 615`.
+
+Para dar a volta pela esquerda, siga o vidro escuro da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) até o ponto de ônibus. Entre na Sete de Setembro para ver o [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) de frente. Passe pela [autoescola amarela](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-do-povo) e atravesse até a varanda de telhas do número 570.
+
+[![A fachada azul, o ponto de ônibus e as duas entradas da esquina](docs/images/sete.jpg)](docs/avenida.md#c3--sete-de-setembro)
+
 No [Antigo Liceu Mineiro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=antigo-liceu-mineiro), entre pelo portão branco do número 651 e vire à direita. A varanda dá para o pátio. Ao sair, siga até a [Matriz de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). O relógio fica na torre à esquerda de quem olha do jardim. Passe entre os vasos para ver o retábulo.
 
 [![Janelas do Liceu, portão do pátio, entrada da Matriz e altar](docs/images/patio.jpg)](docs/avenida.md#c3--liceu-and-matriz)
@@ -102,7 +108,11 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 60 extra destinations in **Hoje** and 30 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 65 extra destinations in **Hoje** and 30 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+
+**Find a numbered entrance.** Search `615` to compare Hotel Bandeirante on Avenida Dom Pedro II with Magazine Luiza on Praça Tiradentes. The map also accepts `Dom Pedro II 615` and `Praça Tiradentes, 615`.
+
+**Follow the north side of Praça Tiradentes.** Start at [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza), walk past the bus stop to [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=habitar-imoveis) and turn left for the snack bar. The [Street View reference walk](docs/avenida.md#c3--sete-de-setembro) includes the school on the opposite corner and the raised crossing to the service station.
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 

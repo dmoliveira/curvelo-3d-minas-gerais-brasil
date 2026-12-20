@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.19.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.19.0) · Da vitrine azul à Rua Sete de Setembro
+
+- Na área C3, vire à esquerda na bifurcação do Hotel Bandeirante. A fachada da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) acompanha as duas quinas. Passe pelo ponto de ônibus e suba até a [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=habitar-imoveis). A entrada do [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) fica na outra rua.
+- Cruze a Sete de Setembro até a porta da [Auto Escola do Povo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-do-povo). Das quatro faixas, duas têm rampas. No [Posto São Geraldo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=posto-sao-geraldo), procure a administração atrás das bombas. Seguindo pela praça, veja a varanda de telhas, as grades e a garagem do número 570.
+- Digite `615` para distinguir o hotel na avenida da loja na praça. A busca aceita o nome da rua com ou sem vírgula antes do número. Sem o número, `Dom Pedro II` continua levando à avenida.
+- A busca pela Rua Desembargador Barata agora alcança também o primeiro quarteirão. Nove trechos de mão única nas bordas do mapa ganharam o sentido indicado no OpenStreetMap.
+- Os cinco interiores são interpretações para o jogo. As medidas das fachadas, as árvores e as posições dos veículos são aproximadas. [Compare os dois lados da esquina com as vistas de janeiro de 2026](docs/avenida.md#c3--sete-de-setembro).
+
+![Vitrines, ponto de ônibus, imobiliária e lanchonete](docs/images/sete.jpg)
+![Escola, travessia, posto e casa da varanda](docs/images/barata.jpg)
+
 ## [0.18.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.18.0) · A esquina do Hotel Bandeirante
 
 - Em C3, caminhe do Liceu até o abrigo de ônibus. Passe pela casa dos quatro arcos e pela banca azul. Na bifurcação, siga a faixa vermelha até a ilha e escolha a saída para a praça.

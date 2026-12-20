@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The north side of Praça Tiradentes in v0.19.0
+
+From the fork, go left for the [blue store](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza) and its bus stop. Follow the sidewalk east to Sete de Setembro. The office and snack bar occupy different faces of one building. [Cross to the driving school](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=auto-escola-do-povo) and look south over the island. [The comparison walk](avenida.md#c3--sete-de-setembro) continues to the service wing of the station and the house at 570. The sidewalk test follows both sides of the crossing and the start of the turn toward the Matriz.
+
+![The two streets, the station and the veranda at 570](images/barata.jpg)
+
 ### C3 · From the bus stop to the square in v0.18.0
 
 [Face Hotel Bandeirante](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=hotel-bandeirante) from the pedestrian island. Walk straight along the gallery and enter reception. The [side street and the avenue](avenida.md#c3--the-hotel-corner) give different views of the same canopy. The map leaves the passage open beneath the roof. Sidewalk, ramp and traffic checks cover the junction separately from the façades.
