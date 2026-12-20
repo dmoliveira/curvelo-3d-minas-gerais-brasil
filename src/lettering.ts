@@ -4,6 +4,7 @@ import * as T from 'three'
 // Each cell is a mask. Ink colour comes from the vertices and the width
 // of the panel is set in metres by the individual frontage.
 const lines=[
+  'PROTEGE JP','EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL','49','101','102','KALIPSO','3M','VOLK','MARLUVAS','sayro','BOTAS','PROTEÇÃO',
   'Cooperativa','Dedo','de','Gente','Artesanato','Dedo de Gente','65',
   'GRIS','Eficaz','GALERIA','835','ESPAÇO LIVRE','DUARTE','DESPACHANTE',
   'VIMAIS','RESTAURANTE','SABOR NO PÃO','WL PLACAS','PLACAS VEICULARES',

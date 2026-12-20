@@ -11,6 +11,8 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The deep navy balcony projects over the sales floor entrance at 49.
+  roof(5619,16,'b',[1],[[66.68,-823.58],[70.32,-800.53],[84.4,-802.19],[79.65,-825.5]]),
   // On Uberaba the shop ends at the low red court wall. Keep the rear
   // outline, leave the side gate clear and close off the veranda to its east.
   roof(740,8,'b',[4],[[92.57,-819.89],[85.78,-819.84],[85.77,-809.75],[85.16,-807.36],

@@ -156,6 +156,7 @@ try{
     ['a-ideal-modas','A Ideal Modas'],
     ['drogaria-cristina','Drogaria Cristina'],
     ['cooperativa-dedo-de-gente','Cooperativa Dedo de Gente'],
+    ['protege-jp','Protege JP'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
