@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.31.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.31.0) · A outra calçada da Joaquim Felício
+
+- Em **Hoje**, atravesse a faixa ao lado da Rabello. A [Monfarma, 405](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=monfarma) e o [Mega Beef, 13](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=mega-beef-frigorifico) agora dividem a quina. Contorne o prédio para ver as duas fileiras de janelas e as quatro portas vermelhas do açougue.
+- Há sete novos pontos de partida. Procure a entrada do [Hotel Chalé Centro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hotel-chale-centro) e as listras da [Cabocla](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cabocla-modas). Passe pela [H Fashion](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=h-fashion) e entre na [BSW](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bsw-calcados) pelo lado esquerdo da vitrine.
+- Corrigimos o desnível entre as portas da [Passo Certo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=passo-certo-calcados). A travessia da avenida muda de direção entre as duas ilhas. A picape aparece no trânsito atual e na vaga junto às lojas.
+- O aviso de interior indica quantas saídas há no Geraldo Diniz, na Tradição e nas Casas Bahia. [Confira os ângulos de janeiro de 2026](docs/avenida.md#c3--joaquim-felício). Esta reconstrução experimental tem apoio de IA. As medidas são aproximadas e os interiores são imaginados.
+
+![Da esquina da Monfarma às lojas da Joaquim Felício](docs/images/felicio.jpg)
+
 ## [0.30.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.30.0) · Duas entradas no Geraldo Diniz
 
 - Em **Hoje**, o prédio da [Rabello Calçados, 429](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rabello-calcados) ganha quatro andares de varandas que contornam a esquina. Separamos a torre das lojas baixas que dividiam o mesmo telhado no mapa.

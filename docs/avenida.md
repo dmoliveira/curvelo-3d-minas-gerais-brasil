@@ -331,6 +331,22 @@ The two entrances can be seen from the street. Their connection upstairs, the re
 
 [![The balconies, two shop rows and the stair in the game](images/diniz.jpg)](images/diniz.jpg)
 
+## C3 · Joaquim Felício
+
+Cross south from Rabello. A short walk west brings you to a yellow shutter, a small red hotel entrance and a run of shop windows. The table follows the two sides of the corner in **Hoje**.
+
+| January 2026 comparison | Where to look |
+| --- | --- |
+| [Looking back from the northbound lane](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531839,-44.4285106&heading=242&pitch=1&fov=39) and [the crossing](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7532718,-44.4285483&heading=277.75&pitch=-16.6&fov=75) | A blue sign stands by the pharmacy. The red crosswalk changes angle between the two small islands. At [Monfarma](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=monfarma) the number 405 is on the left of the door. |
+| [The balloon arches](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7533562,-44.4285856&heading=244&pitch=-6&fov=42) | Look south. The stone panel at [Passo Certo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=passo-certo-calcados) splits two entrances. You can go in one side and leave by the other in the game. |
+| [The corner from Joaquim Felício](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531588,-44.4287913&heading=160.91&pitch=13.39&fov=75) and [the red piers at 13](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531588,-44.4287913&heading=193.16&pitch=13.96&fov=75) | Follow the concrete projections and window screens around the upper storeys. Two central bays open into [Mega Beef](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=mega-beef-frigorifico). The outside bays show the cases behind rails. |
+| [From the loading bay](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531595,-44.428989&heading=180.81&pitch=10.38&fov=75) and [opposite the hotel](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531599,-44.4290941&heading=170.06&pitch=8.55&fov=75) | The yellow shutter sits below a faded blue canopy. Find the narrow door to [Hotel Chalé Centro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hotel-chale-centro) and the striped sign stretching over the next roofline at [Cabocla Modas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cabocla-modas). |
+| [The next two shopfronts](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7531608,-44.4291927&heading=172.1&pitch=7.5&fov=75) | Look for the dark frame of [H Fashion](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=h-fashion) and the grille between the shops. The [BSW](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bsw-calcados) entrance is on the left of the shoe display. |
+
+The bicycles, parked vehicles and balloons are a snapshot of the street. The shop layouts and the small hotel lobby are imagined. The room keys, pictures and stock are original details for the game.
+
+[![The two frontages of the corner, hotel and window displays in the game](images/felicio.jpg)](images/felicio.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

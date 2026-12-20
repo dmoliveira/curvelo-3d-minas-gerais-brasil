@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Joaquim Felício in v0.31.0
+
+Six outlines now distinguish the chamfered pharmacy and butcher block, the low shutter, the hotel, two adjacent retail roofs and the shoe shop on Dom Pedro II. [Follow the south sidewalk](avenida.md#c3--joaquim-felício) from the two-part crossing past seven new starts. The terrain blend used to put the two shoe shop doors about 40 cm apart vertically. It now keeps a gentle grade at the doors. The sidewalk test caught the first bike in the rack crowding the corner pier. Both new stretches have a continuous walking line.
+
+![The shop row opposite Geraldo Diniz in Hoje](images/felicio.jpg)
+
 ### C3 · Geraldo Diniz in v0.30.0
 
 A single roof nearly 90 m long hid the tower above [the corner of Joaquim Felício](avenida.md#c3--geraldo-diniz). Four balcony runs now follow the diagonal. Two arcade doors and nine shops have separate map starts. The new crossings connect this side of the street to the centenary garden and the opposite block. The lanes on Joaquim Felício continue via General Osório and Zuzu Angel. The walk tests now cover both sides of the stair rail and the two stretches of pavement around the corner.
