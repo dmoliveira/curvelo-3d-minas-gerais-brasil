@@ -18,7 +18,7 @@ const foundations=[
   ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
   // Level the sanctuary through the roundabout. Let the avenue regain
   // the measured grade south of it instead of lifting the whole junction.
-  [117,-745,40,45],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
+  [117,-745,40,45],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56,85],
   [-17,-627,34,32],[142,-440,14,11],[133,-387,27,12],[116,404,36,37],[277,632,41,34],[132,630,69,61],
   [218,1318,55,63],[950,987,65,53],[-1049,333,76,70],
 ]
@@ -26,7 +26,7 @@ const reservedLots=[
   [...chimneyCentre,7,12],
   ...facades.map(({frame})=>[frame.east,frame.south,7,12]),
   [116,-745,17,26],[-25,405,9,49],[136,-6,26,16],[172,-288,11,23],[132,-273,15,17],
-  [...coretoCentre,5,5],[121,-710,35,21],[55,-25,33,33],[-6,397,16,47],[173,-259,11,7],
+  [...coretoCentre,5,5],[121,-710,35,21],[55,-25,33,33],[-6,397,16,47],[170,-320,7,21],[175,-340,13,3],
   [5,479,17,23],[...gymCentre,26,22],[...sportsCentre,40,42],...neighbours.map(n=>n.bounds)
 ]
 export function elevation(grid:number[][]):Ground {
@@ -35,11 +35,13 @@ export function elevation(grid:number[][]):Ground {
     const i=Math.floor(u), j=Math.floor(v), a=u-i,b=v-j
     return ((1-b)*((1-a)*grid[j][i]+a*grid[j][i+1])+b*((1-a)*grid[j+1][i]+a*grid[j+1][i+1]))*.01
   }
-  const flats=foundations.map(([x,z,w,d])=>[x,z,w,d,sample(x,z)])
+  // The Matriz and the stair landing in the adjoining northern park
+  // share a level foundation. Keep the southern edge at its original grade.
+  const flats=foundations.map(([x,z,w,d,north=d])=>[x,z,w,d,sample(x,z),north])
   return (x,z)=>{
     let h=sample(x,z)
-    for(const [u,v,w,d,target] of flats) {
-      const dist=Math.max(Math.abs(x-u)-w,Math.abs(z-v)-d)
+    for(const [u,v,w,d,target,north] of flats) {
+      const dist=Math.max(Math.abs(x-u)-w,z-v-d,v-z-north)
       if(dist<56)h=T.MathUtils.lerp(target,h,T.MathUtils.smoothstep(dist,0,56))
     }
     return h
@@ -120,7 +122,7 @@ type Link={x:number,z:number,u:number,v:number,w:number,l:number,name:string|nul
 // Interpreted crossing locations projected onto the centre lines at the
 // cinema, city hall, parish church and main entrance to the station.
 const crossings:Record<string,Pair>={
-  w123296162:[97,-9],w261098016:[151,-273],w261098611:[164,-249],w1018658463:[-12,397.4]
+  w123296162:[97,-9],w261098016:[151,-273],w261098606:[170.5,-315.3],w1018658463:[-12,397.4]
 }
 function distanceTo(link:Link,x:number,z:number) {
   const {x:a,z:b,u,v,l}=link
@@ -346,9 +348,12 @@ function flowerBed(b:Batch,ring:Pair[],ground:Ground){
   }
 }
 function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]){
-  // Central paved landing, longitudinal paths and two small palm beds.
-  walk.grid(...coretoCentre,11.8,9.24,.05,.064,ground)
-  walk.grid(...coretoFrame.world(0,8.64),3.64,12.8,coretoFrame.yaw,.068,ground)
+  // The two small garden islands south of the chancel are separate
+  // from the broad park north of the Matriz.
+  walk.grid(...coretoCentre,13,13,.05,.064,ground)
+  walk.grid(...coretoFrame.world(0,16),4.44,26,coretoFrame.yaw,.068,ground)
+  walk.grid(...matrizFrame.world(0,46),4.6,43,matrizFrame.yaw,.061,ground)
+  walk.grid(158.6,-228.1,11.8,4.6,.05,.064,ground)
   walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
   walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
   walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
@@ -579,13 +584,11 @@ export class City {
         lawn.patch(ring,ground,.13)
         flowerBed(b,ring,ground)
       }else if(id==='w558565159'||id==='w558565160'){
-        // The estimated 8 m carriageways and sidewalks used to cover the
-        // gardens and the foot of the stairs. Retain the mapped island edges.
+        // Keep the southern islands above the estimated carriageways.
         lawn.patch(ring,ground,.043)
         for(let i=1;i<ring.length;i++){
           const [u,v]=ring[i-1],[a,c]=ring[i],length=Math.hypot(u-a,v-c)/100
           const px=(u+a)/200,pz=(v+c)/200
-          if(Math.abs(coretoFrame.local(px,pz)[0])<2.2||Math.hypot(px-coretoCentre[0],pz-coretoCentre[1])<4.2)continue
           const rim=b.at(px,ground(px,pz),pz,Math.atan2(v-c,a-u))
           rim.box(0xead9b4,0,.049,0,length,.145,.18)
         }
@@ -664,9 +667,9 @@ export class City {
     }
     if(this.era==='Hoje'&&near(141,-650,216))avenue(b,walls,walk,ground)
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
-    if(Math.hypot(x-170,z+251)<205){
-      walk.grid(...matrizFrame.world(-3.8,27.27),25.9,12.62,matrizFrame.yaw,-.032,ground)
-      const [u,v]=matrizFrame.world(-13.35,22.73)
+    if(near(175,-297,265)){
+      walk.grid(...matrizFrame.world(-6,17.7),38,11.8,matrizFrame.yaw,-.032,ground)
+      const [u,v]=matrizFrame.world(-13.35,18.41)
       const palmBed=b.at(u,ground(u,v),v,matrizFrame.yaw)
       palm(palmBed,10.7)
       walls.add(u,v,.4,.4)

@@ -752,7 +752,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     [-5,393,1.03,'PRAÇA CENTRAL DO BRASIL'],
     [10,333,.1,'R. VISCONDE DE OURO PRETO'],
     [105.4,-23.7,-1.02,'PRAÇA BENEDITO VALADARES'],
-    [158,-257,.5,'PRAÇA TIRADENTES'],
+    [161.4,-320.1,-.42,'PRAÇA TIRADENTES'],
     [75,409,-1.2,'AV. ANTÔNIO OLINTO'],
     [269,676,.25,'PRAÇA TANCREDO NEVES'],
     [63,648,-1.32,'PRAÇA DE ESPORTES'],

@@ -86,7 +86,7 @@ export const places: Place[] = [
     more:'https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg',
   },
   {
-    name:'Matriz de Santo Antônio',square:'Praça Tiradentes',spawn:[166.65,-241],entry:matrizFrame.world(0,22),look:matrizFrame.world(0,20.9),pitch:.28,
+    name:'Matriz de Santo Antônio',square:'Praça Tiradentes',spawn:matrizFrame.world(0,45.5),entry:matrizFrame.world(0,22),look:matrizFrame.world(0,20.9),pitch:.301,
     pt:'A Matriz de Santo Antônio fica na Praça Tiradentes. O acervo protegido inclui a igreja e o coreto da praça, registrados separadamente no inventário municipal.',
     es:'La iglesia matriz de Santo Antônio se alza en la Praça Tiradentes. La iglesia y el quiosco de música figuran por separado en el inventario municipal del patrimonio protegido.',
     todayEs:'La iglesia recibió la bendición el 30 de mayo de 1877, todavía sin altares laterales. Aquí se bautizaron la diseñadora Zuzu Angel y el escritor Lúcio Cardoso.',

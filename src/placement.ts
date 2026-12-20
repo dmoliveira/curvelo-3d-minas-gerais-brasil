@@ -27,7 +27,9 @@ export const conventWings=[
   [24.23,-33.25,7.78,9.22,7.84,-.052],
   [17.48,-15.02,3.86,12.18,7.82,-.052]
 ]
-export const matrizFrame=frontage([163.77,-266.14],[182.51,-267.16],21) // w261098605
+// The twin towers are on the north edge of w261098605. Left to right
+// from the square is east to west, with the chancel toward City Hall.
+export const matrizFrame=frontage([180.13,-310.69],[161.38,-309.67],21)
 // OSM w550312351 includes the open southern end of the plot. Microsoft
 // roof 14884 (projected centimetres) locates the six corners of the offices.
 export const hallRoof:Pair[]=[
@@ -42,13 +44,12 @@ export const cinemaScale=Math.hypot(113.54-110.69,7.53+22.74)/26.4
 // Museum + adjoining library; align the public passage with handoff stop 0.
 export const stationFrame=frontage([-16.61,452.83],[-17.47,387.84],7.4,(452.83-397.39)/(452.83-387.84))
 export const stationEnds=[-55.5,40.5]
-// Estimated centre of the bandstand in the break between the two mapped
-// gardens of Praça Tiradentes (w558565159 and w558565160).
-export const coretoCentre:Pair=[158.6,-228.1]
+// Open Buildings row 28416, in park w261098117. From the avenue the
+// stairs face the viewer. Align them with the cross path, looking west.
+export const coretoCentre:Pair=[186.97,-339.06]
 export const coretoName='Coreto da Praça Tiradentes'
-// The municipal aerial view puts the stair on the eastern side. Aim it
-// along the garden, leaving its landing clear of the one-way carriageway.
-export const coretoFrame=frontage([coretoCentre[0]+1,coretoCentre[1]+.84],[coretoCentre[0]-1,coretoCentre[1]-.84],0)
+const [cx,cz]=coretoCentre
+export const coretoFrame=frontage([cx+.05,cz-1],[cx-.05,cz+1],0)
 export const fountainCentre:Pair=[38.1,-7.8] // basin w550181555
 // The OSM archive polygon includes the garden. Locate the gabled house and
 // the annex separately using building records 11838, 5525 and 8084.
@@ -194,7 +195,7 @@ export const stationRooms=[
 export const squareName='Praça Voluntários da Pátria'
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
-    {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,12.7),pitch:.129},
+    {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({
       name,square:'Praça Central do Brasil',at:stationFrame.world(x,0),entry:stationFrame.world(x,9),

@@ -111,7 +111,7 @@ try{
       ['feira','Mercado Municipal',[0,-1.5,0,-20,.069]],
       ['telhados','Rua Santa Helena',[1040,-395,1070,-412,-.7,27]],
       ['cobogo','Rua Major Mendes',[974.58,-373.734,966.69,-372.41,.065]],
-      ['jardim','Praça Tiradentes',[159,-210,159,-228,.124]],
+      ['jardim','Praça Tiradentes',[175,-365,178,-315,.126]],
       ['aquarela','Antiga Estação Ferroviária',null,'Manhã'],
       ['natural','Antiga Estação Ferroviária',null,'Manhã','Sol','Natural'],
       ['imaculada','Igreja Imaculada Conceição'],

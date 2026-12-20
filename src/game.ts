@@ -420,8 +420,7 @@ export class Game {
       const facing=((x-entry[0])*Math.sin(this.yaw)+(z-entry[1])*Math.cos(this.yaw))/Math.max(.1,d)
       if(d<37&&facing>best){best=facing;aimed=i}
     })
-    // The Prefeitura viewpoint is actually nearer to the Matriz door. Prefer
-    // the facade under the reticle unless we're already on a threshold.
+    // Prefer the façade under the reticle until we reach a threshold.
     const near=this.life.near
     const facingActor=near&&((x-near.pos[0])*Math.sin(this.yaw)+(z-near.pos[1])*Math.cos(this.yaw))>.7*distance(near.pos,this.position)
     this.target=nearest<8?id:Math.abs(this.pitch)<.94&&!facingActor?aimed:-1

@@ -64,7 +64,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){

@@ -254,7 +254,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     name:player.room?.name??player.city.street(...player.position),entry:[...player.position],spawn:[...player.position],
     pitch:player.pitch,custom:true,look:[player.position[0]-Math.sin(player.yaw),player.position[1]-Math.cos(player.yaw)]
   }
-  const saved=favorites(root.parentElement!,places,here,view=>{
+  const saved=favorites(root.parentElement!,places,sights,here,view=>{
     // Resolve the current edition of named stops after a city update.
     const known=!view.custom&&[...places,...sights].find(p=>p.name===view.name)
     visit(known||{...view,custom:true})

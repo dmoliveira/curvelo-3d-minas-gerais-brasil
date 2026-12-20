@@ -1,12 +1,28 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
 // The browser downloads no census points, establishment names or raw rasters.
 // Test the shipped data directly, without the large offline inputs.
+// The Matriz door faces the park across the northern cross street.
+const church=streets.sites.find(([way])=>way==='w261098605')[2]
+for(const [side,i] of [[-1,0],[1,3]]){
+  const [x,z]=matrizFrame.world(side*Math.hypot(18.75,1.02)/2,21)
+  assert(Math.hypot(x-church[i][0]/100,z-church[i][1]/100)<.01)
+}
+const park=streets.parks.find(([wet,ring])=>!wet&&ring.some(([x,z])=>x===21935&&z===-37347))[1]
+const [cx,cz]=coretoCentre
+assert(park.slice(1).every(([x,z],i)=>{
+  const [u,v]=park[i]
+  return (x-u)*(cz*100-v)-(z-v)*(cx*100-u)>0
+}),'bandstand belongs inside the northern park')
+assert(Math.hypot(cx-(-44.42822693+44.43)*105450,cz-(-18.755+18.75193712)*110700)<.02)
+const [ex,ez]=matrizFrame.world(0,22)
+assert(cz< -316&&ez> -315&&ez<matrizFrame.south&&cx>ex)
+assert(coretoFrame.world(0,6)[0]<cx-5.9,'stairs face Dom Pedro II')
 const ids=new Set()
 const records=Object.values(blocks.cells).flat()
 assert.deepEqual(chimneyCentre,streets.points[30][1].map(c=>c/100))
