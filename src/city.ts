@@ -8,7 +8,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
-import {forecourtGate,galleryPassage,northStreets} from './pedroStreet'
+import {forecourtGate,galleryLane,galleryParking,galleryPassage,northStreets} from './pedroStreet'
 import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
@@ -149,7 +149,10 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
   for(const s of sides)for(let i=0;i<count;i++){
     const at=step*(i+.5)
     if(crossing!==undefined&&Math.abs(at-crossing)<2.6)continue
-    const side=s*(w/2+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
+    const along=c+v*at/l
+    const recessed=link.name==='Avenida Dom Pedro II'&&along>=galleryLane.start&&along<=galleryLane.finish
+    const curb=recessed?(s>0?galleryLane.east:galleryLane.west):w/2
+    const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
     // The angled motorcycle bays have a recessed curb.
@@ -328,6 +331,10 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   walk.grid(154.2,-600,5.7,73,.018,-.028,ground)
   walk.grid(140.27,-617.54,4.41,38.19,.018,-.028,ground,1.8)
   walk.grid(134.85,-617.23,10.18,3.86,.116,-.021,ground,1.64)
+  const {start,finish,west,east,x:axis,yaw:grade}=galleryLane
+  const mid=(start+finish)/2
+  road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,grade,.013,ground,1.91)
+  galleryParking(b,walls,ground)
   galleryPassage(b,walls,ground)
   walk.grid(155.63,-628.6,6.89,15.31,.016,-.02,ground,1.71)
   terrace(b,walls,ground)
@@ -959,7 +966,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<154&&v< -624&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<156&&v< -599&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -981,9 +988,11 @@ export class City {
     // Clipped crowns along the avenue. Keep the corner crossing, the
     // service forecourt and the shop entrances open between trunks.
     if(this.era==='Hoje'&&near(143,-632,246)){
-      const east=[-633.35,-620,-612,-604,-595,-586,-579,-567]
-      const west=[-634.1,-627.2,-613.03,-605.17,-597,-590,-581,-569]
+      const east=[-595,-586,-579,-567]
+      const west=[-597,-590,-581,-569]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
+        ...[-635.81,-623.44,-615.96,-606.23].map((z):Pair=>[galleryLane.x(z)+7.02,z]),
+        ...[-634.1,-627.2,-613.03,-605.17].map((z):Pair=>[galleryLane.x(z)-5.447,z]),
         ...east.map((z):Pair=>[151.25+(z+639)*.018,z]),
         ...west.map((z):Pair=>[141.52+(z+638)*.018,z])]
       for(const [u,v] of trees){

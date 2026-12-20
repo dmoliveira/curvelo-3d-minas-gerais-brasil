@@ -1,8 +1,9 @@
+import {Matrix4} from 'three'
 import {gallery,stores} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import type {Pair} from './places'
-import {motorcycle} from './motor'
+import {car,motorcycle} from './motor'
 
 const chalk=0xfff7e0,ochre=0xf2a323
 // Short paint strips sit just above the sampled road, including on the
@@ -122,7 +123,7 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   walls.add(153.91,-647.62,1.34,1.34)
   powerLine(b,walls,ground,[
     [136.71,-692.19],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
-    [151.96,-628.76],[142.05,-623.33]
+    [153.54,-621.56],[140.98,-623.33]
   ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true]])
 }
 
@@ -174,4 +175,53 @@ export function galleryPassage(b:Batch,walls:Walls,ground:Ground){
   walls.add(139.12,-622.94,.091,.91)
   const stripe=markings(b,ground)
   stripe(140.18,-636.04,140.33,-622.94,.436,0xac3f30,.017)
+}
+
+// The OSM axis carries through traffic. Independent offsets to each
+// curb allow for wider parking on the east and a narrower west apron.
+// North and south endpoints are taken from the two atlas nodes.
+export const galleryLane={
+  start:-640.95,finish:-599.95,west:5.21,east:6.29,
+  x:(z:number)=>146.26+(z+640.95)*1.49/83.6,
+  yaw:Math.atan2(1.49,83.6)
+}
+
+export function galleryParking(b:Batch,walls:Walls,ground:Ground){
+  const lane=galleryLane
+  const stripe=markings(b,ground)
+  const chalk=0xe8dfce
+  for(const sign of [-1,1]){
+    const side=sign===1?3.79:-3.19
+    for(let z=lane.start+2;z<lane.finish-1;z+=2.73){
+      stripe(lane.x(z)+side,z,lane.x(z+1.42)+side,z+1.42,.102,chalk)
+    }
+  }
+  const cars=[
+    // Keep the restaurant passage clear across the full road.
+    [-613.47,-4.14,0xd3d0ca],[-607.82,-4.14,0x53585b],[-602.03,-4.14,0xdfdcd5],
+    [-634.36,5.021,0x464749],[-628.79,5.021,0x343437],[-623.38,5.021,0xe7e8e3],
+    [-617.92,5.021,0xbfc0c2],[-604.36,5.021,0x828586]
+  ]
+  for(const [z,offset,color] of cars){
+    const x=lane.x(z)+offset
+    const yaw=lane.yaw+(offset<0?0:Math.PI)
+    const p=b.at(x,ground(x,z)+.018,z,yaw)
+    const slope=(ground(x,z+1)-ground(x,z-1))*.5
+    p.transform.multiply(new Matrix4().makeRotationX(Math.atan(offset<0?-slope:slope)))
+    car(p,color,false)
+    p.add('shade',0x202223,0,.017,0,2.55,1,5.11)
+    walls.add(x,z,1.84,4.076,yaw)
+    for(const d of [-2.44,2.44]){
+      const u=lane.x(z+d)+(offset<0?-3.19:3.79)
+      stripe(u,z+d,u+(offset>0?.66:-.56),z+d,.098,chalk)
+    }
+  }
+  for(const [z,side,count] of [[-622.21,-1,2],[-614.71,1,7]]){
+    for(let i=0;i<count;i++){
+      const v=z+i*1.188,x=lane.x(v)+(side===1?5:-4.06)
+      const yaw=side*1.914+.116*Math.sin(i*57)
+      motorcycle(b.at(x,ground(x,v)+.012,v,yaw),[0x2b3032,0xe5e6dd,0x8e2e20,0x342c36][i%4])
+      walls.add(x,v,.681,1.83,yaw)
+    }
+  }
 }
