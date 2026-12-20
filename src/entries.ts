@@ -1,3 +1,4 @@
+import {empadas,fashion} from './tok'
 import {diningThreshold} from './tradicao'
 import {stationOffice} from './posto'
 import {drivingDesk} from './autoescola'
@@ -89,9 +90,12 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   b.box(white,0,top,-d/2,w,.123,d+.27)
   b.add('wall',party?0x8e3460:0xe4dac0,0,top/2-.106,-d,w,top+.379,.176)
   barrier(0,-d,w,.18)
+  // The narrow display entrance at Tok Final uses a thinner partition.
+  const panel=w<2.4?.162:.192
   for(const s of [-1,1]){
-    b.add('wall',0xd9cbb5,s*(w/2-.114),top/2-.19,-d/2,.192,top+.439,d+.247)
-    barrier(s*(w/2-.114),-d/2,.192,d+.247)
+    const xSide=s*(w/2-panel/2-.018)
+    b.add('wall',0xd9cbb5,xSide,top/2-.19,-d/2,panel,top+.439,d+.247)
+    barrier(xSide,-d/2,panel,d+.247)
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
     const jamb=shop.name?.205:office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)
@@ -115,6 +119,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(shop.name==='Delícias da Empada')return empadas(b,table,barrier)
+  if(id===-4475||id===-19102)return fashion(b,table,barrier,id===-4475)
   if(id===-12769){
     for(const s of [-1,1])barrier(1.01*s,.086,.696,.109)
     return stationOffice(b,table)

@@ -49,6 +49,9 @@ try{
     ['sitios-e-quintais','Sítios e Quintais'],['atacadao-do-bras','Atacadão do Brás'],
     ['magazine-luiza','Magazine Luiza'],['habitar-imoveis','Habitar Imóveis'],['nelliu-s-lanches','Nelliu’s Lanches'],
     ['auto-escola-do-povo','Auto Escola do Povo'],['posto-sao-geraldo','Posto São Geraldo'],
+    ['tok-final','Tok Final'],
+    ['delicias-da-empada','Delícias da Empada'],
+    ['rota-do-corpo','Rota do Corpo'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

@@ -106,6 +106,10 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Habitar Imóveis':['Caixa Aqui','Real estate','Inmobiliaria'],
     'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Snack bar','Cafetería'],
     'Magazine Luiza':['Magalu','Department store','Grandes almacenes'],
+    'Tok Final':['Avenida Dom Pedro II, 577'],
+    'Delícias da Empada':['Empadas','Savory pies','Empanadas'],
+    'Rota do Corpo':['Rota do Corpo Atacado'],
+    'Restaurante Tradição':['Comida caseira','Brazilian restaurant','Restaurante brasileño'],
     'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
@@ -136,7 +140,10 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   }
   for(const sight of sights){
     index.set(sight.name,sight)
-    for(const term of visitorTerms[sight.name]??[])index.set(term,sight)
+    for(const term of visitorTerms[sight.name]??[]){
+      if(/, \d/.test(term))addresses.push([term,sight])
+      else index.set(term,sight)
+    }
     more.add(new Option(sight.name,sight.name))
     if(sight.name==='Praça de Esportes')index.set(sportsName,sight)
     if(sight.name==='Estádio Paulo Salvo Filho')index.set('Estádio Salvo Filho',sight)

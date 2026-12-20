@@ -286,6 +286,12 @@ export const sharedShops=[
 export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 export const squareShops=[
+  {roof:-19102,edge:2,name:'Tok Final',square:'Praça Tiradentes, 577',
+    offset:1.431,width:2.03,depth:5.685,clearance:2.989,floor:0.112,setback:8.147,pitch:0.167},
+  {roof:-19102,edge:3,name:'Delícias da Empada',square:'Avenida Dom Pedro II',
+    offset:0,width:3.984,depth:4.273,clearance:2.983,floor:0.111,setback:7.387,pitch:0.124},
+  {roof:-4475,edge:0,name:'Rota do Corpo',square:'Avenida Dom Pedro II, 565',
+    offset:0.756,width:5.186,depth:5.849,clearance:2.927,floor:0.109,setback:9.161,pitch:0.189},
   tradicao,
   {roof:7353,edge:2,name:'Magazine Luiza',square:'Praça Tiradentes, 615',
     offset:-.79,width:17.38,depth:6.386,clearance:3.219,floor:.094,setback:14.06,pitch:.279},

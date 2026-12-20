@@ -60,7 +60,7 @@ function bag(b:Batch,color:number){
   b.add('ring',carbon,0,.235,0,.152,.165,.217)
   b.box(white,0,.075,.093,.115,.048,.015)
 }
-function rack(b:Batch){
+export function rack(b:Batch){
   for(const x of [-.541,.541]){
     b.box(steel,x,.831,0,.033,1.673,.033)
     b.box(steel,x,.04,0,.044,.071,.558)
