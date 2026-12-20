@@ -157,12 +157,12 @@ export function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
   flags(b)
   officeEquipment(services)
   beds(b,block)
-  southernOffice(b,block)
+  southernOffice(b,block,services)
 }
 
-// The gable end visible from the southern travessa has a high vent,
+// The side visible from the southern travessa has a high vent,
 // a recessed ribbon of offices and a garden wrapping around the corner.
-function southernOffice(b:Batch,block:Block){
+function southernOffice(b:Batch,block:Block,services:Batch){
   const wall=b.at(-10.815,0,0,-pi/2)
   wall.box(0xeeeadd,-11.065,6.525,.072,22.276,13.433,.149)
   wall.box(frame,-11.117,13.202,.061,22.396,.172,.246)
@@ -171,10 +171,11 @@ function southernOffice(b:Batch,block:Block){
   ribbon(wall,-10.742,9.83,15.197,2.857,15,2)
   for(const x of [-3.113,-6.153,-9.193,-12.233,-15.273,-18.313])
     wall.box(frame,x,9.721,.46,.212,3.143,.51)
+  const equipment=services.at(-10.815,0,0,-pi/2)
   for(const x of [-5.68,-13.137]){
-    wall.box(0xd1cbc0,x,7.74,.652,.88,.807,.795)
-    wall.add('disk',0x666556,x,7.74,1.079,.599,.599,1)
-    for(let j=-3;j<=3;j++)wall.box(0xa39f94,x+j*.084,7.739,1.097,.027,.638,.038)
+    equipment.box(0xd1cbc0,x,7.74,.652,.88,.807,.795)
+    equipment.add('disk',0x666556,x,7.74,1.079,.599,.599,1)
+    for(let j=-3;j<=3;j++)equipment.box(0xa39f94,x+j*.084,7.739,1.097,.027,.638,.038)
   }
   const start=-17.661,end=3.265
   // The stone cap continues down the path. The low planting against
