@@ -16,7 +16,9 @@ export const rearWest=-7.488,roseHeight=11.958,towerX=5.153
 // The upper chamber straddles the end of the east aisle. Its lower
 // neighbour projects farther out into the garden. Heights are estimates.
 export const aisleX=8.472
-export const belfry={x:aisleX,z:westEnd-2.78,eaves:26.24,rise:9.177,tip:2.539}
+// Keep the eaves, the sloping white roof and its iron finial
+// independent. All three break the skyline from the garden.
+export const belfry={x:8.157,z:westEnd-2.599,ratio:.926,eaves:26.824,rise:10.767,tip:3.241}
 export const turret={x:12.852,z:19.847,size:2.948}
 export const entranceSteps={count:7,run:2.65,returnX:10.492}
 export const portals=[-8.886,0,8.886].map(x=>({

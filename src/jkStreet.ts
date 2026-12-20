@@ -120,7 +120,7 @@ export function jkStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[],tree:Tr
     if(j===0)directions(pole.at(0,0,0,pi/2))
     if(j===1)busSign(pole.at(.154,0,0,pi/2-.238),0x245a86)
   }
-  const sign=at(...jkStop,pi-.224)
+  const sign=at(...jkStop,pi+.224)
   sign.add('post',steel,0,1.391,0,.076,2.827,.076)
   sign.add('octagon',snow,0,2.467,.053,.773,.051,.773,0,0,pi/2)
   sign.add('octagon',0xb93526,0,2.467,.087,.712,.022,.712,0,0,pi/2)

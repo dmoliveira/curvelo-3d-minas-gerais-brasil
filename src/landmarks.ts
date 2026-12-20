@@ -639,6 +639,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       b.add('spire',cream,12.781,9.56,19.81,3,3.32,3,pi/8)
       b.box(cream,eastBay[0]+.62,4.06,eastBay[1],4.25,8.12,5.57)
       const tower=b.at(belfry.x,belfry.eaves,belfry.z)
+      tower.transform.multiply(new T.Matrix4().makeScale(belfry.ratio,1,belfry.ratio))
       tower.box(cream,0,-belfry.eaves/2,0,5.57,belfry.eaves,5.55)
       tower.box(green,0,0,0,6.01,.31,6.01)
       tower.add('belfry',white,0,0,0,5.97,belfry.rise,5.97)

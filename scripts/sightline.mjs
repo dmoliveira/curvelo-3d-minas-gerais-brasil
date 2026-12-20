@@ -108,7 +108,7 @@ try{
   })
   console.log('Church heights near and far in metres',report.notes)
   for(const [name,near,far] of report.notes){
-    const expected=name==='Matriz'?27.1:37.96
+    const expected=name==='Matriz'?27.1:40.83
     assert(Math.abs(near-expected)<.15,name+' silhouette')
     assert(Math.abs(near-far)<.85,name+' transition')
   }

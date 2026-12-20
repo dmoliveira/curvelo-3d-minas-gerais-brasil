@@ -313,8 +313,8 @@ for(const i of [0,1]){
   assert(Math.abs(eastBay[i]-mid)<.65)
 }
 assert(eastBay[0]>halfNave)
-assert(belfry.x-2.77>5.51&&belfry.x+2.77<halfNave)
-assert(Math.abs(belfry.z+2.78-westEnd)<.1)
+assert(belfry.x-2.77*belfry.ratio>5.51&&belfry.x+2.77*belfry.ratio<halfNave)
+assert(Math.abs(belfry.z+2.78*belfry.ratio-westEnd)<.1)
 assert(conventWings.every(([x,z])=>x>11.5||z< -21))
 assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))

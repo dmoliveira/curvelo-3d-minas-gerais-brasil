@@ -1,3 +1,4 @@
+import {Matrix4} from 'three'
 import {pi,type Batch} from './kit'
 import {belfry} from './basilicaPlan'
 import {finial} from './basilicaFront'
@@ -53,12 +54,13 @@ function openChamber(wall:Batch,height:number){
 }
 
 export function campanile(b:Batch){
-  const {x,z,eaves,rise}=belfry
+  const {x,z,eaves,rise,ratio}=belfry
   const tower=b.at(x,0,z),deck=19.918
+  tower.transform.multiply(new Matrix4().makeScale(ratio,1,ratio))
   // Bridge over the existing sanctuary ceiling. Keep the floor and
   // the side aisle free below, including the last painted arches.
   tower.add('wall',cream,0,(deck+7.984)/2,0,5.54,deck-7.984,5.56)
-  for(const h of [7.97,14.97,19.49,deck,eaves]){
+  for(const h of [7.97,13.984,19.49,deck,eaves]){
     tower.box(shadow,0,h-.118,0,5.783,.098,5.783)
     tower.box(trim,0,h,0,5.92,.18,5.92)
     tower.box(0x97a979,0,h+.119,0,6.001,.073,6.001)
@@ -69,7 +71,7 @@ export function campanile(b:Batch){
     const wall=tower.at(0,0,0,j*pi/2).at(0,0,2.79)
     for(const s of sides){
       wall.box(trim,s*2.484,(deck+8)/2,0,.637,deck-8,.227)
-      for(const [h,height] of [[9.5,3.63],[15.66,2.493]]){
+      for(const [h,height] of [[9.12,3.464],[14.772,3.421]]){
         const slot=s*.94
         shutter(wall.at(slot,h,.003),.941,height)
         wall.add('arch',ivory,slot,h+height,.197,1.186,1.293,1.139)
@@ -77,7 +79,7 @@ export function campanile(b:Batch){
       }
     }
     openChamber(wall.at(0,deck,0),eaves-deck)
-    for(const y of [14.925,eaves-.145]){
+    for(const y of [13.939,eaves-.145]){
       wall.box(trim,0,y-.111,.054,4.43,.264,.119)
       for(let i=-3;i<=3;i++){
         const u=i*.605
@@ -88,7 +90,8 @@ export function campanile(b:Batch){
   }
   tower.add('belfry',ivory,0,eaves-.021,0,6.083,rise,6.083)
   const top=tower.at(0,eaves+rise-.153,0)
-  top.add('post',shadow,0,.603,0,.092,1.34,.092)
+  const shaft=belfry.tip-1.393
+  top.add('post',shadow,0,shaft/2,0,.092,shaft+.128,.092)
   top.add('ball',trim,0,.394,0,.458,.417,.458)
   top.add('ball',trim,0,.653,0,.284,.237,.284)
   finial(top.at(0,belfry.tip-1.464,0))
