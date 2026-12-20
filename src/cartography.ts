@@ -1,5 +1,5 @@
 import {outline} from './footprints'
-import {hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
+import {basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
 // The main map and the HUD share these paths. Map coordinates are local
@@ -61,6 +61,12 @@ export class Cartography {
       site.addPath(path(ring))
     }
     this.sites.addPath(path(hallRoof))
+    for(const [x,z,w,d,,angle] of conventWings){
+      const wing=new Path2D()
+      wing.rect(-w/2,-d/2,w,d)
+      const pose=new DOMMatrix().translate(...basilicaFrame.world(x,z)).rotate(-(basilicaFrame.yaw+angle)*180/Math.PI)
+      this.sites.addPath(wing,pose)
+    }
     this.sites.moveTo(coretoCentre[0]+3.3,coretoCentre[1])
     this.sites.arc(...coretoCentre,3.3,0,2*Math.PI)
     for(const [width,line,name,,,direction] of atlas.roads){

@@ -53,8 +53,8 @@ async function desktop() {
   await p.locator('#matches button').filter({hasText:'Avenida Dom Pedro II'}).click()
   assert(await p.locator('#visit').isHidden())
   await p.locator('#set-guide').click()
-  // The near end of the avenue is 44.51 m from the basilica viewpoint.
-  assert.match(await guide.innerText(),/Avenida Dom Pedro II · 45 m/)
+  // The near end of the avenue is 31.95 m from the basilica viewpoint.
+  assert.match(await guide.innerText(),/Avenida Dom Pedro II · 32 m/)
   await key('m')
   await p.locator('#ruler:not(:empty)').waitFor()
   assert.equal(await p.locator('#search').inputValue(),'Avenida Dom Pedro II')

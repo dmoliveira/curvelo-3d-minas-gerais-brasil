@@ -16,6 +16,17 @@ export function atDoor(frame:ReturnType<typeof frontage>,x:number,z:number){
   return frontage(frame.world(x-1,z),frame.world(x+1,z),0)
 }
 export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
+// Projecting square of OSM w550186474, checked against roof 8076.
+// Each wing is [centre x, centre z, width, depth, eaves, yaw] in church
+// coordinates. The attached eastern house follows Open Buildings row 9251.
+export const bellTower:Pair=[12.94,-12.23]
+export const conventWings=[
+  [1.5,-24.71,17.86,7.36,8.86,.019],
+  [14.62,-25.08,9.46,7.62,7.82,-.052],
+  [24.93,-13.25,12.23,31.38,8.03,-.052],
+  [24.23,-33.25,7.78,9.22,7.84,-.052],
+  [17.48,-15.02,3.86,12.18,7.82,-.052]
+]
 export const matrizFrame=frontage([163.77,-266.14],[182.51,-267.16],21) // w261098605
 // OSM w550312351 includes the open southern end of the plot. Microsoft
 // roof 14884 (projected centimetres) locates the six corners of the offices.

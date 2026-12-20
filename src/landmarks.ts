@@ -1,3 +1,4 @@
+import {sanctuary} from './sanctuary'
 import {lobby} from './publicRooms'
 import {churches,nave,opening,barrier,type Room} from './rooms'
 import {historicFronts} from './architecture'
@@ -9,7 +10,7 @@ import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
 
-const cream=0xffefc8,green=0x577868,white=0xfff8db,brown=0x78412a,iron=0x272e2c,gold=0xf3b852
+const cream=0xffefc8,green=0x6f9074,white=0xfff8db,brown=0x78412a,iron=0x272e2c,gold=0xf3b852
 const dark=0x202c30
 const sides=[-1,1]
 export type Ground=(x:number,z:number)=>number
@@ -83,6 +84,7 @@ function tower(b:Batch,x:number,z:number,y:number,r:number,trim:number) {
 }
 function basilica(b:Batch) {
   gable(b,0,14,0,11.2,3.4,42.3,green)
+  for(const s of sides)b.add('roof',0xffbe91,s*2.82,15.65,-.09,6.77,.17,42.21,0,-s*.548)
   cross(b,0,18.04,21)
   rose(b,11.1,21.24,2.08)
   b.add('arch',green,0,11.04,21.32,6.24,6.24,1.6)
@@ -92,7 +94,7 @@ function basilica(b:Batch) {
   }
   for(const s of sides) {
     const x=s*8.48
-    b.add('roof',0x99a49a,x,8.88,0,6.75,.25,42.35,0,-s*.3)
+    b.add('roof',0xfdb787,x,9.22,0,6.87,.25,42.35,0,-s*.346)
     const tx=s*4.55
     b.box(cream,tx,8.07,20.1,2.25,16.15,2.46)
     for(const k of sides)b.box(green,tx+k*1.06,8.05,21.39,.18,16.1,.21)
@@ -129,7 +131,7 @@ function basilica(b:Batch) {
     b.box(green,s*5.55,13.81,0,.28,.21,42)
   }
   for(const x of [-8.42,0,8.42]){
-    opening(b,x,21.13,5.71,7.48,2.69,4.72,0x98ab92,.19)
+    opening(b,x,21.13,5.71,7.48,2.69,4.72,0xe9e9c8,.19)
     gable(b,x,6.66,21.3,5.95,2.44,.62,green)
     portal(b,x,1.1,21.34,2.69,3.62,green,'open')
     for(const s of sides){
@@ -143,16 +145,6 @@ function basilica(b:Batch) {
     b.add('arch',white,x,4.71,21.58,3.54,3.54,1.19)
     portal(b,x,6.7,21.63,.46,.86,green)
   }
-  b.box(cream,0,18,-9,5.2,8.1,5.2)
-  for(const k of [0,1,2,3]){
-    const a=k*pi/2
-    const side=b.at(Math.sin(a)*2.6,0,-9+Math.cos(a)*2.6,a)
-    for(const x of [-1.38,0,1.38])portal(side,x,17.87,0,.86,2.6,green)
-    gable(side,0,22,0,5.6,2.1,.28,green)
-    side.add('ring',green,0,22.86,.18,.77,.77,.8)
-  }
-  b.add('spire',white,0,25,-9,7.28,6.4,7.28,pi/8)
-  cross(b,0,28.93,-9)
   for(let i=0;i<7;i++) {
     b.box(0xa1896e,0,.08*(i+1),23.8-.35*i,23.6,.16*(i+1),.39)
     b.box(0xd8c19c,0,.16*(i+1),23.8-.35*i,23.6,.044,.42)
@@ -618,10 +610,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   }
   const rooms=[...churches]
   const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,b=>{
-    basilica(b);nave(b,walls,churches[0])
+    basilica(b);nave(b,walls,churches[0]);sanctuary(b,walls)
   })
   // Warm nave and pale front lighting in the local tourism night photographs.
-  const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0]].map(([x,y,z,c])=>{
+  const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0],[15.88,19,-7.93,0xffbe5d]].map(([x,y,z,c])=>{
     const light=new T.PointLight(c,0,24)
     light.position.set(x,y,z)
     basil.add(light)
@@ -677,8 +669,8 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     streetSigns.push(sign(terrace,name.toUpperCase(),0,6.35,4.76,27,1.42,0,'#fff6de',`#${trim.toString(16)}`))
   }
   for(const [x,z,angle,label] of [
-    [106,-714,-.26,'PRAÇA SÃO GERALDO'],
-    [132,-705,-.96,'AV. JUSCELINO KUBITSCHEK'],
+    [96.3,-720.1,-.26,'PRAÇA SÃO GERALDO'],
+    [152.6,-721.2,-.16,'AV. JUSCELINO KUBITSCHEK'],
     [-5,393,1.03,'PRAÇA CENTRAL DO BRASIL'],
     [10,333,.1,'R. VISCONDE DE OURO PRETO'],
     [105.4,-23.7,-1.02,'PRAÇA BENEDITO VALADARES'],

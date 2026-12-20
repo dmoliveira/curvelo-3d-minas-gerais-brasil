@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {bellTower,basilicaFrame,conventWings,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {outline,profile} from '../src/footprints.ts'
+import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
 // The browser downloads no census points, establishment names or raw rasters.
@@ -35,6 +36,16 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(use)known++
   if(today.floors>=4)tall++
 }
+// Keep the bell tower in the projecting eastern bay, not on the ridge.
+const basilica=streets.sites.find(([id])=>id==='w550186474')[2]
+const towerEdge=basilica.slice(4,8).map(([x,z])=>basilicaFrame.local(x/100,z/100))
+for(const i of [0,1]){
+  const mid=towerEdge.reduce((n,p)=>n+p[i]/4,0)
+  assert(Math.abs(bellTower[i]-mid)<.65)
+}
+assert(bellTower[0]>11.5)
+assert(conventWings.every(([x,z])=>x>11.5||z< -21))
+assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))
 // The civic lot includes a garden. Check the door against the public
 // office address point at number 487 and the projected office frontage.
