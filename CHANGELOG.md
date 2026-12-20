@@ -1,5 +1,15 @@
 # Release notes
 
+## [0.18.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.18.0) · A esquina do Hotel Bandeirante
+
+- Em C3, caminhe do Liceu até o abrigo de ônibus. Passe pela casa dos quatro arcos e pela banca azul. Na bifurcação, siga a faixa vermelha até a ilha e escolha a saída para a praça.
+- No [Hotel Bandeirante](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hotel-bandeirante), siga em frente pela galeria entre os carros e a loja de colchões. A recepção fica no fundo. O mapa agora aceita favoritos sob a varanda.
+- A calçada, a curva dos cobogós, os pilares e as vagas seguem as vistas da avenida e da [Rua Raimunda Souza Marques](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-raimunda-souza-marques). A oeste da Viriato, a rua passa a se chamar Coronel Levindo Augusto Pereira.
+- Os pedestres e os carros acompanham as rampas das quatro travessias. [Veja a comparação com as imagens de 2025 e 2026](docs/avenida.md#c3--the-hotel-corner). A recepção é imaginada. A altura das rampas, a posição dos veículos e as medidas das fachadas são estimativas.
+
+![Da parada à ilha de pedestres](docs/images/travessia.jpg)
+![A esquina e a passagem para a recepção](docs/images/galeria-hotel.jpg)
+
 ## [0.17.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.17.0) · Do outro lado do Liceu
 
 - Em C3, veja a casa de cor ocre atrás da grade e suba os cinco degraus da varanda ao lado. Os portões das garagens e a porta da casa ficam fechados.

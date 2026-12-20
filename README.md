@@ -46,6 +46,10 @@ Do outro lado da avenida, procure o muro de lanças e a varanda de ladrilhos. So
 
 [![As sacadas e as duas lojas em frente ao Liceu](docs/images/bras.jpg)](docs/avenida.md#c3--across-from-the-school)
 
+Na bifurcação, pare junto à banca azul e olhe para os cobogós do [Hotel Bandeirante](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hotel-bandeirante). Siga sob a varanda até a recepção. Ao voltar para a avenida, atravesse pela ilha para chegar à Praça Tiradentes.
+
+[![O abrigo de ônibus, a casa dos arcos e a travessia até a praça](docs/images/travessia.jpg)](docs/avenida.md#c3--the-hotel-corner)
+
 No [Antigo Liceu Mineiro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=antigo-liceu-mineiro), entre pelo portão branco do número 651 e vire à direita. A varanda dá para o pátio. Ao sair, siga até a [Matriz de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). O relógio fica na torre à esquerda de quem olha do jardim. Passe entre os vasos para ver o retábulo.
 
 [![Janelas do Liceu, portão do pátio, entrada da Matriz e altar](docs/images/patio.jpg)](docs/avenida.md#c3--liceu-and-matriz)
@@ -156,7 +160,7 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 
 | Prefeitura Municipal · 487 | Hotel Bandeirante · 615 |
 |---|---|
-| ![The flags, planters and long windows of City Hall](docs/images/prefeitura.jpg) | ![Blue posts and the recessed forecourt on the street corner](docs/images/bandeirante.jpg) |
+| ![The flags, planters and long windows of City Hall](docs/images/prefeitura.jpg) | ![The screened balcony and round columns from Rua Raimunda Souza Marques](docs/images/bandeirante.jpg) |
 | **Antigo Liceu Mineiro · 651** | **Escola Dr. Viriato Diniz Mascarenhas** |
 | ![Shuttered upper windows and the timber veranda](docs/images/liceu.jpg) | ![The stepped crest and six tall windows facing Praça Cesário Alvim](docs/images/escola.jpg) |
 | **Curvelo Clube** | **Praça Benedito Valadares** |
@@ -253,7 +257,7 @@ With the **development** server running, use `node scripts/starts.mjs http://127
 
 ## 🌎 How the city works
 
-- **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The source atlas has 489 distinct street and square names. The [street review](src/avenueRoads.ts) brings the total to 490 with Beco Manuel Rocha. Both Silveira Lobo and Viriato Mascarenhas Gonzaga find the same street. The compass gives a direct bearing and straight-line distance.
+- **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The source atlas has 489 distinct street and square names. The [street review](src/avenueRoads.ts) brings the total to 491 with Beco Manuel Rocha and Rua Raimunda Souza Marques. Both Silveira Lobo and Viriato Mascarenhas Gonzaga find the same street. The compass gives a direct bearing and straight-line distance.
 - **Water** follows three lake outlines and six waterway lines. The ground levels off at the banks, then blends back into the terrain. The [reference notes](SOURCES.md#spatial-data) explain the assumed water levels and planting.
 - **Traffic:** the game uses 279 directed road sections, including 191 checked against the December 2026 OpenStreetMap extract. Zoom in for arrows. Dashed brown lines mark roads mapped as under construction. Cars follow seven continuous circuits through Centro and along Avenida Integração. One loop connects São Geraldo with the Matriz and returns past the Coreto. Other local traffic is simulated.
 - **Buildings:** The source atlas contains 19,064 Microsoft and Google roof polygons. Street-level corrections in [the avenue plan](src/avenuePlan.ts) are applied separately at load time. In **Hoje**, 16,816 have satellite height estimates and 8,550 have an approximate use from the 2022 IBGE census. We matched 2,421 probable residential entrances to 2,230 roofs within the walking limits. We also matched 1,035 likely retail openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
