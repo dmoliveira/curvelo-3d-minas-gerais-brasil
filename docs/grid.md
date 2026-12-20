@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · The north side of JK in v0.40.0
+
+[From the grille at 89 to the balconies at 123](avenida.md#c2--sucos-e-salgados). The two openings at 97 lead to one room. The grill at 107 has a separate entrance. At 117 a low frontage replaces part of an oversized apartment block. Walk the north pavement through the gap between the coconut cart and the menu board.
+
+![White grilles, two signs on JK, the imagined snack counter and balconies at 123](images/sucos-jk.jpg)
+
 ### C2 · Sete de Setembro in v0.39.0
 
 [Walk past the three verandas](avenida.md#c2--varandas-da-jk). The sidewalk now continues from the workshop around the garden wall and down the side street. The player can walk, run and sprint both ways past the trees. The houses stay closed.

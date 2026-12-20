@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.40.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.40.0) · Do carrinho de coco às sacadas da JK
+
+- Procure a [casa das grades na JK, 89](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-das-grades-da-jk). A varanda fica entre duas garagens. A calçada segue até o carrinho de água de coco.
+- Entre no [Sucos & Salgados São Geraldo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sucos-salgados-sao-geraldo) pela porta do toldo e saia pela outra. No [Churrasquinho JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=churrasquinho-jk), passe entre os bancos até a grelha. Dá para salvar um favorito dentro de cada salão.
+- Depois do portão com trepadeiras, o número 117 volta a ter fachada baixa. A oficina e as [sacadas do 123](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=sacadas-do-123) ficam à direita de quem olha de frente. O mapa aceita os cinco números da avenida em português, inglês e espanhol.
+- O passeio com ajuda de IA continua experimental. Usamos o Street View de janeiro de 2026 e os endereços do IBGE para conferir a sequência das fachadas. Os interiores das lanchonetes são imaginados. Alturas, vegetação e fundos dos imóveis são estimativas.
+- Veja [quatro cenas do jogo](docs/images/sucos-jk.jpg) e [os pontos de comparação](docs/avenida.md#c2--sucos-e-salgados).
+
 ## [0.39.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.39.0) · Das varandas da JK à Sete de Setembro
 
 - Comece em [Varandas da JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=varandas-da-jk). Atrás da grade branca aparecem dois telhados lado a lado. No número 42, procure o portão na subida e a faixa de pedras ao redor da garagem.

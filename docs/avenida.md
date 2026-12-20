@@ -103,6 +103,22 @@ From [the turn at Praça Voluntários](https://dmoliveira.github.io/curvelo-3d-m
 
 These are street views of private homes. Pins inside the gardens move to the pavement. The widths of the side yards, the roofs behind the ridge lines and the plants are estimates.
 
+## C2 · Sucos e Salgados
+
+For a short detour from the basilica, follow the garden wall downhill and cross Rua Santo Antônio da Estrada. Keep the avenue on your right. Return uphill from the [balconies at 123](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=sacadas-do-123) to reach Praça Voluntários and Avenida Dom Pedro II.
+
+| January 2026 street view | Look for |
+| --- | --- |
+| [The courtyard](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483277,-44.4278653&heading=341.99&pitch=6.04&fov=75) | Two distinct grille patterns at [number 89](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=casa-das-grades-da-jk). A stone pier separates the left grille from a white garage door. |
+| [From Sete de Setembro](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484339,-44.42771&heading=340.38&pitch=4.05&fov=75) and [across JK](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7482887,-44.4276779&heading=333.75&pitch=0.19&fov=75) | Two shops share the view from the end of the side street. The higher orange sign stands to the left of the red frontage. |
+| [The cart and awning](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7482887,-44.4276779&heading=306.26&pitch=5.52&fov=44) | Enter [Sucos & Salgados São Geraldo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=sucos-salgados-sao-geraldo) through either opening. Pass between the tiled counter and the doors. |
+| [The red storefront](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7482887,-44.4276779&heading=356.1&pitch=8.6&fov=44) | Look for the narrow cream door beside [Churrasquinho JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=churrasquinho-jk). The game leaves the wider grille open for visitors. |
+| [The gate and shop at 117](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7482967,-44.4276145&heading=10.38&pitch=5.34&fov=75) and [the balconies](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7482663,-44.4274214&heading=326.93&pitch=20.38&fov=75) | Vines spill across a grey gate. Past the blue shutter frame, two floors of curved balconies overlook a plate workshop. The double gate and small roller shutter are separate. |
+
+![The courtyard, shop signs, juice counter and curved balconies](images/sucos-jk.jpg)
+
+The avenue slopes down past four timber posts. Walk between the cart and the board, then behind the warning sign. The positions of small objects are estimates. The restaurant interiors are fictional. Private gates stay closed. The partly obscured shop at 117 shares the map approach to 123.
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.
