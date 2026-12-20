@@ -32,12 +32,15 @@ export function centroTraffic(atlas:Streets){
     curve.arcLengthDivisions=Math.max(200,points.length*6)
     return {curve,speed,cars,phase,length:curve.getLength()}
   }
+  // One complete loop. Southbound cars leave São Geraldo on the west
+  // side, circle the Matriz, then return past the east sidewalk. Use the
+  // real roundabout exits instead of reversing at the end of each block.
+  const avenue=circuit(6.1,10,.024,[261080651],[261098016],[123296203],
+    [123296198,1],[261098019],[261080651,5,0],[123296194],[261080654,4,18],[509884213])
   const routes=[
-    circuit(4.6,1,.606,[261080654]), // São Geraldo
+    avenue,
     circuit(5,1,.19,[261591173]), // Praça Central do Brasil
     circuit(5.8,3,.03,[509922107],[509922109],[261425408],[123296162,6,5]), // Leque and cinema
-    // Use the two cross-streets rather than U-turns at the tips of the square.
-    circuit(6.1,4,.064,[261098016,2],[123296203],[123296198,1],[261098019,0,1],[261098116]),
     circuit(5.5,4,.08,[261591176],[261409558,2,1],[509939667],[261592759,3],
       [261592761],[261591180],[509939660,1],[261591173,9],[261591173,0,5]),
     // From Antônio Olinto past the courts, along both sides of Des. Elias
@@ -51,5 +54,5 @@ export function centroTraffic(atlas:Streets){
     circuit(7.5,7,.03,[834651968],[123296190,28],[328014464,9],[328014464,0,2],
       [341326702],[341326691,10,24])
   ]
-  return {routes,managed}
+  return {routes,managed,avenue}
 }
