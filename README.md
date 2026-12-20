@@ -26,6 +26,10 @@ Passe pela **Rua Água Boa** para ver as sacadas dos prédios. Na **Avenida dos 
 
 No menu, abra o **Mapa da cidade**. Toque numa rua ou pesquise o nome dela e escolha **Começar aqui**. Para acompanhar as fotos, procure **Praça Voluntários da Pátria**. Você começa de costas para a basílica. Passe pelo canteiro das palmeiras e olhe para trás ao chegar ao ponto de ônibus. Depois, siga pela Avenida Dom Pedro II.
 
+Na **Rua João Camilo de Oliveira**, a entrada laranja da lavanderia fica à esquerda. Do outro lado da avenida, a faixa vermelha contorna as vagas em frente à Polícia Civil. [Compare os dois lados da rua](docs/avenida.md).
+
+[![Saída de São Geraldo, lavanderia, pátio e motos na farmácia](docs/images/joao-camilo.jpg)](docs/avenida.md)
+
 | Ao sair da praça | Na subida da avenida |
 | --- | --- |
 | ![Canteiro de palmeiras e abrigo de ônibus](docs/images/avenida.jpg) | ![Copas podadas e faixa dupla da avenida](docs/images/arvores.jpg) |

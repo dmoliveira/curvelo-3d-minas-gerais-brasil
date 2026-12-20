@@ -2,7 +2,7 @@
 
 Open the map and select the grid counter. North is up. Columns run west to east, rows north to south. The 25 rectangles measure 720 × 760 m each and cover the 3.6 × 3.8 km playable area. **C2** includes the São Geraldo approach. **C3** includes the Matriz and both ends of Praça Tiradentes. The game credits a visit when the player enters the area, including by map travel.
 
-See the [residential views and building review](#entrances-and-building-heights-in-v0110) for the latest pass.
+Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
 ## Street views
 

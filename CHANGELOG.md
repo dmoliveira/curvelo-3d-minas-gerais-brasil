@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.12.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.12.0) · Da Praça São Geraldo à João Camilo
+
+- Em **Hoje**, abra o mapa com **M** e procure **Praça Voluntários da Pátria**. Saia de costas para a basílica e siga pela Avenida Dom Pedro II até a [esquina com a Rua João Camilo de Oliveira](docs/images/joao-camilo.jpg).
+- À direita, os dois blocos da Polícia Civil agora têm dois andares, janelas diferentes e uma entrada com três coberturas curvas. A faixa vermelha atravessa o estacionamento até a fachada envidraçada do outro lado do pátio.
+- À esquerda, a entrada laranja da lavanderia dá para a rua lateral. Na esquina seguinte, procure a farmácia sob a fachada vinho e as seis motos em frente às lojas.
+- Revimos a sinalização, o canteiro, os postes e a fiação. O teste do passeio agora confere também a direção de quatro letreiros e a passagem atrás das motos.
+- As [vistas de comparação de C2](docs/avenida.md) mostram onde olhar. O passeio continua experimental. Medidas, cores e veículos ainda são aproximações.
+
 ## [0.11.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.11.0) · Portas abertas nos bairros
 
 - Em **Hoje**, abra o mapa com **M** e procure **Casa de Deus**, **El Shadday** ou **Assembleia de Deus**. Entre pela porta da frente. As [três fachadas](docs/images/templos.jpg) seguem referências da rua. Os interiores são imaginados e o jogo avisa ao entrar.
