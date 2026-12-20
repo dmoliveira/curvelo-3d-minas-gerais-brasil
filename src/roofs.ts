@@ -27,7 +27,8 @@ function quad(points:T.Vector2[],maxRise:number):Slope|undefined{
 function pitched(points:T.Vector2[],maxRise:number,x:number,z:number,plan?:HipPlan):Slope|undefined{
   if(maxRise<=0)return
   if(points.length===4)return quad(points,maxRise)
-  if(!plan)return
+  // Edited street outlines can have fewer edges than the imported roof.
+  if(!plan||plan[1].length!==points.length)return
   const [extra,faces]=plan
   const vertices=points.slice(),insets=points.map(()=>0)
   for(let j=0;j<extra.length;j+=3){

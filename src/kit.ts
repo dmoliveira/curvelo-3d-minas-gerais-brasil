@@ -110,6 +110,7 @@ export async function materials() {
   const relief=reliefs()
   const types={
     ...names,
+    civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
     bell:[bellGeometry(),metal],
     ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     ...decor(),

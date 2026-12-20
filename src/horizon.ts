@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {outline,profile,type Building} from './footprints'
+import {streetRecord,outline,profile,type Building} from './footprints'
 import type {Ground} from './landmarks'
 import type {Blocks} from './places'
 import {modelRoofs} from './placement'
@@ -8,7 +8,7 @@ export const streetRange=245
 const skylineRange=640
 
 function shell(row:Building,ground:Ground){
-  const points=outline(row)
+  const points=outline(streetRecord(row))
   const levels=points.map(p=>ground(p.x,p.y))
   return {
     points,base:Math.min(...levels)-1.5,minTop:Math.max(...levels)+3.4,
@@ -36,7 +36,7 @@ export class Horizon {
         const d2=(row[0]/100-x)**2+(row[1]/100-z)**2
         if(d2<streetRange**2||d2>=skylineRange**2||modelRoofs.has(row[2]))continue
         visible.push(row)
-        count+=(row.length-6)/2
+        count+=(streetRecord(row).length-6)/2
       }
     }
     const position=new T.BufferAttribute(new Float32Array(count*9),3)

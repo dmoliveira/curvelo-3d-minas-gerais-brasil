@@ -43,6 +43,15 @@ try{
       }
       for(const {points,level} of g.city.lakes)for(const {x,y} of points)
         if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
+      // The thin return on roof 13715 once sealed this parking apron.
+      g.city.update(136,-650)
+      for(let z=-661;z<=-638;z+=.25){
+        if(blocked(139.4,z))obstacles.push(['forecourt',139.4,z])
+      }
+      for(let x=138;x<=145;x+=.25){
+        if(blocked(x,-657))obstacles.push(['avenue',x,-657])
+      }
+      if(!blocked(140,-636.29))obstacles.push('missing forecourt rear wall')
       g.city.update(520,-92)
       if(!blocked(518.15,-92))obstacles.push('missing bank at Lago Sanitária')
       const views=[...places,...g.sights]

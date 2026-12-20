@@ -5,6 +5,14 @@ import * as T from 'three'
 export type Use=''|'h'|'a'|'w'|'p'|'b'|'bakery'|'market'|'pharmacy'
 export type Building=[x:number,z:number,id:number,halfMetres:number,use:Use,fronts:number[],...offsets:number[]]
 
+// Roof 13715's narrow return closes off a paved forecourt. Its first
+// six vertices describe the L-shaped block and retain the mapped shop edge.
+// Keep the original dataset intact for the import and source comparisons.
+export function streetRecord(row:Building):Building{
+  if(row[2]!==13715)return row
+  const [x,z,id,height,use]=row
+  return [x,z,id,height,use,[4,0,1],...row.slice(6,18) as number[]]
+}
 export function outline(row:Building) {
   const points:T.Vector2[]=[]
   const [x,z,,,,,...offsets]=row
@@ -16,7 +24,7 @@ export function profile(row:Building,modern:boolean) {
   const [,,,halfMetres,kind]=row
   const use=modern?kind:''
   const shop=use==='b'||use==='market'||use==='pharmacy'||use==='bakery'
-  const shed=use==='w'
+  const shed=use==='w'||modern&&[11830,18081,1308].includes(row[2])
   // Satellite height describes the whole roof, not an eaves or floor survey.
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const height=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2

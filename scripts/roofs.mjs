@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {Roofs} from '../src/roofs.ts'
-import {outline,profile} from '../src/footprints.ts'
+import {outline,profile,streetRecord} from '../src/footprints.ts'
 import atlas from '../public/city/blocks.json' with {type:'json'}
 
 // Render each roof independently, including concave corners and the
@@ -10,6 +10,12 @@ let plans=0,eligible=0,triangles=0
 for(const row of Object.values(atlas.cells).flat()){
   const [x,z,id]=row,plan=atlas.hips[id],points=outline(row)
   const mesh=new Roofs(true)
+  const revised=streetRecord(row)
+  if(revised!==row){
+    const corrected=new Roofs(true)
+    assert.equal(corrected.cover(outline(revised),10,2.4,x,z,id,true,plan),0)
+    assert(corrected.vertices.every(Number.isFinite))
+  }
   const rise=mesh.cover(points,10,2.4,x,z,id,false,plan)
   const {vertices,uv}=mesh
   if(plan){

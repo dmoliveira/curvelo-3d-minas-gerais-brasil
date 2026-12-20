@@ -1,4 +1,4 @@
-import {outline} from './footprints'
+import {streetRecord,outline} from './footprints'
 import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
@@ -108,7 +108,7 @@ export class Cartography {
       const tile=new Path2D()
       for(const record of records){
         const p=modelRoofs.has(record[2])?this.sites:tile
-        const points=outline(record)
+        const points=outline(streetRecord(record))
         p.moveTo(points[0].x,points[0].y)
         for(let i=1;i<points.length;i++)p.lineTo(points[i].x,points[i].y)
         p.closePath()

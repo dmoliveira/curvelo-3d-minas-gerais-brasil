@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
-import {frontageBays,outline,profile,trades} from '../src/footprints.ts'
+import {streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -18,6 +18,11 @@ for(const {roof,frame,width} of districtHalls){
     assert(corners.some(p=>Math.hypot(x-p.x,z-p.y)<.02),'front edge of '+roof)
   }
 }
+const corner=streetRecord(records.find(row=>row[2]===13715))
+assert.equal(outline(corner).length,6)
+assert(ShapeUtils.isClockWise(outline(corner)))
+assert.equal(ShapeUtils.triangulateShape(outline(corner),[]).length,4)
+assert.deepEqual(outline(corner).slice(4,6).map(p=>p.toArray()),[[141.33,-623.14],[141.09,-636.35]])
 let signs=0,openings=0,multiple=0
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){

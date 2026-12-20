@@ -1,6 +1,7 @@
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
-import {frontageBays,outline,profile,trades,type Building,type Front,type Trade} from './footprints'
+import {pedroFront,streetColors} from './pedro'
+import {streetRecord,frontageBays,outline,profile,trades,type Building,type Front,type Trade} from './footprints'
 import {bayCount,paneCount,shopByRoof,type Store} from './placement'
 import type {Ground} from './landmarks'
 
@@ -228,6 +229,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
                          ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan) {
+  record=streetRecord(record)
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
   const style=profile(record,modern),store=modern?shopByRoof.get(id):undefined
@@ -240,7 +242,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
   const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
   const h=top-rise-high,base=low-high-.72
-  const color=floors>3?0xe8e2d4:walls[seed%walls.length],trim=trims[seed%trims.length]
+  const color=(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
   const detail=distance<125
   for(let i=0;i<points.length;i++){
     const a=points[i],b=points[(i+1)%points.length]
@@ -250,6 +252,10 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     barriers.add(u,v,width,.21,angle)
     side.add('wall',id===6460?0xfff5e4:color,0,(h+base)/2,-.079,width+.13,h-base,.22)
     side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
+    if(detail&&modern&&streetColors[id]){
+      const foot=ground(u,v)-high
+      if(pedroFront(side.at(0,foot,0),id,i,width,h-foot,distance<80,ground))continue
+    }
     if(width<2.4)continue
     const front=fronts.includes(i)
     const primary=i===fronts[0]
