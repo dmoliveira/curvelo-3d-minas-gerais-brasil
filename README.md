@@ -228,6 +228,8 @@ node scripts/canopy.mjs
 node scripts/traffic.mjs
 node scripts/birds.mjs
 node scripts/capture.mjs
+# Simulate intermittent and sustained file failures during startup.
+node scripts/loading.mjs
 node scripts/play.mjs
 node scripts/languages.mjs
 node scripts/favorites.mjs

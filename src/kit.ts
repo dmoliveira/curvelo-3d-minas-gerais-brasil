@@ -1,5 +1,6 @@
 import {StreetLetters,letteringSheet,type Lettering} from './lettering'
 import {signs} from './venues'
+import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor,ripples} from './surfaces'
@@ -18,8 +19,24 @@ export function random(seed:number) {
 }
 export async function materials() {
   const loader=new T.TextureLoader()
+  const texture=(path:string)=>loadAsset(path,url=>loader.loadAsync(url))
+  const brush=[paintedLeaves(),paintedLeaves(true)]
+  // The custom surface shaders still require all their UV channels. A
+  // single texel preserves the material's tint and a flat normal under sun.
+  const muted:Record<string,number[]>={asphalt_04_base:[116,112,110],terra_base:[174,130,97],grama:[132,157,82],telha_base:[189,115,76],tijolo_base:[180,125,93]}
+  const fallback=(name:string)=>{
+    if(name==='leaves'||name==='ipe')return brush[name==='leaves'?0:1]
+    const rgb=name.endsWith('_normal')?[128,128,255]:name.endsWith('_orm')?[255,224,0]:muted[name]??[210,204,196]
+    const map=new T.DataTexture(new Uint8Array([...rgb,255]),1,1)
+    map.needsUpdate=true
+    return map
+  }
   async function load(name:string,color=true) {
-    const map=await loader.loadAsync(`./materials/${name}.webp`)
+    const map=await texture(`./materials/${name}.webp`).catch(error=>{
+      if(name==='sky')throw error
+      console.warn('Using local material fallback:',name)
+      return fallback(name)
+    })
     if(color) map.colorSpace=T.SRGBColorSpace
     map.anisotropy=6
     map.wrapS=map.wrapT=T.RepeatWrapping
@@ -38,7 +55,7 @@ export async function materials() {
     surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),
     surface('tijolo',1.6),surface('terra',3),load('grama'),
     surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85),
-    surface('brick_pavement_02',3.2),loader.loadAsync('./city/cover.png'),loader.loadAsync('./city/land.png')
+    surface('brick_pavement_02',3.2),texture('./city/cover.png'),texture('./city/land.png')
   ])
   wood.roughness=.61
   marble.roughness=.46
@@ -158,7 +175,6 @@ export async function materials() {
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
-  const brush=[paintedLeaves(),paintedLeaves(true)]
   function illustrate(active:boolean){
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers

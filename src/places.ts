@@ -1,3 +1,4 @@
+import {loadAsset} from './assets'
 import {avenuePlan} from './avenuePlan'
 import type {HipPlan} from './roofs'
 import type {Building,Front,HomeFront} from './footprints'
@@ -120,13 +121,15 @@ export type Preferences = typeof defaults
 export const prefs = Object.assign({}, defaults, JSON.parse(localStorage.getItem('curvelo-prefs')||'{}')) as Preferences
 export const seen: number[] = JSON.parse(localStorage.getItem('curvelo-places')||'[]')
 export async function data<T>(file:string):Promise<T> {
-  const req = await fetch(`./city/${file}.json?v=${version}`)
-  if (!req.ok) throw new Error(`City data: ${req.status}`)
-  return req.json()
+  return loadAsset(`./city/${file}.json?v=${version}`,async url=>{
+    const req=await fetch(url)
+    if(!req.ok)throw new Error(`City data: ${req.status}`)
+    return req.json()
+  })
 }
 let atlas: Promise<Streets> | undefined
-export const streets = () => atlas ??= data<Streets>('streets')
+export const streets = () => atlas ??= data<Streets>('streets').catch(error=>{atlas=undefined;throw error})
 // Per 128 m cell, integer pixel edges (east, south), height and diameter in decimetres.
 export type Blocks = {homes?:Record<number,HomeFront[]>,exposed?:Record<number,number[]>,canopy:Record<string,[number,number,number,number][]>,hips:Record<number,HipPlan>,terrain:number[][],fronts:Record<number,Front[]>,cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined
-export const blocks = () => buildings ??= data<Blocks>('blocks').then(avenuePlan)
+export const blocks = () => buildings ??= data<Blocks>('blocks').then(avenuePlan).catch(error=>{buildings=undefined;throw error})

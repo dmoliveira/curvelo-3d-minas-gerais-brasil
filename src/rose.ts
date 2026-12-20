@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {loadAsset} from './assets'
 import {Batch,pi} from './kit'
 
 // Glass behind the pierced stone. Geometry carries the silhouette and
@@ -44,7 +45,7 @@ function glass(){
 }
 
 export async function roseWindow(root:T.Group,loader:GLTFLoader){
-  const {scene}=await loader.loadAsync('./city/saogeraldo.glb')
+  const {scene}=await loadAsset('./city/saogeraldo.glb',url=>loader.loadAsync(url))
   const stone=scene.getObjectByName('rose') as T.Mesh
   stone.material=new T.MeshStandardMaterial({color:0x97ab88,roughness:.82})
   stone.castShadow=stone.receiveShadow=true

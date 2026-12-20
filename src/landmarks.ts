@@ -8,6 +8,7 @@ import {lobby} from './publicRooms'
 import {churches,nave,opening,barrier,type Room} from './rooms'
 import {mariaAmalia,historicFronts} from './architecture'
 import * as T from 'three'
+import {loadAsset} from './assets'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {chapels,chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
@@ -849,7 +850,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   cinema.scale.x=cinemaScale
   const loader=new GLTFLoader()
   const cinemaModel=async(file:string)=>{
-    const obj=(await loader.loadAsync(`./city/${file}.glb`)).scene
+    const obj=(await loadAsset(`./city/${file}.glb`,url=>loader.loadAsync(url))).scene
     obj.traverse(n=>{
       if(!(n instanceof T.Mesh))return
       n.material.flatShading=true;n.material.metalness=0;n.material.roughness=.73
