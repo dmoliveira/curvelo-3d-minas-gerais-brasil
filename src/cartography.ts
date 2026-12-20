@@ -3,7 +3,7 @@ import {roadProfile} from './roads'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
-import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
+import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
 // The main map and the HUD share these paths. Map coordinates are local
@@ -145,6 +145,22 @@ export class Cartography {
       const tile=new Path2D()
       for(const record of records){
         if(canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
+        if(record[2]===2408){
+          // The upper storey covers the parking and the pedestrian
+          // approach. Keep the tiled walk available for a map pin.
+          const {world}=hotelFrame
+          this.parking.moveTo(...world(0,0))
+          this.parking.lineTo(...world(8.46,0))
+          this.parking.lineTo(...world(8.46,-hotelDepth))
+          this.parking.lineTo(...world(0,-hotelDepth))
+          this.parking.closePath()
+          this.sites.moveTo(...world(0,-hotelDepth))
+          for(const [u,v] of [[8.46,-hotelDepth],[8.46,-.74],[18.26,-.74],
+            [18.26,-14],[16.29,-14],[16.29,-46.21],[.38,-46.21],[0,-37.41]])
+            this.sites.lineTo(...world(u,v))
+          this.sites.closePath()
+          continue
+        }
         const p=modelRoofs.has(record[2])?this.sites:tile
         const points=outline(record)
         p.moveTo(points[0].x,points[0].y)

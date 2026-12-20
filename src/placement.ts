@@ -96,6 +96,11 @@ export const gymCentre:Pair=[93,665.5]
 // room are reached through the gate, on edge 5 overlooking the south yard.
 export const liceuFrame=frontage([137.28,-433.11],[149.15,-433.39],0)
 export const liceuDoor=3.1
+// Corner of roof 2408. The covered walk and its columns run parallel
+// to the long edge on Rua Raimunda Souza Marques. The avenue face is
+// oblique by just over six degrees, at (18.26, 2) in this frame.
+export const hotelFrame=frontage([151.35,-378.67],[150,-416.06],0,0)
+export const hotelAisle=7.18,hotelDepth=24.84
 export const facades=[
   {id:13816,name:'Curvelo Clube',square:'Praça Benedito Valadares, 235',
    frame:frontage([10.41,-19.27],[10.88,-34.18],0),spawn:[29,-24.35],door:[-2.21,3.91],pitch:.074},
@@ -104,7 +109,7 @@ export const facades=[
   {id:2329,name:'Antigo Liceu Mineiro',square:'Avenida Dom Pedro II, 651',
    frame:liceuFrame,spawn:liceuFrame.world(2.44,9.55),door:[liceuDoor,3.12],pitch:.322},
   {id:2408,name:'Hotel Bandeirante',square:'Avenida Dom Pedro II, 615',
-   frame:frontage([151.35,-378.67],[152.69,-397.00],0),spawn:[171,-383.72],door:[-2.67,.76],pitch:.107},
+   frame:hotelFrame,spawn:hotelFrame.world(hotelAisle,10.8),door:[hotelAisle,-hotelDepth+.41],pitch:.192},
 ] satisfies {id:number,name:string,square:string,frame:ReturnType<typeof frontage>,spawn:Pair,door:Pair,pitch:number}[]
 
 // Microsoft edge endpoints in the same order as blocks.json, seen from
@@ -315,7 +320,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
       return {name,square,entry,at:[lot.bounds[0],lot.bounds[1]] as Pair,spawn:lot.spawn,pitch:lot.pitch}
     }),
     ...facades.map(({id,name,square,frame,spawn,door,pitch})=>({
-      name,square,at:frame.world(0,-4),look:id===8272?frame.world(13.46,-5.12):frame.world(door[0],0),
+      name,square,at:id===2408?frame.world(hotelAisle,-hotelDepth):frame.world(0,-4),look:id===8272?frame.world(13.46,-5.12):frame.world(door[0],0),
       entry:frame.world(...door),spawn,pitch
     })),
     ...stadiums(atlas).map(lot=>lot.view),

@@ -56,6 +56,23 @@ try{
             test(!g.walls.blocked(...frame.world(.66*s,22.17)),'entrance between the palms')
           }
         }
+        if(name==='Hotel Bandeirante'){
+          const {hotelFrame,hotelDepth,hotelAisle}=await import('/src/placement.ts')
+          const {cartography}=await import('/src/cartography.ts')
+          const map=cartography(g.city.atlas,g.city.blocks)
+          for(let z=-.15;z>=-hotelDepth+.01;z-=.25){
+            const p=hotelFrame.world(hotelAisle,z)
+            test(!map.obstructed(p)&&map.openSpace(p),'hotel arcade on the map')
+          }
+          test(map.obstructed(hotelFrame.world(11.36,-4.13)),'covered shop on the map')
+          g.city.update(...hotelFrame.world(hotelAisle,-4))
+          const clear=(x,z)=>!g.walls.blocked(...hotelFrame.world(x,z))&&!g.city.walls.blocked(...hotelFrame.world(x,z))
+          for(let z=2;z>=-hotelDepth-.55;z-=.125)for(const s of [-1,1])
+            test(clear(hotelAisle+s*.377,z),'covered path to reception '+[s,z])
+          for(let i=0;i<9;i++)
+            test(clear(2.94,-(i+.5)*hotelDepth/9)===(g.era==='1963'),'hotel parking by era')
+          test(!clear(3.44,.106)&&!clear(5.61,-3.41)&&!clear(9.64,-1.264),'screen, planter and shop')
+        }
         if(name==='Antigo Liceu Mineiro'){
           const [x,z]=frame.world(8,4.15)
           g.city.update(x,z)

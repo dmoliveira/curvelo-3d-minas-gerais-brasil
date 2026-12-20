@@ -14,6 +14,7 @@ import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
 import {chaletGrounds} from './chale'
 import {houseGardens} from './quintais'
+import {hotelCars} from './bandeirante'
 import {marketLane,marketStreet,parkCurb} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
@@ -892,6 +893,7 @@ export class City {
       houseGardens(b,walls,walk,lawn,ground,near(170,-451,107))
       chaletGrounds(b,walls,walk,lawn,ground,near(174,-411,91))
       marketStreet(b,walls,ground,this.lights)
+      hotelCars(b,walls,ground)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){

@@ -1,9 +1,10 @@
 import * as T from 'three'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
+import {bandeirante} from './bandeirante'
 import {outline} from './footprints'
 import {lobby,type Plan} from './publicRooms'
 import {barrier,type Room} from './rooms'
-import {amalia,atDoor,facades,hallFrame,hallRoof,liceuDoor} from './placement'
+import {amalia,atDoor,facades,hallFrame,hallRoof,hotelAisle,hotelDepth,liceuDoor} from './placement'
 import type {Blocks} from './places'
 
 const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
@@ -226,81 +227,6 @@ function club(b:Batch,block:Block){
   }
 }
 
-// Two-storey corner hotel on Dom Pedro II. The upper floor spans the
-// forecourt. The recessed shop and the supports are solid at street level.
-function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
-  const blue=0x7798ae,yellow=0xf8d78b
-  b.box(yellow,-1.19,6.16,-.07,15.92,3.42,.23)
-  for(const x of [-5.11,-1.75,1.34,4.12,7.83])sash(b,x,6.06,.079,2.15,1.91,white)
-  for(const y of [4.54,7.86]){
-    b.box(white,-1.23,y,.86,15.94,.28,2.04)
-    b.add('post',white,-8.96,y,1.03,1.72,.28,1.72)
-  }
-  for(const x of [-8.95,-4.88,-.82,3.25,6.46])b.box(blue,x,6.24,1.68,.15,3.38,.2)
-  b.box(yellow,-1.3,4.94,1.68,15.58,.38,.21)
-  b.box(blue,-1.32,5.82,1.68,15.62,.085,.14)
-  for(let j=0;j<61;j++)for(const s of sides)
-    b.box(red,-8.83+j*.25,5.45,1.7,.081,.73,.088,0,s*.48)
-  b.box(blue,0,4.22,.67,18.41,.34,1.75)
-  // Only the right-hand part of the frontage reaches the pavement.
-  // The adjoining hotel forecourt has a low perforated screen.
-  b.box(white,3.61,1.93,-4.13,10.67,4.35,6.38)
-  block(3.61,-4.13,10.67,6.38)
-  b.box(0x253960,3.61,3.42,-.74,10.9,1,.76)
-  for(const x of [-.37,2.28,4.93,7.58]){
-    b.add('glass',0x638090,x,1.52,-.87,2.36,2.71,.12)
-    b.box(white,x,2.48,-.79,2.4,.098,.1)
-    b.box(white,x,1.49,-.74,.073,2.91,.067)
-    b.add('light',0xfff1bb,x,2.92,-.54,.44,.047,.21)
-  }
-  sign(modern,'Colchões Ortobom',3.61,3.42,-.34,3.83,.68,0,'#ffffff','#253960')
-  for(const y of [.14,1.09])b.box(blue,-6.42,y,.11,5.94,.23,.32)
-  for(let j=0;j<22;j++)for(const s of sides)
-    b.box(red,-9.16+j*.26,.61,.11,.087,.84,.12,0,s*.48)
-  b.box(blue,-3.52,.63,.11,.26,1.21,.31)
-  block(-6.42,.11,5.94,.32)
-  // Turn the shop windows into the shaded portico.
-  const returns=b.at(-1.73,0,-4.42,-pi/2)
-  for(let j=0;j<3;j++){
-    returns.add('glass',0x476472,(j-1)*2.19,1.44,.07,2.03,2.71,.09)
-    returns.box(white,(j-1)*2.19,1.44,.14,.071,2.82,.13)
-  }
-  returns.box(0x253960,.59,3.42,.19,5.85,1,.68)
-  const wing=b.at(-9.17,0,-.11,-pi/2+.109)
-  for(let j=0;j<12;j++)sash(wing,-j*3.91-1.74,6.28,.07,1.4,1.53,white)
-  wing.box(blue,-23.4,4.12,.22,46.85,.39,.68)
-  for(let j=0;j<5;j++){
-    const at=j*5.26
-    wing.box(blue,-at,2,.28,.42,4.16,.48)
-    for(const s of sides)wing.box(blue,-at+s*.46,3.77,.28,1.12,.43,.53,0,s*.45)
-    block(-9.4-at*.109,-at,.58,.53)
-  }
-  b.box(white,-.72,1.96,-20.53,14.1,4.4,4.21)
-  block(-.72,-20.53,14.1,4.21)
-  b.box(cream,-3.56,1.98,-34.16,14.22,4.56,23.61, .109)
-  block(-3.56,-34.16,14.22,23.61,.109)
-  for(let j=0;j<4;j++){
-    const x=-5.44-j*4.5
-    wing.add('light',0xfff1bb,x,4.08,-1.64,1.01,.079,.4)
-    if(!j)continue
-    const entrance=wing.at(x,0,-2.84)
-    entrance.add('glass',0x31444a,0,1.11,0,2.21,2.25,.13)
-    entrance.add('disk',0x31444a,0,2.22,.13,2.21,2.18,1)
-    entrance.add('arch',cream,0,2.22,.19,2.4,2.4,1.4)
-    entrance.box(cream,0,1.16,.14,.085,2.38,.12)
-  }
-  b.box(0xdacbb4,-5.56,.026,-3.73,7.6,.089,8.28)
-  b.box(white,-8.89,1.99,-7.36,2.1,4.51,.28)
-  block(-8.89,-7.36,2.1,.28)
-  sash(b,-7.42,1.56,-7.14,2.48,2.72,blue)
-  sash(b,-4.98,1.56,-7.14,2.12,2.72,blue)
-  sign(modern,'HOTEL BANDEIRANTE',-6,3.67,-7.18,5.35,.58,0,'#5b3526','#ffefcf')
-  b.box(blue,-9.25,3.07,.32,.62,2.32,.55)
-  root.add(modern)
-  for(const [j,letter] of [...'HOTEL'].entries())
-    sign(modern,letter,-9.25,3.97-j*.45,.62,.6,.46,0,'#2d2320','#ffb74d')
-}
-
 // Avenida Dom Pedro II, 487. The municipal photo shows three levels, a
 // broad blank pier on the left and two continuous bands of office windows.
 function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
@@ -398,7 +324,7 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
   const modern=new T.Group()
   const records=Object.values(blocks.cells).flat()
   const offices=new T.Group()
-  const parapets:Record<number,number>={14884:13.26,8272:5.75,2329:7.26,2408:8.57,13816:4.92}
+  const parapets:Record<number,number>={14884:13.26,8272:5.75,2329:7.26,2408:9.42,13816:4.92}
   // Each index identifies the roof edge replaced by a working front wall.
   // The hotel has its own open colonnade at ground level.
   const plans:Record<number,Omit<Plan,'frame'|'name'> & {x:number,z:number,edge:number}>={
@@ -408,7 +334,7 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     8272:{kind:'classroom',x:13.46,z:-5.12,edge:13,width:8.29,depth:12,height:3.84,gap:2.12,paint:0xffebd0},
     2329:{kind:'liceu',x:0,z:0,edge:5,width:11.87,depth:14.55,height:3.51,gap:1.87,door:liceuDoor,
       paint:0xfff5e8,floor:.25,stairs:{width:2.25,run:.6,landing:2.11}},
-    2408:{kind:'hotel',x:-.72,z:-7.36,edge:-1,width:14.1,depth:11.14,height:4.1,gap:1.82,door:-1.95,paint:0xffebc6}
+    2408:{kind:'hotel',x:7.96,z:-hotelDepth,edge:-1,width:15.83,depth:11.94,height:5,gap:2.15,door:hotelAisle-7.96,paint:0xfffdf5}
   }
   for(const {frame,id,name} of [...facades,{frame:hallFrame,id:14884,name:'Prefeitura Municipal'}]){
     const root=site(frame.east,frame.south,frame.yaw),b=new Batch()
@@ -427,7 +353,7 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     // Scale the shell UVs once so colour, normal and roughness stay aligned.
     const uv=shell.getAttribute('uv')
     for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.54,uv.getY(i)*.54)
-    plaster.color.set(id===2408?0xffedc7:id===14884?0xe8edee:0xfff7e4)
+    plaster.color.set(id===2408?0xf7f7ee:id===14884?0xe8edee:0xfff7e4)
     const body=new T.Mesh(shell.rotateX(-pi/2).translate(0,base,0),plaster)
     body.castShadow=body.receiveShadow=true
     root.add(body)
@@ -458,7 +384,12 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
       block(18.24,-5.59,1.48,.65)
       school(b,block)
     }
-    if(id===2408)hotel(b,block,root,modern)
+    if(id===2408){
+      const fronts=new Batch()
+      bandeirante(b,fronts,block)
+      modern.add(fronts.build(m))
+      root.add(modern)
+    }
     root.add(b.build(m))
   }
   return [modern,offices]

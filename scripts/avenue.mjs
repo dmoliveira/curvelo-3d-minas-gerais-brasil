@@ -15,6 +15,7 @@ try{
   }
   const indoors=()=>p.waitForFunction(()=>document.querySelector('#region')?.textContent.includes('Interior imaginado'))
   for(const [slug,name] of [
+    ['hotel-bandeirante','Hotel Bandeirante'],
     ['antigo-liceu-mineiro','Antigo Liceu Mineiro'],
     ['matriz-de-santo-antonio','Matriz de Santo Antônio'],
     ['coreto-da-praca-tiradentes','Coreto da Praça Tiradentes']

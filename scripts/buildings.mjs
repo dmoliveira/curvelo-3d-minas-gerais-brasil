@@ -7,7 +7,7 @@ import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
 import {Box2,ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
-import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hotelAisle,hotelDepth,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {reviewedHeights,aguaBoa,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
@@ -251,6 +251,19 @@ for(const [x,z] of hallRoof)assert(hallFrame.local(x/100,z/100)[1]<.01)
 // A new source order or a clipped frontage must not displace the model.
 for(const {id,frame} of facades){
   const points=outline(records.find(row=>row[2]===id))
+  if(id===2408){
+    // Control both faces of this oblique corner and the full depth of
+    // the side colonnade. The origin here is the corner, not mid-edge.
+    for(const [u,v] of [[0,0],[18.26,2],[0,-37.41],[16.29,-46.21]]){
+      const [x,z]=frame.world(u,v)
+      assert(points.some(p=>Math.hypot(p.x-x,p.y-z)<.03),'hotel roof corner '+[u,v])
+    }
+    const {door,spawn}=facades.find(item=>item.id===id)
+    assert.equal(door[0],hotelAisle)
+    assert(door[1]< -24&&hotelDepth>24)
+    assert(Math.abs(frame.local(...spawn)[0]-door[0])<.001)
+    continue
+  }
   if(id===2329){
     assert(frame.world(0,7)[1]>frame.south+6.99,'Liceu veranda faces the southern courtyard')
     assert(points.every(p=>frame.local(p.x,p.y)[1]<.02),'rear of the Liceu')

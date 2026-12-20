@@ -12,7 +12,8 @@ const lines=[
   'ED. ÁGATA','261','Micro','INTERNET FIBRA ÓPTICA','225','2','0',
   'BOM PALADAR','HORTIFRUTI','CENTRAL','ATACADO E VAREJO','MAIS','CELULAR','MANUTENÇÃO E ACESSÓRIOS',
   'CASA DE CARNES','ROCHA','PONTO','do Açaí','Lanchonete','689','675','Suco natural','PROMOÇÃO','TÁXI','ALUGA-SE','GARAGEM',
-  'ATACADÃO DO BRÁS','DIRETO DE SÃO PAULO','CONFECÇÕES','Petshop','Sítios e Quintais','662','650'
+  'ATACADÃO DO BRÁS','DIRETO DE SÃO PAULO','CONFECÇÕES','Petshop','Sítios e Quintais','662','650',
+  'HOTEL BANDEIRANTE','HB','H','T','L','DU SONO','COLCHÕES','Ortobom','615'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does
