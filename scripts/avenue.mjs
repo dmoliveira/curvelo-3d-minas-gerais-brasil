@@ -158,6 +158,7 @@ try{
     ['drogaria-cristina','Drogaria Cristina'],
     ['cooperativa-dedo-de-gente','Cooperativa Dedo de Gente'],
     ['protege-jp','Protege JP'],
+    ['nucleo-de-medicina','Núcleo de Medicina'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

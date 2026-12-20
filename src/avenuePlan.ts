@@ -11,6 +11,9 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // Step back the right wing at the Núcleo de Medicina behind its lawn.
+  roof(214,16,'b',[3,5],[[52.68,-800.93],[49.31,-822.8],[39.49,-821.31],[42.44,-798.35],
+    [46.71,-798.85],[46.55,-800.22]]),
   // The Casa dos Idosos fronts a small fenced terrace.
   roof(11836,16,'b',[0],[[56.79,-798.76],[69.65,-800.27],[68.43,-810.09],[54.59,-809.67]]),
   // The deep navy balcony projects over the sales floor entrance at 49.

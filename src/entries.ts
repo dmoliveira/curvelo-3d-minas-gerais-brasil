@@ -1,3 +1,4 @@
+import {clinicLobby} from './nucleo'
 import {safetyFloor} from './protege'
 import {craftApron,craftRoom} from './artesanato'
 import {inDiniz,onPassage,passageHeight,passage} from './dinizPassage'
@@ -178,6 +179,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===214)return clinicLobby(b,table,y,barrier)
   if(id===5619)return safetyFloor(b,table,y,w,barrier)
   if(id===740)return craftRoom(b,table,y,w,barrier)
   if(id===-19436)return idealRoom(b,table,shop.edge,barrier,y,w)

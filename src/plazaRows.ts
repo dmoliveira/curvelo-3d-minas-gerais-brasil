@@ -51,5 +51,9 @@ export function northWalk(x:number,z:number){
 
 // Closed terraces and side yards share their map and collision extents.
 export const northPlots:[number,number,number,number][]=[
-  [39.567,-5.186,15.214,2.175]
+  [39.567,-5.186,15.214,2.175],
+  [21.026,-4.242,8.356,.197],[29.517,-4.242,4.562,.197],
+  [21.963,-6.856,3.601,.826],[28.757,-8.175,2.491,.826],
+  [31.788,-7.158,.192,5.924],[16.964,-7.471,.221,6.499],
+  [25.031,-6.379,.297,4.564],[27.311,-6.379,.297,4.564]
 ]
