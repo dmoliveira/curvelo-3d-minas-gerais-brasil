@@ -117,3 +117,26 @@ export function bellGeometry(){
   ]
   return new T.LatheGeometry(profile.reverse().map(([x,y])=>new T.Vector2(x,y)),40)
 }
+
+// Profiles for the open chapels. One unit of depth, centred on the origin,
+// lets the exterior reveals and the inner window panels share a contour.
+export function reliefs(){
+  const panel=(s:T.Shape)=>new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false,curveSegments:15}).translate(0,0,-.5)
+  const arch=new T.Shape()
+  arch.moveTo(-.5,-.5)
+  arch.lineTo(-.5,.14)
+  arch.quadraticCurveTo(-.49,.36,0,.5)
+  arch.quadraticCurveTo(.49,.36,.5,.14)
+  arch.lineTo(.5,-.5)
+  arch.closePath()
+  const rise=new T.Shape()
+  rise.moveTo(-.5,-.5);rise.lineTo(.5,.5);rise.lineTo(.5,-.5);rise.closePath()
+  const crown=new T.Shape()
+  crown.moveTo(-.5,-.5);crown.lineTo(-.5,.5)
+  for(let j=0;j<3;j++){
+    const x=j/3-.5
+    crown.bezierCurveTo(x+.041,-.049,x+.292,-.049,x+1/3,.5)
+  }
+  crown.lineTo(.5,-.5);crown.closePath()
+  return {arch:panel(arch),rise:panel(rise),crown:panel(crown)}
+}

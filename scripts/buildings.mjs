@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {bellTower,basilicaFrame,conventWings,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
@@ -69,6 +69,17 @@ assert(bellTower[0]>11.5)
 assert(conventWings.every(([x,z])=>x>11.5||z< -21))
 assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))
+for(const {roof,edge,frame,way,width,depth} of parishes){
+  const record=records.find(r=>r[2]===roof)
+  const points=outline(record)
+  assert(streets.sites.some(([id])=>id===way)&&modelRoofs.has(roof))
+  for(const k of [0,1]){
+    const p=points[(edge+k)%points.length]
+    const [a,c]=frame.local(p.x,p.y)
+    assert(Math.abs(c)<.01&&Math.abs(a-(k-.5)*width)<.1,'portal must face its surveyed edge')
+  }
+  assert(Math.abs(Math.min(...points.map(p=>frame.local(p.x,p.y)[1]))+depth)<.3)
+}
 for(const id of [-23449,-26621]){
   const row=records.find(r=>r[2]===id)
   assert(row&&row[3]&&row[4]&&row[5].length,'lost the supported adjoining roof '+id)

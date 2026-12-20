@@ -4,13 +4,14 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
 
 const foundations=[
+  ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
   [117,-745,40,62],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
   [-17,-627,34,32],[142,-440,14,11],[133,-387,27,12],[116,404,36,37],[277,632,41,34],[132,630,69,61],
   [218,1318,55,63],[950,987,65,53],[-1049,333,76,70],
@@ -519,6 +520,10 @@ export class City {
       walk.grid(...coretoCentre,10,8,0,-.036,ground)
       walk.grid(161,-238,3.1,23,-.28,-.03,ground)
     }
+    for(const {frame,apron,width} of parishes){
+      if(!near(frame.east,frame.south,205))continue
+      walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
+    }
     this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
@@ -557,7 +562,10 @@ export class City {
     group.add(floor.mesh(this.m.stone),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     const reserved=(u:number,v:number,r:number)=>
-      reservedLots.some(([cx,cz,w,d])=>Math.abs(u-cx)<w+r&&Math.abs(v-cz)<d+r)||
+      parishes.some(({frame,width,depth,apron})=>{
+        const [a,c]=frame.local(u,v)
+        return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<apron+r
+      })||reservedLots.some(([cx,cz,w,d])=>Math.abs(u-cx)<w+r&&Math.abs(v-cz)<d+r)||
       this.fields.some(({frame,w,d})=>{
         const [a,c]=frame.local(u,v)
         return Math.abs(a)<w/2+12+r&&Math.abs(c)<d/2+5+r
@@ -593,6 +601,20 @@ export class City {
       if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37))return
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
+    }
+    // Compact plantings flank the paved approaches, clear of the aisles.
+    for(const {kind,frame,width,apron} of parishes){
+      if(!near(frame.east,frame.south,150))continue
+      for(const s of sides){
+        if(kind==='isa')continue
+        const [x,z]=frame.world((width*.5-1.7)*s,apron*.59)
+        if(onStreet(x,z,1.4)||walls.blocked(x,z))continue
+        const border=b.at(x,ground(x,z),z,frame.yaw)
+        border.box(0xae937a,0,.103,0,2.64,.31,2.65)
+        hedge(border,2.57,.91,162+3*s)
+        if(kind!=='sagrada')tree(border,3.34+s*.17,false,Math.round(x*100+z))
+        walls.add(x,z,2.61,2.64,frame.yaw)
+      }
     }
     for(const [u,v] of this.trees){
       if(walls.blocked(u,v))continue

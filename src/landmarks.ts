@@ -1,3 +1,4 @@
+import {buildParish} from './parish'
 import {sanctuary} from './sanctuary'
 import {lobby} from './publicRooms'
 import {churches,nave,opening,barrier,type Room} from './rooms'
@@ -5,7 +6,7 @@ import {historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
+import {parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
@@ -688,6 +689,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
     matriz(b);nave(b,walls,churches[1])
   })
+  for(const plan of parishes){
+    const {east,south,yaw}=plan.frame
+    build(east,south,yaw,(b,root)=>buildParish(b,root,walls,rooms,plan))
+  }
   const updateClock=towerClock(parish,m)
   sign(parish,'IHS',0,11.48,21.92,1.32,.86,0,'#aa7432',null)
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,rooms,lot))

@@ -69,7 +69,25 @@ export const facades=[
    frame:frontage([151.35,-378.67],[152.69,-397.00],0),spawn:[171,-383.72],door:[-2.67,.76],pitch:.107},
 ] satisfies {id:number,name:string,square:string,frame:ReturnType<typeof frontage>,spawn:Pair,door:Pair,pitch:number}[]
 
-export const modelRoofs=new Set([11838,5525,8084,13714,5992,...facades.map(p=>p.id)])
+// Microsoft edge endpoints in the same order as blocks.json, seen from
+// the public street. The larger OSM rings sometimes include the forecourt.
+export const parishes=[
+  {kind:'imaculada',roof:5269,edge:1,way:'w550185771',name:'Igreja Imaculada Conceição',
+   square:'Avenida dos Timbiras',frame:frontage([305.94,695.55],[291.46,706.34],0),
+   width:18,depth:37.1,eaves:8.1,rise:2.55,setback:31.7,pitch:.247,apron:19.4},
+  {kind:'sagrada',roof:3675,edge:3,way:'w758756080',name:'Matriz Sagrada Família',
+   square:'Avenida Deputado Renato Azeredo, 360',frame:frontage([-834.59,1319.71],[-851.96,1318.98],0),
+   width:17.38,depth:35.35,eaves:6.5,rise:1.65,setback:24.3,pitch:.287,apron:15.3},
+  {kind:'isa',roof:4984,edge:4,way:'w758756083',name:'Capela do ISA',
+   square:'Rua Coronel Canabrava',frame:frontage([426.98,-507.23],[412.27,-507.37],0),
+   width:14.71,depth:38.41,eaves:9.46,rise:4.23,setback:20.6,pitch:.243,apron:6.8},
+  {kind:'rosario',roof:17282,edge:4,way:'w550292264',name:'Capela Nossa Senhora do Rosário',
+   square:'Rua Fênix · Reconstrução aproximada',frame:frontage([737.39,1602.64],[726.4,1611.6],0),
+   width:14.16,depth:25.6,eaves:7.7,rise:3.12,setback:19.35,pitch:.24,apron:7.8}
+] as const
+export type Parish=typeof parishes[number]
+
+export const modelRoofs=new Set([11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
 
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
@@ -181,6 +199,10 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
       entry:frame.world(...door),spawn,pitch
     })),
     ...stadiums(atlas).map(lot=>lot.view),
+    ...parishes.map(({name,square,frame,depth,pitch,setback})=>({
+      name,square,at:frame.world(0,-depth*.45),look:frame.world(0,0),entry:frame.world(0,.47),
+      spawn:frame.world(0,setback),pitch
+    })),
     ...(modern?stores:[])
   ]
 }

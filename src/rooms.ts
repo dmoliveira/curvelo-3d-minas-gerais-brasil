@@ -5,7 +5,7 @@ import {basilicaFrame,matrizFrame} from './placement'
 type Frame=typeof basilicaFrame
 export type Room={
   name:string,frame:Frame,width:number,front:number,back:number,
-  floor:number,door:number,lightHeight:number,church?:boolean,octagonal?:boolean
+  floor:number,door:number,lightHeight:number,church?:boolean,sanctuary?:number,octagonal?:boolean
   stairs?:{width:number,run:number,landing:number}
 }
 export const churches:Room[]=[
@@ -32,7 +32,7 @@ export function approach(rooms:Room[],x:number,z:number){
 }
 export function roomFloor(room:Room,x:number,z:number){
   const [u,v]=room.frame.local(x,z)
-  return room.floor+(room.church?clamp((-v-10.9)*.38,0,.76)*clamp(8.65-Math.abs(u),0,1):0)
+  return room.floor+(room.church?clamp((-v-(room.sanctuary??10.9))*.38,0,.76)*clamp((room.sanctuary?room.width/2:8.65)-Math.abs(u),0,1):0)
 }
 export function furnishLights(room:Room,lamps:T.PointLight[],floor:number){
   const span=room.front-room.back
@@ -155,7 +155,7 @@ function altar(b:Batch,large:boolean){
   }
 }
 
-function pew(b:Batch,w:number){
+export function pew(b:Batch,w:number){
   b.add('wood',oak,0,.48,0,w,.1,.48)
   b.add('wood',oak,0,.76,.21,w,.61,.083,0,0,.114)
   b.add('wood',0xc38552,0,1.07,.25,w+.07,.088,.153)

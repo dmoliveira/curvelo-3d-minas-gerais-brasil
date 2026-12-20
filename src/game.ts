@@ -361,7 +361,7 @@ export class Game {
     const cos=Math.cos(this.yaw),sin=Math.sin(this.yaw)
     const [x,z]=this.position
     const u=clamp(x+(cos*sx+sin*sz)*ds,-1640,1960)
-    const v=clamp(z+(cos*sz-sin*sx)*ds,-2160,1620)
+    const v=clamp(z+(cos*sz-sin*sx)*ds,-2160,1640)
     const blocked=(a:number,b:number)=>this.walls.blocked(a,b)||this.city.walls.blocked(a,b)
       ||(prefs.era==='1963'&&this.sites.coaches.blocked(a,b))
     if(!blocked(u,z))this.position[0]=u

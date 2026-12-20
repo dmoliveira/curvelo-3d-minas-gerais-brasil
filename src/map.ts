@@ -103,7 +103,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const project=([a,b]:Pair):Pair=>[w/2+(a-x)*scale,h/2+(b-z)*scale]
   function render(){
     frame=0
-    x=clamp(x,-1640,1960);z=clamp(z,-2160,1620)
+    x=clamp(x,-1640,1960);z=clamp(z,-2160,1640)
     base.draw(ctx,x,z,w,h,scale,false,selected)
     const metres=[10,20,50,100,200,500,1000].find(n=>n*scale>=42)??1000
     ruler.style.width=`${metres*scale}px`

@@ -59,7 +59,9 @@ try{
           g.position=frame.world(door,front+2.35)
           g.city.update(...g.position)
           g.yaw=frame.yaw
-          const steps=Math.round((room.church?36:Math.min(6.5,front-back+1))*60/speed)
+          // Stop on the sanctuary stairs, before the altar footprint.
+          const walkIn=room.sanctuary?front+2.35+room.sanctuary+1:room.church?36:Math.min(6.5,front-back+1)
+          const steps=Math.round(walkIn*60/speed)
           advance('KeyW',steps)
           test(inside(g.sites.rooms,...g.position)===room,'enter '+speed)
           test(Math.abs(local()[1]-(front+2.35-steps*speed/60))<.02,'movement '+speed)
@@ -73,7 +75,7 @@ try{
     }
     return {errors,checks}
   })
-  assert.equal(results.checks.length,28)
+  assert.equal(results.checks.length,36)
   assert.deepEqual(results.errors,[])
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
   if(photos){
@@ -89,6 +91,11 @@ try{
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
       ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
       ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
+      ['imaculada','Igreja Imaculada Conceição'],
+      ['sagrada','Matriz Sagrada Família'],
+      ['isa','Capela do ISA'],
+      ['rosario','Capela Nossa Senhora do Rosário'],
+      ['nave-isa','Capela do ISA',[.24,-1.56,0,-23,.072]],
       ['noite','Basílica de São Geraldo',null,'Noite'],
       ['chuva','Prefeitura Municipal',null,'Noite','Chuva']
     ]){
