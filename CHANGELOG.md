@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.16.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.16.0) · O beco ao lado do Liceu
+
+- Entre no [Beco Manuel Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=beco-manuel-rocha), entre o Liceu e o Ponto do Açaí. Siga o piso sextavado até a Rua Doutor Viriato Mascarenhas Gonzaga. A busca também aceita Silveira Lobo e a grafia Manoel.
+- No outro extremo do beco, procure os vasos da casa 240, o Edifício Ágata no 261 e a fachada baixa do 225. A posição do beco segue o mapa do IBGE. Larguras, alturas e cores são aproximadas.
+- Na Dom Pedro II, duas coberturas abrigam cinco entradas. Passe pelas mesas do [Bom Paladar](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bom-paladar), pelas caixas de frutas do [Hortifruti Central](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hortifruti-central) e pelas capinhas da [Mais Celular](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=mais-celular). Depois vêm a [Casa de Carnes Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-de-carnes-rocha) e o [Ponto do Açaí](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ponto-do-acai). Os interiores são imaginados.
+- Os links do mapa agora aceitam nomes de ruas. Testamos a travessia do beco, as duas calçadas, as 12 entradas comerciais e o retorno aos balcões pelos favoritos.
+- [Compare o jogo com as vistas de janeiro de 2026](docs/avenida.md#c3--beco-manuel-rocha). A reconstrução com ajuda de IA é experimental e continua em revisão.
+
+![As lojas da avenida](docs/images/comercio.jpg)
+![Do beco à Rua Viriato](docs/images/beco.jpg)
+
 ## [0.15.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.15.0) · Do pátio do Liceu às torres da Matriz
 
 - Em C3, entre pelo portão branco do [Antigo Liceu Mineiro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=antigo-liceu-mineiro), no 651. Corrigimos a orientação da varanda. As seis aberturas dão para a avenida e as três janelas de cima, para o pátio. A sala de aula é uma interpretação.

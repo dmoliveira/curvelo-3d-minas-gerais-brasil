@@ -72,6 +72,24 @@ The next stretch starts south of the grocer. These comparisons use January 2026 
 
 [See four views of this block in the game](images/conselho.jpg). The café, reception, packaging store and supermarket have imagined interiors. Their layouts and counters do not establish public access, availability or current operation. We approximated the depths of the forecourts and the number of windows concealed by trees. The vehicles, table positions and plants are illustrative.
 
+## C3 · Beco Manuel Rocha
+
+After Super Minas, stay on the west side of Dom Pedro II. From the street, two low roofs cover **five** businesses. The street-facing parts of local Open Buildings rows 7344 and 1441 share party walls. Row 29379 continues along the lane. The widths of the shop bays and the room depths are estimates. Each counter in the game is an imagined interior.
+
+| January 2026 comparison | Walk in Hoje |
+| --- | --- |
+| [West toward number 689](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7507409,-44.4284995&heading=252&pitch=7&fov=95) | The red tables mark [Bom Paladar](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bom-paladar). Walk past the projecting black sign to the fruit crates of [Hortifruti Central](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=hortifruti-central). |
+| [Back toward the green sign](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7508336,-44.4284921&heading=281&pitch=9&fov=95) | The phone cases at [Mais Celular](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=mais-celular) are between the grocer and [Casa de Carnes Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-de-carnes-rocha), number 675. The freestanding blackboards leave a gap to walk in. |
+| [Straight down the lane](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7509267,-44.4284849&heading=272&pitch=4&fov=95) | [Ponto do Açaí](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ponto-do-acai) turns the corner with a yellow wall and a burgundy base. The Liceu wall is opposite, with the taxi stand on the avenue. |
+
+[![Shop signs and interiors in the game](images/comercio.jpg)](images/comercio.jpg)
+
+Take the [alley from the avenue](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=beco-manuel-rocha). Follow the hexagonal paving west for about 60 metres from this start. Compare the [return view by 240](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7509864,-44.4291152&heading=75.64&pitch=4&fov=95) with the low house, two planters and the wall on your right. Across the street, look for the [dark stone panels on Edifício Ágata](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7509016,-44.4291474&heading=273.09&pitch=55&fov=95) and the [shorter roof at 225](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7509016,-44.4291474&heading=197&pitch=14&fov=95). The ground floor and five upper floors at 261 replace the 14.5 m estimate on Microsoft roof 12278.
+
+[![Passage, western entrance, tower and neighbouring shop in the game](images/beco.jpg)](images/beco.jpg)
+
+The [IBGE sector map](https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_para_fins_de_levantamentos_estatisticos/censo_demografico_2022/mapas_e_descritivos_de_setores_censitarios/MG/3120904/31209040500/MSU/312090405000095/A3_312090405000095_MSU.pdf) shows **Beco Manuel Rocha** on faces 020-003 and 022-001. Three census points support that connection. Width and endpoints are approximate. The [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf) lists **Rua Silveira Lobo** as the earlier street name at 261 and 277. Search for either name or for **Beco Manoel Rocha**. The map keeps the newer avenue-side shops out of **1963**. Both eras share the same street network.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

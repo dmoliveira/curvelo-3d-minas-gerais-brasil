@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · From the shops to Viriato in v0.16.0
+
+[Enter Beco Manuel Rocha](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=beco-manuel-rocha) between the purple shop and the school wall. From the avenue, walk west to Rua Doutor Viriato Mascarenhas Gonzaga. Turn right to see the paired windows of Edifício Ágata. The [two street entrances](avenida.md#c3--beco-manuel-rocha) and the shop thresholds are tested separately from the 25-area street comparison below. The comparison still uses the unmodified OSM network.
+
+![Paving, western corner, Edifício Ágata and the workshop](images/beco.jpg)
+
 ### C3 · The Liceu and the church towers in v0.15.0
 
 At number 651 enter the white gate and turn right. The [veranda faces into the schoolyard](avenida.md#c3--liceu-and-matriz). Further south, compare the towers over the trees with the clock and central cross seen up close in the garden. The approach check tests whether the spires stay visible and the Liceu gate leads to the classroom. The dimensions are visual estimates.
