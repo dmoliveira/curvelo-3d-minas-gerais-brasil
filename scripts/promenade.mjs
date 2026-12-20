@@ -114,7 +114,8 @@ try{
     // and trees at the end of each path by the Travessa.
     sidewalk({east:0,x:t=>169.342-(t+321.1)*.054},1,-363,-318,3.968)
     sidewalk({east:0,x:t=>185.379-(t+324.1)*.051},1,-328,-318,3.294)
-    const {matrizFrame:f}=await import('/src/placement.ts')
+    const {jkKerb,jkSouth}=await import('/src/jkPlan.ts')
+    const {matrizFrame:f,basilicaFrame}=await import('/src/placement.ts')
     const {towerDoor}=await import('/src/matrizPlan.ts')
     for(const era of ['Hoje','1963']){
       if(era!==g.era)g.switchEra()
@@ -128,6 +129,11 @@ try{
           const n=Math.ceil(length/.059)
           for(let i=0;i<=n;i++){
             const a=x+(u-x)*i/n,c=z+(v-z)*i/n
+            if(era==='Hoje'){
+              const [e,s]=basilicaFrame.local(a,c)
+              if(e>25&&e<72&&s>jkKerb(e)+.16&&s<jkSouth(e)-.16)
+                throw new Error('Pedestrian in a JK traffic lane at '+[e,s])
+            }
             if(g.city.walls.blocked(a,c)||g.walls.blocked(a,c))
               throw new Error('Pedestrian walks through scenery in '+era+' at '+[a,c])
           }

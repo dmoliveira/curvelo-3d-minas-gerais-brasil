@@ -94,17 +94,25 @@ try{
     }
     // Check both directions at the T, including the private gate and
     // the narrow bypass between the shelter seat and the white curb.
-    const {basilicaFrame:jk}=await import('/src/placement.ts')
-    const {jkWall,jkPoles,jkTrees,jkStop,shelter,shrineSign,jkKerb}=await import('/src/jkPlan.ts')
+    const {basilicaFrame:jk,gardenWall:side}=await import('/src/placement.ts')
+    const {jkWall,jkPoles,jkTrees,jkStop,shelter,shrineSign,jkKerb,jkSouth,
+      workshop,jkSign,jkBin,workshopTree,jkHouseSign,stumpAt,gatePoles,gateTrees,benchStop}=await import('/src/jkPlan.ts')
     g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
     for(const {x,z} of jkWall){
       const p=jk.world(x,z)
       check(g.walls.blocked(...p)&&map.obstructed(p),'Garden boundary '+[x,z])
     }
-    for(const [x,z] of [...jkPoles,...jkTrees,jkStop,shrineSign,[shelter.x,shelter.z]]){
+    for(const [x,z] of [...jkPoles,...jkTrees,jkStop,shrineSign,[shelter.x,shelter.z],
+      [workshop.x,workshop.z],jkSign,jkBin,workshopTree,jkHouseSign]){
       const p=jk.world(x,z)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'JK street furniture '+[x,z])
     }
+    for(const [u,v] of [stumpAt,...gatePoles,...gateTrees,[benchStop[0],benchStop[1]-.37]]){
+      const p=side.world(u,v)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Voluntários street furniture '+[u,v])
+    }
+    for(let x=19.84;x<=78;x+=.045)
+      check(34.946>jkSouth(x)+.3&&clear(jk.world(x,34.946)),'South JK pavement at '+x)
     const bypass=[[13.549,21.917],[15.223,21.917],[16.281,21.289],[40.705,21.367],[42.043,22.052],
       [46.258,22.079],[47.444,21.415],[78.037,21.682]]
     let prev
@@ -204,6 +212,17 @@ try{
         move('KeyW',Math.hypot(dx,dz))
         check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.018,'Hit the shelter or gate at '+point)
       }
+      g.travel(plazaViews.find(v=>v.name==='Esquina da JK'))
+      g.pace=pace
+      move('KeyW',22.307)
+      move('KeyA',32.145)
+      const [east,south]=jk.local(...g.position)
+      check(Math.hypot(east-19.84,south-67.091)<.024,'Corner into Voluntários '+[east,south])
+      const stop=plazaViews.find(v=>v.name==='Abrigo da Praça Voluntários')
+      g.travel(stop)
+      g.pace=pace
+      move('KeyW',29.416)
+      check(Math.hypot(...g.position.map((v,i)=>v-stop.entry[i]))<.021,'Tree or bus bay')
       trips++
     }
     const point=f.world(.557,1.486)
@@ -218,5 +237,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('JK both ways and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('JK both ways, corner, bus bay and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

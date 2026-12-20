@@ -29,7 +29,7 @@ try{
     const {sideDoors,stairsRise}=await import('/src/showroom.ts')
     const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
-    const {altarFrame,plazaViews,gardenWall,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {altarFrame,plazaViews,gardenWall,basilicaFrame,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {frontPath,benchStop}=await import('/src/jkPlan.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
@@ -551,8 +551,8 @@ try{
     g.city.update(...g.position)
     g.switchEra()
     if(blocked(...g.position))throw new Error('Player trapped inside the fitness station on return to Hoje')
-    for(const u of [2.312,10.965,22.407,31.719]){
-      const p=gardenWall.world(u,-3.193)
+    const privateLots=[2.312,10.965,22.407,31.719].map(u=>gardenWall.world(u,-3.193))
+    for(const p of [...privateLots,basilicaFrame.world(44.7,37.63),basilicaFrame.world(68.35,40.17)]){
       if(!map.obstructed(p))throw Error('Pin behind the gate at '+p)
       g.travel({name:'Jardim',spawn:p,entry:p,pitch:.03,custom:true})
       if(blocked(...g.position)||map.obstructed(g.position))throw Error('Trapped by a fence after travel')
@@ -569,7 +569,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?148:42)
+    assert.equal(result.viewpoints,result.era==='Hoje'?151:42)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {
