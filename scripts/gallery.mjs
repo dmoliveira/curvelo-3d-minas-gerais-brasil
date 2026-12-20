@@ -17,7 +17,7 @@ try {
   for(const [id,file] of [
     [5,'basilica'],[0,'estacao'],[3,'prefeitura'],[4,'matriz'],[1,'leque'],[2,'virginia'],
     ['curvelo clube','clube'],['liceu','liceu'],['viriato diniz','escola'],['bandeirante','bandeirante'],
-    ['caixa d','copasa'],['reservatórios do tibira','tibira'],
+    ['cemitério das palmeiras','palmeiras'],['caixa d','copasa'],['reservatórios do tibira','tibira'],
     ['sacolao abc','sacolao'],['specially','special'],['coreto','coreto'],['newton correa','acervo'],['terminal rodoviario','terminal'],
     ['ginásio','ginasio'],['salvo filho','estadio'],['fonte luminosa','fonte'],[2,'cinema']
   ]){

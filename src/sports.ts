@@ -214,13 +214,14 @@ export function stadium(b:Batch,walls:Walls,ground:Ground,lot:ReturnType<typeof 
 // Small groups follow the narrow exercise strips in the station square
 // and on Av. Integração. Individual machines are illustrative.
 const exercise:Record<string,Pair[]>={
+  w491352723:[[311.7,1072],[312.31,1075.35],[312.78,1079.1],[313.37,1082.4]],
   w558545269:[[-9,310],[-8,324],[-4,340],[6.5,366],[7.8,374]],
   w558545268:[[-8,503],[-8.5,507]],
   w550301145:[[-34.8,1049],[-35.3,1055],[-35.7,1061]],
   w550303962:[[-123,1317],[-119,1321],[-126,1324],[-118,1329]]
 }
 export function fitness(b:Batch,walls:Walls,ground:Ground,id:string){
-  const yellow=0xffb533,blue=0x206b89
+  const yellow=id==='w491352723'?0x8dc441:0xffb533,blue=0x206b89
   for(const [i,[x,z]] of (exercise[id]??[]).entries()){
     const equipment=b.at(x,ground(x,z),z,.27*i)
     if(i%2){

@@ -1,6 +1,6 @@
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {streetRecord,outline} from './footprints'
-import {waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
+import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
@@ -55,7 +55,7 @@ export class Cartography {
       }
       this.canopy.set(cell,tile)
     }
-    for(const [u,v] of [...rowTrees(atlas),...parkTrees]){
+    for(const [u,v] of [...rowTrees(atlas),...parkTrees,...cashews,...palmsRow]){
       this.trees.moveTo(u+2.7,v)
       this.trees.arc(u,v,2.7,0,Math.PI*2)
     }
@@ -83,6 +83,15 @@ export class Cartography {
       const pose=new DOMMatrix().translate(...basilicaFrame.world(x,z)).rotate(-(basilicaFrame.yaw+angle)*180/Math.PI)
       this.sites.addPath(wing,pose)
     }
+    const grounds=new Path2D()
+    grounds.rect(-54.54,-162.6,109.08,162.6)
+    const pose=new DOMMatrix().translate(palmsFrame.east,palmsFrame.south).rotate(-palmsFrame.yaw*180/Math.PI)
+    this.grounds.addPath(grounds,pose)
+    const aisles=new Path2D()
+    aisles.rect(palmsGate-1.9,-158,3.8,164)
+    aisles.rect(27,-158,3,155)
+    for(const y of [-44,-80,-118])aisles.rect(-51,y,102,2.5)
+    this.plaza.addPath(aisles,pose)
     for(const [c,r] of [[waterTower,5.99],[tibiraTank,6.45],[tibiraTower,3.83]] as const){
       this.sites.moveTo(c[0]+r,c[1])
       this.sites.arc(...c,r,0,2*Math.PI)
@@ -119,7 +128,7 @@ export class Cartography {
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
-        if(reservoirRoofs.has(record[2]))continue
+        if(reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
         const p=modelRoofs.has(record[2])?this.sites:tile
         const points=outline(streetRecord(record))
         p.moveTo(points[0].x,points[0].y)
@@ -143,7 +152,7 @@ export class Cartography {
     return false
   }
   openSpace([x,z]:Pair){
-    return [this.parks,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
+    return [this.parks,this.plaza,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
   }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){
     ctx.save()

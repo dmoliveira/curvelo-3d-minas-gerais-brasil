@@ -9,7 +9,9 @@ import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
 import {chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
-import {coach} from './motor'
+import {palmeiras} from './palmeiras'
+import {palmsFrame,palmsGate,palmsRow,cashews} from './placement'
+import {coach,car} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
@@ -555,6 +557,46 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    if(near(176,792,276)){
+      const f=palmsFrame
+      palmeiras(b,walls,ground,x,z)
+      lawn.grid(...f.world(0,-81.3),109.08,162.6,f.yaw,-.072,ground)
+      for(const [u,w] of [[palmsGate,3.8],[28.5,3]]){
+        walk.grid(...f.world(u,-80),w,154,f.yaw,-.044,ground)
+      }
+      for(const v of [-43,-79,-117])walk.grid(...f.world(0,v),102,2.5,f.yaw,-.032,ground)
+      lawn.grid(...f.world(0,2.5),109,5,f.yaw,-.032,ground)
+      parking.grid(...f.world(0,8.42),109,6.8,f.yaw,-.043,ground)
+      walk.grid(...f.world(palmsGate,4.9),3.8,16.8,f.yaw,-.017,ground)
+      if(near(164,712,180)){
+        for(const [i,[u,v]] of palmsRow.entries()){
+          palm(b.at(u,ground(u,v),v),12+Math.sin(i*7)*1.4)
+          walls.add(u,v,.44,.44)
+        }
+        for(let j=-20;j<=20;j++){
+          const u=j*2.57
+          if(Math.abs(u-palmsGate)<3)continue
+          const [a,c]=f.world(u,8)
+          if(this.era==='Hoje')b.box(0xeadcb9,a,ground(a,c)-.015,c,.085,.026,4.89,f.yaw)
+        }
+      }
+    }
+    if(near(311,1080,178)){
+      for(const [i,[u,v]] of cashews.entries()){
+        tree(b.at(u,ground(u,v),v),7.5+i*.35,false,680+i,10.6)
+        walls.add(u,v,.55,.55)
+        bench(b.at(u+1.27,ground(u+1.27,v),v,-1.39))
+        walls.add(u+1.27,v,2.18,.61,-1.39)
+      }
+      if(this.era==='Hoje'){
+        fitness(b,walls,ground,'w491352723')
+        for(const [i,v] of [1064,1073,1078,1086,1091,1101].entries()){
+          const u=303.76+(v-1080)*.172
+          car(b.at(u,ground(u,v),v,.172),[0xf9edda,0x16394c,0x7b8280,0x2e3936][i%4],false)
+          walls.add(u,v,1.82,4.11,.172)
+        }
+      }
+    }
     if(near(...chimneyCentre,193)){
       walk.grid(-18.34,1247.61,3.34,32.8,-.54,-.02,ground)
       for(const [u,v,h] of [[-19.51,1252.97,4.1],[-24.84,1263.09,5.42]]){
@@ -832,6 +874,8 @@ export class City {
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
+      const [px,pz]=palmsFrame.local(u,v)
+      if(Math.abs(px)<55&&pz> -163&&pz<5)return true
       for(const frame of [basilicaFrame,matrizFrame]){
         const [a,c]=frame.local(u,v)
         if(Math.abs(a)<(frame===basilicaFrame?15:12)&&Math.abs(c)<24)return true

@@ -21,7 +21,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
-    const {stationFrame,cinemaFrame,lakeName,chimneyName,reservoirs,districtHalls,facades,parishes,stores}=await import('/src/placement.ts')
+    const {stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,stores}=await import('/src/placement.ts')
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
@@ -64,7 +64,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[...reservoirs,...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,...reservoirs,...districtHalls,...facades,...parishes,...stores].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -75,6 +75,11 @@ try{
             }
           }
         }
+      }
+      for(let z=12;z>=-156;z-=.5){
+        const at=palmsFrame.world(palmsGate,z)
+        if(z===12||z%30===0)g.city.update(...at)
+        if(blocked(...at))obstacles.push(['cemetery path',...at])
       }
       for(const store of stores){
         g.city.update(...store.spawn)
@@ -126,7 +131,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?39:35)
+    assert.equal(result.viewpoints,result.era==='Hoje'?40:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

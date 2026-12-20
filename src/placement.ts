@@ -59,6 +59,16 @@ export const reservoirs=[
   {name:'Caixa d’Água da Copasa',square:'Avenida Antônio Olinto, 297',at:waterTower,look:waterTower,entry:[71,557.4],spawn:[55.3,548.2],pitch:.27},
   {name:'Reservatórios do Tibira',square:'Rua Lino de Oliveira',at:tibiraTank,look:[165,1192],entry:[153.77,1195.9],spawn:[141.8,1205.1],pitch:.382}
 ] satisfies (Viewpoint & {at:Pair,square:string})[]
+// C4, OSM w261412063. The João Evangelista frontage is the north edge.
+export const palmsFrame=frontage([218.73,704.49],[110.68,719.47],0)
+export const palmsRoofs=new Set([2406,4545,8612,13603])
+export const palmsGate=-21
+export const palmsStop={name:'Cemitério das Palmeiras',square:'Rua João Evangelista, 120',
+  at:palmsFrame.world(palmsGate,0),spawn:palmsFrame.world(palmsGate,22),
+  entry:palmsFrame.world(palmsGate,-3),pitch:.158}
+export const palmsRow=[-49,-39,-29,-14,-4,6,16,26,36,46].map(x=>palmsFrame.world(x,3.35))
+// OSM nodes 5315163990–92 by the exercise area on the east carriageway.
+export const cashews:Pair[]=[[309.72,1093.28],[307.45,1080.63],[304.34,1067.7]]
 export const fountainCentre:Pair=[38.1,-7.8] // basin w550181555
 // The OSM archive polygon includes the garden. Locate the gabled house and
 // the annex separately using building records 11838, 5525 and 8084.
@@ -110,7 +120,7 @@ export const chimneyCentre:Pair=[-26.51,1259.14] // OSM n5315212080
 export const chimneyName='Chaminé da Antiga Fábrica de Óleo'
 export const districtHalls=[market,multiuso,amalia]
 
-export const modelRoofs=new Set([...reservoirRoofs,...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
+export const modelRoofs=new Set([...reservoirRoofs,...palmsRoofs,...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
 
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
@@ -231,7 +241,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
     {name:lakeName,square:'Avenida Sanitária',at:[511.28,-112.68],entry:[519.86,-92.1],spawn:[522.27,-92.1],look:[514,-118],pitch:-.104},
     // A reverse view from the roundabout, looking down the avenue.
     {name:squareName,square:'Avenida Dom Pedro II',at:[131,-700],spawn:[131,-700],entry:[138,-670],pitch:.031},
-    ...reservoirs,
+    ...reservoirs,palmsStop,
     ...(modern?stores:[])
   ]
 }
