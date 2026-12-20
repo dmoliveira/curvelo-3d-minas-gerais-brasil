@@ -1,6 +1,7 @@
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
+import {schoolWall} from './rocha'
 import {beco} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
@@ -863,6 +864,7 @@ export class City {
         walls.add(...at,2.56,10.96,yaw)
       }
     }
+    if(near(115,-440,159))schoolWall(b,walls,ground)
     if(near(141,-650,216)){
       forecourtGate(b,walls,ground)
       if(this.era==='Hoje')avenue(b,walls,walk,road,ground)

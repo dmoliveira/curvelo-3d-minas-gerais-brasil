@@ -8,7 +8,8 @@ const lines=[
   'VIMAIS','RESTAURANTE','SABOR NO PÃO','WL PLACAS','PLACAS VEICULARES',
   'Fazendo a Festa','7','9','4','E','MOTOTÁXI','Sacolão Santo Antônio','BAR DO ZALEM','ROTATIVO',
   'OAB','O','A','B','729','731','Odontologia','SUPER MINAS','699','CAIXA','Café','Pão de queijo',
-  'Embala','BEM','ATACAREJO','742','Infantil','Mais Sorriso','CENTRO ODONTOLÓGICO','APARELHOS','DENTISTAS','651'
+  'Embala','BEM','ATACAREJO','742','Infantil','Mais Sorriso','CENTRO ODONTOLÓGICO','APARELHOS','DENTISTAS','651',
+  'ED. ÁGATA','261','Micro','INTERNET FIBRA ÓPTICA','225','2','0'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [12278,19.62],[12858,4.82],[-9285,4.53],[10220,4.35], // Ágata, workshop and Beco Manuel Rocha
   [13928,3.91], // single-storey gatehouse south of the Liceu courtyard
   [15894,4.65],[-22175,7.543],[3738,5.83],[-17528,5.191],[-4215,4.821],[5889,6.12],
   [-8342,13.214], // Super Minas and its screened top terrace

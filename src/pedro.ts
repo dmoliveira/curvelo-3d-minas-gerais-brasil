@@ -1,3 +1,4 @@
+import {agata,rochaFront,workshop} from './rocha'
 import {dentalCentre,embala,grisInfantil,number742,roseShops,verandaHouse,westTower} from './embala'
 import {supermarket} from './superminas'
 import {barAssociation,dentalOffice,greenAwning,serviceWing} from './conselho'
@@ -12,6 +13,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
+  12278:0xfefdf6,12858:0xd5b597,[-9285]:0xfff7ee,10220:0xfff5eb,
   13928:0xfff8e3,13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
@@ -288,7 +290,14 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===13928){
+  if(id===12278){
+    if(edge===0||edge===7)agata(b,edge,w,h,close)
+    else return false
+  }else if(id===12858&&edge===0){
+    workshop(b,w,h,close)
+  }else if(id===-9285||id===10220){
+    if(edge===0||id===-9285&&edge===1)rochaFront(b,id,edge,w,h,ground,close)
+  }else if(id===13928){
     // The tiled gatehouse closes the south end of the schoolyard.
     const ochre=0xbf934d
     b.box(ochre,0,.175,.08,w,.49,.22)
