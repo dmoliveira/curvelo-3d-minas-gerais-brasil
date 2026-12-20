@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The west sidewalk in v0.20.0
+
+Start at the [cut corner](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=restaurante-tradicao). Look back at the hotel through the narrow doorway and leave through the other door. To the west, two workshops share a long white frontage. To the south, the stair gate, pastry shop and dark shopfront lead to a blue awning. [Compare the six stops](avenida.md#c3--tradição-and-the-west-sidewalk) with the street views. The walking test covers both sides of the avenue and the south side of Rua Raimunda Souza Marques.
+
+![The restaurant corner, dining room, railings and two arches](images/tradicao.jpg)
+
 ### C3 · The north side of Praça Tiradentes in v0.19.0
 
 From the fork, go left for the [blue store](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza) and its bus stop. Follow the sidewalk east to Sete de Setembro. The office and snack bar occupy different faces of one building. [Cross to the driving school](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=auto-escola-do-povo) and look south over the island. [The comparison walk](avenida.md#c3--sete-de-setembro) continues to the service wing of the station and the house at 570. The sidewalk test follows both sides of the crossing and the start of the turn toward the Matriz.

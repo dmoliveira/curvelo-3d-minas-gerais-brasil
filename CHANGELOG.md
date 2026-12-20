@@ -1,5 +1,15 @@
 # Release notes
 
+## [0.20.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.20.0) · Da esquina do Tradição às vitrines em frente ao Coreto
+
+- Na área C3, atravesse a Rua Raimunda Souza Marques junto ao bicicletário amarelo. Entre no [Restaurante Tradição](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=restaurante-tradicao) pela porta da esquina, passe entre as mesas e saia pela Avenida Dom Pedro II.
+- Na rua lateral, procure o violão da [Musilar](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=musilar), o toldo da relojoaria e as duas portas da sapataria. Entre na [Eletrônica Curvelo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=eletronica-curvelo) para chegar à bancada.
+- Na avenida, siga a fileira de motos. A escada do 579 fica ao lado da [Delícias da Empada](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=delicias-da-empada). A busca por `Praça Tiradentes 577` ou `Dom Pedro II 577` leva à [Tok Final](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tok-final). Depois do toldo azul, as duas janelas em arco ficam sobre a [Rota do Corpo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rota-do-corpo).
+- Corrigimos as divisões entre os prédios, fechamos uma lacuna no quarteirão e acrescentamos a faixa vermelha diante do restaurante. Os seis interiores são imaginados. As alturas, a posição das árvores e o estacionamento são aproximações. [Veja as referências de agosto de 2025 e janeiro de 2026](docs/avenida.md#c3--tradição-and-the-west-sidewalk).
+
+![Restaurante, entrada, sacadas e loja verde](docs/images/tradicao.jpg)
+![Bicicletário, loja de instrumentos e oficina de eletrônica](docs/images/raimunda.jpg)
+
 ## [0.19.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.19.0) · Da vitrine azul à Rua Sete de Setembro
 
 - Na área C3, vire à esquerda na bifurcação do Hotel Bandeirante. A fachada da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) acompanha as duas quinas. Passe pelo ponto de ônibus e suba até a [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=habitar-imoveis). A entrada do [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) fica na outra rua.

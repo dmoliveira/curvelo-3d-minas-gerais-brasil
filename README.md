@@ -52,6 +52,10 @@ Na bifurcação, pare junto à banca azul e olhe para os cobogós do [Hotel Band
 
 Digite `615` no mapa para ver o hotel na avenida e a loja na praça. Procure também por `Dom Pedro II 615` ou `Praça Tiradentes, 615`.
 
+Pela direita, atravesse a Rua Raimunda Souza Marques. Entre no [Restaurante Tradição](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=restaurante-tradicao) pela esquina e saia pela outra porta. Siga as motos até a [Tok Final](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tok-final) e procure as duas janelas em arco sobre a [Rota do Corpo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rota-do-corpo).
+
+[![O restaurante da esquina e as vitrines em frente à praça](docs/images/tradicao.jpg)](docs/avenida.md#c3--tradição-and-the-west-sidewalk)
+
 Para dar a volta pela esquerda, siga o vidro escuro da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) até o ponto de ônibus. Entre na Sete de Setembro para ver o [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) de frente. Passe pela [autoescola amarela](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-do-povo) e atravesse até a varanda de telhas do número 570.
 
 [![A fachada azul, o ponto de ônibus e as duas entradas da esquina](docs/images/sete.jpg)](docs/avenida.md#c3--sete-de-setembro)
@@ -108,9 +112,11 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 65 extra destinations in **Hoje** and 30 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 71 extra destinations in **Hoje** and 30 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
 **Find a numbered entrance.** Search `615` to compare Hotel Bandeirante on Avenida Dom Pedro II with Magazine Luiza on Praça Tiradentes. The map also accepts `Dom Pedro II 615` and `Praça Tiradentes, 615`.
+
+**Follow the motorcycles toward the Coreto.** Walk through [Restaurante Tradição](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=restaurante-tradicao) and leave by the avenue door. Find [Tok Final](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=tok-final) under the four balcony rails. The map accepts both `Praça Tiradentes 577` and `Dom Pedro II 577`. The [side street walk](docs/avenida.md#c3--tradição-and-the-west-sidewalk) includes the music shop and electronics workshop.
 
 **Follow the north side of Praça Tiradentes.** Start at [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza), walk past the bus stop to [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=habitar-imoveis) and turn left for the snack bar. The [Street View reference walk](docs/avenida.md#c3--sete-de-setembro) includes the school on the opposite corner and the raised crossing to the service station.
 

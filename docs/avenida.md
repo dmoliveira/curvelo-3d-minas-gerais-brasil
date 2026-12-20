@@ -136,6 +136,25 @@ Take the east fork past the pedestrian island and follow the **north** edge of P
 
 Building heights, glass divisions, parking, trees and setback distances are estimates. Counter layouts and furnishings inside the five public-facing premises are imagined. The street names follow the [map review](../SOURCES.md#são-geraldo-to-avenida-dom-pedro-ii).
 
+## C3 · Tradição and the west sidewalk
+
+On the **right** after the hotel, cross Rua Raimunda Souza Marques and stay on the side with the motorcycles. The avenue views were taken in January 2026. The side street views were taken in August 2025.
+
+| View | Look for |
+| --- | --- |
+| [Facing the cut corner](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7516664,-44.4284819&heading=235.98&pitch=9.79&fov=95) | The restaurant canopy wraps around three faces of roof 16932. Enter the narrow door on the diagonal. Walk through the dining room to the wider doorway under the long bank of windows [facing the avenue](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.751742,-44.4284874&heading=274.75&pitch=19.4&fov=95). |
+| [Looking back at the crossing](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.751742,-44.4284874&heading=336.87&pitch=4.98&fov=95) | The new crossing is flush with the pavement. The raised one runs across the side street, beside the yellow cycle rack. |
+| [At the row of motorcycles](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7518307,-44.4284952&heading=276.51&pitch=14.74&fov=95) | On roof −19102 the stair gate at 579, the light pastry shop, the dark display window and the blue awning share two upper storeys. Find four shallow balcony rails on the lower one. |
+| [Facing the blue awning](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7519252,-44.4285015&heading=286.53&pitch=12.46&fov=95) | Look to the left. The lime shop, two arched windows and stepped tile roof belong to a lower building, −4475. The map previously had a gap here. |
+
+![Corner, doorway, balcony railings and twin arches in the game](images/tradicao.jpg)
+
+Follow [the side street](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7515963,-44.428558&heading=205&pitch=10&fov=95) west. The posters on the restaurant and the instrument shop share the same cream frontage. The [watch shop at 17](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7516067,-44.4287603&heading=147.1&pitch=10.58&fov=95) is the last green bay before the white building. At [the change of roof](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7516067,-44.4287603&heading=196.39&pitch=14.41&fov=95), find the two shutters of the shoe repair shop and the glass door of the electronics shop. [Looking west](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7516067,-44.4287603&heading=235.56&pitch=7.66&fov=95), the projecting slab continues over several beige awnings.
+
+![Cycle rack, Musilar, instruments and Eletrônica Curvelo in the game](images/raimunda.jpg)
+
+Try [the restaurant](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=restaurante-tradicao), [Tok Final](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=tok-final), [Delícias da Empada](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=delicias-da-empada), [Rota do Corpo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rota-do-corpo), [Musilar](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=musilar) and [Eletrônica Curvelo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=eletronica-curvelo). The six interiors are imagined. The street views do not settle all the numbers, the divisions behind the façades, or the names of the shops under the last two awnings. The trees and parked vehicles leave walking room on both sidewalks.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.
