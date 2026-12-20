@@ -1,3 +1,4 @@
+import {clothing,petShop} from './bras'
 import {shopfront} from './hortifruti'
 import {packingCounter} from './embala'
 import {checkout,coffeeCounter} from './superminas'
@@ -93,6 +94,16 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
   barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  if(id===11921){
+    if(shop.name==='Sítios e Quintais'){
+      barrier(-w/2+.926,.144,1.914,.284)
+      for(const s of [-1,1])barrier(s*(w/2-.414),-1.526,.571,2.741)
+      return petShop(b,table,w)
+    }
+    barrier(-1.449,1.006,1.231,.576)
+    barrier(1.387,-.717,.584,1.221)
+    return clothing(b,table,w)
+  }
   if(shop.name)return shopfront(b,table,shop.name,w,h,color)
   if(office){
     b.add('wood',0x604438,0,1.974,-d+.14,2.83,1.225,.108)

@@ -104,6 +104,19 @@ function lattice(){
   return new T.ExtrudeGeometry(screen,{depth:1,bevelEnabled:false}).translate(0,0,-.5)
 }
 
+// A free-standing parapet with a clear circular opening. Its top
+// and opening extend above the slab instead of covering it with paint.
+export function piercedGable(){
+  const front=new T.Shape()
+  front.moveTo(-3.078,0)
+  front.lineTo(3.078,0);front.lineTo(3.078,.778)
+  front.lineTo(0,2.339);front.lineTo(-3.078,.778);front.closePath()
+  const eye=new T.Path()
+  eye.absarc(0,1.011,.511,0,2*Math.PI,true)
+  front.holes.push(eye)
+  return new T.ExtrudeGeometry(front,{depth:1,curveSegments:18,bevelEnabled:false}).translate(0,0,-.5)
+}
+
 export function decor(){
   const quad=new T.PlaneGeometry(),horizontal=quad.clone().rotateX(-Math.PI/2)
   const mosaic=encaustic()

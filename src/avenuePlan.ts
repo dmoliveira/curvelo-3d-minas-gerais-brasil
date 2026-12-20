@@ -95,7 +95,11 @@ export const avenueRoofs=[
   // sidewalk. The south half of the first yard is walled, not a shop.
   roof(2802,10,'h',[0],[[173.76,-463.07],[174.92,-447.45],[183.56,-448.12],[183.78,-464.01]]),
   roof(1209,11,'h',[0],[[174.87,-444.61],[175.57,-434.58],[182.48,-434.83],
-    [198.29,-435.07],[198.08,-445.19],[189.19,-444.96],[189.12,-445.69]])
+    [198.29,-435.07],[198.08,-445.19],[189.19,-444.96],[189.12,-445.69]]),
+  // The upper storeys over 662 and 650 project beyond the two shops.
+  // Join the front end of 11921 to its long wing (compare -23295).
+  roof(11921,24,'b',[0],[[169.32,-434.13],[170.146,-423.627],[172.76,-423.81],[172.96,-420.261],
+    [197.47,-421.812],[206.15,-423.139],[205.67,-431.291],[182.91,-432.15],[182.69,-434.628]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
@@ -119,6 +123,6 @@ export function avenuePlan(source:Blocks):Blocks{
   const canopy={...source.canopy}
   canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>!(x===157&&z===-569||x===158&&z===-536))
   // The newer street positions place these trunks along the curb.
-  canopy['1:-4']=canopy['1:-4'].filter(([x,z])=>!(x===160&&z===-507||x===164&&z===-468))
+  canopy['1:-4']=canopy['1:-4'].filter(([x,z])=>!(x===160&&z===-507||x===164&&z===-468||x===169&&z===-440))
   return {...source,cells,hips,fronts,homes,exposed,canopy}
 }

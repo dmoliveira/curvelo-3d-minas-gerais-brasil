@@ -4,7 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor,ripples,hexBlocks} from './surfaces'
-import {bellGeometry,decor,palmFrond,reliefs} from './decor'
+import {bellGeometry,decor,palmFrond,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -159,6 +159,8 @@ export async function materials() {
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
+    parapet:[piercedGable(),flat],
+    balcony:[cube,new T.MeshStandardMaterial({roughness:.26,metalness:.13,transparent:true,opacity:.47,depthWrite:false})],
     vault:[vault,flat],gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
     octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],
     globe:[new T.SphereGeometry(.5,12,9),lamp],
@@ -219,7 +221,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['disk','plane','shade','mosaic','lancet','flame'].includes(type)
+      mesh.castShadow=!['disk','plane','shade','mosaic','lancet','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

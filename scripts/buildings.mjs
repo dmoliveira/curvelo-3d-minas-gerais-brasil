@@ -1,3 +1,6 @@
+import {piercedGable} from '../src/decor.ts'
+import {sharedShops,streetFrame} from '../src/placement.ts'
+import {Mesh,Raycaster,Vector3} from 'three'
 import {alley,avenueRoads,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
@@ -111,6 +114,25 @@ for(const [id,start,end] of [[-14169,-575.45,-570.71],[-6325,-567.43,-560.63]]){
   assert.deepEqual(roof[5],[0])
   assert(a.x<161&&b.x<161&&a.y===start&&b.y===end,'west-facing Canabrava storefront')
   assert.equal(profile(roof,true).floors,1)
+}
+// Each street door must use its own bay on the same roof edge. Avoid
+// duplicate fronts or unused slivers between neighbouring shop rooms.
+for(const id of new Set(sharedShops.map(s=>s.roof))){
+  const units=sharedShops.filter(s=>s.roof===id)
+  const {width,frame}=streetFrame(id,units[0].edge)
+  let left=-width/2
+  for(const shop of units){
+    assert(shop.width>=2.4)
+    const [u,v]=frame.local(shop.frame.east,shop.frame.south)
+    assert(Math.abs(v)<1e-8&&Math.abs(u-shop.width/2-left)<1e-8,'misaligned shop '+shop.name)
+    left+=shop.width
+  }
+  assert(Math.abs(left-width/2)<1e-8)
+}
+const gable=new Mesh(piercedGable())
+for(const [x,y,solid] of [[0,1.011,false],[0,.263,true],[.747,1.011,true],[0,1.88,true]]){
+  const ray=new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1))
+  assert.equal(ray.intersectObject(gable).length>0,solid,'aperture in the parapet above 650')
 }
 const corner=current.find(row=>row[2]===13715)
 assert.equal(outline(corner).length,6)

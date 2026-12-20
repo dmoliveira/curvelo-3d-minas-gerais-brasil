@@ -1159,7 +1159,6 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(this.era==='Hoje'&&a===169&&c===-440)continue
         if(dist>234||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue

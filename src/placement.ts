@@ -273,13 +273,14 @@ function shopRow(roof:number,edge:number,bays:[string,number,string?][]){
 }
 export const sharedShops=[
   ...shopRow(-7344,0,[['Hortifruti Central',5.068],['Bom Paladar',0,'689']]),
-  ...shopRow(-1441,0,[['Ponto do Açaí',3.842],['Casa de Carnes Rocha',4.87,'675'],['Mais Celular',0]])
+  ...shopRow(-1441,0,[['Ponto do Açaí',3.842],['Casa de Carnes Rocha',4.87,'675'],['Mais Celular',0]]),
+  ...shopRow(11921,0,[['Sítios e Quintais',5.631,'662'],['Atacadão do Brás',0,'650']])
 ]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.
 export const avenueStops=[
   ...sharedShops.map(({frame,name,square,roof})=>({
-    roof,name,square,at:frame.world(0,-.053),entry:frame.world(0,.531),spawn:frame.world(0,8.62),pitch:.101
+    roof,name,square,at:frame.world(0,-.053),entry:frame.world(0,.531),spawn:frame.world(0,roof===11921?11.52:8.62),pitch:roof===11921?.224:.101
   })),
   {roof:-6325,name:'Fazendo a Festa',square:'Avenida Dom Pedro II, 794',at:[160.05,-564.03],
     entry:[159.52,-564.13],spawn:[149.5,-572.73],pitch:.177},

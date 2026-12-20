@@ -95,6 +95,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Mais Celular':['Cell phones','Teléfonos'],
     'Casa de Carnes Rocha':['675','Butcher','Carnicería'],
     'Ponto do Açaí':['Açaí bar','Jugos'],
+    'Sítios e Quintais':['662','Pet Shop','Tienda de mascotas'],
+    'Atacadão do Brás':['650','Clothes','Ropa'],
     'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
