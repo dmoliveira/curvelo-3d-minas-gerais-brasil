@@ -8,7 +8,8 @@ import {skyline} from './skyline'
 import {Meadow} from './meadow'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
-import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
+import {bandstandGarden} from './bandstandGarden'
+import {isTiradentes,parkBeds,parkTrees,inPark} from './tiradentes'
 import {gardenSteps,parkRise} from './parkRise'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
@@ -427,7 +428,8 @@ function flowerBed(b:Batch,ring:Pair[],ground:Ground){
     }
   }
 }
-function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]){
+function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[],modern:boolean){
+  bandstandGarden(b,walls,ground,lights,modern)
   // The two small garden islands south of the chancel are separate
   // from the broad park north of the Matriz.
   for(const x of [163,173.7]){
@@ -440,46 +442,16 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     }
     walls.add(x,-255,7.9,.41)
   }
-  // Globe lamps, curved low seats, concrete benches, palms and cycads.
-  for(const [x,z,yaw] of [[175.28,-321.41,.03],[179.07,-321.44,.03],[162.373,-335.338,-1.618],
-    [161.977,-330.522,-1.618],[161.44,-325.369,-1.618],[162.951,-345.427,-1.618],[196.57,-335.35,-1.65],[201.28,-345.5,-1.72],
-    [181.24,-365.64,0],[188.83,-365.11,0],[172.5,-353.7,-1.58]]){
-    const seat=b.at(x,ground(x,z),z,yaw),stone=0xe7decb
-    seat.box(stone,0,.46,0,1.95,.117,.58)
-    seat.box(stone,0,.89,-.37,1.94,.28,.114,0,0,-.17)
-    for(const s of sides){
-      seat.box(stone,s*.793,.191,0,.163,.477,.52)
-      seat.box(stone,s*.877,.712,-.304,.18,.609,.162,0,0,-.22)
-    }
-    walls.add(x,z,1.94,.62,yaw)
-  }
-  for(const [x,z,yaw] of [[187,-332.41,0],[187.37,-345.47,pi]]){
-    const arc=b.at(x,ground(x,z),z,yaw)
-    for(let j=-4;j<=4;j++){
-      const a=.103*j
-      const part=arc.at(6*Math.sin(a),0,6*(Math.cos(a)-1),a)
-      part.box(0xece0cb,0,.409,0,.662,.114,.5)
-      if(j%2===0)part.box(0x8f8376,0,.149,0,.16,.442,.37)
-      const m=part.transform.elements
-      walls.add(m[12],m[14],.65,.51,yaw+a)
-    }
-  }
-  for(const [x,z,h] of [[163.8,-323,3.1],[178.6,-325.5,3.18],[190,-327.5,3.85],
-    [176.24,-345.51,3.59],[181.73,-334.55,3.52],[195.71,-344.31,4.12],[183,-356.1,2.89]]){
+  for(const [x,z,h] of [[163.649,-323.64,3.286],[164.057,-327.62,3.241],[178.17,-355.32,3.214]]){
     palm(b.at(x,ground(x,z),z),h)
     walls.add(x,z,.38,.38)
-  }
-  for(const [x,z] of [[180.34,-335.48],[182.2,-342.59],[193.26,-336.68],[192.22,-343.06],[176,-353],[189.56,-358]]){
-    const plant=b.at(x,ground(x,z),z)
-    plant.add('post',0x955d3f,0,.136,0,1.12,.36,1.12)
-    for(let j=0;j<12;j++)plant.add('frond',j%2?0x577234:0x689138,0,.37,0,.34,.21,.32,2.4*j,j*.084)
-    walls.add(x,z,.9,.9)
   }
   walk.grid(158.6,-228.1,11.8,4.6,.05,.064,ground)
   walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
   walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
   walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
-  for(const [x,z] of [[179.83,-333.46],[181.1,-344.24],[193.78,-333.38],[194.14,-344.97],[165.84,-350.72],[196.69,-357.26],[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
+  const old:Pair[]=modern?[]:[[179.83,-333.46],[181.1,-344.24],[193.78,-333.38],[194.14,-344.97],[165.84,-350.72],[196.69,-357.26]]
+  for(const [x,z] of [...old,[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
     const lamp=b.at(x,ground(x,z),z)
     lamp.add('post',0x32332e,0,2,0,.098,4,.098)
     lamp.add('post',0x302d25,0,.44,0,.28,.84,.28)
@@ -502,7 +474,7 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,z,.26,.26)
   }
   const rng=random(169)
-  for(const [x,z] of [[177.8,-330.5],[188.54,-324.91],[194.13,-349.15],[177.93,-357.28],[164.34,-331.52],[201.23,-330.46],[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
+  for(const [x,z] of [[184.061,-322.165],[190.12,-322.772],[177.093,-357.28],[164.34,-331.52],[201.23,-330.46],[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
     const shrub=b.at(x,ground(x,z),z)
     for(let i=0;i<6;i++)shrub.add('leaf',0x77933d,0,.6,0,2.11,1.38,1,i*pi/6)
     for(let i=0;i<64;i++){
@@ -635,7 +607,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const hex=new Surface(),blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
-    const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
+    const plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
     if(this.era==='Hoje'){
@@ -793,7 +765,7 @@ export class City {
       // A park outline includes paved forecourts, especially around the depot.
       if(ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
       if(isTiradentes(ring)){
-        walk.patch(ring,ground,-.027,1.96)
+        plaza.patch(ring,ground,-.022,1.69)
         for(const bed of parkBeds){
           lawn.patch(bed,ground,.041,1.695)
           if(!near(187,-342,162))continue
@@ -978,8 +950,8 @@ export class City {
         bench(seat)
         walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
       }
-      gardenSteps(b,walls,walk,ground)
-      tiradentes(b,walls,walk,ground,this.lights)
+      gardenSteps(b,walls,plaza,ground)
+      tiradentes(b,walls,walk,ground,this.lights,this.era==='Hoje')
     }
     for(const {frame,apron,width} of parishes){
       if(!near(frame.east,frame.south,205))continue
@@ -1050,7 +1022,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046)
     }
-    for(const [geom,mat] of [[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
@@ -1085,7 +1057,7 @@ export class City {
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
         near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)
-        &&!(u>108&&u<165&&v>= -370&&v< -330)
+        &&!(u>108&&u<223&&v>= -370&&v< -313)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
@@ -1161,8 +1133,6 @@ export class City {
         tree(b.at(u,ground(u,v),v),height,false,seed,diameter,near(u,v,231))
         walls.add(u,v,.58,.58)
       }
-      tree(b.at(177.52,ground(177.52,-328),-328),5.19,false,348,4.03)
-      walls.add(177.52,-328,.27,.27)
     }
     // Compact plantings flank the paved approaches, clear of the aisles.
     for(const {kind,frame,width,apron} of parishes){
@@ -1235,7 +1205,7 @@ export class City {
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
-        if(px>108&&px<165&&pz> -370&&pz< -330)continue
+        if(px>108&&px<223&&pz> -370&&pz< -313)continue
         if(px>170&&px<264.1&&pz> -408&&pz< -355)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
@@ -1258,7 +1228,7 @@ export class City {
       }
     }
     if(prefs.quality==='Alta')this.meadow.add(group,x,z,ground,(u,v)=>
-      !onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
+      !inPark(u,v)&&!onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
     group.add(b.build(this.m))
   }
 }

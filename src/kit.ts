@@ -4,7 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor,ripples,hexBlocks} from './surfaces'
-import {bellGeometry,decor,palmFrond,piercedGable,reliefs} from './decor'
+import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -72,6 +72,8 @@ export async function materials() {
   tar.normalScale.setScalar(.76)
   tar.color.set(0x9b9ea5)
   pavers.color.setScalar(1.36)
+  const plaza=pavers.clone()
+  plaza.color.setRGB(2.93,2.21,1.56)
   paving.color.setScalar(1.39)
   sky.mapping=T.EquirectangularReflectionMapping
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
@@ -167,6 +169,7 @@ export async function materials() {
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     produce:[new T.SphereGeometry(.5,7,5),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
+    tuft:[strapLeaves(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
@@ -181,7 +184,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

@@ -219,3 +219,33 @@ export function palmFrond(){
   geo.computeVertexNormals()
   return geo
 }
+
+// Narrow strap leaves for the rosettes in Praça Tiradentes. The tips
+// turn back down past the attachment point. Vertex tint varies with
+// the blade and its position along the stem, even in the cool shade.
+export function strapLeaves(){
+  const vertices:number[]=[],colors:number[]=[],indices:number[]=[]
+  for(let i=0;i<31;i++){
+    const a=i*2.39996,c=Math.cos(a),s=Math.sin(a)
+    const f=i/30,span=.41+Math.sin(i*2.23)*.104+f*.411
+    const tint=.94+.16*Math.sin(i*3.46)
+    for(let j=0;j<=5;j++){
+      const k=vertices.length/3,t=j/5
+      const half=(.043+.023*Math.sin(t*Math.PI))*(1-t**3)
+      const r=span*Math.sin(t*1.46)
+      const y=t*(1.48-.57*f)-t*t*(.98+1.03*f)
+      const shade=tint*(.72+.48*t-.14*f)
+      for(const side of [-1,1]){
+        vertices.push(c*r-s*half*side,y,s*r+c*half*side)
+        colors.push(shade*(.88+.26*t),shade,shade*.85)
+      }
+      if(j)indices.push(k-2,k-1,k,k,k-1,k+1)
+    }
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  geo.setIndex(indices)
+  geo.computeVertexNormals()
+  return geo
+}

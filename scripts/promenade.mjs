@@ -74,12 +74,16 @@ try{
     sidewalk({west:0,x:u=>-381.298+(u-235.671)*.1041},-1,233,252,2.034,true)
     const eastPark={west:4.253,east:4.255,
       x:t=>t< -353.92?226.82-(t+378.15)*8.63/24.23:218.19-(t+353.92)*13.46/37.78}
-    sidewalk(eastPark,1,-369,-348,5.82)
-    sidewalk(eastPark,-1,-368,-347,7.28)
+    sidewalk(eastPark,1,-369,-318,5.82)
+    sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
-    sidewalk(westLane,-1,-365.85,-332.49,5.496)
-    sidewalk(westLane,1,-367.75,-332.49,6.652)
+    sidewalk(westLane,-1,-365.85,-319,5.496)
+    sidewalk(westLane,1,-367.75,-319,6.652)
     sidewalk(southWalk,1,109,148,4.897,true)
+    // Keep the garden's two promenades open, including the seats
+    // and trees at the end of each path by the Travessa.
+    sidewalk({east:0,x:t=>169.342-(t+321.1)*.054},1,-363,-318,3.968)
+    sidewalk({east:0,x:t=>185.379-(t+324.1)*.051},1,-328,-318,3.294)
     return rows
   })
   for(const {side,start,end,failures} of results)
