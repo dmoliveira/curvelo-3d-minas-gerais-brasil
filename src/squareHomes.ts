@@ -1,4 +1,4 @@
-import {Vector2} from 'three'
+import {Matrix4,Vector2} from 'three'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import {car} from './motor'
@@ -10,30 +10,32 @@ export const greyTile=0x7cacc5
 
 // Across from the Basílica the one-storey house has a second roof over
 // the driveway. Its ridge runs towards the square, below the main eaves.
-export function carport(b:Batch,walls:Walls,tiles:Roofs,ground:Ground,detail:boolean){
-  const f=frontage([149.28,-712.65],[152.64,-697.35],0)
-  const [u,v]=f.world(3.69,3.113)
+export function carport(b:Batch,walls:Walls,tiles:Roofs,ground:Ground,detail:boolean,house:Vector2[]){
+  const f=frontage(house[4].toArray(),house[5].toArray(),0,0)
+  const center=7.956,out=3.09
+  const [u,v]=f.world(center,out)
   const y=ground(u,v)
   const frame=b.at(u,y,v,f.yaw)
-  const w=11.129,d=6.754
-  const rectangle=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,z])=>new Vector2(...f.world(3.69+x*w/2,3.113+z*d/2)))
-  const rise=tiles.cover(rectangle,y+3.594,.843,0,0,6452,detail,undefined,greyTile)
-  const low=3.594-rise
+  const w=13.464,d=6.477
+  const rectangle=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,z])=>new Vector2(...f.world(center+x*w/2,out+z*d/2)))
+  const rise=tiles.cover(rectangle,y+4.667,.966,0,0,6452,detail,undefined,greyTile)
+  const low=4.667-rise
   frame.box(brown,0,low-.073,0,w,.15,d)
   frame.box(offWhite,0,low-.163,0,w-.186,.088,d-.203)
   frame.add('marble',0xcebea3,0,.014,0,w-.851,.133,d-.332)
-  for(const x of [-4.913,-1.464,4.911]){
-    const z=2.825
+  for(const x of [-5.792,-2.024,5.731]){
+    const z=2.762
     frame.add('wall',cream,x,low*.5-.17,z,.309,low,.379)
     frame.box(0xbd9c69,x,.31,z,.381,.807,.434)
     frame.box(offWhite,x,low-.27,z,.416,.18,.493)
-    walls.add(...f.world(3.69+x,3.113+z),.381,.434,f.yaw)
+    walls.add(...f.world(center+x,out+z),.381,.434,f.yaw)
   }
   if(!detail)return
-  const parked=frame.at(.203,.081,-.161)
+  const parked=frame.at(.443,.081,.022)
+  parked.transform.multiply(new Matrix4().makeScale(.96,.965,.936))
   car(parked,0xb7b2a8,false)
-  walls.add(...f.world(3.893,2.952),1.884,4.157,f.yaw)
-  for(let j=-30;j<=30;j++)
+  walls.add(...f.world(center+.443,out+.022),1.833,3.898,f.yaw)
+  for(let j=-37;j<=37;j++)
     frame.add('post',0x5c5547,j*.181,low+.018,d/2,.136,.211,.136,0,0,1.753)
 }
 
@@ -48,11 +50,18 @@ export function cornerHouse(b:Batch,w:number,h:number,edge:number,close:boolean)
       if(!door&&close)for(let j=-2;j<=2;j++)b.box(brown,x+j*.315,1.693,.254,.043,1.469,.057)
     }
   }else if(edge===3){
-    for(let i=-2;i<=2;i++){
-      b.box(brown,w*i/5,1.886,.098,1.882,1.523,.173)
-      b.add('window',0x807e6c,w*i/5,1.886,.214,1.719,1.367,.082)
-      if(close)for(let j=-2;j<=2;j++)b.box(brown,w*i/5+j*.306,1.882,.268,.045,1.421,.052)
+    // Two small high panes are visible through the downhill grilles.
+    // They sit well below the deep timber soffit and the tiled overhang.
+    for(const x of [-w/2+1.693,-w/2+8.808]){
+      b.box(0x70594b,x,h-2.076,.067,1.446,.924,.122)
+      b.add('window',0x4f5e54,x,h-2.076,.142,1.284,.792,.047)
+      b.box(offWhite,x,h-2.566,.125,1.502,.079,.254)
+      for(let j=-2;j<=2;j++)b.box(brown,x+j*.257,h-2.076,.179,.021,.853,.025)
     }
+    b.add('wood',0x4b362d,0,h-.136,.302,w+.75,.177,.734)
+    b.add('roof',greyTile,0,h-.038,.383,w+1.016,.098,.861,0,0,.124)
+    if(close)for(let i=-54;i<=54;i++)
+      b.add('post',0x625c48,i*w/106,h-.079,.792,.119,.176,.115,0,0,1.689)
   }
 }
 

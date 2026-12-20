@@ -271,6 +271,13 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
+  const bySquare=modern&&id===6452
+  if(bySquare){
+    // The imported west strip is covered by the lower driveway roof.
+    // Retain the hips over the main house and keep the car outside it.
+    points[4].lerp(points[3],.198)
+    points[5].lerp(points[0],.172)
+  }
   const style=profile(record,modern),store=modern?shopByRoof.get(id):undefined
   const {height,floors,shop,shed}=style
   const groundLevels=points.map(p=>ground(p.x,p.y))
@@ -280,11 +287,10 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   // Fit an estimated ridge over the centre, keeping the uphill eave clear.
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
   const garage=modern&&id===9390
-  const bySquare=modern&&id===6452
   const available=tiled?top-high-2.77*floors:0
-  const rise=roof.cover(garage?garageSlab(points):points,top,bySquare?Math.min(available,1.508):available,
+  const rise=roof.cover(garage?garageSlab(points):points,top,bySquare?Math.min(available,.987):available,
     x,z,id,distance<82,plan,bySquare?greyTile:undefined)
-  if(bySquare)carport(batch,barriers,tiles,ground,distance<83)
+  if(bySquare)carport(batch,barriers,tiles,ground,distance<83,points)
   const h=top-rise-high,base=low-high-.72
   const color=(modern&&id===12411&&(floors===5?0xf5e7d4:0xfffcf2))||
     (modern&&(id===1108||id===12609)&&0xeee7d9)||(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]
@@ -335,7 +341,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
       continue
     }
     side.add('wall',id===6460?0xfff5e4:color,0,(h+base)/2,-.079,width+.13,h-base,.22)
-    side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
+    side.box(bySquare?0x624938:tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
+    if(bySquare&&i===3&&!detail)continue
     if(detail&&modern&&streetColors[id]){
       if(id===-26621&&i===0){
         const site=side.at(0,0,hoardingDepth/2).transform.elements

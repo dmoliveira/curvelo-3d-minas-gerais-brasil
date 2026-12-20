@@ -53,7 +53,7 @@ export const reviewedHeights=new Map([
   [9211,4.69],[10853,4.98],[14387,10.81], // veranda, tiled frontage and two balcony levels
   [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house
   [2239,4.42],[4309,9.44],[1397,4.78], // terrace, stepped parapet and low stone base
-  [6452,5.445],[8174,5.296], // low tiled houses by the bus shelter
+  [6452,6.685],[8174,5.296], // low tiled houses by the bus shelter
   [18081,7.35],[1308,8.2], // projecting flat-roofed wings on Dom Pedro II
   [1108,6.8],[12609,7.1], // two-storey homes, including tiled eaves
   [6635,4.95],[12293,4.6] // shopfronts below parapets
@@ -101,7 +101,7 @@ export function profile(row:Building,modern:boolean) {
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2
   const height=site?.height??(modern?reviewedHeights.get(row[2]):undefined)??estimate
-  const floors=site?.floors??(modern&&row[2]===-26621?2:shed?1:Math.max(1,Math.floor((height+.65)/3.3)))
+  const floors=site?.floors??(modern&&row[2]===-26621?2:shed||modern&&row[2]===6452?1:Math.max(1,Math.floor((height+.65)/3.3)))
   return {height,floors,shop,shed,use,site}
 }
 

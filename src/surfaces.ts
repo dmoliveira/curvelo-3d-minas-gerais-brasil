@@ -248,7 +248,10 @@ export function fieldstone(){
     `)
     shader.fragmentShader=varying+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec2 p=rockFace*vec2(3.4,5.2);
+      vec2 p=rockFace*vec2(4.89,6.14);
+      // Uneven chips in the mortar and a smaller grain across each face.
+      vec2 chips=sin(p.yx*9.36+sin(p*7.75))+.45*sin(p*21.13+cos(p.yx*7.68));
+      p+=.032*chips;
       vec2 cell=floor(p);
       vec2 q=fract(p);
       float first=5.,second=5.,tone=0.;
@@ -264,9 +267,9 @@ export function fieldstone(){
       }
       float edge=sqrt(second)-sqrt(first);
       float pixel=max(.001,length(fwidth(p)));
-      float mortar=1.-smoothstep(.05-pixel*.48,.05+pixel*.48,edge);
+      float mortar=1.-smoothstep(.071-pixel*.48,.071+pixel*.48,edge);
       vec3 tint=mix(vec3(.48,.42,.39),vec3(1.24,1.25,1.24),tone);
-      tint=mix(tint,vec3(.28,.26,.24),mortar);
+      tint=mix(tint*(1.+.047*chips.x+.042*chips.y),vec3(.3,.246,.214),mortar);
       diffuseColor.rgb*=mix(tint,vec3(.83),smoothstep(.19,.85,pixel));
     `)
   }
