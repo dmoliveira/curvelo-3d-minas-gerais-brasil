@@ -19,7 +19,8 @@ const lines=[
   'U','S','C','D','P','V','AUTO ESCOLA','DO POVO','MATRÍCULAS','PARE','R. Sete de Setembro','R. Des. Barata',
   'PETROBRAS','LUBRAX','G','LAVAMANIA','TROCA DE ÓLEO','ADMINISTRAÇÃO','Posto São Geraldo',
   'TRADIÇÃO','RESTAURANTE TRADIÇÃO','Restaurante Tradição','Comida caseira','Buffet','579','577',
-  'TOK FINAL','Delícias da Empada','Empadas','Rota do Corpo','Atacado & Varejo','565'
+  'TOK FINAL','Delícias da Empada','Empadas','Rota do Corpo','Atacado & Varejo','565',
+  'MUSILAR','Instrumentos musicais','TECHNOS','17','Délcio','REFORMA DE CALÇADOS','ELETRÔNICA CURVELO','Consertos'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

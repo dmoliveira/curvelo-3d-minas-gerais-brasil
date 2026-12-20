@@ -52,6 +52,8 @@ try{
     ['tok-final','Tok Final'],
     ['delicias-da-empada','Delícias da Empada'],
     ['rota-do-corpo','Rota do Corpo'],
+    ['musilar','Musilar'],
+    ['eletronica-curvelo','Eletrônica Curvelo'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

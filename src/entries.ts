@@ -1,3 +1,4 @@
+import {instruments,repair} from './raimunda'
 import {empadas,fashion} from './tok'
 import {diningThreshold} from './tradicao'
 import {stationOffice} from './posto'
@@ -119,6 +120,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(shop.name==='Musilar')return instruments(b,table,barrier)
+  if(shop.name==='Eletrônica Curvelo')return repair(b,table,barrier)
   if(shop.name==='Delícias da Empada')return empadas(b,table,barrier)
   if(id===-4475||id===-19102)return fashion(b,table,barrier,id===-4475)
   if(id===-12769){

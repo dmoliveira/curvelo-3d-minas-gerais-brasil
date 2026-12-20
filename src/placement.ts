@@ -286,6 +286,10 @@ export const sharedShops=[
 export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 export const squareShops=[
+  {roof:16932,edge:2,name:'Musilar',square:'Rua Raimunda Souza Marques, 13',
+    offset:2.084,width:4.027,depth:4.97,clearance:2.992,floor:0.13,setback:7.186,pitch:0.118},
+  {roof:-15806,edge:0,name:'Eletrônica Curvelo',square:'Rua Raimunda Souza Marques, 27',
+    offset:-1.867,width:3.937,depth:4.777,clearance:2.885,floor:0.12,setback:6.816,pitch:0.115},
   {roof:-19102,edge:2,name:'Tok Final',square:'Praça Tiradentes, 577',
     offset:1.431,width:2.03,depth:5.685,clearance:2.989,floor:0.112,setback:8.147,pitch:0.167},
   {roof:-19102,edge:3,name:'Delícias da Empada',square:'Avenida Dom Pedro II',
