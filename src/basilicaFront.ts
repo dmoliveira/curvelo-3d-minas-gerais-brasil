@@ -199,7 +199,7 @@ function centre(b:Batch){
   face.add('ring',shadow,0,roseHeight,.253,3.833,3.833,2.12)
   for(const [y,w,h] of [[18.521,.163,1.818],[18.854,1.128,.159]]){
     face.box(shadow,0,y,0,w+.044,h+.044,.23)
-    face.box(lip,0,y,.129,w-.069,h-.069,.03)
+    face.add('glass',0x94a173,0,y,.129,w-.021,h-.021,.03)
   }
   face.box(trim,0,17.679,.026,.373,.298,.332)
 }

@@ -6,6 +6,9 @@ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
   const page=await browser.newPage({viewport:{width:1152,height:720}})
   page.setDefaultTimeout(60000)
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,1250))})
   await page.route('**/src/game.ts*',async route=>{
     const response=await route.fetch()
     await route.fulfill({response,body:await response.text()+`
@@ -62,6 +65,14 @@ try{
     const basil=g.sites.models.find(o=>o.position.x===basilicaFrame.east&&o.position.z===basilicaFrame.south)
     const bell=basil.getObjectByName('bell')
     if(bell?.count!==4)throw Error('Expected the four shared bells of São Geraldo')
+    const bulbs=basil.children.filter(c=>c.isPointLight)
+    if(bulbs.length!==2)throw Error('Front and bell chamber lamps missing')
+    for(const [today,dark] of [[true,1],[false,1],[true,0]]){
+      g.sites.era(today)
+      g.sites.setTime(dark?'20:00':'16:00',dark)
+      if(bulbs.some(b=>(b.intensity>0)!==Boolean(today&&dark)))throw Error('Basilica lamps out of sync')
+      g.renderer.render(g.scene,g.camera)
+    }
     const [tx,tz]=basilicaFrame.world(belfry.x,belfry.z)
     const tip=new T.Vector3(tx,basil.position.y+belfry.eaves+belfry.rise-.95,tz)
     for(const [u,v] of [[-16.05,-13.24],[7.96,47.61],[22.36,26.21],[42.39,27.28]]){
@@ -99,6 +110,7 @@ try{
     assert(Math.abs(near-expected)<.15,name+' silhouette')
     assert(Math.abs(near-far)<.85,name+' transition')
   }
+  assert.deepEqual(errors,[])
   assert.deepEqual(report.rays,[])
   console.log('Three portals and four approaches to the bell tower at São Geraldo. Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
 }finally{await browser.close()}

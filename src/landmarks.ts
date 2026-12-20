@@ -6,6 +6,7 @@ import {matrizSteps} from './matrizSteps'
 import {roseWindow} from './rose'
 import {basilica} from './basilicaFront'
 import {basilicaChancel} from './basilicaShrine'
+import {basilicaLighting} from './basilicaLighting'
 import {apseZ,belfry,towerX,westEnd} from './basilicaPlan'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
@@ -462,13 +463,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   basilicaChancel(furnishings)
   const icons=furnishings.build(m)
   basil.add(icons)
-  // Warm nave and pale front lighting in the local tourism night photographs.
-  const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0],[belfry.x,22.4,belfry.z,0xffbe5d]].map(([x,y,z,c])=>{
-    const light=new T.PointLight(c,0,24)
-    light.position.set(x,y,z)
-    basil.add(light)
-    return light
-  })
+  const lightSanctuary=basilicaLighting(basil,m)
   const depot=build(stationFrame.east,stationFrame.south,stationFrame.yaw,(b,root)=>station(b,root,walls,rooms))
   sign(depot,'CURVELO',0,5.96,10.17,2.78,.61,0,'#fff8db','#342921')
   for(const end of stationEnds)sign(depot,'CURVELLO',end+Math.sign(end)*.35,5.73,0,4.59,.79,Math.sign(end)*pi/2,'#fff8db','#342921')
@@ -606,7 +601,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   let afterDark=0
   function uplights(){
     illuminate(today.visible,afterDark)
-    for(const [i,lamp] of lights.entries())lamp.intensity=(i===2?225:104)*afterDark*Number(today.visible)
+    lightSanctuary(today.visible,afterDark)
   }
   function setTime(time:string,night:number){
     updateClock(time);afterDark=night;uplights()

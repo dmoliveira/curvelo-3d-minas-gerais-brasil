@@ -36,7 +36,7 @@ export function cornice(b:Batch,w:number,y:number,offset=0){
 // downward so the repeated openings catch a thin rim of light.
 export function shutter(b:Batch,w:number,h:number,round=true){
   b.box(pale,0,h/2,.047,w+.137,h+.12,.101)
-  b.box(iron,0,h/2,.107,w,h,.047)
+  b.add('glass',iron,0,h/2,.107,w,h,.047)
   if(round){
     b.add('arch',pale,0,h,.079,w+.165,w+.165,1.684)
     b.add('fanlight',iron,0,h,.133,w,w,1)

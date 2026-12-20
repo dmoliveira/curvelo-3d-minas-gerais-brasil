@@ -41,7 +41,7 @@ function paired(b:Batch,inside:boolean){
         const hue=i===0?0x92c692:i===5?0x82a8bc:0xb4d6d3
         b.add('glass',hue,x,y,.086,w/2-.087,h/6-.038,.061)
         b.box(0x79634d,x,y,.13,.027,h/6,.031)
-      }else b.add('window',i===0?0x2e5345:0x303747,x,y,.076,w/2-.082,h/6-.022,.078,0,0,i&&i<5?-.23:0)
+      }else b.add('glass',i===0?0x375849:0x33384d,x,y,.076,w/2-.082,h/6-.022,.078,0,0,i&&i<5?-.23:0)
       b.box(0x54433b,x,y-h/12,.156,w/2-.092,.038,.057)
     }
     b.box(frame,s*w/2,h/2,.115,.137,h+.073,.219)
@@ -129,7 +129,7 @@ function highWall(b:Batch,s:number){
     row.add('arch',0xeac998,0,11.272,.053,3.31,3.413,1.197)
     for(const k of sides){
       const x=k*.621
-      row.add('window',0x485159,x,10.838,.067,1.092,1.712,.078)
+      row.add('glass',0x384453,x,10.838,.067,1.092,1.712,.078)
       row.add('fanlight',0x485159,x,11.691,.123,1.092,1.092,1)
       row.add('arch',trim,x,11.691,.141,1.221,1.296,1.261)
       row.box(cream,x,10.917,.144,.059,1.867,.068)

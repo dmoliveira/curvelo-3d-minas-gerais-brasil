@@ -25,7 +25,7 @@ export function roundChancel(b:Batch){
     if(glass){
       skin.box(ochre,0,10.384,.063,.947,3.163,.081)
       skin.add('arch',ochre,0,11.94,.114,1.013,1.031,1.153)
-      skin.add('window',coloured,0,10.364,.134,.782,3.214,.038)
+      skin.add('glass',coloured,0,10.364,.134,.782,3.214,.038)
       skin.add('fanlight',coloured,0,11.955,.164,.814,.822,1)
       skin.box(iron,0,10.383,.166,.029,3.326,.023)
       for(let i=0;i<10;i++)skin.box(iron,0,8.913+.342*i,.176,.784,.029,.041)
@@ -59,7 +59,7 @@ function light(b:Batch,h:number,wide=false,blind=false){
   for(const i of wide?sides:[0]){
     const x=i*.47,width=wide?.733:1.063,height=h+(wide?-.168:0)
     b.box(wood,x,height*.5,.138,width,height,.121)
-    if(!blind)b.add('window',coloured,x,height*.5,.201,width-.109,height-.036,.041)
+    if(!blind)b.add('glass',coloured,x,height*.5,.201,width-.109,height-.036,.041)
     b.add('fanlight',coloured,x,height,.194,width,width,1)
     b.add('arch',wood,x,height,.217,width+.079,width+.093,1.073)
     b.box(iron,x,height*.5,.238,.041,height,.058)
@@ -74,7 +74,7 @@ function lowDoor(b:Batch,width:number){
     b.box(trim,s*width/2,1.653,.114,.211,2.799,.337)
     b.box(trim,s*width/4,2.959,.139,width*.559,.189,.298,0,-s*.137)
     b.box(trim,s*(width/2+.13),2.819,.158,.157,.303,.279)
-    b.add('window',0x312b28,s*width*.226,1.937,.194,width*.396,1.723,.059)
+    b.add('glass',0x312b28,s*width*.226,1.937,.194,width*.396,1.723,.059)
     for(const y of [1.333,1.949,2.371])b.box(wood,s*width*.217,y,.247,width*.413,.062,.051)
   }
 }
