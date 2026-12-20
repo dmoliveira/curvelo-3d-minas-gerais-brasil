@@ -11,6 +11,14 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The raised JK verandas. The middle bay projects onto the pavement.
+  // The third house turns the corner into Sete de Setembro.
+  roof(6722,13,'h',[0],[[208.486,-723.707],[199.783,-721.834],[202.697,-708.294],[201.302,-707.994],
+    [201.914,-705.153],[209.778,-706.095],[208.853,-710.392],[211.241,-710.906]]),
+  roof(14987,12,'h',[0,2],[[219.981,-730.138],[213.685,-728.783],[214.252,-726.152],[209.962,-725.229],
+    [213.133,-710.496],[222.985,-712.617],[222.375,-715.45],[223.109,-715.608]]),
+  roof(9570,10,'h',[0,6],[[235.143,-729.289],[224.704,-727.042],[225.142,-725.009],[222.195,-724.375],
+    [224.832,-712.12],[236.336,-714.596],[233.743,-726.643],[235.626,-727.048]]),
   // Two glass bays sit between the garage gates and a separate steel
   // shed. Retain the rear edge of MS 7810 and the step beside the tower.
   roof(7810,20,'b',[2],[[177.39,-704.82],[188.35,-706.9],[184.85,-723.16],[176.67,-721.4],

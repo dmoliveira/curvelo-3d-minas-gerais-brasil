@@ -43,17 +43,22 @@ export function eastCorner(b:Batch,walls:Walls,ground:Ground,walk:Surface,road:S
   patch(walk,[at(0,-.277),kerb(22.946),...arc,at(41.13,curb),at(42.65,7.163),
     at(43.33,5.972),at(44.27,-.129)],-.008)
   patch(road,[at(43.33,5.972),at(42.65,7.163),at(41.13,curb),...arc.slice().reverse(),
-    kerb(79),kerb(88),j(88,29.925),j(19.1,29.524),j(10.57,30.51),at(7.7,18.44),
+    kerb(74),kerb(112),j(113.097,34.335),j(114.37,35.586),j(120,36.37),j(120,29.205),j(19.1,29.524),j(10.57,30.51),at(7.7,18.44),
     at(27,15.372),at(47,16.721),at(47,4.179)],.015)
-  walk.grid(...j(52.231,35.07),60.545,4.521,jk.yaw-.0068,-.009,ground,1.24)
+  walk.grid(...j(69,35.261),93.618,4.394,jk.yaw-.009,-.009,ground,1.24)
   for(let k=1;k<arc.length;k++)lip(b,ground,arc[k],arc[k-1],true)
   lip(b,ground,at(10.939,curb),at(1.962,curb),true)
   lip(b,ground,at(17.382,curb),at(10.939,curb),false,true)
   lip(b,ground,at(27.318,curb),at(17.382,curb),true)
   lip(b,ground,at(34.218,curb),at(27.318,curb),false)
   lip(b,ground,at(41.13,curb),at(34.218,curb),true)
-  const cuts=[20.081,20.641,23.93,47.207,54.086,79,88]
-  for(let i=1;i<cuts.length;i++)lip(b,ground,kerb(cuts[i-1]),kerb(cuts[i]),i!==4,i%2===0)
+  const cuts=[20.081,20.641,23.93,47.207,54.086,74,87.238,91.124,94.569,97.482,112]
+  for(let i=1;i<cuts.length;i++)lip(b,ground,kerb(cuts[i-1]),kerb(cuts[i]),i!==4&&i!==9,[2,4,7,9].includes(i))
+  const turn=[kerb(112),j(112.864,34.184),j(113.594,34.652),j(114.226,35.356),
+    j(114.656,36.231),j(114.813,37.284),j(114.288,55.245)]
+  patch(walk,[...turn,j(112.54,55.245),j(112,37.127)],.047)
+  patch(road,[...turn,j(117,55.245),j(118.691,35.1),j(116,31.983)],.016)
+  for(let k=1;k<turn.length;k++)lip(b,ground,turn[k-1],turn[k],true,k<5)
   const [u,v]=jk.world(...jkHouseSign)
   walls.add(u,v,.074,.074)
   noParking(b.at(u,ground(u,v),v,jk.yaw-Math.PI/2))

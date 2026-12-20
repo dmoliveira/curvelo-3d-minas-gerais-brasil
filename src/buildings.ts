@@ -1,3 +1,4 @@
+import {verandaHouse} from './jkVerandas'
 import {twenty} from './jkTwenty'
 import {carport,greyTile} from './squareHomes'
 import {dinizTower} from './dinizTower'
@@ -272,6 +273,14 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
+  if(modern&&(id===6722||id===14987||id===9570)){
+    for(let i=0;i<points.length;i++){
+      const a=points[i],b=points[(i+1)%points.length]
+      barriers.add((a.x+b.x)/2,(a.y+b.y)/2,a.distanceTo(b),.21,Math.atan2(a.y-b.y,b.x-a.x))
+    }
+    verandaHouse(batch,ground,id,distance<91)
+    return
+  }
   const bySquare=modern&&id===6452
   if(bySquare){
     // The imported west strip is covered by the lower driveway roof.

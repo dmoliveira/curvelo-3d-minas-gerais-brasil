@@ -186,18 +186,25 @@ export class Life {
     // A clear pair of endpoints can straddle a tree, a parked car or a
     // curved seating bay. Walk the longest continuous free stretch of each
     // path. The extra 8 cm on either side covers the sampling interval.
-    const walk=(a:Pair,b:Pair,count:number)=>{
+    // A pavement from a side street can end in the JK carriageway.
+    // Stop it at the kerb even if the midpoint is far from the junction.
+    const inJK=(x:number,z:number)=>{
+      if(period||x<135||x>239||z< -767||z> -687)return false
+      const [u,v]=church.local(x,z)
+      return u>24&&u<115&&v>jkKerb(u)-.29&&v<jkSouth(u)+.29
+    }
+    const walk=(a:Pair,b:Pair,count:number,spacing=.64)=>{
       const length=distance(a,b),n=Math.ceil(length/.154)
       const far=distance(a,player)>153&&distance(b,player)>153
       for(let i=0;i<count;i++){
         const speed=.82+rng()*.58
         if(far||n<1)continue
-        const shift=(i%3)*.64,x=a[0]+shift,z=a[1]+shift
+        const shift=(i%3)*spacing,x=a[0]+shift,z=a[1]+shift
         const dx=(b[0]-a[0])/n,dz=(b[1]-a[1])/n
         let start=0,end=-1,first=0
         for(let j=0;j<=n;j++){
           const u=x+dx*j,v=z+dz*j
-          if(this.city.walls.blocked(u,v,true)||this.sites.blocked(u,v,true)){
+          if(inJK(u,v)||this.city.walls.blocked(u,v,true)||this.sites.blocked(u,v,true)){
             first=j+1
           }else if(j-first>end-start){start=first;end=j}
         }
@@ -249,7 +256,7 @@ export class Life {
       if(distance(a,player)>120&&distance(b,player)>120)continue
       const mid:Pair=[(a[0]+b[0])/2,(a[1]+b[1])/2]
       const [east,south]=church.local(...mid)
-      const byGate=east> -4&&east<82&&south>18&&south<73
+      const byGate=east> -4&&east<115&&south>18&&south<73
       if(period||!byGate&&!inSquare(...mid)&&!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
@@ -271,6 +278,7 @@ export class Life {
       // The street centre line misses the wider shoulder by more than
       // two metres. Use both measured kerbs and the path behind the trees.
       walk(church.world(21.444,jkSouth(21.444)+1.162),church.world(73.986,jkSouth(73.986)+1.162),1)
+      walk(church.world(74.008,35.482),church.world(112.344,35.476),2,.377)
       walk(church.world(17.778,jkKerb(17.778)-.991),church.world(41.096,jkKerb(41.096)-.991),1)
       walk(church.world(47.056,jkKerb(47.056)-1.355),church.world(76.271,jkKerb(76.271)-1.355),1)
       walk(gardenWall.world(1.844,4.095),gardenWall.world(37.199,4.095),2)

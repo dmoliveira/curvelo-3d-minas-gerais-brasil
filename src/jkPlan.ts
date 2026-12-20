@@ -30,7 +30,7 @@ export function jkFall(x:number,z:number,h:number,base:number){
     return level*(1-t)+h*t
   }
   if(x>15&&z>3){
-    const edge=Math.max((x-76)/39,(17-z)/14,(z-34)/27)
+    const edge=Math.max((x-105)/18,(17-z)/14,(z-37)/23)
     h=mix(base-(x-15)*.0573,edge)
   }
   // The side street falls again on its way to Uberaba, alongside
@@ -65,7 +65,7 @@ export const lotCorner:Pair=[22.946,36.117]
 export const jkParapet=47.265
 export const jkGarage=54.032
 export const frontPath=37.388
-export const jkSouth=(x:number)=>jkKerb(x)+10.914-Math.max(0,Math.min(1,(x-79)/9))*2.914
+export const jkSouth=(x:number)=>jkKerb(x)+10.914+Math.max(0,x-74)*.0068
 export const jkHouseSign:Pair=[24.08,33.644]
 export const stumpAt:Pair=[6.71,6.122]
 export const gateTrees=[
@@ -82,4 +82,17 @@ export const jkSign:Pair=[64.544,33.881]
 export const jkBin:Pair=[65.178,33.925]
 export const workshopTree=[76.586,33.972,8.627,7.703] as const
 export const jobSite=(x:number,z:number)=>Math.abs(x-workshop.x)<workshop.width/2+.32&&z>workshop.z-workshop.apron-.32&&z<workshop.z+workshop.depth+.32
-export const jkFrontage=(x:number,z:number)=>x>17&&x<79&&z>24&&z<44
+export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48
+
+// The raised verandas terminate just before Rua Sete de Setembro.
+// Use the same public side of the wall for map pins and era transitions.
+export const verandaWall:Pair[]=[[74.004,36.618],[74.914,37.028],[87.226,36.7],
+  [91.773,36.693],[98.213,36.693],[112.09,36.925],[113.264,38.395],[113.022,54.47],[110.931,54.47]]
+export const upperStump:Pair=[93.147,34.218]
+export const concretePole:Pair=[97.702,34.329]
+export const shadeTree:Pair=[103.458,34.41]
+export const lowerSign:Pair=[110.406,34.37]
+export const jkObjects:[Pair,number,number][]=[
+  [upperStump,.625,.566],[concretePole,.244,.244],[shadeTree,.966,.875],[lowerSign,.078,.078]
+]
+export const inVerandas=(x:number,z:number)=>x>73.93&&x<113.567&&z>36.322&&z<54.61

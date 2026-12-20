@@ -1,3 +1,4 @@
+import {verandaStreet} from './jkVerandas'
 import {steelWorkshop} from './jkShed'
 import {jkPavement} from './jkPavement'
 import {jkStreet} from './jkStreet'
@@ -262,7 +263,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
-    if(link.name==='Avenida Juscelino Kubitschek'&&east<88&&south>29)continue
+    if(link.name==='Avenida Juscelino Kubitschek'&&east<116&&south>29)continue
+    if(link.name==='Rua Sete de Setembro'&&east<117&&south<55.38&&south>30)continue
     if(px>129&&px<149&&pz> -707&&pz< -666&&gardenWall.local(px,pz)[1]<18)continue
     if(east> -34&&east<25.134&&south>22&&south<48)continue
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
@@ -1116,7 +1118,7 @@ export class City {
       }
       if(!dirt&&w>=5&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
         if(link.name==='Praça São Geraldo'&&!link.oneway)continue
-        if(link.name==='Avenida Juscelino Kubitschek'&&a<211)continue
+        if(link.name==='Avenida Juscelino Kubitschek'&&a<241)continue
         if(link.oneway){directionArrow(b,link,ground);continue}
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
@@ -1131,6 +1133,7 @@ export class City {
       saoGeraldo(b,road,ground,this.era==='Hoje')
       if(this.era==='Hoje'){
         jkPavement(b,ground,walk)
+        verandaStreet(b,walls,ground)
         steelWorkshop(b,walls,ground,near(190,-723,89))
         jkStreet(b,walls,ground,this.lights,tree,near(150,-740,121))
       }
@@ -1181,9 +1184,9 @@ export class City {
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
-      if(link.name==='Avenida Juscelino Kubitschek'&&link.x<211)continue
+      if(link.name==='Avenida Juscelino Kubitschek'&&link.x<241)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!jkFrontage(...basilicaFrame.local(u,v))&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1328,14 +1331,14 @@ export class City {
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w}=link
       if(w<5||link.dirt||link.divided)continue
-      if(this.era==='Hoje'&&link.name==='Avenida Juscelino Kubitschek'&&a<211)continue
+      if(this.era==='Hoje'&&link.name==='Avenida Juscelino Kubitschek'&&a<241)continue
       const rng=random(Math.round(449*a+c))
       for(let n=10;n<l-7;n+=14.5){
         const side=rng()<.5?1:-1
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(jkFrontage(...basilicaFrame.local(px,pz))||inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue

@@ -7,7 +7,7 @@ import {azulejo,fieldstone,asphalt,glazing,gardenFloor,ripples,redPavers,hexBloc
 import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
-import {rootWood,streetWood} from './aerialRoots'
+import {rootWood,streetWood,splitWood} from './aerialRoots'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
@@ -170,7 +170,7 @@ export async function materials() {
     ...decor(),...basilicaArt(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
-    brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],
+    brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],flagstone:[cube,fieldstone(true)],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
@@ -189,6 +189,7 @@ export async function materials() {
     trailing:[palmFrond(true),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     rootWood:[rootWood(),new T.MeshLambertMaterial({vertexColors:true})],
+    splitWood:[splitWood(),new T.MeshLambertMaterial({vertexColors:true})],
     streetWood:[streetWood(),new T.MeshLambertMaterial({vertexColors:true})],
     stump:[streetWood(true),new T.MeshLambertMaterial({vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],

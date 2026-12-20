@@ -20,6 +20,11 @@ export function jkPavement(b:Batch,ground:Ground,walk:Surface){
   line(25.041,22.64,25.041,26.697,.245)
   for(const s of [-1,1])
     line(23.713,jkKerb(23.713)+4.435+s*.127,85.12,jkKerb(85.12)+4.435+s*.127,.103,amber)
+  // At the bend the double yellow breaks into paired dashes.
+  for(const s of [-1,1])for(let i=0;i<8;i++){
+    const x=86.573+i*3.752,z=jkKerb(x)+4.435+s*.127+(x-85.12)*.014
+    line(x,z,x+2.397,z+.0498,.112,amber)
+  }
   line(19.288,22.667,20.716,22.661)
   line(23.776,22.662,45.087,jkKerb(45.087)+.34)
   line(45.087,jkKerb(45.087)+.34,51.155,jkKerb(51.155)+1.933)

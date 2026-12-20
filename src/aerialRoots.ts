@@ -183,8 +183,9 @@ export function streetWood(cut=false){
   return finish()
 }
 
-export function clippedTree(b:Batch,h:number,d:number,seed:number){
-  b.add('streetWood',0xffffff,0,0,0,d/8,h/6.48,d/8,seed)
+export function clippedTree(b:Batch,h:number,d:number,seed:number,split=false){
+  if(split)b.add('splitWood',0xffffff,0,0,0,1,h/10.73,1,seed)
+  else b.add('streetWood',0xffffff,0,0,0,d/8,h/6.48,d/8,seed)
   b.add('shade',0x393527,0,.023,0,d*.644,1,d*.631)
   for(let j=0;j<24;j++){
     const a=j*2.4+seed,r=j===0?0:d*(.197+.096*Math.cos(j*3.312))
@@ -196,4 +197,29 @@ export function clippedTree(b:Batch,h:number,d:number,seed:number){
       bush.add('leaf',c,0,0,0,w,high,1,i*1.241,.351*Math.sin(a+i),.319*Math.cos(a+3*i))
     bush.add('leaf',0x476638,0,-.836,0,w,high,1,a,0,1.462)
   }
+}
+
+// One low fork beside Sete de Setembro divides again into four old
+// leaders. Their bases share a root flare rather than a single tall shaft.
+export function splitWood(){
+  const {stem,finish}=timber()
+  stem([[0,-.23,0,.537],[.017,.192,.033,.424],[-.018,.674,.08,.308]],19,0x6d604f,.285)
+  for(let i=0;i<14;i++){
+    const a=2.4*i
+    stem([at(a,.147,.729,.139),at(a+.106,.316,.242,.146),
+      at(a-.128,.636,.066,.111),at(a+.053,1.032,-.066,.061)],7,0x726354,.21)
+  }
+  for(let i=0;i<4;i++){
+    const a=i*1.57+.295
+    const split=at(a-.179,.59+(i%2)*.231,3.917+i*.197,.154)
+    stem([at(a,.131,.107,.263),at(a-.217,.278,.831,.193),
+      at(a+.151,.321,1.784,.168),at(a+.026,.524,2.956,.179),split,
+      at(a+.159,1.384,5.713,.123),at(a+.276,1.775,6.927,.081),
+      at(a+.167,2.158,7.984,.051)],11,i%2?0x706053:0x564e46,.147)
+    for(const s of [-1,1]){
+      stem([split,at(a+.219*s,1.146,4.912,.11),at(a+.378*s,1.759,5.598,.073),
+        at(a+.507*s,2.671,6.342,.052),at(a+.437*s,3.118,6.976,.023)],7,0x554538)
+    }
+  }
+  return finish()
 }
