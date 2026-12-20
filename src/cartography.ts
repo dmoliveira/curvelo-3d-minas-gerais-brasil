@@ -1,3 +1,4 @@
+import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {streetRecord,outline} from './footprints'
 import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
@@ -18,6 +19,7 @@ export class Cartography {
   parks=new Path2D()
   trees=new Path2D()
   canopy=new Map<string,Path2D>()
+  plaza=new Path2D()
   lawns=new Path2D()
   pitches=new Path2D()
   recreation=new Path2D()
@@ -31,7 +33,11 @@ export class Cartography {
   tour:Path2D
   constructor(atlas:Streets,blocks:Blocks){
     this.tour=path(atlas.route)
-    for(const [wet,ring] of atlas.parks)(wet?this.water:this.parks).addPath(path(ring))
+    for(const [wet,ring] of atlas.parks){
+      ;(wet?this.water:this.parks).addPath(path(ring))
+      if(!wet&&isTiradentes(ring))this.plaza.addPath(path(ring))
+    }
+    for(const bed of parkBeds)this.lawns.addPath(path(bed))
     const surfaces={
       grass:this.lawns,pitch:this.pitches,parking:this.parking,fountain:this.water,swimming_pool:this.water,
       wood:this.parks,stadium:this.grounds,fitness_station:this.recreation,playground:this.recreation
@@ -48,7 +54,7 @@ export class Cartography {
       }
       this.canopy.set(cell,tile)
     }
-    for(const [u,v] of rowTrees(atlas)){
+    for(const [u,v] of [...rowTrees(atlas),...parkTrees]){
       this.trees.moveTo(u+2.7,v)
       this.trees.arc(u,v,2.7,0,Math.PI*2)
     }
@@ -142,6 +148,7 @@ export class Cartography {
       ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(p)
     }
     ctx.fillStyle='#305d45';ctx.fill(this.parks)
+    ctx.fillStyle='#827c66';ctx.fill(this.plaza)
     stroke(this.streams,'#427e90',Math.max(3,1.5/scale))
     ctx.fillStyle=mini?'#566c5d':'#40554b'
     const a=w/(2*scale)+96,b=h/(2*scale)+96

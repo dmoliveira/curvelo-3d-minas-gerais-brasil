@@ -252,6 +252,54 @@ function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
   for(const z of [-4,0,4])b.add('light',0xffeab2,0,4.78,z,.72,.11,.72)
 }
 
+// The façade opens north. The high barred cross at the opposite end
+// distinguishes the view from the two small gardens south of the nave.
+function matrizRear(end:Batch,trim:number){
+  const tiles=0x97442b,glass=0x253944
+  end.box(trim,0,.72,.08,18.12,1.44,.18)
+  for(const [z,w,h,c] of [[.13,1.03,5.41,trim],[.23,.68,5.06,glass]]){
+    end.box(c,0,7.61,z,w,h,.12)
+    end.box(c,0,8.36,z+.02,h*.7,w,.12)
+  }
+  for(const k of [-1,0,1]){
+    end.box(iron,k*.19,7.61,.33,.038,5.07,.05)
+    end.box(iron,0,8.36+k*.19,.33,3.54,.038,.05)
+  }
+  for(let i=0;i<14;i++)end.box(iron,0,5.12+i*.38,.32,.74,.036,.05)
+  for(const s of sides){
+    const x=s*5.75
+    end.box(0xfff8eb,x,2.61,.25,6.61,5.2,.58)
+    end.box(trim,x,.59,.55,6.64,1.18,.12)
+    end.add('roof',0xffd2ab,x,5.52,.48,6.92,.21,1.48,0,0,.45)
+    end.box(tiles,x,5.19,1.14,6.98,.14,.18)
+    end.box(white,x,4.96,.59,6.83,.23,.31)
+    for(const d of [-1.83,0,1.83])portal(end,x+d,1.51,.57,1.03,2.05,trim)
+    for(const d of [-3.13,3.13])end.add('post',white,x+d,2.56,.74,.14,5.13,.14)
+    end.box(trim,s*8.77,7.55,.12,.44,4.93,.24)
+  }
+}
+
+function matrizSide(side:Batch,s:number,trim:number){
+  for(const [y,h] of [[.63,1.26],[1.34,.12],[5.56,.22],[9.85,.33]])
+    side.box(trim,0,y,.065,37.74,h,.17)
+  for(const y of [5.73,9.61])side.box(white,0,y,.12,37.74,.08,.24)
+  for(let j=0;j<=6;j++){
+    const x=s*(j*6.23-18.67)
+    side.box(trim,x,4.94,.1,.44,9.88,.33)
+    for(const y of [1.33,5.59,9.71])side.box(cream,x,y,.17,.68,.28,.38)
+    if(j===6)continue
+    const u=x+s*3.115
+    portal(side,u,6.21,.04,1.33,2.01,trim)
+    if(j===2)portal(side,u,.14,.03,2.24,2.88,trim,true)
+    else{
+      side.add('disk',dark,u,3.76,.065,1.47,1.47,1)
+      side.add('ring',trim,u,3.76,.14,1.62,1.62,1.35)
+      side.add('ring',white,u,3.76,.16,1.37,1.37,.61)
+      for(let a=0;a<4;a++)side.box(trim,u,3.76,.15,.044,1.29,.06,0,a*pi/4)
+    }
+  }
+}
+
 function matriz(b:Batch) {
   const w=18,trim=0xe8bc75
   const face=b.at(0,0,21)
@@ -303,11 +351,20 @@ function matriz(b:Batch) {
     face.add('blade',trim,s*1.25,10.88,.69,1.57,1,.2,0,-s*.44)
     face.add('post',cream,s*1.71,2.28,.39,.41,4.45,.41)
     for(const y of [.29,3.98,4.35])face.add('post',trim,s*1.71,y,.39,.63,.29,.63)
-    for(let i=0;i<7;i++) portal(b.at(9*s,0,i*5.55-18,s*pi/2),0,3,0,1.9,3.25,trim)
+    matrizSide(b.at(9*s,0,-2.1,s*pi/2),s,trim)
+    portal(b.at(8.97*s,0,19,s*pi/2),0,11.71,0,1.44,2.28,trim)
+    for(const y of [1.38,5.8,9.74])b.box(cream,9*s,y,17.08,.5,.23,.69)
   }
+  matrizRear(b.at(0,0,-21,pi),trim)
   face.add('disk',white,0,11.48,.82,2.15,2.15,1)
   face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
-  gable(face,0,4.46,.5,4.43,1.25,1,trim)
+  face.add('arch',trim,0,4.24,.67,4.41,2.58,1.53)
+  face.add('arch',cream,0,4.25,.69,4.09,2.19,.81)
+  face.add('arch',trim,0,6.66,.88,2.19,2.51,1)
+  for(const s of sides){
+    face.add('ring',trim,s*1.63,5.27,.77,.71,.73,1)
+    face.add('ball',gold,s*1.63,5.27,.78,.18,.18,.18)
+  }
   face.add('disk',0x36424a,0,6.49,.84,1.52,1.52,1)
   face.add('ring',trim,0,6.49,.89,1.77,1.77,1.3)
   face.add('ring',white,0,6.49,.95,1.5,1.5,.71)
@@ -380,7 +437,7 @@ function leque(root:T.Group,atlas:Streets,m:Materials,walls:Walls){
 }
 
 function coreto(b:Batch,walls:Walls,rooms:Room[]){
-  const ochre=0xcf9554,block=barrier(walls,coretoFrame)
+  const ochre=0xe0aa5d,block=barrier(walls,coretoFrame)
   rooms.push({name:coretoName,frame:atDoor(coretoFrame,0,3),door:0,front:0,back:-6,width:6,
     floor:2.04,lightHeight:2.3,octagonal:true,stairs:{width:2.2,run:3.52,landing:0}})
   for(let j=0;j<12;j++){
@@ -400,8 +457,15 @@ function coreto(b:Batch,walls:Walls,rooms:Room[]){
     side.box(ochre,0,.98,3.4,2.9,1.96,.28)
     if(i!==0){
       side.box(0xfff7dd,0,1.19,3.55,2.39,1.36,.13)
-      side.box(iron,0,1.11,3.64,.64,.53,.05)
-      for(let k=-2;k<=2;k++)side.box(ochre,k*.117,1.11,3.68,.032,.54,.035)
+      if(i===2){
+        side.box(ochre,0,.94,3.64,1.34,1.88,.12)
+        side.add('wood',brown,0,.89,3.72,1.14,1.78,.08)
+        for(const y of [.51,1.32])side.box(0x67361f,0,y,3.76,.83,.63,.04)
+        side.add('brass',gold,.41,1,3.81,.06,.16,.06)
+      }else{
+        side.box(iron,0,1.11,3.64,.64,.53,.05)
+        for(let k=-2;k<=2;k++)side.box(ochre,k*.117,1.11,3.68,.032,.54,.035)
+      }
       side.box(white,0,2.47,3.55,2.85,.97,.26)
       side.box(cream,0,3.01,3.57,2.98,.16,.4)
       block(2.98*Math.sin(a),2.98*Math.cos(a),2.45,.27,a)
@@ -731,6 +795,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   old.add(rails.build(m))
   const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
     matriz(b);nave(b,walls,churches[1])
+    for(const s of sides)barrier(walls,matrizFrame)(s*5.75,-21.33,6.61,.72)
   })
   for(const plan of parishes){
     const {east,south,yaw}=plan.frame

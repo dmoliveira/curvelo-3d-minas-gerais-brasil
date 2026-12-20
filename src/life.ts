@@ -216,13 +216,14 @@ export class Life {
     walk([-10,452],[-10,495],3)
     walk([107,-19],[106,5],7)
     walk([48,-7],[94,-6],7)
-    walk([156,-262],[180,-258],6)
-    walk([155,-257],[166,-253],4)
+    walk([171.9,-322.2],[172.8,-359],5)
+    walk([166,-337.8],[178,-337.3],3)
+    walk([160,-257],[177,-257],3)
     for(const {frame,side,w,d} of this.city.fields){
       walk(frame.world(side*(w/2+2),-22),frame.world(side*(w/2+2),22),5)
       walk(frame.world(-20,d/2+3),frame.world(20,d/2+3),3)
     }
-    for(const [x,z] of [[109,-718],[-6,400],[79,-13],[52,-12],[172,-258]]){
+    for(const [x,z] of [[109,-718],[-6,400],[79,-13],[52,-12],[174,-336]]){
       put('dog',[x,z],[x+6,z+2],.82,.08)
       for(let i=0;i<6;i++){
         const a=x+rng()*5-2,c=z+rng()*6-3

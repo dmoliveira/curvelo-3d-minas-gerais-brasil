@@ -1,6 +1,7 @@
 import {basin,shoreline,grassyBanks} from './water'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
+import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
 import {Roofs} from './roofs'
 import * as T from 'three'
@@ -350,14 +351,56 @@ function flowerBed(b:Batch,ring:Pair[],ground:Ground){
 function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]){
   // The two small garden islands south of the chancel are separate
   // from the broad park north of the Matriz.
-  walk.grid(...coretoCentre,13,13,.05,.064,ground)
-  walk.grid(...coretoFrame.world(0,16),4.44,26,coretoFrame.yaw,.068,ground)
-  walk.grid(...matrizFrame.world(0,46),4.6,43,matrizFrame.yaw,.061,ground)
+  for(const x of [163,173.7]){
+    const fence=b.at(x,ground(x,-255),-255)
+    fence.box(0xfff2da,0,.28,0,7.8,.52,.32)
+    fence.box(0xdbae6e,0,.58,0,7.9,.11,.41)
+    for(let i=-2;i<=2;i++){
+      fence.box(0xe3b979,i*1.92,.53,0,.33,1.06,.39)
+      fence.box(0xfff5e1,i*1.92,1.08,0,.44,.13,.46)
+    }
+    walls.add(x,-255,7.9,.41)
+  }
+  // Globe lamps, curved low seats, concrete benches, palms and cycads.
+  for(const [x,z,yaw] of [[175.28,-321.41,.03],[179.07,-321.44,.03],[163.51,-335.83,-1.57],
+    [164.35,-344.47,-1.58],[196.57,-335.35,-1.65],[201.28,-345.5,-1.72],
+    [181.24,-365.64,0],[188.83,-365.11,0],[172.5,-353.7,-1.58]]){
+    const seat=b.at(x,ground(x,z),z,yaw),stone=0xe7decb
+    seat.box(stone,0,.46,0,1.95,.117,.58)
+    seat.box(stone,0,.89,-.37,1.94,.28,.114,0,0,-.17)
+    for(const s of sides){
+      seat.box(stone,s*.793,.191,0,.163,.477,.52)
+      seat.box(stone,s*.877,.712,-.304,.18,.609,.162,0,0,-.22)
+    }
+    walls.add(x,z,1.94,.62,yaw)
+  }
+  for(const [x,z,yaw] of [[187,-332.41,0],[187.37,-345.47,pi]]){
+    const arc=b.at(x,ground(x,z),z,yaw)
+    for(let j=-4;j<=4;j++){
+      const a=.103*j
+      const part=arc.at(6*Math.sin(a),0,6*(Math.cos(a)-1),a)
+      part.box(0xece0cb,0,.409,0,.662,.114,.5)
+      if(j%2===0)part.box(0x8f8376,0,.149,0,.16,.442,.37)
+      const m=part.transform.elements
+      walls.add(m[12],m[14],.65,.51,yaw+a)
+    }
+  }
+  for(const [x,z,h] of [[163.8,-323,3.1],[178.6,-325.5,3.18],[190,-327.5,3.85],
+    [176.24,-345.51,3.59],[181.73,-334.55,3.52],[195.71,-344.31,4.12],[183,-356.1,2.89]]){
+    palm(b.at(x,ground(x,z),z),h)
+    walls.add(x,z,.38,.38)
+  }
+  for(const [x,z] of [[180.34,-335.48],[182.2,-342.59],[193.26,-336.68],[192.22,-343.06],[176,-353],[189.56,-358]]){
+    const plant=b.at(x,ground(x,z),z)
+    plant.add('post',0x955d3f,0,.136,0,1.12,.36,1.12)
+    for(let j=0;j<12;j++)plant.add('frond',j%2?0x577234:0x689138,0,.37,0,.34,.21,.32,2.4*j,j*.084)
+    walls.add(x,z,.9,.9)
+  }
   walk.grid(158.6,-228.1,11.8,4.6,.05,.064,ground)
   walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
   walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
   walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
-  for(const [x,z] of [[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
+  for(const [x,z] of [[179.83,-333.46],[181.1,-344.24],[193.78,-333.38],[194.14,-344.97],[165.84,-350.72],[196.69,-357.26],[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
     const lamp=b.at(x,ground(x,z),z)
     lamp.add('post',0x32332e,0,2,0,.098,4,.098)
     lamp.add('post',0x302d25,0,.44,0,.28,.84,.28)
@@ -380,7 +423,7 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,z,.26,.26)
   }
   const rng=random(169)
-  for(const [x,z] of [[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
+  for(const [x,z] of [[177.8,-330.5],[188.54,-324.91],[194.13,-349.15],[177.93,-357.28],[164.34,-331.52],[201.23,-330.46],[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
     const shrub=b.at(x,ground(x,z),z)
     for(let i=0;i<6;i++)shrub.add('leaf',0x77933d,0,.6,0,2.11,1.38,1,i*pi/6)
     for(let i=0;i<64;i++){
@@ -572,7 +615,22 @@ export class City {
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
       if(ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
-      lawn.patch(ring,ground,-.069)
+      if(isTiradentes(ring)){
+        walk.patch(ring,ground,-.025)
+        for(const bed of parkBeds){
+          lawn.patch(bed,ground,.018)
+          if(!near(187,-342,162))continue
+          for(let i=1;i<bed.length;i++){
+            const [u,v]=bed[i-1],[a,c]=bed[i],length=Math.hypot(a-u,c-v)/100
+            const pieces=Math.ceil(length/2.5)
+            for(let j=0;j<pieces;j++){
+              const t=(j+.5)/pieces,px=(u+t*(a-u))/100,pz=(v+t*(c-v))/100
+              const rise=(ground(a/100,c/100)-ground(u/100,v/100))/length
+              b.box(0xf0dab6,px,ground(px,pz)+.026,pz,length/pieces+.035,.128,.132,Math.atan2(v-c,a-u),Math.atan(rise))
+            }
+          }
+        }
+      }else lawn.patch(ring,ground,-.069)
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
       if(kind==='fountain'||!ring.some(([u,v])=>near(u/100,v/100,kind==='wood'?510:276)))continue
@@ -798,6 +856,16 @@ export class City {
         tree(b.at(u,ground(u,v),v),5.62+(seed%9)*.164,false,seed,6.92,near(u,v,101))
         walls.add(u,v,.44,.44)
       }
+    }
+    if(near(187,-345,213)){
+      for(const [u,v] of parkTrees){
+        const seed=Math.round(u*101+v)
+        const small=u===160.9
+        tree(b.at(u,ground(u,v),v),small?8:10.3+seed%4*.51,false,seed,small?8.5:12+seed%3,near(u,v,93))
+        walls.add(u,v,.58,.58)
+      }
+      tree(b.at(177.52,ground(177.52,-328),-328),5.19,false,348,4.03)
+      walls.add(177.52,-328,.27,.27)
     }
     // Compact plantings flank the paved approaches, clear of the aisles.
     for(const {kind,frame,width,apron} of parishes){
