@@ -33,3 +33,23 @@ assert(beds.blocked(3,8)&&beds.blocked(7,8))
 assert(beds.blocked(5,3)&&!beds.blocked(5,5))
 assert(!beds.blocked(-1,4))
 console.log(count,'sweeps agree with full scan. Concave cutout remains accessible.')
+
+// Approach a rotated landing head-on and along the edge, from either side.
+for(const angle of [0,.212,-.218,1.29,Math.PI/2,2.392,Math.PI]){
+  const rail=new Walls()
+  rail.add(-112,732,3.04,.076,angle)
+  const c=Math.cos(angle),s=Math.sin(angle)
+  const at=(u,v)=>[-112+u*c+v*s,732-u*s+v*c]
+  for(const side of [-1,1])for(const du of [-.083,0,.11]){
+    const point=rail.slide(...at(0,.391*side),...at(du,.315*side))
+    assert(Array.isArray(point)&&!rail.blocked(...point))
+    const [x,z]=at(du,.358*side)
+    assert(Math.hypot(point[0]-x,point[1]-z)<.00001)
+  }
+  assert.equal(rail.slide(...at(0,.62),...at(0,.53)),false)
+  const corner=rail.slide(...at(1.853,.44),...at(1.82,.327))
+  const [x,z]=at(1.82,.358)
+  assert(!rail.blocked(...corner)&&Math.hypot(corner[0]-x,corner[1]-z)<.00001)
+}
+assert.equal(beds.slide(4.05,7,3.95,7),true)
+console.log('Rotated rails preserve tangential speed and stop perpendicular approaches.')

@@ -422,8 +422,20 @@ export class Game {
     for(let i=0;i<steps;i++){
       const u=clamp(this.position[0]+dx/steps,west,east)
       const v=clamp(this.position[1]+dz/steps,north,south)
-      if(!blocked(u,this.position[1]))this.position[0]=u
-      if(!blocked(this.position[0],v))this.position[1]=v
+      const [a,b]=this.position
+      const hit=this.walls.slide(a,b,u,v)||this.city.walls.slide(a,b,u,v)
+        ||(prefs.era==='1963'&&this.sites.coaches.slide(a,b,u,v))
+      if(!hit){
+        this.position[0]=u
+        this.position[1]=v
+      }else if(hit===true){
+        // Polygonal banks and enclosed beds have no single planar normal.
+        if(!blocked(u,b))this.position[0]=u
+        if(!blocked(this.position[0],v))this.position[1]=v
+      }else if(!blocked(...hit)){
+        this.position[0]=hit[0]
+        this.position[1]=hit[1]
+      }
     }
     this.vy-=11.5*dt
     this.height=Math.max(0,this.height+this.vy*dt)
