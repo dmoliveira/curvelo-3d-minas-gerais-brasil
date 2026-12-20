@@ -24,8 +24,8 @@ export function markings(b:Batch,ground:Ground){
 // Use the same concrete poles for the feeder, the lower bundle and
 // the shorter street crossing. A parabolic drop keeps the wires taut
 // at each attachment, even when adjacent bases differ in elevation.
-export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pair[],spans:[number,number,boolean?][]){
-  for(const [x,z] of points){
+export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pair[],spans:[number,number,boolean?][],existing=0){
+  for(const [x,z] of points.slice(existing)){
     const pole=b.at(x,ground(x,z),z)
     pole.add('post',0x99988f,0,4.58,0,.259,9.46,.259)
     pole.add('post',0xfff9e6,0,.837,0,.313,1.78,.313)
@@ -124,7 +124,7 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   powerLine(b,walls,ground,[
     [136.71,-692.19],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
     [153.54,-621.56],[140.98,-623.33],
-    [154.69,-592.57],[141.21,-593.03],[154.7,-567.75],[142.14,-565.91]
+    [154.69,-592.57],[141.21,-593.03],[154.7,-567.02],[142.14,-565.91]
   ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],[6,8],[7,9],[8,9,true]])
 }
 

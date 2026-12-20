@@ -2,10 +2,10 @@ import * as T from 'three'
 import {Batch,pi,random,type Materials,type Part} from './kit'
 import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
-import {car} from './motor'
+import {car,van} from './motor'
 import {parkingSpots} from './placement'
 
-const ink=0x211e1b,chrome=0xc8ccc1,ivory=0xffedcf
+const ink=0x211e1b,ivory=0xffedcf
 const clothes=[0xc9894b,0x76a8ac,0xebe3c4,0xad4b3c,0x62785d,0x456579,0xf2cb72]
 const skins=[0xbf754c,0x84472c,0xedac7a,0x6a3f2b,0xd49768]
 const vehicles=[0x7baeb4,0xe6ca94,0x5f7e63,0x944335,0x467581,0xd9d1c2]
@@ -127,35 +127,9 @@ function pigeon() {
   return {b,limbs}
 }
 function vehicle(id:number,period:boolean) {
-  const b=new Batch(),length=4.6,color=(period?vehicles:modern)[id%6]
-  if(id%6!==1) {
-    car(b,color,period)
-    return {b,limbs:[]}
-  }
-  b.box(ink,0,.313,0,1.49,.209,length-.71)
-  b.add('body',color,0,.712,0,1.81,.814,length-.132)
-  b.add('body',period?ivory:color,0,1.411,0,1.713,1.195,4.37)
-  b.add('body',period?ivory:color,0,2.017,0,1.8,.145,4.438)
-  b.add('body',ink,0,.674,2.244,.88,.23,.071)
-  for(const s of sides){
-    b.box(color,s*.708,.699,0,.21,.636,2.07)
-    b.add('brass',chrome,s*.838,.406,0,.121,.089,2.03)
-    b.add('brass',chrome,s*.823,.873,0,.052,.044,2.778)
-    b.add('brass',chrome,s*.839,1.034,.176,.035,.042,.215)
-    b.add('brass',chrome,0,.4,s*(length/2-.012),1.67,.14,.148)
-    b.add('glass',0x435860,0,1.507,s*2.189,1.49,.612,.027)
-    for(const k of sides) {
-      const u=s*.763,z=k*1.425
-      for(const [r,dx,mat] of [[.664,.065,ink],[.493,.172,period?ivory:0x28292c],[.398,.18,period?ink:0x9da1a5],[.314,.19,chrome]]) {
-        b.add('post',mat,u+s*dx,.343,z,r,dx<.1?.219:.033,r,0,pi/2)
-      }
-      b.add('ball',chrome,u+s*.208,.343,z,.086,.287,.287)
-      b.add(k===1?'light':'ball',k===1?0xffefba:0xaa2118,s*.632,.794,k*2.222,.36,.172,.145)
-    }
-    for(let i=0;i<4;i++)b.add('glass',0x506978,s*.866,1.5,i-1.5,.031,.6,.88)
-  }
-  b.box(0x333437,0,.597,-length/2+.011,.465,.155,.074)
-  for(let i=0;i<6;i++)b.box(chrome,i*.054-.143,.6,-length/2-.033,.029,.071,.014)
+  const b=new Batch(),color=(period?vehicles:modern)[id%6]
+  if(id%6===1)van(b,color,period)
+  else car(b,color,period)
   return {b,limbs:[]}
 }
 

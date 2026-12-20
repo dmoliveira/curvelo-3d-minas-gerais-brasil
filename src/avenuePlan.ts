@@ -66,8 +66,9 @@ export function avenuePlan(source:Blocks):Blocks{
     delete hips[id];delete fronts[id];delete homes[id];delete exposed[id]
   }
   // A satellite crown falls across the Canabrava entrance. The street
-  // view instead shows a clear drive. Keep both the map and scene clear.
+  // view instead shows a clear drive. A second crown is replaced by
+  // individual trees along the bar. Keep the map and scene consistent.
   const canopy={...source.canopy}
-  canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>x!==157||z!==-569)
+  canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>!(x===157&&z===-569||x===158&&z===-536))
   return {...source,cells,hips,fronts,homes,exposed,canopy}
 }

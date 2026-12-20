@@ -1,0 +1,108 @@
+import {Matrix4} from 'three'
+import type {Batch,Walls} from './kit'
+import type {Ground} from './landmarks'
+import type {Pair} from './places'
+import {car,motorcycle,van} from './motor'
+import {trafficCone} from './fleuryCrossing'
+import {markings,powerLine} from './pedroStreet'
+
+// Keep the parking offsets tied to the traffic line, including where
+// Dom Pedro II bends on the south side of the Fleury crossing.
+export const marketLane={
+  start:-553.56,finish:-417.98,west:5.22,east:6.29,
+  x:(z:number)=>147.75+(z+557.35)*11.36/146.09,
+  yaw:Math.atan2(11.36,146.09)
+}
+
+function table(b:Batch,paint:number){
+  b.box(paint,0,.739,0,.694,.061,.694)
+  for(const s of [-1,1])for(const k of [-1,1])b.box(paint,.27*s,.368,.27*k,.064,.743,.064,0,s*.042,k*.04)
+  for(const s of [-1,1]){
+    const chair=b.at(0,0,.646*s,s>0?.109:Math.PI+.381)
+    for(const t of [-1,1]){
+      for(const k of [-1,1])chair.box(paint,t*.193,.224,k*.186,.046,.461,.047,0,t*.085,k*.077)
+      chair.box(paint,t*.198,.67,.176,.046,.498,.062,0,0,.182)
+      chair.box(paint,t*.198,.585,-.017,.058,.053,.44)
+    }
+    chair.box(paint,0,.456,0,.454,.055,.452)
+    chair.add('body',paint,0,.816,.21,.451,.226,.057,0,0,.197)
+    for(const x of [-.106,0,.106])chair.box(paint,x,.668,.191,.031,.239,.047,0,0,.184)
+  }
+}
+
+const lane=marketLane
+function barTables(b:Batch,walls:Walls,ground:Ground){
+  const red=0xc8442c
+  for(const [z,side,color] of [[-550.584,6.999,red],[-544.311,7.198,red],[-543.311,10.273,0xe3bf70],[-540.719,7.024,red]]){
+    const x=lane.x(z)+side
+    table(b.at(x,ground(x,z),z,lane.yaw),color)
+    walls.add(x,z,.717,1.818,lane.yaw)
+  }
+  const x=lane.x(-549.743)+6.536
+  const post=b.at(x,ground(x,-549.743),-549.743,.439)
+  post.add('post',0x656764,0,1.637,0,.083,3.449,.083)
+  post.box(0x373433,0,2.882,0,1.204,.938,.105)
+  for(const s of [-1,1]){
+    const face=post.at(0,2.882,s*.061,s>0?0:Math.PI)
+    face.box(red,0,.092,0,1.093,.617,.028)
+    face.box(0xf9f1dd,0,-.316,0,1.093,.219,.028)
+    face.letters('BAR DO ZALEM',0x202025,0,-.315,.024,1.004,.175)
+  }
+  walls.add(x,-549.743,.091,.091)
+}
+
+function parked(b:Batch,walls:Walls,ground:Ground,z:number,side:number,color:number,delivery=false){
+  const x=lane.x(z)+side,yaw=lane.yaw+(side>0?Math.PI:0)
+  const p=b.at(x,ground(x,z)+.017,z,yaw)
+  const slope=(ground(lane.x(z+1)+side,z+1)-ground(lane.x(z-1)+side,z-1))*.5
+  p.transform.multiply(new Matrix4().makeRotationX(Math.atan(side<0?-slope:slope)))
+  if(delivery)van(p,color,false)
+  else car(p,color,false)
+  p.add('shade',0x202223,0,.017,0,2.56,1,delivery?5.611:5.11)
+  walls.add(x,z,1.84,delivery?4.601:4.076,yaw)
+}
+
+export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
+  const stripe=markings(b,ground)
+  barTables(b,walls,ground)
+  // Dashed white limits and the two-bay motorcycle apron by the bar.
+  for(const d of [-3.188,3.797]){
+    for(let z=-547.619;z<lane.finish-2;z+=2.731)
+      stripe(lane.x(z)+d,z,lane.x(z+1.413)+d,z+1.413,.1,0xe6dfd2)
+  }
+  for(let j=0;j<4;j++){
+    const z=-552.01+1.168*j,x=lane.x(z)
+    stripe(x+3.977,z,x+6.196,z-.973,.202)
+    if(j===0||j===3){
+      const yaw=j===0?-2.891:2.62
+      motorcycle(b.at(x+5.049,ground(x+5.049,z)+.024,z,yaw),j?0xb93525:0x282829)
+      walls.add(x+5.049,z,.693,1.856,yaw)
+    }
+  }
+  parked(b,walls,ground,-546.873,-4.134,0xf2f1e7,true)
+  parked(b,walls,ground,-536.926,-4.134,0x353737)
+  parked(b,walls,ground,-541.514,5.031,0xa5a6a7)
+  parked(b,walls,ground,-535.934,5.031,0x383d43)
+  const cone=lane.x(-543.419)-4.017
+  trafficCone(b.at(cone,ground(cone,-543.419)+.017,-543.419))
+  walls.add(cone,-543.419,.214,.214)
+  for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022]]){
+    const plate=b.at(x,ground(x,z),z,x<150?2.802:-.421)
+    plate.add('post',0x393736,0,1.328,0,.066,2.958,.066)
+    plate.box(0xfff5e3,0,2.499,0,.56,.896,.074)
+    plate.add('ring',0xc23530,0,2.649,.052,.426,.426,.341)
+    plate.letters('E',0x242326,0,2.647,.069,.23,.371)
+    plate.letters('ROTATIVO',0x214a36,0,2.282,.072,.509,.149)
+    walls.add(x,z,.091,.091)
+  }
+  const poles:Pair[]=[[143.97,-534.117],[156.61,-537.02]]
+  powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[[0,2],[1,3],[2,3,true]],2)
+  for(const [x,z] of poles){
+    const side=x<150?1:-1
+    const pole=b.at(x,ground(x,z),z)
+    pole.box(0x6b6e63,side*.758,6.547,0,.081,2.032,.075,0,-side*.873)
+    pole.box(0x666967,side*1.891,7.211,0,.785,.127,.331)
+    pole.add('light',0xffebc1,side*1.899,7.123,0,.617,.083,.284)
+    lights.push([x+side*1.899,z])
+  }
+}

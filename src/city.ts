@@ -8,6 +8,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {marketLane,marketStreet} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
 import {forecourtGate,galleryLane,galleryParking,galleryPassage,northStreets} from './pedroStreet'
@@ -152,8 +153,9 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const at=step*(i+.5)
     if(crossing!==undefined&&Math.abs(at-crossing)<2.6)continue
     const along=c+v*at/l
-    const recessed=link.name==='Avenida Dom Pedro II'&&along>=galleryLane.start&&along<=galleryLane.finish
-    const curb=recessed?(s>0?galleryLane.east:galleryLane.west):w/2
+    const lane=link.name==='Avenida Dom Pedro II'&&(along>=galleryLane.start&&along<=galleryLane.finish?galleryLane:
+      along>=marketLane.start&&along<=marketLane.finish?marketLane:undefined)
+    const curb=lane?(s>0?lane.east:lane.west):w/2
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
@@ -861,6 +863,14 @@ export class City {
       forecourtGate(b,walls,ground)
       if(this.era==='Hoje')avenue(b,walls,walk,road,ground)
     }
+    if(this.era==='Hoje'&&near(154,-484,218)){
+      const {start,finish,west,east,x:axis,yaw}=marketLane
+      const mid=(start+finish)/2
+      road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,yaw,.013,ground,1.91)
+      walk.grid(axis(mid)+8.778,mid,7.791,finish-start,yaw,-.026,ground,1.84)
+      walk.grid(axis(mid)-6.331,mid,4.631,finish-start,yaw,-.026,ground,1.85)
+      marketStreet(b,walls,ground,this.lights)
+    }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
       walk.grid(...matrizFrame.world(-6,17.7),38,11.8,matrizFrame.yaw,-.032,ground)
@@ -914,11 +924,11 @@ export class City {
       if(!dirt&&w>=5&&l>=8&&this.era==='Hoje'&&distanceTo(link,x,z)<110)
         kerbs(b,link,ground,this.near,x,z)
       // Double yellow stripes follow the grade up from João Camilo.
-      if(link.name==='Avenida Dom Pedro II'&&c< -555&&c+v< -555&&this.era==='Hoje'&&distanceTo(link,x,z)<135){
+      if(link.name==='Avenida Dom Pedro II'&&c< -411&&c+v< -411&&this.era==='Hoje'&&distanceTo(link,x,z)<135){
         const n=Math.ceil(l/1.7),step=l/n
         for(let i=0;i<n;i++){
           const t=(i+.5)/n,px=a+u*t,pz=c+v*t
-          if(pz< -656.8||pz> -560.39)continue
+          if(pz< -656.8||pz> -560.39&&pz< -549.21||pz>marketLane.finish)continue
           const slope=ground(px+u/n/2,pz+v/n/2)-ground(px-u/n/2,pz-v/n/2)
           const y=ground(px,pz)+.033
           for(const s of sides)b.box(0xf6bc34,px+s*.127*v/l,y,pz-s*.127*u/l,.095,.012,Math.hypot(step,slope)+.02,angle,0,-Math.atan2(slope,step))
@@ -981,7 +991,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<156&&v< -560&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<161&&v< -530&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -1006,6 +1016,8 @@ export class City {
       const east=[-600.52,-589.84,-582.49]
       const west=[-599.51,-590.43,-578.86]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
+        [143.204,-547.852],[143.543,-543.623],
+        ...[-550.941,-545.438,-538.925,-533.69].map((z):Pair=>[marketLane.x(z)+6.889,z]),
         [142.3,-562.43],[137.263,-562.612],[132.142,-562.878],[142.285,-574.265],[142.284,-570.59],
         ...[-635.81,-623.44,-615.96,-606.23].map((z):Pair=>[galleryLane.x(z)+7.02,z]),
         ...[-634.1,-627.2,-613.03,-605.17].map((z):Pair=>[galleryLane.x(z)-5.447,z]),
@@ -1097,6 +1109,7 @@ export class City {
         const side=rng()<.5?1:-1
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
+        if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -530)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
         if(this.clearViews.some(([x,z])=>Math.hypot(px-x,pz-z)<7))continue
