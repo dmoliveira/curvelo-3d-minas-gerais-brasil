@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.14.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.14.0) · Do toldo verde ao Super Minas
+
+- Continue pela Dom Pedro II depois da Rua Desembargador Fleury. À direita, as pastilhas azuis marcam a [lanchonete do toldo verde](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lanchonete-do-toldo-verde). Entre, veja o balcão de café e volte à calçada pelo vão entre as mesas.
+- Atravesse o jardim da [OAB Curvelo, no 729](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=oab-curvelo). Mais adiante, a clínica fica atrás da grade. O [Super Minas, no 699](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=super-minas), ocupa o prédio de tijolinhos ao lado, com entrada separada para a escada.
+- Na outra calçada, visite a [EmbalaBEM](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=embalabem). Os arcos ficam sobre a faixa amarela. Depois do número 742 vêm a GRIS Infantil, a Mais Sorriso e uma casa com varanda. [Compare as fachadas no jogo](docs/images/conselho.jpg).
+- Em **Hoje**, escolha **Começar aqui** e caminhe até cada balcão. Os quatro interiores são imaginados. [Veja o que conferimos nas vistas da rua](docs/avenida.md#c3--oab-and-super-minas).
+- Ajustamos o portão e as mesas para liberar as calçadas. Novos testes verificam a passagem a pé e detectam sobreposições entre as construções revisadas e as vizinhas. A cidade continua experimental, com alturas e detalhes estimados.
+
 ## [0.13.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.13.0) · Da galeria do 835 à esquina da Fleury
 
 - [Abra o mapa no 835](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=don-raton) e escolha **Começar aqui**. O letreiro do Don Ratón agora fica sobre a passagem da galeria. Em frente, suba os degraus do terraço do Espaço Livre.

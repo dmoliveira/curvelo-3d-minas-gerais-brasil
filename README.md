@@ -34,6 +34,10 @@ Na subida, procure a [passagem da galeria do 835](https://dmoliveira.github.io/c
 
 [![Passagem da galeria, terraço do Espaço Livre, arco e sacolão](docs/images/galeria.jpg)](docs/avenida.md#c3--galeria-at-835)
 
+Depois da Fleury, entre na [lanchonete do toldo verde](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lanchonete-do-toldo-verde), atravesse o jardim da [OAB, no 729](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=oab-curvelo) e procure o [Super Minas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=super-minas) depois da clínica. Do outro lado, visite a [EmbalaBEM](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=embalabem). Os interiores são imaginados.
+
+[![Toldo verde, jardim da OAB, arcos da EmbalaBEM e caixas do Super Minas](docs/images/conselho.jpg)](docs/avenida.md#c3--oab-and-super-minas)
+
 | Ao sair da praça | Na subida da avenida |
 | --- | --- |
 | ![Canteiro de palmeiras e abrigo de ônibus](docs/images/avenida.jpg) | ![Copas podadas e faixa dupla da avenida](docs/images/arvores.jpg) |
@@ -231,7 +235,7 @@ node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (55 in **Hoje**, 36 in **1963**). Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (59 in **Hoje**, 36 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check both sidewalks on the reviewed blocks of Dom Pedro II. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
