@@ -146,6 +146,9 @@ dialog.wide {width:min(1090px,95vw);padding:28px 32px}
 #ruler::before,#ruler::after {content:"";position:absolute;bottom:0;width:2px;height:5px;background:currentColor}
 #ruler::before {left:0}
 #ruler::after {right:0}
+#map-tip {pointer-events:none;position:absolute;bottom:12px;right:10px;max-width:calc(100% - 100px);background:#12231ff0;color:var(--paper);border:1px solid #c8d9bb52;border-radius:7px;padding:7px 10px;font-size:12px}
+.map-frame:has(#visit:not([hidden])) #map-tip {bottom:60px}
+body:not(.playing) #visit {background:var(--gold);color:var(--ink)}
 .map-actions {bottom:10px;right:10px;display:flex;gap:6px}
 .map-actions button {padding:8px 12px;font-size:13px;font-weight:800}
 #set-guide {background:#ffe1a3;color:#202c27}

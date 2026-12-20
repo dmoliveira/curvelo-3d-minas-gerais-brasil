@@ -1,3 +1,4 @@
+import {inCity,nearestStreet,pin} from './arrivals'
 import {t} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
@@ -17,6 +18,7 @@ export const mapPanel=`
       <button id="overview" title="Ver todo o roteiro" aria-label="Ver todo o roteiro"><i data-i="Route"></i></button>
     </div>
     <span id="ruler"></span>
+    <span id="map-tip" role="status">Toque no mapa para escolher um ponto</span>
     <div class="map-actions">
       <button id="visit" hidden><i data-i="MapPin"></i>Visitar</button>
       <button id="set-guide" hidden><i data-i="Navigation2"></i>Guiar até aqui</button>
@@ -41,6 +43,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const ui=(id:string)=>root.querySelector<HTMLButtonElement>('#'+id)!
   const search=root.querySelector<HTMLInputElement>('#search')!
   const results=root.querySelector<HTMLElement>('#matches')!
+  const tip=root.querySelector<HTMLElement>('#map-tip')!
+  const startButton=ui('visit')
+  if(!player)startButton.lastChild!.textContent=t('Começar aqui')
   const ruler=root.querySelector<HTMLElement>('#ruler')!
   const labels:Label[]=[]
   const avenues:Label[]=[]
@@ -259,14 +264,20 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const hideActions=()=>{ui('set-guide').hidden=ui('visit').hidden=true}
   const clear=()=>{
     selected=undefined;results.hidden=true;hideActions();search.value='';more.value=''
+    tip.hidden=false;tip.textContent=t('Toque no mapa para escolher um ponto')
   }
-  function focus(target:Waypoint){
+  function focus(target:Waypoint,zoomIn=true){
+    tip.hidden=true
     results.hidden=true;search.value=target.name;search.blur()
     more.value=sights.some(p=>p.name===target.name)?target.name:''
-    selected=target
+    selected=canVisit(target)?target:pin(atlas,target.entry,false,target)
     ui('set-guide').hidden=!player
-    ui('visit').hidden=!canVisit(target)
-    ;[x,z]=target.entry;scale=2;redraw()
+    startButton.hidden=false
+    if(zoomIn){
+      ;[x,z]=target.entry
+      scale=2
+    }
+    redraw()
   }
   more.disabled=false
   more.onchange=()=>{
@@ -338,9 +349,27 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   canvas.onpointerup=e=>{
     if(tap){
       const index=pins.findIndex(p=>distance(p,tap!)<17)
-      if(index>=0)visit(index)
-      else for(const [sight,[l,t,r,b]] of tags){
-        if(tap[0]>=l&&tap[0]<=r&&tap[1]>=t&&tap[1]<=b){focus(sight);break}
+      const [px,py]=tap
+      const marker=[...tags].find(([, [l,t,r,b]])=>px>=l&&px<=r&&py>=t&&py<=b)
+      if(index>=0)focus(places[index])
+      else if(marker)focus(marker[0])
+      else{
+        const point:Pair=[x+(px-w/2)/scale,z+(py-h/2)/scale]
+        if(!inCity(point)){
+          clear();tip.textContent=t('Fora da área explorável');redraw()
+        }else{
+          const target=pin(atlas,point,base.openSpace(point))
+          if(base.obstructed(target.spawn)){
+            const street=nearestStreet(atlas,point)!.at
+            target.spawn=target.entry=street
+            target.look=point
+          }
+          focus(target,false)
+          if(distance(target.spawn,point)>.4){
+            tip.hidden=false;tip.textContent=t('Ponto na rua mais próxima')
+            if(distance(target.spawn,point)*scale>Math.min(w,h)*.27)[x,z]=target.spawn
+          }
+        }
       }
     }
     tap=undefined;pointers.delete(e.pointerId)

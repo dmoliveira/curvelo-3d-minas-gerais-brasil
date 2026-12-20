@@ -192,7 +192,7 @@ function open(name:string) {
       show('Mapa da cidade',`<div class="map-layout">
         ${mapPanel}<div class="itinerary">
         <small>Centro · 1,48 km &nbsp; / &nbsp; ${seen.length} ${t('de 6 descobertos')}</small>
-        <p>${playing?'Nome para viajar · Seta para guiar':'Escolha um lugar para ir até lá.'}</p>
+        <p>${playing?'Nome para viajar · Seta para guiar':'Escolha um ponto no mapa ou um lugar da lista para começar.'}</p>
         ${places.map((p,i)=>`<div class="map-stop"><button class="place"><b>${i+1}</b>${p.name}<i data-i="${seen.includes(i)?'Check':'ChevronRight'}"></i></button>
           ${playing?`<button class="navigate ${game?.destination===p?'selected':''}" aria-label="${t('Guiar até')} ${p.name}" title="Marcar na bússola"><i data-i="Navigation2"></i></button>`:''}</div>`).join('')}
         <label class="more-places"><i data-i="MapPin"></i><select id="sights" aria-label="Outros lugares de Curvelo" disabled>

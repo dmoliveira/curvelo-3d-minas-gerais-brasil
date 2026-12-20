@@ -116,6 +116,22 @@ export class Cartography {
       this.cells.set(cell,tile)
     }
   }
+  private probe=document.createElement('canvas').getContext('2d')!
+  // Paths are in atlas metres. Use an unscaled context independent of
+  // map zoom, device pixel ratio or whether the minimap is visible.
+  obstructed([x,z]:Pair){
+    const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
+    if(inside(this.water)||inside(this.sites))return true
+    const cx=Math.floor(x/128),cz=Math.floor(z/128)
+    for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
+      const tile=this.cells.get(i+':'+j)
+      if(tile&&inside(tile))return true
+    }
+    return false
+  }
+  openSpace([x,z]:Pair){
+    return [this.parks,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
+  }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){
     ctx.save()
     ctx.fillStyle='#193430'

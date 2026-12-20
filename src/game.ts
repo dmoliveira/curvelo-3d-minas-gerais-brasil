@@ -1,3 +1,5 @@
+import {clearArrival,nearestStreet} from './arrivals'
+import {cartography} from './cartography'
 import {t,language} from './locale'
 import {Blossoms} from './aquarela'
 import {Optics} from './optics'
@@ -232,15 +234,36 @@ export class Game {
   }
   travel(index:number|Viewpoint) {
     const place=typeof index==='number'?places[index]:index
+    const spawn=place.spawn
+    this.city.update(...spawn)
+    let arrival=spawn
+    if(place.custom){
+      const map=cartography(this.city.atlas,this.city.blocks)
+      const clear=(p:Pair)=>!this.walls.blocked(...p)&&!this.city.walls.blocked(...p)
+        &&(prefs.era!=='1963'||!this.sites.coaches.blocked(...p))
+        &&(!map.obstructed(p)||!!inside(this.sites.rooms,...p))
+      let safe=clearArrival(spawn,clear)
+      if(!safe){
+        const street=nearestStreet(this.city.atlas,spawn)!.at
+        this.city.update(...street)
+        safe=clearArrival(street,clear)
+      }
+      if(!safe){
+        this.travel(5)
+        this.hint('Local bloqueado. Partida na Basílica.',4000)
+        return
+      }
+      arrival=safe
+    }
     this.destination=place
     this.fx.nextFoot=0
-    this.position=[...place.spawn]
+    this.position=[...arrival]
     const look=place.look??place.entry
-    this.yaw=Math.atan2(this.position[0]-look[0],this.position[1]-look[1])
+    this.yaw=Math.atan2(spawn[0]-look[0],spawn[1]-look[1])
     this.pitch=place.pitch
     this.height=this.vy=this.stride=0
-    this.city.update(...this.position)
     this.lastHUD=0
+    if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
     const open=this.sites.rooms.some(r=>r.name===place.name)
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)

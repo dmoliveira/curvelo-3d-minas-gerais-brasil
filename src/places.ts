@@ -24,6 +24,7 @@ export interface Viewpoint extends Waypoint {
   spawn: Pair
   pitch: number
   look?: Pair
+  custom?:boolean
 }
 export interface Place extends Viewpoint {
   square: string
