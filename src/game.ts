@@ -1,4 +1,5 @@
 import {insideEntry,entryFloor} from './entries'
+import {salesRise} from './department'
 import {porchHeight} from './quintais'
 import {terraceHeight} from './terrace'
 import {clearArrival,nearestStreet} from './arrivals'
@@ -472,7 +473,7 @@ export class Game {
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
     const shop=this.era==='Hoje'?insideEntry(x,z):undefined
-    const ground=shop?entryFloor(shop,x,z,this.city.ground):this.city.streetLevel(x,z)+(this.era==='Hoje'?terraceHeight(x,z)+porchHeight(x,z,this.city.ground):0)
+    const ground=shop?entryFloor(shop,x,z,this.city.ground):this.city.streetLevel(x,z)+(this.era==='Hoje'?terraceHeight(x,z)+porchHeight(x,z,this.city.ground)+salesRise(x,z,this.city.ground):0)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
     const room=inside(this.sites.rooms,x,z)
     if(room!==this.room){

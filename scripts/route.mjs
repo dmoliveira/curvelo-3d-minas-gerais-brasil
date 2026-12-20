@@ -23,6 +23,7 @@ try{
     const {places}=await import('/src/places.ts')
     const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
+    const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
     const {streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
@@ -66,6 +67,16 @@ try{
         for(const [t,level] of [[0,rise],[half+run/2,rise/2],[-half-run/2,rise/2],[half+run+.41,0]]){
           if(Math.abs(profile(t)-(g.era==='Hoje'?level:0))>.001)obstacles.push(['crossing grade',x,z,t,profile(t)])
         }
+      }
+      if(g.era==='Hoje'){
+        const {frame}=streetFrame(7353,3)
+        let last=0
+        for(let u=2.05;u>-1.68;u-=.08){
+          const p=frame.world(u,.877),lift=salesRise(...p,g.city.ground)
+          if(Math.abs(last-lift)>.03||blocked(...p))obstacles.push(['side ramp',u,lift])
+          last=lift
+        }
+        if(last<.104||!blocked(...frame.world(0,1.499)))obstacles.push('side entrance or rail')
       }
       // Check the orientation of the actual streamed sign quads. The
       // underlying map point alone cannot tell which street has the door.
@@ -290,7 +301,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?66:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?67:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

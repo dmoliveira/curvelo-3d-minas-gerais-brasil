@@ -17,6 +17,7 @@ import {houseGardens} from './quintais'
 import {travessia} from './travessia'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
+import {salesRamp} from './department'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
 import {marketLane,marketStreet,parkCurb} from './marketStreet'
@@ -908,6 +909,7 @@ export class City {
       villaGarden(b,walls,ground,walk,lawn,near(151,-406,96))
       busLane(b,walls,walk,ground,this.lights)
       travessia(b,walls,ground,walk,road)
+      salesRamp(b,walls,ground)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){

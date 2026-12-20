@@ -107,7 +107,12 @@ export const avenueRoofs=[
   // Rows -3950 and -22250 span a single gated house beside the hotel.
   // Set back the main wall under the long, tiled four-bay veranda.
   roof(13406,16,'h',[0],[[145.21,-397.454],[144.38,-414.195],[136.14,-413.794],
-    [136.34,-409.979],[127.416,-409.519],[127.99,-397.05]])
+    [136.34,-409.979],[127.416,-409.519],[127.99,-397.05]]),
+  // The curtain wall spans the join of -4546 and -6752. Preserve
+  // the tall blue wings and clip the two glazed ends toward the square.
+  roof(7353,29,'b',[1,2,3],[[178.604,-399.891],[178.19,-392.256],[181.36,-389.566],
+    [205.63,-387.479],[209.17,-389.391],[214.86,-388.829],[215.232,-396.237],
+    [205.014,-396.882],[183.25,-398.159],[183.316,-399.555]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

@@ -281,9 +281,19 @@ export const sharedShops=[
   ...shopRow(-1441,0,[['Ponto do Açaí',3.842],['Casa de Carnes Rocha',4.87,'675'],['Mais Celular',0]]),
   ...shopRow(11921,0,[['Sítios e Quintais',5.631,'662'],['Atacadão do Brás',0,'650']])
 ]
+// Faces which open onto the square. Measures are in metres, with
+// offsets along the actual edge and distances perpendicular to it.
+export const squareShops=[
+  {roof:7353,edge:2,name:'Magazine Luiza',square:'Praça Tiradentes, 615',
+    offset:-.79,width:17.38,depth:6.386,clearance:3.219,floor:.094,setback:14.06,pitch:.279}
+]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.
 export const avenueStops=[
+  ...squareShops.map(({roof,edge,name,square,offset,setback,pitch})=>{
+    const {frame}=streetFrame(roof,edge)
+    return {roof,name,square,at:frame.world(offset,-.06),entry:frame.world(offset,.475),spawn:frame.world(offset,setback),pitch}
+  }),
   ...sharedShops.map(({frame,name,square,roof})=>({
     roof,name,square,at:frame.world(0,-.053),entry:frame.world(0,.531),spawn:frame.world(0,roof===11921?11.52:8.62),pitch:roof===11921?.224:.101
   })),

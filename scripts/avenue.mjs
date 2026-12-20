@@ -46,7 +46,8 @@ try{
     ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas'],
     ['embalabem','EmbalaBEM'],['bom-paladar','Bom Paladar'],['hortifruti-central','Hortifruti Central'],
     ['mais-celular','Mais Celular'],['casa-de-carnes-rocha','Casa de Carnes Rocha'],['ponto-do-acai','Ponto do Açaí'],
-    ['sitios-e-quintais','Sítios e Quintais'],['atacadao-do-bras','Atacadão do Brás']]
+    ['sitios-e-quintais','Sítios e Quintais'],['atacadao-do-bras','Atacadão do Brás'],
+    ['magazine-luiza','Magazine Luiza']]
   for(const [slug,name] of shops){
     await visit(slug)
     assert.equal(await p.locator('#sights').inputValue(),name)

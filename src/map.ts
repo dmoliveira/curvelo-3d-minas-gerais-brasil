@@ -97,6 +97,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Ponto do Açaí':['Açaí bar','Jugos'],
     'Sítios e Quintais':['662','Pet Shop','Tienda de mascotas'],
     'Atacadão do Brás':['650','Clothes','Ropa'],
+    'Magazine Luiza':['Magalu','Praça Tiradentes, 615','Department store','Grandes almacenes'],
+    'Hotel Bandeirante':['Avenida Dom Pedro II, 615'],
     'Bar do Zalem':['Corner café','Café de la esquina'],
     'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
     'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],

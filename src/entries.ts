@@ -1,8 +1,9 @@
+import {departmentStore} from './department'
 import {clothing,petShop} from './bras'
 import {shopfront} from './hortifruti'
 import {packingCounter} from './embala'
 import {checkout,coffeeCounter} from './superminas'
-import {frontage,sharedShops,streetFrame} from './placement'
+import {frontage,sharedShops,squareShops,streetFrame} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 
@@ -17,6 +18,9 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
 }
 type Entry=ReturnType<typeof entry>
 export const openShops:Entry[]=[
+  ...squareShops.map(({roof,edge,depth,floor,clearance,offset,width,name})=>({
+    ...entry(roof,edge,depth,floor,clearance,[offset,width]),name
+  })),
   ...sharedShops.map(({roof:id,edge,width,frame,origin,name})=>({
     id,edge,frame,origin,name,width,span:width,offset:0,depth:4.078,counter:-2.997,level:.096,clearance:3.02
   })),
@@ -94,6 +98,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
   barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  if(id===7353)return departmentStore(b,table,barrier,w)
   if(id===11921){
     if(shop.name==='Sítios e Quintais'){
       barrier(-w/2+.926,.144,1.914,.284)
