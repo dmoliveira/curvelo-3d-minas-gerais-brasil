@@ -139,16 +139,16 @@ for(const [id,start,end] of [[-14169,-575.45,-570.71],[-6325,-567.43,-560.63]]){
 }
 // The long block opposite the Matriz drops twice. Keep the garage
 // separate from the narrow lobby and stop both slabs at their party line.
-const eastBlock=[-28431,-28526,9388].map(id=>current.find(r=>r[2]===id))
+const eastBlock=[-28431,-28526,9388,9390].map(id=>current.find(r=>r[2]===id))
 for(const [i,row] of eastBlock.entries()){
   const p=outline(row),fronts=row[5]
-  assert.equal(profile(row,true).floors,[3,4,1][i])
+  assert.equal(profile(row,true).floors,[3,4,1,1][i])
   assert.equal(profile(row,false).floors,1)
   const lengths=fronts.map(j=>p[j].distanceTo(p[j+1]))
-  const expected=[[7.58,3.88,8.24],[7.45,7.45,1.81,3.13],[12.09]][i]
+  const expected=[[7.58,3.88,8.24],[7.45,7.45,1.81,3.13],[5.62,6.47],[4.12,3.08,3.21,3.53]][i]
   assert.equal(fronts.length,expected.length)
   assert(lengths.every((n,j)=>Math.abs(n-expected[j])<.04))
-  if(i<2)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
+  if(i+1<eastBlock.length)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
 }
 for(const {roof,edge,name,offset,width,door} of squareShops){
   if(!door)continue
