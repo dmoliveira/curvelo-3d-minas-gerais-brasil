@@ -1,3 +1,4 @@
+import {favorites} from './favorites'
 import {inCity,nearestStreet,pin} from './arrivals'
 import {t} from './locale'
 import {cartography} from './cartography'
@@ -19,13 +20,15 @@ export const mapPanel=`
     </div>
     <span id="ruler"></span>
     <span id="map-tip" role="status">Toque no mapa para escolher um ponto</span>
+    <span role="status" id="pin-feedback" hidden></span>
     <div class="map-actions">
+      <button id="save-point" hidden><i data-i="Star"></i></button>
       <button id="visit" hidden><i data-i="MapPin"></i>Visitar</button>
       <button id="set-guide" hidden><i data-i="Navigation2"></i>Guiar até aqui</button>
     </div>
   </div>`
 
-type Player={position:Pair,yaw:number,destination:Waypoint}
+type Player={position:Pair,yaw:number,pitch:number,destination:Waypoint,room?:{name:string},city:{street:(x:number,z:number)=>string}}
 type Label={name:string,at:Pair,angle:number,length:number,major:boolean}
 const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n))
 const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').trim()
@@ -123,6 +126,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   let w=0,h=0,x=0,z=0,scale=1,frame=0
   let selected:Waypoint|undefined=player&&!places.some(p=>p===player.destination)?player.destination:undefined
   let pins:Pair[]=[]
+  let stars:[Pair,Viewpoint][]=[]
   const tags=new Map<Viewpoint,number[]>()
   const project=([a,b]:Pair):Pair=>[w/2+(a-x)*scale,h/2+(b-z)*scale]
   function render(){
@@ -224,6 +228,15 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       text(label,u,v,major?'#f3efdc':'#c9d4cb',angle)
       drawn.add(name)
     }
+    stars=[]
+    for(const {view} of saved.items()){
+      const [u,v]=project(view.spawn)
+      if(u<0||u>w||v<0||v>h)continue
+      stars.push([[u,v],view])
+      circle(u,v,9.5,'#443521')
+      ctx.fillStyle='#ffda82';ctx.font='15px sans-serif'
+      ctx.fillText('★',u,v+.5)
+    }
     if(player){
       const [u,v]=project(player.position)
       ctx.save();ctx.translate(u,v);ctx.rotate(-player.yaw)
@@ -236,6 +249,15 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     ctx.fillStyle='#ffe3ac';ctx.fill()
   }
   const redraw=()=>{if(!frame)frame=requestAnimationFrame(render)}
+  const here:Viewpoint|undefined=player&&{
+    name:player.room?.name??player.city.street(...player.position),entry:[...player.position],spawn:[...player.position],
+    pitch:player.pitch,custom:true,look:[player.position[0]-Math.sin(player.yaw),player.position[1]-Math.cos(player.yaw)]
+  }
+  const saved=favorites(root.parentElement!,places,here,view=>{
+    // Resolve the current edition of named stops after a city update.
+    const known=!view.custom&&[...places,...sights].find(p=>p.name===view.name)
+    visit(known||{...view,custom:true})
+  },redraw)
   const overview=()=>{
     const [px,pz]=player?.position??[0,0]
     const left=Math.min(-90,px-60),right=Math.max(250,px+60)
@@ -261,7 +283,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     else redraw()
   }
   const canVisit=(target:Waypoint):target is Viewpoint=>'spawn' in target
-  const hideActions=()=>{ui('set-guide').hidden=ui('visit').hidden=true}
+  const hideActions=()=>{ui('set-guide').hidden=ui('visit').hidden=true;saved.select()}
   const clear=()=>{
     selected=undefined;results.hidden=true;hideActions();search.value='';more.value=''
     tip.hidden=false;tip.textContent=t('Toque no mapa para escolher um ponto')
@@ -270,7 +292,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     tip.hidden=true
     results.hidden=true;search.value=target.name;search.blur()
     more.value=sights.some(p=>p.name===target.name)?target.name:''
-    selected=canVisit(target)?target:pin(atlas,target.entry,false,target)
+    const arrival=canVisit(target)?target:pin(atlas,target.entry,false,target)
+    selected=arrival
+    saved.select(arrival)
     ui('set-guide').hidden=!player
     startButton.hidden=false
     if(zoomIn){
@@ -317,7 +341,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   ui('overview').onclick=()=>{clear();overview()}
   ui('locate').onclick=()=>{
     if(!player)return
-    clear();[x,z]=player.position;scale=2;redraw()
+    clear();focus(here!)
   }
   ui('zoom-in').onclick=()=>zoom(1.7)
   ui('zoom-out').onclick=()=>zoom(1/1.7)
@@ -351,7 +375,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       const index=pins.findIndex(p=>distance(p,tap!)<17)
       const [px,py]=tap
       const marker=[...tags].find(([, [l,t,r,b]])=>px>=l&&px<=r&&py>=t&&py<=b)
-      if(index>=0)focus(places[index])
+      const star=stars.find(([at])=>distance(at,tap!)<12)
+      if(star)focus(star[1])
+      else if(index>=0)focus(places[index])
       else if(marker)focus(marker[0])
       else{
         const point:Pair=[x+(px-w/2)/scale,z+(py-h/2)/scale]
@@ -378,5 +404,5 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   resize()
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
-  return ()=>{observer.disconnect();cancelAnimationFrame(frame)}
+  return ()=>{observer.disconnect();saved.dispose();cancelAnimationFrame(frame)}
 }

@@ -1,9 +1,10 @@
 import {t,language,localize,setLanguage} from './locale'
 import './style.css'
-import {Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
+import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
   LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
+import {savedPanel} from './favorites'
 import {drawMap,mapPanel} from './map'
 import type {Game} from './game'
 import {version} from '../package.json'
@@ -11,7 +12,7 @@ import {version} from '../package.json'
 const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
-const icons={Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
+const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
 let disposeMap:(()=>void)|undefined
 function dismiss(){
   // A dialog's native close event may arrive after the next map has opened.
@@ -191,14 +192,16 @@ function open(name:string) {
     case 'map': {
       show('Mapa da cidade',`<div class="map-layout">
         ${mapPanel}<div class="itinerary">
+        ${savedPanel}<div id="tour-panel">
         <small>Centro · 1,48 km &nbsp; / &nbsp; ${seen.length} ${t('de 6 descobertos')}</small>
         <p>${playing?'Nome para viajar · Seta para guiar':'Escolha um ponto no mapa ou um lugar da lista para começar.'}</p>
         ${places.map((p,i)=>`<div class="map-stop"><button class="place"><b>${i+1}</b>${p.name}<i data-i="${seen.includes(i)?'Check':'ChevronRight'}"></i></button>
+          <button class="stop-star" disabled><i data-i="Star"></i></button>
           ${playing?`<button class="navigate ${game?.destination===p?'selected':''}" aria-label="${t('Guiar até')} ${p.name}" title="Marcar na bússola"><i data-i="Navigation2"></i></button>`:''}</div>`).join('')}
         <label class="more-places"><i data-i="MapPin"></i><select id="sights" aria-label="Outros lugares de Curvelo" disabled>
           <option value="">Outros lugares</option>
         </select></label>
-        <p class="fine">Traçado atual · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p></div></div>`,true)
+        </div><p class="fine">Traçado atual · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p></div></div>`,true)
       panel.querySelectorAll<HTMLButtonElement>('.place').forEach((b,i)=>b.onclick=()=>start(i))
       panel.querySelectorAll<HTMLButtonElement>('.navigate').forEach((b,i)=>b.onclick=()=>{game?.guide(places[i]);close()})
       const el=$<HTMLCanvasElement>('#map')
@@ -238,7 +241,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(busy||e.repeat)return
   if(e.target instanceof HTMLSelectElement)return
-  if(e.target instanceof HTMLInputElement&&e.target.type==='search')return
+  if(e.target instanceof HTMLInputElement)return
   if(dialog.open) {
     if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent===t('Controles')) close()
     return

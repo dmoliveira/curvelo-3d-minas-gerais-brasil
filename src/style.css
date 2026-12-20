@@ -180,7 +180,33 @@ progress {width:135px;accent-color:var(--gold);height:6px}
 .reticle {top:50%;width:5px;height:5px;background:#fff;border-radius:50%;box-shadow:0 0 5px #000;transform:translate(-50%,-50%)}
 .chip {bottom:9%;border:1px solid #fff5d547;border-radius:8px;text-align:center;background:#0a1716d9;padding:11px 20px;font-size:14px;max-width:90%;width:max-content}
 #interact {bottom:21%;color:var(--gold);font-weight:700}
-.map-stop {display:flex;align-items:center}
+.map-stop {display:flex;align-items:center;gap:3px}
+.map-stop .place {min-width:0;font-size:14px}
+.map-tabs {display:flex;gap:4px;padding:3px;border:1px solid #ffefc52b;border-radius:10px;background:#0c1917a8;margin-bottom:12px}
+.map-tabs button {padding:8px 6px;border-radius:7px;font-size:13px;font-weight:750;gap:6px;flex:auto;white-space:nowrap}
+.map-tabs button[aria-pressed=true] {background:#38534b;color:var(--paper)}
+.map-tabs svg,#saved-panel svg,.stop-star svg {width:16px;height:16px;color:var(--gold);flex:none}
+#saved-count {font-size:11px;color:var(--gold)}
+.stop-star,#save-point,#saved-list button {min-width:36px;min-height:40px;flex:none}
+.stop-star[aria-pressed=true] svg,#save-point[aria-pressed=true] svg {color:var(--gold);fill:var(--gold)}
+.stop-star:hover,#saved-list button:hover {background:#ffffff15;border-radius:6px}
+#saved-panel {min-height:260px}
+#save-here {padding:10px;width:100%;border:1px solid #f2cc8859;border-radius:7px;color:var(--gold);font-size:14px}
+#saved-list {max-height:min(350px,43dvh);overflow:auto;overscroll-behavior:contain}
+#saved-list>div {display:flex;align-items:center;gap:4px;border-bottom:1px solid #fffae120;min-height:46px}
+#saved-list .warp,#saved-list input {flex:1;min-width:0;max-width:none;font-size:14px;text-align:left;padding:7px;justify-content:start;gap:9px}
+#saved-list input {background:#152922;color:var(--paper);border:1px solid var(--gold);border-radius:5px;cursor:text}
+.warp span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pin-feedback {position:absolute;bottom:61px;right:10px;max-width:calc(100% - 20px);padding:9px 12px;border-radius:7px;border:1px solid #e3c88680;background:#1d3029;color:var(--gold);font-size:13px;pointer-events:none}
+.map-frame:has(#pin-feedback:not([hidden])) :is(#map-tip,#ruler) {visibility:hidden}
+.map-actions {max-width:calc(100% - 15px)}
+.map-actions #save-point {padding:8px}
+@media(max-width:410px){
+  .map-actions button {font-size:12px}
+  .map-actions button:not(#save-point) svg {display:none}
+  .map-stop .place {gap:6px;font-size:13px}
+  .map-tabs {margin-bottom:7px}
+}
 .navigate {height:41px;width:41px;flex:none;border:1px solid #fffbdf33;color:var(--gold);border-radius:50%}
 .navigate svg {width:17px;transform:rotate(32deg)}
 .navigate:hover,.navigate.selected {color:#142420;background:var(--gold)}
