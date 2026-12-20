@@ -8,6 +8,8 @@ The [roundabout approach](https://www.google.com/maps/@?api=1&map_action=pano&vi
 
 The first six vertices of Microsoft roof 13715 retain the main block and the shop on edge 4. Closing the ring there removes a narrow return across the visible parking forecourt. Map, collision walls and distant geometry share the revision. The original source record is unchanged. Both eras share this ground plan, with the individual façade details limited to Hoje.
 
+The second island follows the small triangular lawn on OSM way 558563774. The palms, roadside planting, shelter, markings and parked vehicles are illustrative. Their positions, sizes and colours are estimates. Reducing the flat zone south of the sanctuary allows the terrain grid to shape the climb from the roundabout earlier.
+
 ## Spatial data
 
 * [Streets, names, parks and Centro route](public/city/streets.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). This derived database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Extract bounds: −44.446, −18.770, −44.411, −18.735. Coordinates in centimetres, +X east, +Z south. In metres, x = (longitude + 44.43) × 105450, z = (−18.755 − latitude) × 110700. The 1,483.40 m Centro polyline joins road nodes, not building thresholds.

@@ -156,3 +156,40 @@ export function reliefs(){
   crown.lineTo(.5,-.5);crown.closePath()
   return {arch:panel(arch),rise:panel(rise),crown:panel(crown)}
 }
+
+// One shared, arched palm frond. The paired leaflets bend away from the
+// midrib and taper to a point. Roll and inclination vary per instance.
+export function palmFrond(){
+  const vertices:number[]=[],colors:number[]=[]
+  const point=(t:number,s:number,along=0)=>{
+    const length=.1+.49*Math.sin(t*Math.PI)**.67
+    const f=Math.abs(s)
+    return [t*2.67+f*(.08+.38*t)+along,
+      t*(2.46-3.85*t)-length*f*f*(.54+t*.33),length*s]
+  }
+  function face(a:number[],b:number[],c:number[],shade:number){
+    vertices.push(...a,...b,...c)
+    for(const k of [1,.93,.86])colors.push(shade*k,shade*k,shade*k)
+  }
+  for(let j=0;j<24;j++){
+    const a=j/24,b=(j+1)/24
+    const l=point(a,-.09),r=point(a,.09),p=point(b,-.09),q=point(b,.09)
+    face(l,r,p,1.16);face(p,r,q,1.16)
+    for(const s of [-1,1]){
+      const t=(j+.5)/24
+      const u=point(a,0),v=point(b,0),w=point(t,s*(.95+.08*Math.cos(j*4+s)))
+      const e=point(t,s*.59,-.07),f=point(t,s*.59,.07)
+      const shade=.84+Math.cos(j*2.4+s)*.13
+      if(s===1){
+        face(u,e,v,shade);face(v,e,f,shade);face(e,w,f,shade)
+      }else{
+        face(u,v,e,shade);face(v,f,e,shade);face(e,f,w,shade)
+      }
+    }
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  geo.computeVertexNormals()
+  return geo
+}

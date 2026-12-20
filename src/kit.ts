@@ -1,7 +1,7 @@
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing,gardenFloor,ripples} from './surfaces'
-import {bellGeometry,decor,reliefs} from './decor'
+import {bellGeometry,decor,palmFrond,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -126,6 +126,7 @@ export async function materials() {
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     produce:[new T.SphereGeometry(.5,7,5),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
+    frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],

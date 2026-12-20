@@ -37,7 +37,8 @@ function office(b:Batch,w:number,h:number,edge:number,close:boolean){
       b.add('glass',0x465657,x,1.45,.07,2.47,2.94,.12)
       b.box(iron,x,1.46,.165,.063,2.92,.068)
       b.box(white,x,3.08,.89,4,.2,1.85)
-      b.add('civil',0xffffff,x,3.41,.22,3.61,.46,1)
+      b.box(iron,x,3.19,1.77,3.67,.5,.12)
+      b.add('civil',0xffffff,x,3.19,1.838,3.61,.46,1)
     }else grille(b,x,1.93,span*.52,1.39,close)
   }
 }
@@ -130,4 +131,46 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     b.box(white,0,2.81,.41,2.32,.16,.89)
   }else return false
   return true
+}
+
+// Thin green steel ribs support the curved cover. The central aisle
+// remains open between the paired uprights and the bench.
+export function shelter(b:Batch){
+  const steel=0x166452
+  for(const s of [-1,1]){
+    const x=1.7*s
+    b.add('post',steel,x,1.17,-.66,.118,2.46,.118)
+    b.add('post',steel,x,.09,-.66,.24,.18,.24)
+    b.box(steel,x,2.13,-.13,.08,1.34,.09,0,0,.92)
+    b.box(steel,x,2.36,-.85,.08,.71,.09,0,0,-.57)
+    b.add('post',steel,x*.65,.27,-.28,.135,.57,.135)
+    b.box(steel,x*.65,.72,-.59,.08,.86,.075,0,0,-.22)
+  }
+  for(let j=0;j<5;j++){
+    b.box(steel,0,.54,-.495+j*.113,2.98,.07,.09)
+    b.box(steel,0,.71+j*.102,-.59-j*.019,2.98,.072,.057)
+  }
+  for(let i=-5;i<=5;i++){
+    const a=i*.129,y=1.03+1.77*Math.cos(a),z=1.77*Math.sin(a)
+    b.add('glass',0x88baa2,0,y,z,4.21,.055,.235,0,0,a)
+    for(const x of [-2.07,-1.7,0,1.7,2.07])b.box(steel,x,y-.056,z,.078,.105,.24,0,0,a)
+  }
+  for(const s of [-1,1])b.box(steel,0,2.34,1.15*s,4.28,.13,.087)
+  b.add('post',steel,2.41,1.31,.47,.074,2.75,.074)
+  b.box(steel,2.41,2.29,.47,.53,.66,.09)
+  // Bus pictogram
+  b.box(white,2.41,2.3,.53,.405,.48,.045)
+  b.box(steel,2.41,2.35,.56,.314,.19,.04)
+  for(const s of [-1,1])b.add('disk',steel,2.41+s*.122,2.163,.568,.061,.061,1)
+}
+
+export function giveWay(b:Batch){
+  b.add('post',gray,0,1.53,0,.086,3.02,.086)
+  b.add('gable',0xc42c23,0,2.89,.047,1,.87,.069,0,Math.PI)
+  b.add('gable',white,0,2.956,.086,.69,.598,.031,0,Math.PI)
+  b.add('disk',0x235782,0,1.96,.071,.72,.72,1)
+  const arrow=b.at(0,1.96,.082)
+  arrow.box(white,0,0,0,.083,.479,.019,0,-.77)
+  arrow.box(white,.06,.166,0,.254,.077,.019)
+  arrow.box(white,.173,.079,0,.077,.247,.019)
 }

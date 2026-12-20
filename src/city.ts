@@ -1,6 +1,7 @@
 import {basin,shoreline,grassyBanks} from './water'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
+import {giveWay,shelter} from './pedro'
 import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
@@ -15,7 +16,9 @@ const foundations=[
   [-21,1248,12,21],
   ...districtHalls.map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
   ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
-  [117,-745,40,62],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
+  // Level the sanctuary through the roundabout. Let the avenue regain
+  // the measured grade south of it instead of lifting the whole junction.
+  [117,-745,40,45],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
   [-17,-627,34,32],[142,-440,14,11],[133,-387,27,12],[116,404,36,37],[277,632,41,34],[132,630,69,61],
   [218,1318,55,63],[950,987,65,53],[-1049,333,76,70],
 ]
@@ -49,16 +52,12 @@ function palm(b:Batch,h:number){
     b.add('post',0x5d5844,0,h*i/14,0,.392-i*.005,.037,.392-i*.005)
   }
   const top=b.at(0,h,0)
-  for(let i=0;i<13;i++){
-    const frond=top.at(0,0,0,i*2.4)
-    const curve=i%3*.34-.24
-    const green=[0x2e6634,0x7c9535,0x51843a][i%3]
-    for(let j=0;j<9;j++){
-      const t=j/8, a=curve+.54-t*1.78
-      const x=Math.sin(t*1.35)*2.72, y=3.1*t*(curve+.62-t)
-      frond.box(green,x,y,0,.52,.058,.083,0,a)
-      for(const s of sides)frond.add('blade',green,x+.08,y-.11,s*(.29-.16*t),.45,.071,1.06-.51*t,0,a,s*.38)
-    }
+  const scale=clamp(.55+h*.074,.72,1.18)
+  top.add('ball',0x666837,0,-.11,0,.52,.77,.52)
+  for(let i=0;i<18;i++){
+    const angle=(i/17)**1.5*1.56+.03
+    const green=[0x446837,0x668647,0x869c43][Math.floor(i/6)]
+    top.add('frond',green,0,.02,0,scale*(.95+.06*Math.cos(i*8)),scale,scale,i*2.4+h,angle,.19*Math.sin(i*7))
   }
 }
 // Height is the top of the crown. Keep trunks, forks and the layered
@@ -275,6 +274,58 @@ function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
     }
   }
   for(const s of sides)stripe(-21.4,27.36+s*.104,-11.2,34.8+s*.104,yellow,.096)
+}
+
+// Small triangular traffic island between the two one-way approaches.
+function palmIsland(b:Batch,walls:Walls,ring:Pair[],ground:Ground,modern:boolean){
+  for(let i=1;i<ring.length;i++){
+    const [a,c]=ring[i-1],[u,v]=ring[i]
+    const x=(u+a)/200,z=(v+c)/200
+    const rise=ground(u/100,v/100)-ground(a/100,c/100),span=Math.hypot(a-u,c-v)/100
+    b.box(0xfff9df,x,ground(x,z)+.068,z,span+.1,.24,.215,Math.atan2(c-v,u-a),Math.atan2(rise,span))
+    if(!modern)continue
+    const n=Math.round(Math.hypot(a-u,c-v)/53)
+    for(let j=0;j<n;j++){
+      const t=(j+.5)/n
+      const px=(a+t*(u-a))*.0077+127.3*.23,pz=(c+t*(v-c))*.0077-689.56*.23
+      const bush=b.at(px,ground(px,pz)+.267,pz,j)
+      for(let k=0;k<9;k++){
+        const stem=bush.at(0,0,0,k*2.4)
+        stem.add('blade',k<6?0x748939:j%3?0xc94323:0xff9433,0,k<6?.031:.12,k<6?.22:.09,.167,.08,.58,0,0,k<6?-.31:-1.13)
+      }
+    }
+  }
+  for(const [u,v,h] of [[125.86,-690.51,2.81],[128.1,-691.36,3.59],[128.37,-687.96,2.42]]){
+    palm(b.at(u,ground(u,v)+.12,v),h)
+    walls.add(u,v,.36,.36)
+  }
+  if(modern){
+    giveWay(b.at(129.15,ground(129.15,-685.28),-685.28,.28))
+    walls.add(129.15,-685.28,.13,.13)
+  }
+}
+
+function avenue(b:Batch,walls:Walls,walk:Surface,ground:Ground){
+  walk.grid(135.41,-649.2,12.14,27,0,-.014,ground,2)
+  walk.grid(154.2,-600,5.7,73,.018,-.028,ground)
+  walk.grid(140.47,-618,3.77,28,.018,-.028,ground)
+  walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)
+  walk.grid(139.65,-686.18,3.83,10,.321,-.02,ground)
+  const x=139.6,z=-686.2,yaw=-1.25
+  shelter(b.at(x,ground(x,z),z,yaw))
+  walls.add(x+.29,z-.094,3.61,.72,yaw)
+  walls.add(x+.31,z+2.43,.123,.123)
+  const fence=b.at(146.6,ground(146.6,-690),-690,yaw)
+  fence.add('wall',0xf8f3de,0,.94,0,24,2.12,.29)
+  fence.add('roof',0xce7351,0,2.081,0,24,.18,.56)
+  for(let i=-12;i<=12;i+=3)fence.box(0xfff7dd,i,.96,0,.35,2.23,.41)
+  walls.add(146.6,-690,24,.32,yaw)
+  hedge(fence.at(0,0,.47),23.8,1.35,584)
+  for(const [px,pz] of [[134,-661.05],[134,-658.2],[134,-655.33],[136,-651.77],[136,-648.86],[136,-645.98],[136,-643.1]]){
+    const dz=px===134?.46:.16
+    const rise=ground(px+2.28,pz+dz)-ground(px-2.28,pz-dz)
+    b.box(0xffe9a6,px,ground(px,pz)+.018,pz,4.64,.012,.086,-Math.atan2(dz,2.28),Math.atan2(rise,4.64))
+  }
 }
 
 function flowerBed(b:Batch,ring:Pair[],ground:Ground){
@@ -520,7 +571,10 @@ export class City {
     }
     for(const [id,kind,ring,surface] of this.atlas.plots){
       if(kind==='fountain'||!ring.some(([u,v])=>near(u/100,v/100,kind==='wood'?510:276)))continue
-      if(id==='w558564711'){
+      if(id==='w558563774'){
+        lawn.patch(ring,ground,.123)
+        if(near(127,-689,166))palmIsland(b,walls,ring,ground,this.era==='Hoje')
+      }else if(id==='w558564711'){
         // The São Geraldo island is off-centre within the traffic loop.
         lawn.patch(ring,ground,.13)
         flowerBed(b,ring,ground)
@@ -608,6 +662,7 @@ export class City {
         walls.add(...at,2.56,10.96,yaw)
       }
     }
+    if(this.era==='Hoje'&&near(141,-650,216))avenue(b,walls,walk,ground)
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(Math.hypot(x-170,z+251)<205){
       walk.grid(...matrizFrame.world(-3.8,27.27),25.9,12.62,matrizFrame.yaw,-.032,ground)
@@ -644,6 +699,19 @@ export class City {
       if(link.crossing!==undefined&&this.era==='Hoje')crosswalk(b,link,ground,road)
       if(!dirt&&w>=6&&l>=8&&this.era==='Hoje'&&distanceTo(link,x,z)<110)
         kerbs(b,link,ground,this.near,x,z)
+      // Double yellow stripes follow the grade up from João Camilo.
+      if(link.name==='Avenida Dom Pedro II'&&c< -555&&c+v< -555&&this.era==='Hoje'&&distanceTo(link,x,z)<135){
+        const n=Math.ceil(l/1.7),step=l/n
+        for(let i=0;i<n;i++){
+          const t=(i+.5)/n,px=a+u*t,pz=c+v*t
+          if(pz< -656.8)continue
+          const slope=ground(px+u/n/2,pz+v/n/2)-ground(px-u/n/2,pz-v/n/2)
+          const y=ground(px,pz)+.033
+          for(const s of sides)b.box(0xf6bc34,px+s*.127*v/l,y,pz-s*.127*u/l,.095,.012,Math.hypot(step,slope)+.02,angle,0,-Math.atan2(slope,step))
+          if(i%4===1)b.box(0xffed9a,px,y+.019,pz,.081,.054,.14,angle)
+        }
+        continue
+      }
       if(!dirt&&w>=6&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
         if(link.oneway){directionArrow(b,link,ground);continue}
         for(let n=6;n<l-6;n+=7) {
@@ -713,6 +781,21 @@ export class City {
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
     }
+    // Clipped crowns along the avenue. Keep the corner crossing, the
+    // service forecourt and the shop entrances open between trunks.
+    if(this.era==='Hoje'&&near(143,-632,246)){
+      const east=[-647,-640,-633.35,-620,-612,-604,-595,-586,-579,-567]
+      const west=[-652,-641,-617,-607,-599,-590,-581,-569]
+      const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],
+        ...east.map((z):Pair=>[151.25+(z+639)*.018,z]),
+        ...west.map((z):Pair=>[141.52+(z+638)*.018,z])]
+      for(const [u,v] of trees){
+        if(!near(u,v,171)||walls.blocked(u,v))continue
+        const seed=Math.round(-v*11)
+        tree(b.at(u,ground(u,v),v),5.62+(seed%9)*.164,false,seed,6.92,near(u,v,101))
+        walls.add(u,v,.44,.44)
+      }
+    }
     // Compact plantings flank the paved approaches, clear of the aisles.
     for(const {kind,frame,width,apron} of parishes){
       if(!near(frame.east,frame.south,150))continue
@@ -732,6 +815,7 @@ export class City {
       addTree(u,v,6.9+Math.cos(u*5+v)*1.7)
     }
     for(const [u,v,h,fl] of [
+      [109,-680,9,0],[102,-682,8,0],[94,-690,9.7,0],[86,-684,8,0],[78,-678,8.61,0],[114,-676,7.23,0],
       [96,-696,14,0],[136,-736,8,0],
       [100,-728,8,1],[84,-735,12,0],[80,-704,11,0],[95,-675,8,1],
       [-2,385,9,1],[1,414,12,0],[-3,427,11,1],[15,396,10,0],[-7,379,7,0],[105,-17,4.7,0],[104,-2,4.7,0],
@@ -769,7 +853,7 @@ export class City {
       if(!near(u,v))continue
       lamp(b.at(u,ground(u,v),v));walls.add(u,v,.24,.24);this.lights.push([u,v])
     }
-    for(const [u,v,angle] of [[97,-699,1.23],[-3,387,-1.57],[87,3,pi],[58,-11,pi],[184,-250,0]]) {
+    for(const [u,v,angle] of [[97,-699,1.23],[105,-691,1.67],[101,-681,.72],[90,-688,2.74],[-3,387,-1.57],[87,3,pi],[58,-11,pi],[184,-250,0]]) {
       if(!near(u,v))continue
       bench(b.at(u,ground(u,v),v,angle));walls.add(u,v,2.13,.56,angle)
     }

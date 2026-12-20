@@ -45,10 +45,15 @@ try{
         if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
+      for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){
+        if(!blocked(x,z))obstacles.push(['missing island or vehicle barrier',x,z])
+      }
+      if(g.era==='Hoje'&&!blocked(139.89,-686.294))obstacles.push('missing bus shelter bench')
+      if(blocked(138.36,-685.81))obstacles.push('blocked access to bus shelter')
       for(let z=-661;z<=-638;z+=.25){
         if(blocked(139.4,z))obstacles.push(['forecourt',139.4,z])
       }
-      for(let x=138;x<=145;x+=.25){
+      for(let x=132;x<=145;x+=.25){
         if(blocked(x,-657))obstacles.push(['avenue',x,-657])
       }
       if(!blocked(140,-636.29))obstacles.push('missing forecourt rear wall')
