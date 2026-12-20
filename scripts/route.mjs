@@ -47,6 +47,35 @@ try{
       }
       for(const {points,level} of g.city.lakes)for(const {x,y} of points)
         if(Math.abs(g.city.ground(x,y)-level)>.001)obstacles.push(['shoreline',x,y])
+      // Check the orientation of the actual streamed sign quads. The
+      // underlying map point alone cannot tell which street has the door.
+      const fronts=(x,z,signs)=>{
+        g.city.update(x,z)
+        for(const [name,u,v,dx,dz] of signs){
+          const sign=g.city.scenery.getObjectByName(name)
+          if(g.era==='1963'){
+            if(sign)obstacles.push(['modern panel in 1963',name])
+            continue
+          }
+          if(sign?.count!==1){obstacles.push(['missing or repeated panel',name,sign?.count]);continue}
+          const matrix=sign.instanceMatrix.array
+          if(Math.hypot(matrix[12]-u,matrix[14]-v)>1.6||matrix[8]*dx+matrix[10]*dz<.96)
+            obstacles.push(['misplaced panel',name,matrix[12],matrix[14],matrix[8],matrix[10]])
+        }
+      }
+      fronts(146,-654,[
+        ['civil',128.6,-640.2,1,0],['forte',134.8,-636.6,0,-1],
+        ['laundry',157.4,-663,0,1],['pharmacy',156.55,-646.1,-1,0]
+      ])
+      if(g.era==='Hoje'){
+        for(let j=0;j<6;j++){
+          const x=151.42+j*.08,z=-645.744+j*1.333
+          if(!blocked(x,z))obstacles.push(['missing motorcycle',x,z])
+        }
+        for(let z=-647.5;z<=-637.5;z+=.25){
+          if(blocked(155.4,z))obstacles.push(['pharmacy footway',z])
+        }
+      }
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){
