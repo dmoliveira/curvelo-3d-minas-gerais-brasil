@@ -1,7 +1,7 @@
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
-import {ShapeUtils} from 'three'
+import {Box2,ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
 import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {reviewedHeights,aguaBoa,frontageBays,outline,profile,trades} from '../src/footprints.ts'
@@ -62,8 +62,28 @@ const reviewed=avenuePlan(blocks)
 const current=Object.values(reviewed.cells).flat()
 assert.equal(new Set(current.map(r=>r[2])).size,current.length)
 assert.equal(records.find(r=>r[2]===13715).length,34,'raw forecourt ring was mutated')
+// Shared lot boundaries are fine. Even a narrow overlap between the
+// interiors, however, can put a neighbour's window through the wall.
+// Test the separating axes of each pair of triangles on nearby roofs.
+const bounds=current.map(row=>new Box2().setFromPoints(outline(row)))
+function triangles(points){
+  return ShapeUtils.triangulateShape(points,[]).map(indices=>indices.map(i=>points[i]))
+}
+function separated(a,b){
+  return a.some((p,i)=>{
+    const v=a[(i+1)%3].clone().sub(p).rotateAround({x:0,y:0},Math.PI/2)
+    const left=a.map(q=>q.dot(v)),right=b.map(q=>q.dot(v))
+    return Math.max(...left)<=Math.min(...right)+1e-7||Math.max(...right)<=Math.min(...left)+1e-7
+  })
+}
 for(const row of avenueRoofs){
   const [x,z,id,,,faces]=row,p=outline(row)
+  const parts=triangles(p),box=new Box2().setFromPoints(p)
+  for(const [j,other] of current.entries()){
+    if(id===other[2]||!bounds[j].intersectsBox(box))continue
+    for(const b of triangles(outline(other)))for(const a of parts)
+      assert(separated(a,b)||separated(b,a),'intersecting footprints '+id+' and '+other[2])
+  }
   assert(reviewed.cells[Math.floor(x/12800)+':'+Math.floor(z/12800)].includes(row))
   assert(ShapeUtils.isClockWise(p)&&ShapeUtils.triangulateShape(p,[]).length===p.length-2)
   assert(faces.every(i=>i>=0&&i<p.length))

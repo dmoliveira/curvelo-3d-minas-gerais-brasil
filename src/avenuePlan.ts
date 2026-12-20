@@ -13,7 +13,7 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 export const avenueRoofs=[
   // A thin return on 13715 blocked the forecourt. The other roof survey
   // (-5177) also sets the long blank wall farther back from the avenue.
-  roof(13715,15,'b',[4,0,1],[[128.46,-635.78],[127.87,-660.79],[117.13,-660.54],
+  roof(13715,15,'b',[4,0,1],[[128.46,-635.78],[127.73,-660.79],[117.13,-660.54],
     [118.02,-622.6],[138.7,-623.06],[138.24,-636.27]]),
   // The drive into the gallery lies between -22460 and -22893. Keep
   // the small corner unit on 3381 and the glass shop on the south side.
@@ -30,7 +30,7 @@ export const avenueRoofs=[
   // The sliver assigned to the three-storey block is part of the
   // much lower, tiled porch on -24803, facing the yellow veranda.
   roof(10853,13,'h',[2],[[178.2,-590.45],[177.27,-600.21],[161.11,-599.12],[161.61,-588.09]]),
-  roof(14387,24,'b',[2],[[183.83,-576.43],[183.41,-588.68],[159.14,-587.13],[159.53,-575.62]]),
+  roof(14387,24,'b',[2],[[183.83,-576.55],[183.41,-588.68],[159.14,-587.13],[159.53,-575.62]]),
   // White twin windows, then a full-height gap for the arched drive.
   // Only the street end of 6325 is absent from the long Canabrava roof.
   roof(-14169,11,'b',[0],[[159.61,-575.45],[159.75,-570.71],[166.85,-570.94],[166.65,-575.63]]),
