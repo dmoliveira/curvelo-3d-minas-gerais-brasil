@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The Sica Pio turn in v0.27.0
+
+[Follow the five new arrivals](avenida.md#c3--the-turn-onto-sica-pio-fernandes) from the bend in Praça Tiradentes to number 53. The loading zone, motorcycle bays and the raised crossing leave room for a pedestrian. A second look from the downhill side moved the clinic entrance farther from the corner. A check across each room uncovered two shared walls clipping displays at 478 and 540.
+
+![The two shops and the clipped corner by the crossing](images/sica-pio.jpg)
+
 ### C3 · From 540 to 510 in v0.26.0
 
 Continue on the [east sidewalk opposite the Matriz](avenida.md#c3--five-entrances-opposite-the-matriz). The café, driving school, snack bar, phone shop and state office have five separate arrivals. The grey and white upper wings of Edifício Santo Antônio now follow the view back towards the Coreto. The street trees have raised crowns and the garage loses height towards the office garden.

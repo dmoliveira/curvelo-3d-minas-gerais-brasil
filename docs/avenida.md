@@ -261,6 +261,28 @@ Use August 2025 where available. The panorama links can open a more recent visit
 
 Only the street-facing portions have photographic references. The rooms, planted beds, counters, illustrations, stock and parked vehicles are interpretations. The doors indicate public areas in the game. They say nothing about real opening hours.
 
+## C3 · The turn onto Sica Pio Fernandes
+
+At the state office gate continue south with the Matriz to your right. The sidewalk bends at the loading zone. The corner shop has an entrance at an angle to **both** streets. Turn left there to find the other two new reception areas.
+
+| Compare in Street View | Walk in the game |
+| --- | --- |
+| [Looking across to number 484](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525957,-44.4282391&heading=100.49&pitch=14.12&fov=75) | [Lojas Americanas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-americanas) has two openings on the left. Try walking from the carts to the other aisle. |
+| [Loading sign and junction of two canopies](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.75268,-44.4282791&heading=99.12&pitch=19.08&fov=75) | The fascia drops at [TIM, 478](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tim). The glass case is on the left when you enter. |
+| [Yellow signs above a red doorway](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7527783,-44.4283262&heading=103.33&pitch=22.07&fov=75) | [Vamos Sorrir, 470](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=vamos-sorrir) faces the junction. Look up above the reception to see a drawing of the Matriz on the corner screen. |
+| [Crossing at the turn](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7528785,-44.428318&heading=61.74&pitch=6.71&fov=75) | Step onto the red crossing and turn back towards the Matriz. The street continues downhill beside the long wall of glass. |
+| [Looking along the north sidewalk](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529424,-44.4280997&heading=61.74&pitch=6.71&fov=75) | The signs for the dental clinic continue down the street. [Clínica Santo Antônio, 27](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=clinica-santo-antonio) has its own entrance beneath the vertical bay of blue glass. |
+| [Facing the old school](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7529998,-44.4279106&heading=27.55&pitch=19.18&fov=75) | Look for a tiled front with an orange canopy, two air conditioners and three rows of steel window frames. Number 41 is the former Senac building. |
+| [Looking back up from 61](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7530246,-44.4278023&heading=356.59&pitch=20.16&fov=75) | The glass railing curves across the two halves of the building at 53. Enter [Central Imagem](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=central-imagem) on the right, next to the sliding grille. |
+
+![Number 484, TIM, the corner and the view back over the crossing](images/sica-pio.jpg)
+
+These links open the nearest available panorama. The square was checked in August 2025 imagery, the side street in January 2026. The school moved in March 2026. The model keeps the structure at 41 without treating it as an active campus. The next shops past number 53 still need review.
+
+![Glass entrance at 27, tile bands at 41 and the entrance and reception at 53](images/sica-pio-leste.jpg)
+
+Only street-facing details are based on those views. The poster, merchandise, counters and rooms are original illustrations or interpretations. Heights, traffic, vegetation and setbacks remain estimates.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

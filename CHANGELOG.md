@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.27.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.27.0) · Da faixa elevada à esquina de vidro
+
+- No fim da Praça Tiradentes em **Hoje**, escolha uma das duas portas das [Lojas Americanas, 484](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-americanas). Atravesse a loja, saia pelo outro corredor e procure a placa azul da [TIM, 478](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=tim).
+- As motos acompanham a curva até a [Vamos Sorrir, 470](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=vamos-sorrir). A porta fica na diagonal. Olhe para cima para ver a ilustração da Matriz e depois atravesse a faixa elevada.
+- Para descer a Rua Sica Pio Fernandes, vire à esquerda na esquina. A [Clínica Santo Antônio, 27](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=clinica-santo-antonio) tem entrada própria. Depois da marquise laranja do antigo Senac, a porta da [Central Imagem, 53](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=central-imagem) fica ao lado da grade de correr.
+- Corrigimos a posição da entrada do 27 e as paredes que invadiam as lojas nos números 478 e 540. [Compare os sete ângulos de C3](docs/avenida.md#c3--the-turn-onto-sica-pio-fernandes) com o Street View de agosto de 2025 e janeiro de 2026. As medidas são aproximadas. Imaginamos os interiores e a arte do painel. Curvelo 3D é uma recriação experimental com apoio de IA.
+
+![Duas lojas e a esquina da praça](docs/images/sica-pio.jpg)
+
+![As fachadas do 27 ao 53 e a recepção](docs/images/sica-pio-leste.jpg)
+
 ## [0.26.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.26.0) · Da sorveteria ao jardim da Fazenda
 
 - Siga pela calçada em frente à Matriz em **Hoje**. Entre na [Doce & Cia, 540](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=doce-cia) e na [Auto Escola Santa Helena, 534](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-santa-helena). A vitrine e a porta sob o toldo pertencem à mesma escola.
