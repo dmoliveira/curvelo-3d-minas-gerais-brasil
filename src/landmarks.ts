@@ -384,24 +384,33 @@ function coreto(b:Batch,walls:Walls,rooms:Room[]){
     b.box(iron,s*1.25,1.99,5.62,.081,.083,4.39,0,0,.45)
     for(let i=0;i<4;i++)b.add('post',iron,s*1.25,2.39-i*.549,3.95+i*1.13,.071,.94,.071)
   }
-  b.add('post',ochre,0,.92,0,7.4,1.84,7.4)
-  b.add('post',cream,0,1.93,0,7.74,.22,7.74)
+  b.add('octagon',ochre,0,.92,0,7.4,1.84,7.4)
+  b.add('octagon',cream,0,1.93,0,7.74,.22,7.74)
   for(let i=0;i<8;i++){
     const a=i*pi/4,side=b.at(0,0,0,a)
     side.box(ochre,0,.98,3.4,2.9,1.96,.28)
     if(i!==0){
       side.box(0xfff7dd,0,1.19,3.55,2.39,1.36,.13)
       side.box(iron,0,1.11,3.64,.64,.53,.05)
-      side.box(white,0,2.46,3.55,2.78,1.05,.28)
-      side.box(cream,0,3.01,3.57,2.9,.16,.4)
+      for(let k=-2;k<=2;k++)side.box(ochre,k*.117,1.11,3.68,.032,.54,.035)
+      side.box(white,0,2.47,3.55,2.85,.97,.26)
+      side.box(cream,0,3.01,3.57,2.98,.16,.4)
       block(2.98*Math.sin(a),2.98*Math.cos(a),2.45,.27,a)
     }
-    side.box(ochre,1.41,3.53,3.49,.39,3.14,.44)
-    side.box(cream,1.41,4.99,3.49,.57,.27,.58)
-    side.box(white,0,5.12,3.57,3.13,.34,.68)
+    const post=b.at(0,0,0,a+pi/8)
+    post.box(ochre,0,3.54,3.77,.57,3.14,.52)
+    post.box(cream,0,4.99,3.77,.68,.27,.68)
+    post.box(ochre,0,5.95,3.77,.33,1.22,.33)
+    post.box(cream,0,6.58,3.77,.38,.08,.38)
+    side.box(white,0,5.81,3.48,2.92,.85,.16)
+    side.box(0xf9dc9e,0,6.24,3.48,2.94,.09,.24)
+    side.box(ochre,0,5.9,3.58,.17,.73,.11)
   }
-  b.add('spire',0x9e6446,0,5.76,0,9.34,1.15,9.34,pi/8)
-  b.add('ball',gold,0,6.49,0,.37,.55,.37)
+  // Shallow octagonal cornice and concealed roof in the heritage photo.
+  b.add('octagon',cream,0,5.19,0,9.48,.19,9.48)
+  b.add('octagon',0xeac283,0,5.32,0,9.61,.1,9.61)
+  b.add('octagon',0x787776,0,5.39,0,9.48,.05,9.48)
+  b.add('globe',0xffe4a6,0,4.91,0,.46,.39,.46)
 }
 
 // EAU 17 and the Circuito Guimarães Rosa photograph show a small railway

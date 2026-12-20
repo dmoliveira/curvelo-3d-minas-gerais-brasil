@@ -104,6 +104,8 @@ export async function materials() {
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
     gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
+    octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],
+    globe:[new T.SphereGeometry(.5,12,9),lamp],
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],

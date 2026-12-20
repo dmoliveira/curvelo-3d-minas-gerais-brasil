@@ -46,7 +46,9 @@ export const stationEnds=[-55.5,40.5]
 // gardens of Praça Tiradentes (w558565159 and w558565160).
 export const coretoCentre:Pair=[158.6,-228.1]
 export const coretoName='Coreto da Praça Tiradentes'
-export const coretoFrame=frontage([coretoCentre[0]-1,coretoCentre[1]+1],[coretoCentre[0]+1,coretoCentre[1]-1],0)
+// The municipal aerial view puts the stair on the eastern side. Aim it
+// along the garden, leaving its landing clear of the one-way carriageway.
+export const coretoFrame=frontage([coretoCentre[0]+1,coretoCentre[1]+.84],[coretoCentre[0]-1,coretoCentre[1]-.84],0)
 export const fountainCentre:Pair=[38.1,-7.8] // basin w550181555
 // The OSM archive polygon includes the garden. Locate the gabled house and
 // the annex separately using building records 11838, 5525 and 8084.
@@ -180,7 +182,7 @@ export const stationRooms=[
 ]
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
-    {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,17.5),pitch:.083},
+    {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,12.7),pitch:.129},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({
       name,square:'Praça Central do Brasil',at:stationFrame.world(x,0),entry:stationFrame.world(x,9),

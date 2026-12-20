@@ -4,7 +4,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -138,6 +138,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(w/2+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
+    // Praça Tiradentes already has edging on the surveyed garden polygons.
+    if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
     if(east> -34&&east<22&&south>22&&south<48)continue
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
@@ -288,6 +290,46 @@ function flowerBed(b:Batch,ring:Pair[],ground:Ground){
     }
   }
 }
+function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]){
+  // Central paved landing, longitudinal paths and two small palm beds.
+  walk.grid(...coretoCentre,11.8,9.24,.05,.064,ground)
+  walk.grid(...coretoFrame.world(0,8.64),3.64,12.8,coretoFrame.yaw,.068,ground)
+  walk.grid(157.1,-238.58,2.62,17.33,-.13,.061,ground)
+  walk.grid(155.22,-218.88,2.85,12.86,-.19,.062,ground)
+  walk.grid(161.66,-244.58,16.68,2.45,0,.063,ground)
+  for(const [x,z] of [[154.34,-233.12],[161.46,-222.97],[154.26,-241.69],[166.62,-243.36]]){
+    const lamp=b.at(x,ground(x,z),z)
+    lamp.add('post',0x32332e,0,2,0,.098,4,.098)
+    lamp.add('post',0x302d25,0,.44,0,.28,.84,.28)
+    lamp.add('post',0x4a3e31,0,3.99,0,.26,.14,.26)
+    lamp.add('globe',0xfff1cf,0,4.31,0,.62,.62,.62)
+    walls.add(x,z,.31,.31)
+    lights.push([x,z])
+  }
+  for(const [x,z] of [[156.26,-224.11],[158.9,-223.62],[161.12,-224.09],[162.35,-241.66]]){
+    const plant=b.at(x,ground(x,z),z)
+    plant.add('post',0x635139,0,.08,0,1.39,.036,1.39)
+    plant.add('trunk',0x816149,0,1.23,0,.22,2.55,.22)
+    for(let i=0;i<18;i++){
+      const frond=plant.at(0,2.48,0,i*2.4)
+      const color=[0x41702e,0x748637,0x7fa348][i%3]
+      const pitch=i*.07-.33
+      frond.add('blade',color,.33,.39-pitch*.44,0,1.21,.074,.32,0,.77-pitch)
+      frond.add('blade',color,.82,.45-pitch*.86,0,.88,.067,.21,0,-.22-pitch)
+    }
+    walls.add(x,z,.26,.26)
+  }
+  const rng=random(169)
+  for(const [x,z] of [[153.3,-217.3],[159.22,-220.2],[154.38,-235.76],[154.82,-238.35],[160.06,-241.75],[168.57,-241.92]]){
+    const shrub=b.at(x,ground(x,z),z)
+    for(let i=0;i<6;i++)shrub.add('leaf',0x77933d,0,.6,0,2.11,1.38,1,i*pi/6)
+    for(let i=0;i<64;i++){
+      const a=i*2.4,r=Math.sqrt(rng())*.94
+      shrub.add('blade',i%3?0xde4976:0xffaca1,r*Math.sin(a),1.3-.63*r*r+rng()*.15,r*Math.cos(a),.16,.138,.175,a)
+    }
+    walls.add(x,z,1.3,1.3)
+  }
+}
 class Surface {
   vertices:number[]=[]
   uv:number[]=[]
@@ -412,13 +454,15 @@ export class City {
         lawn.patch(ring,ground,.13)
         flowerBed(b,ring,ground)
       }else if(id==='w558565159'||id==='w558565160'){
-        lawn.patch(ring,ground,-.062)
+        // The estimated 8 m carriageways and sidewalks used to cover the
+        // gardens and the foot of the stairs. Retain the mapped island edges.
+        lawn.patch(ring,ground,.043)
         for(let i=1;i<ring.length;i++){
           const [u,v]=ring[i-1],[a,c]=ring[i],length=Math.hypot(u-a,v-c)/100
           const px=(u+a)/200,pz=(v+c)/200
-          if(this.links.some(link=>distanceTo(link,px,pz)<link.w/2+.15))continue
+          if(Math.abs(coretoFrame.local(px,pz)[0])<2.2||Math.hypot(px-coretoCentre[0],pz-coretoCentre[1])<4.2)continue
           const rim=b.at(px,ground(px,pz),pz,Math.atan2(v-c,a-u))
-          rim.box(0xdad1b1,0,-.024,0,length,.13,.22)
+          rim.box(0xead9b4,0,.049,0,length,.145,.18)
         }
       }else if(kind==='swimming_pool'){
         pool.patch(ring,ground,-.024)
@@ -513,8 +557,7 @@ export class City {
         bench(seat)
         walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
       }
-      walk.grid(...coretoCentre,10,8,0,-.036,ground)
-      walk.grid(161,-238,3.1,23,-.28,-.03,ground)
+      tiradentes(b,walls,walk,ground,this.lights)
     }
     for(const {frame,apron,width} of parishes){
       if(!near(frame.east,frame.south,205))continue
