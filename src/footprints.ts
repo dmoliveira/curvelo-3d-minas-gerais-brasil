@@ -16,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [16932,11.971],[-19102,11.709],[-15806,11.423], // Tradição, paired balconies and tiled wing
+  [-4475,7.883], // low tiled house over Rota do Corpo
   [3636,4.618],[10212,6.729], // veranda on the street, upper window at the back
   [-12769,7.116], // car wash, oil change and station office
   [8358,8.264], // two floors, lower grille and balcony on the corner

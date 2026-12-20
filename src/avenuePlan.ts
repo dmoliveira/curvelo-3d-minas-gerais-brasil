@@ -129,7 +129,21 @@ export const avenueRoofs=[
   // angled setback and leave a driveway before the next block.
   roof(3636,10,'h',[0],[[231.86,-359.43],[228.18,-350.19],[232.48,-348.50],[236.16,-357.74]]),
   roof(10212,14,'h',[0],[[236.33,-356.57],[232.81,-344.67],[248.07,-340.21],
-    [250.44,-348.24],[244.3,-350.03],[245.45,-353.91]])
+    [250.44,-348.24],[244.3,-350.03],[245.45,-353.91]]),
+  // The north and east arms of 16932 wrapped around another roof.
+  // Retain the notch for 8075, split the two neighbours at their
+  // changes in parapet and cut back the corner for the dining room.
+  roof(16932,24,'b',[0,1,2],[[150.34,-358.612],[150.672,-365.053],[148.398,-367.333],
+    [128.126,-367.797],[127.906,-356.63],[136.75,-356.43],[136.797,-358.899]]),
+  roof(-19102,23,'b',[0,1,2,3,4],[[149.45,-340.12],[149.761,-346.238],
+    [149.829,-347.614],[150.075,-352.688],[150.267,-356.861],[150.34,-358.612],
+    [136.797,-358.899],[136.75,-356.43],[136.39,-340.41]]),
+  roof(-15806,23,'b',[0,1],[[128.126,-367.797],[109.02,-368.19],[108.67,-352.67],
+    [110.07,-342.96],[123.15,-342.68],[123.47,-356.73],[127.906,-356.63]]),
+  // The lime frontage is a separate two-storey building filling
+  // the six-metre gap before the bank. Clear the rear roof at 2903.
+  roof(-4475,16,'b',[0],[[149.068,-332.625],[149.439,-340.012],
+    [126.198,-340.576],[126.121,-333.589]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
