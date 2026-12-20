@@ -3,14 +3,18 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
-  const p=await browser.newPage({viewport:{width:960,height:600}})
+  const photos=process.argv.includes('--photos')
+  const p=await browser.newPage({viewport:photos?{width:1440,height:810}:{width:960,height:600}})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,1600))})
   await p.route('**/src/game.ts*',async route=>{
     const response=await route.fetch()
     await route.fulfill({response,body:await response.text()+`
       const travel=Game.prototype.travel
-      Game.prototype.travel=function(i){ window.testGame=this;travel.call(this,i) }`})
+      Game.prototype.travel=function(i){ window.testGame=this;window.testPrefs=prefs;travel.call(this,i) }`})
   })
-  await p.goto(process.argv[2]||'http://127.0.0.1:5173/')
+  await p.goto(process.argv.slice(2).find(s=>!s.startsWith('-'))||'http://127.0.0.1:5173/')
   await p.locator('#play').click()
   await p.locator('#world').waitFor()
   const results=await p.evaluate(async()=>{
@@ -66,4 +70,30 @@ try{
   assert.equal(results.checks.length,28)
   assert.deepEqual(results.errors,[])
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
+  if(photos){
+    await p.addStyleTag({content:'#hint,#interact{display:none!important}'})
+    // Named poses use the doorway coordinates from the movement tests.
+    for(const [file,name,pose,time='Tarde',weather='Sol'] of [
+      ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
+      ['paroquia','Matriz de Santo Antônio',[0,12,0,-14,.107]],
+      ['museu','Museu da Cidade',[.75,-1.33,-1.1,-10,.02]],
+      ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
+      ['noite','Basílica de São Geraldo',null,'Noite'],
+      ['chuva','Prefeitura Municipal',null,'Noite','Chuva']
+    ]){
+      await p.evaluate(async({name,pose,time,weather})=>{
+        const g=window.testGame
+        g.pause();g.pace=0
+        const {places}=await import('/src/places.ts')
+        const view=[...places,...g.sights].find(v=>v.name===name)
+        const f=g.sites.rooms.find(r=>r.name===name).frame
+        Object.assign(window.testPrefs,{time,weather})
+        g.travel(pose?{...view,spawn:f.world(pose[0],pose[1]),look:f.world(pose[2],pose[3]),pitch:pose[4]}:view)
+        g.resume()
+        for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)
+      },{name,pose,time,weather})
+      await p.screenshot({path:`docs/images/${file}.jpg`,quality:91})
+    }
+  }
+  assert.deepEqual(errors,[])
 }finally{await browser.close()}

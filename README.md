@@ -29,6 +29,14 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 
 ![First-person view of the Basílica de São Geraldo with the compass pointing to its doors](docs/images/basilica.jpg)
 
+| Inside the Basílica | Inside the Matriz |
+|---|---|
+| ![Green columns, stained glass and mosaic aisle](docs/images/nave.jpg) | ![Wooden pews flanking the red carpet](docs/images/paroquia.jpg) |
+| **Museu da Cidade** | **Biblioteca Pública Infantil** |
+| ![Railway exhibits at the station](docs/images/museu.jpg) | ![Books, tables and stools in the reading room](docs/images/biblioteca.jpg) |
+| **Praça Voluntários da Pátria at night** | **Rain on Avenida Dom Pedro II** |
+| ![Street lighting and the basilica at night](docs/images/noite.jpg) | ![City Hall reflected in the wet road](docs/images/chuva.jpg) |
+
 **Along Avenida Dom Pedro II.** Choose **M → Prefeitura Municipal** and look for 487 under the flags. Compare the view with the [municipal photograph](https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg). Further along the avenue, look for the hotel’s blue columns at 615 and the Liceu veranda at 651.
 
 | Prefeitura Municipal · 487 | Hotel Bandeirante · 615 |
@@ -78,7 +86,9 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 | Show or close the controls | **H** or **Controles** |
 | Pause / release mouse | **P** / **Esc** |
 
-On a phone, move with the left stick and drag the scene to look. Tap **Correr** or **Sprint** to toggle that speed, the up arrow to jump, and the gold prompt to interact. Use **Leve** graphics on slower devices. Settings and discovered landmarks are saved in this browser.
+The shortcut bar highlights the current pace. A mint **Correndo** or gold **Sprint** badge stays below the compass even when you stop moving. Press the other speed to switch directly. Walking clears the badge.
+
+On a phone, move with the left stick and drag the scene to look. Tap **Correr** or **Sprint** to toggle that speed, the up arrow to jump, and the gold prompt to interact. Choose **Alta** to see lamp glow, contact shadows and wet road reflections on supported devices. Try **Noite** and **Chuva** together. **Leve** skips the extra lighting pass and uses a smaller shadow map. Settings and discovered landmarks are saved in this browser.
 
 ## 🛠️ Run locally
 
@@ -108,7 +118,7 @@ node scripts/capture.mjs
 node scripts/play.mjs
 ```
 
-With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (27 in **Hoje**, 23 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the README screenshots from the production preview, run `node scripts/gallery.mjs`.
+With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (27 in **Hoje**, 23 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 

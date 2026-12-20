@@ -1,5 +1,12 @@
 # Curvelo browser and route checks
 
+## 0.5.0 · 20 December 2026
+
+- **Interiors.** `scripts/interiors.mjs` runs the game’s fixed 60 Hz movement in Chromium. Each of 14 new spaces passed in Hoje and 1963 at 2.8, 8.2 and 16.5 m/s. Each check covers the approach from the map viewpoint, the return, a separate crossing of the threshold and movement back outside. The church checks reach the sanctuary steps. The bandstand, club, Liceu, archive and basilica checks also compare the top step with the floor.
+- **Route.** Sampled 1,483.394 m of the Centro walk in each era, 2,999 samples each way. No blocked samples, and no obstructed arrivals among the 27 present-day and 23 historical visits. The greatest adjacent height change along the route was under 0.076 m. The traffic test covered 22,757 poses on eight circuits.
+- **Controls.** The production preview passed the desktop movement, key repeat, shortcut bar, pace, collision, map, time, weather, history and persistence checks. Sprinting into the reception desk at City Hall stops the player. Switching to Leve and back to Alta resizes the canvas. Chromium touch emulation at 390 × 844 covered both speed buttons, the joystick, travel and a history card. No physical phone was tested.
+- **Rendering.** At 1280 × 720 on Apple M5 Pro with Chromium and ANGLE Metal, the median animation frame interval was 16.7 ms at the basilica, Matriz, City Hall and station, both before the street and lighting passes and with them enabled. Each stationary Alta afternoon view had 24 warm-up frames and 90 measured intervals. The final 95th percentile was at most 16.8 ms. These samples measure browser cadence at the refresh limit. They exclude startup, fast travel, streamed scenery rebuilds and rain. A separate WebGL 2 smoke test using SwiftShader reported no GL errors.
+
 ## 0.4.0 · 20 December 2026
 
 - **Atlas.** Rebuilt the atlas from the handoff and the [additional data](../SOURCES.md#how-the-buildings-were-placed). The importer found no roof intersecting an estimated traffic lane plus 0.5 m. The packaged-data check covered 18,960 unique rings, 430 supplemental outlines, 16,712 height estimates, 8,470 inferred uses and 13,843 roofs with at least one visible street edge. It also checks the model frontages, City Hall entrance and four shop bays. These figures describe coverage and geometry. They cannot verify individual building heights or current tenants.

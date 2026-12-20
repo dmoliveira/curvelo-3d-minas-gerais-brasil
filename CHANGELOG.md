@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.5.0 · Portas abertas
+
+- Walk through the main doors of the **Basílica de São Geraldo** and the **Matriz de Santo Antônio**. Explore the side aisles, vaulted ceilings, windows, pews and altars. Press **E** for the history card.
+- Visit the station museum and library, the municipal archive, City Hall, the bus terminal, both hotel lobbies, the supermarket, Curvelo Clube, the Liceu and the municipal school. Climb the bandstand in Praça Tiradentes. All 14 new spaces are available in both eras. The interiors are [artist’s reconstructions](SOURCES.md).
+- Tap **Shift** to run or **R** or **Ctrl** to sprint. Tap again to walk. Walking, running and sprinting now cover 2.8, 8.2 and 16.5 metres per second. The shortcut bar, **H** help screen, touch buttons and pace badge show how to change speeds.
+- Look for concrete sidewalks, tiled paths, storm drains, overhead wires, awnings and lit windows. **Alta** adds contact shadows and light halos. Set the weather to **Chuva** to see reflections in the asphalt.
+
 ## 0.4.0 · Fachadas de Curvelo
 
 - Visit **Prefeitura Municipal** on Avenida Dom Pedro II. The long office windows, the lettering beside the entrance and the flags above 487 follow the city photograph. The maps distinguish the building from the open part of the lot.
