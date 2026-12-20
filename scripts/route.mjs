@@ -197,7 +197,7 @@ try{
           for(let u=span/2+.07;u<width/2-sign*center;u+=.14)
             if(!blocked(...frame.world(center+sign*u,.04)))obstacles.push(['missing display pane',name,sign,u])
         }
-        for(const u of door?[door[0]]:id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
+        for(const u of door?[door[0]]:name==='Bela Gula'?[-.179,0,.179]:id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
           if(g.era==='1963'){
             if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
             continue

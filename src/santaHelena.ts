@@ -219,21 +219,64 @@ function savory(b:Batch,desk:Batch,block:Block,y:number){
     b.box(0x425660,s*1.218,.596,-2.988,.109,1.413,4.946)
     b.box(0xe6b94e,s*1.218,1.866,-2.988,.109,1.209,4.946)
   }
-  const warmer=b.at(-.783,y,-.855)
-  warmer.add('body',metal,0,.386,0,.781,.789,1.418)
+  // Keep a little steering room beside the cabinet for a diagonal
+  // entry from the footway. The pastries sit behind its glass.
+  const warmer=b.at(-.853,y,-.855)
+  warmer.add('body',metal,0,.386,0,.614,.789,1.418)
   for(let j=0;j<4;j++){
     const h=.797+j*.219
-    warmer.box(metal,0,h,0,.782,.031,1.416)
+    warmer.box(metal,0,h,0,.618,.031,1.416)
     if(j===3)break
     for(let k=-3;k<=3;k++)for(const s of sides){
       const tone=j===1?0xe0b062:0xd4913f
-      warmer.add('produce',tone,.17*s,h+.081,k*.183,.229,.114,.161)
-      if(j===1)warmer.add('spire',tone,.17*s,h+.154,k*.183,.188,.146,.134)
+      warmer.add('produce',tone,.146*s,h+.081,k*.183,.213,.114,.161)
+      if(j===1)warmer.add('spire',tone,.146*s,h+.154,k*.183,.188,.146,.134)
     }
   }
-  warmer.add('balcony',0x99b8c2,.373,1.125,0,.03,.64,1.369)
-  warmer.add('balcony',0x99b8c2,0,1.12,.69,.757,.67,.034)
-  block(-.783,-.855,.781,1.417)
+  warmer.add('balcony',0x99b8c2,.296,1.125,0,.03,.64,1.369)
+  warmer.add('balcony',0x99b8c2,0,1.12,.69,.591,.67,.034)
+  block(-.853,-.855,.618,1.417)
+  for(const s of sides){
+    const rail=b.at(s*1.148,y,-2.863,-pi/2*s)
+    rail.box(cream,0,1.082,0,4.693,.075,.066)
+    const menu=rail.at(s===1?1.045:-.273,1.682,.036)
+    menu.add('wood',0x805d3e,0,0,.016,1.782,.886,.069)
+    menu.box(0x2b4846,0,0,.064,1.708,.798,.035)
+    menu.letters(s===1?'Café e sucos':'Salgados',cream,0,.137,.092,1.214,.28)
+    for(let i=-2;i<=2;i++){
+      const mark=menu.at(.296*i,-.176,.095)
+      if(s===1){
+        mark.box(cream,0,0,0,.159,.213,.019)
+        mark.box([0xb95440,0xd98031,0xebe499,0xc06166,0xe99b42][i+2],0,-.011,.013,.131,.157,.017)
+        mark.box(white,.032,.05,.025,.014,.149,.01,0,-.16)
+        mark.add('blade',0x8bb97e,.021,.099,.025,.056,.134,.017,0,.963)
+      }else{
+        mark.add('produce',0xe69f51,0,-.042,.012,.207,.133,.071)
+        mark.add('spire',yellow,0,.026,.013,.177,.174,.062)
+        mark.box(cream,0,-.113,.033,.24,.012,.021)
+      }
+    }
+  }
+  // A compact chilled case with a line of cans beneath each light.
+  const cooler=b.at(1.161,y,-3.534,-pi*.5)
+  cooler.box(0xb7363e,0,.957,.15,1.073,1.928,.309)
+  cooler.box(0x2b4949,0,.996,.311,.984,1.428,.051)
+  cooler.letters('Suco natural',white,0,1.801,.327,.813,.142)
+  const juices=[0xedbc56,0xc43232,0x568147,0xefa741,0xa7cbd1]
+  for(let row=0;row<4;row++){
+    const h=.325+row*.349
+    cooler.box(grey,0,h,.441,.955,.038,.307)
+    for(let i=-3;i<=3;i++){
+      const shade=juices[Math.floor((row*2+i+4)/2)%juices.length]
+      const x=i*.126
+      cooler.add('post',shade,x,h+.148,.46,.109,.257,.109)
+      cooler.add('post',metal,x,h+.275,.46,.11,.015,.11)
+      cooler.box(white,x,h+.144,.515,.062,.055,.012)
+    }
+  }
+  cooler.add('balcony',0x73a5b1,0,.996,.609,.946,1.423,.026)
+  cooler.add('light',white,0,1.657,.44,.948,.039,.197)
+  block(.849,-3.534,.627,1.079)
   desk.box(yellow,0,.546,.319,2.324,.849,.095)
   desk.letters('Bela Gula',wine,0,.543,.378,1.652,.414)
   desk.box(0x364247,0,1.883,-.868,2.329,.768,.128)
