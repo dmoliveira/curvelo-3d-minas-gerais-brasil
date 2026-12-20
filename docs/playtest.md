@@ -1,5 +1,13 @@
 # Curvelo browser and route checks
 
+## 0.7.0 · 20 December 2026
+
+- Two offline atlas builds produced byte-identical `blocks.json`, `streets.json` and `cover.png`. Checked all 19,013 footprints, 1,030 commercial openings and 173 category signs. Rust formatting and Clippy passed.
+- Verified the projected areas, texture coordinates and geometry of 167,565 roof triangles, including 5,214 irregular plans. A further 24 partitions failed validation and use a flat roof. Checked all 8,667 inferred crown locations against the shipped roofs, streets and walking route. These tests cover internal consistency. They cannot verify the appearance of individual addresses.
+- Sampled 2,999 points on the 1,483.394 m Centro route in each era. All 31 current and 27 historical arrivals were clear. All 18 rooms passed entry, exit and map approach checks in both eras at 2.8, 8.2 and 16.5 m/s. Verified eight traffic circuits over 22,757 poses.
+- Compared the station under both styles, reviewed six residential façades from matching positions and inspected the new churches, bandstand, roof ridges, rain and night lighting. In a short 1280 × 720 Chromium sample on Apple M5 Pro near the basilica, Aquarela showed a median frame interval of about 17 ms. Performance varies by device and scene.
+- The production preview and public Pages site passed the desktop and emulated touch checks in Chromium. Tested switching styles, changing graphics quality, navigation, running, sprinting, collisions, weather and saved progress. The public footer showed v0.7.0, the repository link and the author credit. Physical phones were not tested.
+
 ## 0.6.0 · 20 December 2026
 
 - Rebuilt the atlas from the local inputs. The two exports of `blocks.json` were byte-identical. All previous roof IDs survived. All 53 new adjoining outlines have a height, census support and no intersection with a retained roof. The import checked clearances against every mapped street.

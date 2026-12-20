@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.7.0 · Curvelo em aquarela
+
+- Choose **Aquarela** or **Natural** under **Configurações → Estilo visual**. The illustrated view adds ink outlines, painted foliage and drifting ipê flowers. It keeps the same geography, time and weather. The screen effects require floating-point colour buffers. Devices without them retain the illustrated foliage and lighting.
+- Walk inside Imaculada Conceição, Sagrada Família, Capela do ISA and Nossa Senhora do Rosário. The map now offers 31 arrivals in Hoje and 27 in 1963. The [reference notes](SOURCES.md#architecture) distinguish photographed features from reconstructed details.
+- Climb the garden stairs at the **Coreto da Praça Tiradentes**. Its octagonal parapet, square pillars, globe lights and palms follow exterior and aerial views.
+- See roof ridges and valleys over irregular outlines. Residential frontages now use three-dimensional doors, shutters, ceramic screens and window boxes. Tree groups and ground shading follow satellite canopy estimates.
+- [Compare the two styles and explore the gallery](README.md#-in-the-game).
+
 ## 0.6.0 · As ruas de Curvelo
 
 - See the tall bell tower beside the nave at **São Geraldo**. The adjoining buildings, garden, red crossings and traffic markings follow [aerial views and roof outlines](SOURCES.md). Walk across the paved approach to the white façade of the **Matriz de Santo Antônio**.

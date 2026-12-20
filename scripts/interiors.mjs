@@ -82,7 +82,7 @@ try{
     await p.addStyleTag({content:'#hint,#interact{display:none!important}'})
     // Room poses use the doorway coordinates from the movement tests.
     // Street views use absolute atlas metres facing the surveyed edges.
-    for(const [file,name,pose,time='Tarde',weather='Sol'] of [
+    for(const [file,name,pose,time='Tarde',weather='Sol',style='Aquarela'] of [
       ['santuario','Basílica de São Geraldo',[31,60,0,17,-.395,27]],
       ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
       ['paroquia','Matriz de Santo Antônio',[0,12,0,-14,.107]],
@@ -91,6 +91,11 @@ try{
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
       ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
       ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
+      ['telhados','Rua Santa Helena',[1040,-395,1070,-412,-.7,27]],
+      ['cobogo','Rua Major Mendes',[974.58,-373.734,966.69,-372.41,.065]],
+      ['jardim','Praça Tiradentes',[159,-210,159,-228,.124]],
+      ['aquarela','Antiga Estação Ferroviária',null,'Manhã'],
+      ['natural','Antiga Estação Ferroviária',null,'Manhã','Sol','Natural'],
       ['imaculada','Igreja Imaculada Conceição'],
       ['sagrada','Matriz Sagrada Família'],
       ['isa','Capela do ISA'],
@@ -99,24 +104,23 @@ try{
       ['noite','Basílica de São Geraldo',null,'Noite'],
       ['chuva','Prefeitura Municipal',null,'Noite','Chuva']
     ]){
-      await p.evaluate(async({name,pose,time,weather})=>{
+      await p.evaluate(async({name,pose,time,weather,style})=>{
         const g=window.testGame
         g.pause();g.pace=0
         const {places}=await import('/src/places.ts')
         const view=[...places,...g.sights].find(v=>v.name===name)
         const frame=g.sites.rooms.find(r=>r.name===name)?.frame
         const point=(x,z)=>frame?frame.world(x,z):[x,z]
-        Object.assign(window.testPrefs,{time,weather})
+        Object.assign(window.testPrefs,{time,weather,style})
         if(pose){
           const spawn=point(pose[0],pose[1]),look=point(pose[2],pose[3])
           g.travel({name,entry:look,...view,spawn,look,pitch:pose[4]})
         }else g.travel(view)
-        // One elevated inspection angle for comparing roofs with the
-        // sanctuary photograph. No flying control is added to the game.
+        // Elevated inspection angles are test-only.
         if(pose?.[5])g.height=pose[5]
         g.resume()
         for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)
-      },{name,pose,time,weather})
+      },{name,pose,time,weather,style})
       await p.screenshot({path:`docs/images/${file}.jpg`,quality:91})
     }
   }
