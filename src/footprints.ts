@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [-28042,18.897], // Geraldo Diniz, four balcony slabs and a separate rooftop storey
   [-11100,10.316],[13400,9.916],[-3684,9.688],[-19931,13.093],
   [-22658,5.585],[-22504,8.122],[-19436,7.264], // south end of the square
   [17403,5.879],[-6634,15.613],[-24407,14.26],[944,12.242], // shop roof below the glazed Sica Pio corner
