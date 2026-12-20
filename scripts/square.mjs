@@ -21,8 +21,11 @@ try{
     const g=window.testGame
     g.pause()
     const {cartography}=await import('/src/cartography.ts')
-    const {altarFrame:f,plazaViews}=await import('/src/placement.ts')
-    const {diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees,northPoles,northPlots}=await import('/src/plazaRows.ts')
+    const {altarFrame:f,plazaViews,streetFrame}=await import('/src/placement.ts')
+    const {insideEntry,entryFloor}=await import('/src/entries.ts')
+    const {frame:shop}=streetFrame(16663,3)
+    const patio=plazaViews.find(v=>v.name==='Pátio da Secretaria')
+    const {courtWall,diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees,northPoles,northPlots}=await import('/src/plazaRows.ts')
     const {rise,squareTables}=await import('/src/raised.ts')
     const {arcade,deck,lane,parkObstacles,stageBarriers}=await import('/src/plazaPlan.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
@@ -67,6 +70,20 @@ try{
         check(clear(uberaba.world(x,z)),'Blocked footway on Uberaba '+[x,z])
       }
     }
+    for(const [x,z] of courtWall){
+      const p=portal.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Bench, pier or gate '+[x,z])
+    }
+    let levelAtShop
+    for(let x=6.1;x>1.35;x-=.04){
+      const p=shop.world(x,-2.048)
+      check(!g.city.walls.blocked(...p)&&!g.walls.blocked(...p),'Blocked side entrance '+x)
+      const entry=insideEntry(...p)
+      if(x<=4.32)check(entry?.id===16663,'Lost shop identity '+x)
+      const floor=entry?entryFloor(entry,...p,g.city.ground):g.city.ground(...p)
+      if(levelAtShop!==undefined)check(Math.abs(floor-levelAtShop)<.024,'Shop floor jump '+x)
+      levelAtShop=floor
+    }
     for(const [x,z] of parkObstacles){
       const p=diagonal.world(x,z)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Park obstacle '+p)
@@ -77,12 +94,12 @@ try{
     }
     let trips=0
     for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
-      const move=(key,metres)=>{
+      const move=(key,metres,inside=false)=>{
         g.keys.add(key)
         const t=metres/speed
         for(let j=0;j<Math.ceil(t*fps);j++)g.step(Math.min(t-j/fps,1/fps))
         g.keys.delete(key)
-        check(clear(g.position),key+' at '+fps+' fps')
+        check(inside?!g.city.walls.blocked(...g.position):clear(g.position),key+' at '+fps+' fps')
       }
       g.travel(linked)
       g.pace=pace
@@ -123,6 +140,17 @@ try{
         move('KeyW',Math.hypot(dx,dz))
         check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'Missed sidewalk on Rua Uberaba '+q)
       }
+      g.travel(patio)
+      g.pace=pace
+      move('KeyW',8.819)
+      check(Math.hypot(...g.position.map((v,i)=>v-patio.entry[i]))<.012,'Hit the gate')
+      move('KeyA',4.78,true)
+      const [u,v]=shop.local(...g.position)
+      check(insideEntry(...g.position)?.id===16663&&Math.abs(u-1.509)<.074,'Missed side door '+[u,v])
+      g.yaw=shop.yaw
+      move('KeyA',u+1.509,true)
+      move('KeyS',2.566-v)
+      check(clear(g.position)&&Math.abs(shop.local(...g.position)[0]+1.509)<.045,'Missed left bay')
       trips++
     }
     const point=f.world(.557,1.486)
@@ -137,5 +165,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('Rua Uberaba footway, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

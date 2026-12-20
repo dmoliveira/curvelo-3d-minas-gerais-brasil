@@ -1,4 +1,4 @@
-import {secretariaRoom} from './secretaria'
+import {secretariaRoom,shopSide} from './secretaria'
 import {petCounter} from './agroPet'
 import {clinicLobby} from './nucleo'
 import {safetyFloor} from './protege'
@@ -86,6 +86,7 @@ export function insideEntry(x:number,z:number){
       continue
     }
     if(shop.name==='Habitar Imóveis'&&officeSteps(u,v))return shop
+    if(shop.id===16663&&u>=2.84&&u<shopSide.face+shopSide.apron&&-v>shopSide.near&&-v<shopSide.far)return shop
     const lip=shop.id===-6325?1.214:shop.id===740?craftApron:.397
     if(shop.id===740&&v>0&&Math.abs(u-.702)>1.038)continue
     if(Math.abs(u)<width/2-.15&&v>=counter&&v<lip)return shop
@@ -95,6 +96,10 @@ export function insideEntry(x:number,z:number){
 export function entryFloor({id,edge,name,level,frame}:Entry,x:number,z:number,ground:Ground){
   const [u,v]=frame.local(x,z)
   if(inDiniz(id,edge))return passageHeight(edge,x,z,ground)
+  if(id===16663&&u>=shopSide.face){
+    const top=ground(frame.east,frame.south)+level
+    return top+(ground(x,z)-top)*Math.min(1,(u-shopSide.face)/shopSide.apron)
+  }
   if(id===740&&v>=0){
     const top=ground(frame.east,frame.south)+level
     const taper=Math.max(0,Math.min(1,(1.038-Math.abs(u-.702))/.226))
@@ -141,8 +146,10 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const panel=w<2.4?.162:.192
   for(const s of [-1,1]){
     const xSide=s*(w/2-panel/2-.018)
-    b.add('wall',0xd9cbb5,xSide,top/2-.19,-d/2,panel,top+.439,d+.247)
-    barrier(xSide,-d/2,panel,d+.247)
+    if(id!==16663||s<0){
+      b.add('wall',0xd9cbb5,xSide,top/2-.19,-d/2,panel,top+.439,d+.247)
+      barrier(xSide,-d/2,panel,d+.247)
+    }
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
     const jamb=shop.name?.205:office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)

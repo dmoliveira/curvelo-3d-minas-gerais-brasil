@@ -75,6 +75,9 @@ export const plazaViews=[
   {name:'Árvore de raízes aéreas',square:'Praça Voluntários da Pátria',translateLabel:true,
     at:squareEdges.park.world(oldTree.x,oldTree.z),look:squareEdges.park.world(oldTree.x,oldTree.z),
     entry:squareEdges.park.world(oldTree.x+2.72,oldTree.z),spawn:squareEdges.park.world(35.386,11.36),pitch:.248},
+  {name:'Pátio da Secretaria',square:'Praça São Geraldo',translateLabel:true,
+    at:squareEdges.nave.world(15.687,-7.401),entry:squareEdges.nave.world(15.687,-7.401),
+    spawn:squareEdges.nave.world(15.687,1.418),pitch:.136},
   {name:'Casa dos Idosos',square:'Rua Uberaba, 39 · Praça São Geraldo',
     at:squareEdges.rear.world(39.27,-6.382),entry:squareEdges.rear.world(39.27,-3.47),
     spawn:squareEdges.rear.world(39.27,1.147),look:squareEdges.rear.world(40.177,-6.382),pitch:.238}

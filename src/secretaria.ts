@@ -1,4 +1,4 @@
-import {pi,type Batch} from './kit'
+import {pi,type Batch,type Walls} from './kit'
 import {cream,trim,shadow,iron,wood,sides} from './geraldoDetails'
 
 type Block=(x:number,z:number,w:number,d:number)=>void
@@ -119,8 +119,11 @@ export function secretariaWall(b:Batch,edge:number,w:number,h:number,close:boole
   // Local distances from the square increase eastward on both sides.
   const at=(x:number,y:number,z:number)=>b.at((north?-1:1)*(x-w/2),y,z)
   const run=21.638
-  b.add('wall',trim,0,.235,.068,w,1.563,.106)
-  b.box(shadow,0,1.054,.083,w,.082,.196)
+  for(const [from,to] of north?[[0,w]]:[[0,shopSide.near],[shopSide.far,w]]){
+    const plinth=at((from+to)/2,0,0)
+    plinth.add('wall',trim,0,.235,.068,to-from,1.563,.106)
+    plinth.box(shadow,0,1.054,.083,to-from,.082,.196)
+  }
   b.box(trim,0,h-.061,.093,w+.124,.257,.281)
   const cap=at(.399,0,.146)
   cap.box(trim,0,h*.5,0,.829,h,.124)
@@ -139,8 +142,6 @@ export function secretariaWall(b:Batch,edge:number,w:number,h:number,close:boole
     for(let j=0;j<3;j++)grille(at(12.737+j*3.308,2.96,.091),1.986,1.672,close)
   }else{
     const door=at(2.048,1.308,.133)
-    door.add('wood',wood,0,0,0,2.038,2.643,.103)
-    for(const s of sides)door.add('window',pane,s*.487,.239,.086,.903,1.642,.07)
     for(let j=0;j<9;j++)door.add('window',0x8c8274,(j-4)*.231,2.443,.061,.211,.193,.07)
     for(let i=0;i<4;i++)grille(at(4.56+i*3.637,2.45,.147),.931,2.721,close)
   }
@@ -160,9 +161,43 @@ export function secretariaWall(b:Batch,edge:number,w:number,h:number,close:boole
 }
 const palePipe=0xdbbf96
 
+// Coordinates of the third entrance from the shop, +z towards the square.
+// The threshold continues through the south display wall to the courtyard.
+export const shopSide={near:1.054,far:3.042,face:4.329,apron:.518}
+export function sideEntrance(b:Batch,barriers:Walls,w:number,h:number,base:number,yaw:number){
+  const {near,far}=shopSide
+  function length(a:number,c:number){
+    const x=(a+c-w)/2,width=c-a
+    b.add('wall',cream,x,(h+base)/2,-.079,width+.02,h-base,.22)
+    const e=b.at(x,0,0).transform.elements
+    barriers.add(e[12],e[14],width,.217,yaw)
+  }
+  length(0,near);length(far,w)
+  const door=b.at((near+far-w)/2,0,0)
+  door.add('wall',cream,0,(h+2.753)/2,-.079,far-near+.028,h-2.753,.22)
+  door.add('wood',wood,0,2.731,.011,2.183,.167,.191)
+  for(const s of sides)door.add('wood',wood,s*.976,1.457,-.052,.103,2.56,.348)
+}
+
+
 // Both doors lead to the same shop. Continue the display cases visible
 // from the street with an imagined selection of candles and small crosses.
 export function secretariaRoom(b:Batch,table:Batch,y:number,block:Block){
+  const {near,far,face,apron}=shopSide
+  for(const [a,c] of [[-.118,near],[far,6.069]]){
+    const z=-(a+c)/2
+    b.add('wall',cream,2.917,1.227,z,.198,2.983,c-a)
+    block(2.917,z,.198,c-a)
+  }
+  const z=-(near+far)/2,len=face-2.911
+  b.box(ivory,2.913+len/2,2.728,z,len+.087,.162,far-near)
+  b.add('terracotta',0xa97865,2.913+len/2,y-.143,z,len+.071,.312,far-near)
+  for(const edge of [near,far]){
+    b.add('wall',cream,2.913+len/2,1.329,-edge,len+.083,2.829,.137)
+    block(2.913+len/2,-edge,len+.086,.148)
+  }
+  const side=b.at(face,y,z)
+  side.add('marble',0xc4aa8b,apron/2,-y/2-.093,0,Math.hypot(apron,y),.198,1.83,0,-Math.atan(y/apron))
   block(0,.047,1.143,.407)
   for(const s of sides)block(s*2.718,.079,.581,.339)
   b.add('terracotta',0xb28165,0,y+.007,-2.951,5.773,.026,5.986)
@@ -191,9 +226,9 @@ export function secretariaRoom(b:Batch,table:Batch,y:number,block:Block){
     }
     casework.add('balcony',0x9ab3bc,0,1.755,.417,1.61,1.746,.021)
   }
-  for(const s of sides){
-    const cabinet=b.at(2.419*s,y,-2.681,-s*pi/2)
-    block(2.419*s,-2.681,.671,2.292)
+  {
+    const cabinet=b.at(-2.419,y,-2.681,pi/2)
+    block(-2.419,-2.681,.671,2.292)
     cabinet.add('wood',0xceae7e,0,.41,0,2.273,.836,.64)
     cabinet.box(0x6e4e38,0,.809,0,2.24,.068,.67)
     for(const t of sides)cabinet.box(0x8d806e,1.108*t,1.107,.314,.045,.538,.041)

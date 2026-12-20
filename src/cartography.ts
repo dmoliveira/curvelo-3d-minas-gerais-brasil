@@ -1,6 +1,6 @@
 import {altarPark,deck,stageBarriers,parkObstacles,court,walks,grove} from './plazaPlan'
 import {altarFrame} from './placement'
-import {inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
+import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
@@ -90,6 +90,7 @@ export class Cartography {
       this.squareCrowns.moveTo(x+d/2,z)
       this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
     }
+    for(const [u,v,w,d,yaw] of courtWall)solid(...portal.world(u,v),portal.yaw+yaw,w,d)
     for(const [u,v,w,d] of northPlots)solid(...uberaba.world(u,v),uberaba.yaw,w,d)
     for(const p of northPoles)solid(...uberaba.world(...p),0,.274,.274)
     for(const p of seedlings)solid(...uberaba.world(...p),uberaba.yaw,.66,.66)

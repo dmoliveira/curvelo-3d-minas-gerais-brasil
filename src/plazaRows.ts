@@ -59,3 +59,16 @@ export const northPlots:[number,number,number,number][]=[
   [31.788,-7.158,.192,5.924],[16.964,-7.471,.221,6.499],
   [25.031,-6.379,.297,4.564],[27.311,-6.379,.297,4.564]
 ]
+
+// Furniture along the chancel, measured from the north end of the road.
+// The first gate has one leaf open into the court, the covered one is shut.
+export const courtBenches=[19.88,22.033,28.343,30.597,32.918,37.331,39.523,41.772]
+export const courtBins=[18.284,43.426]
+export const courtWall:[number,number,number,number,number][]=[
+  [14.284,-5.466,1.801,.237,0],[16.422,-6.067,1.239,.128,1.747],
+  [17.156,-5.466,1.362,.287,0],[15.638,-11.103,5.073,.261,0],
+  [17.566,-8.26,.217,5.674,0],[23.716,-3.318,.254,.254,0],
+  [5.977,-3.301,.134,.134,0],
+  ...courtBenches.map((x):[number,number,number,number,number]=>[x,-4.837,1.681,.545,0]),
+  ...courtBins.map((x):[number,number,number,number,number]=>[x,-4.886,.926,.399,0])
+]

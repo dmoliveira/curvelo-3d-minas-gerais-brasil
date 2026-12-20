@@ -69,6 +69,7 @@ try{
   finally{await p.keyboard.up('s')}
   console.log('Taxi booth entry and exit OK')
   for(const [slug,name] of [
+    ['patio-da-secretaria','Pátio da Secretaria'],
     ['casa-dos-idosos','Casa dos Idosos'],
     ['casa-luciano','Casa Luciano'],
     ['cruzeiro-da-praca-sao-geraldo','Cruzeiro da Praça São Geraldo'],
@@ -170,7 +171,7 @@ try{
     await p.keyboard.down('w')
     try{await indoors()}finally{await p.keyboard.up('w')}
     assert.equal(await p.locator('#street').innerText(),name)
-    if(name==='Casas Bahia')assert.match(await p.locator('#region').innerText(),/3 saídas/)
+    if(name==='Casas Bahia'||name==='Secretaria e Loja da Basílica')assert.match(await p.locator('#region').innerText(),/3 saídas/)
     if(/Geraldo Diniz|Restaurante Tradição/.test(name))
       assert.match(await p.locator('#region').innerText(),/2 saídas/)
     await p.locator('#mini').click()

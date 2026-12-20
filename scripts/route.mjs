@@ -217,8 +217,13 @@ try{
                 last=h
               }
             }
-          }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
-            if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
+          }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25){
+            // One opening through the right wall leads to the arch. Keep
+            // testing the wall on both sides of the walkable clear span.
+            const through=id===16663&&s>0&&v< -1.45&&v> -2.65
+            if(blocked(...frame.world(s*(width/2-.119),v))===through)
+              obstacles.push([through?'closed side door':'missing shop wall',id,s,v])
+          }
           if(name==='Santander'){
             for(const [v,open] of [[5,false],[1.321,true],[0,true],[-1.37,true],[-4.674,false]]){
               g.city.update(...frame.world(door[0],v))
@@ -563,7 +568,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?144:42)
+    assert.equal(result.viewpoints,result.era==='Hoje'?145:42)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

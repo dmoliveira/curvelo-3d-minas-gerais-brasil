@@ -11,6 +11,8 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The high double light faces Praça São Geraldo, in line with the shop.
+  roof(13407,15,'b',[1,2],[[104.711,-781.488],[97.316,-780.064],[98.434,-774.26],[105.829,-775.684]]),
   // Twin bays face the square. The long wall turns down Rua Uberaba
   // between the curb and the annex behind the sanctuary.
   roof(16663,11,'b',[2,3],[[96.65,-783.99],[127.57,-787.58],[126.57,-796.18],[95.65,-792.59]]),

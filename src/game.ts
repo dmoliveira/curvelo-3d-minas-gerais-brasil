@@ -281,6 +281,10 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
+    if(place.name==='Pátio da Secretaria'){
+      this.hint('Entre pelo arco e vire à esquerda para a loja.',5500)
+      return
+    }
     if(place.name===plazaViews[1].name){
       this.hint(mobile?'Suba a rampa e vire à esquerda na grade do fundo.':'Suba com W e vire à esquerda com A no fim da rampa.',5500)
       return
@@ -497,7 +501,7 @@ export class Game {
       el('street').textContent=shop.name||avenueStops.find(stop=>stop.roof===shop.id)!.name
       const twoExits=inDiniz(shop.id,shop.edge)||shop.name==='Restaurante Tradição'
       el('region').textContent=t(twoExits?'Interior imaginado · 2 saídas':
-        shop.name==='Casas Bahia'?'Interior imaginado · 3 saídas':'Interior imaginado · Saia pela entrada')
+        shop.id===16663||shop.name==='Casas Bahia'?'Interior imaginado · 3 saídas':'Interior imaginado · Saia pela entrada')
       return
     }
     // A sheltered entrance can be more than 34 m from its viewpoint.

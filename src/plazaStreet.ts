@@ -4,6 +4,7 @@ import type {Pair} from './places'
 import type {Ground} from './landmarks'
 import type {Surface} from './city'
 import {busSign} from './busStop'
+import {secretariaCourt} from './secretariaCourt'
 import {crossing,raisedSign} from './travessia'
 import {squareTables} from './raised'
 import {markings,powerLine} from './pedroStreet'
@@ -151,6 +152,7 @@ export function squareStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,walk
   walk.grid(...diagonal.world(37.765,7.693),66.572,4.813,diagonal.yaw,-.026,ground,1.515)
   walk.grid(...diagonal.world(32.282,-6.883),73.382,3.176,diagonal.yaw,-.026,ground,1.626)
   northFootway(b,walls,ground,walk,close)
+  secretariaCourt(b,walls,ground)
   streetFurniture(b,walls,ground,lights,tree,close)
   parking(b,walls,ground)
   for(const deck of squareTables)crossing(b,ground,deck)

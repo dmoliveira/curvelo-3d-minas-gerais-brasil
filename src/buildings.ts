@@ -4,6 +4,7 @@ import {diningRoom} from './tradicao'
 import {serviceGate} from './santaHelena'
 import {workBay} from './posto'
 import {showroom} from './showroom'
+import {sideEntrance} from './secretaria'
 import {entryShell,shopsByRoof} from './entries'
 import {venueWall} from './institutions'
 import type {HipPlan,Roofs} from './roofs'
@@ -301,6 +302,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     if(modern&&detail&&id===16932&&i<2){
       // One clipped dining room links the two doorways.
       if(i===0)diningRoom(batch,barriers,ground,high+h,distance<80)
+      continue
+    }
+    if(modern&&detail&&id===16663&&i===0){
+      sideEntrance(side,barriers,width,h,base,angle)
+      pedroFront(side,id,i,width,h,distance<80,ground)
       continue
     }
     const entries=modern&&detail?shopsByRoof.get(id)?.filter(shop=>shop.edge===i):undefined
