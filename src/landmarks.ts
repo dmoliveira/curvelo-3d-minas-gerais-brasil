@@ -5,6 +5,7 @@ import {matrizShell} from './matrizNave'
 import {matrizSteps} from './matrizSteps'
 import {roseWindow} from './rose'
 import {basilica} from './basilicaFront'
+import {basilicaChancel} from './basilicaShrine'
 import {towerX,westEnd} from './basilicaPlan'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
@@ -457,6 +458,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,b=>{
     basilica(b,barrier(walls,basilicaFrame));nave(b,walls,churches[0]);sanctuary(b,walls)
   })
+  const furnishings=new Batch()
+  basilicaChancel(furnishings)
+  const icons=furnishings.build(m)
+  basil.add(icons)
   // Warm nave and pale front lighting in the local tourism night photographs.
   const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0],[15.88,19,-7.93,0xffbe5d]].map(([x,y,z,c])=>{
     const light=new T.PointLight(c,0,24)
@@ -668,6 +673,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     distant.set(church,silhouette)
   }
   function updateRange(x:number,z:number){
+    icons.visible=Math.hypot(x-basil.position.x,z-basil.position.z)<89
     for(const model of models){
       const d=Math.hypot(x-model.position.x,z-model.position.z)
       model.visible=d<258

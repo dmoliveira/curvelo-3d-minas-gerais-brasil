@@ -85,31 +85,38 @@ function chandelier(b:Batch,z:number,top:number){
   b.add('gilding',gold,0,y-.15,z,.33,.43,.33)
 }
 
-// A longitudinal barrel vault built in strips. Transverse ribs share its curve.
-function vault(b:Batch,r:number,y:number,rise:number,color:number){
-  const angle=pi/24
-  for(let i=0;i<24;i++){
+// Narrow ribs span the nave at the same stations as the piers. Leave
+// the semicircular end to the separate blue half-dome.
+function vault(b:Batch,r:number){
+  const y=10.338,rise=2.472,angle=pi/32
+  for(let i=0;i<32;i++){
     const a=i*angle,c=(i+1)*angle
     const dx=r*(Math.cos(c)-Math.cos(a)),dy=rise*(Math.sin(c)-Math.sin(a))
     const x=r*Math.cos(a)+dx/2,h=y+rise*Math.sin(a)+dy/2
     const roll=Math.atan2(dy,dx),w=Math.hypot(dx,dy)+.017
-    b.box(color,x,h,0,w,.16,41.89,0,roll)
-    for(let j=-3;j<=3;j++)b.box(0xe4ceac,x*.992,h-.13,j*6,w,.22,.26,0,roll)
+    b.box(0xffe8c1,x,h,2.912,w,.16,36.113,0,roll)
+    for(let j=0;j<=7;j++){
+      const z=westEnd+j*bay
+      b.box(j%2?0x84ac9d:0xd6916c,x*.989,h-.112,z,w,.19,.259,0,roll)
+      b.box(gold,x*.984,h-.182,z,w,.076,.08,0,roll)
+    }
   }
-  for(const s of sides)for(const [off,dy] of [[.12,0],[.24,-.21],[.08,-.44]])
-    b.box(dy===-.21?gold:cream,s*(r-off),y+dy,0,.43,.2,41.9)
+  for(const s of sides){
+    b.box(0xd6916c,s*(r-.1),y,2.956,.342,.151,36.109)
+    b.box(gold,s*(r-.099),y-.146,2.956,.381,.124,36.109)
+  }
+  b.add('vault',0xffdac2,0,8.172,-15.312,10.286,4.428,.361)
 }
 
 function altar(b:Batch,large:boolean){
   for(let j=0;j<5;j++){
     const h=.152*(j+1),z=-11.1-j*.4
     b.add('marble',large?0xfff5de:0x514b46,0,h/2,z,13-j*.22,h,.44)
-    b.box(0x9b2834,0,h+.012,z,2.47,.035,.439)
+    if(!large)b.box(0x9b2834,0,h+.012,z,2.47,.035,.439)
   }
   b.add('marble',cream,0,.38,-16.9,large?14.72:16.9,.76,8.16)
   const rear=b.at(0,.76,-19.3)
-  if(large)basilicaAltarpiece(rear)
-  else retabulo(rear)
+  if(!large)retabulo(rear)
   const altar=b.at(0,.76,-14.37)
   if(large){
     altar.add('marble',cream,0,.62,0,3.64,1.25,1.36)
@@ -142,6 +149,7 @@ function altar(b:Batch,large:boolean){
       altar.add('post',cream,x,y+.26,-.79,.125,.52,.125)
       altar.add('flame',0xffab43,x,y+.61,-.79,.098,.22,.098)
     }
+    if(large)continue
     for(let i=0;i<21;i++){
       const v=i*2.4,r=.55*Math.sqrt(i/21)
       rear.add('ball',[0xb16895,0xfff5ea,0xd387b9,0x58764a][i%4],s*1.94+Math.cos(v)*r,1.54+Math.sin(v)*r,1.44,.29,.26,.27)
@@ -221,9 +229,14 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   }else{
     basilicaSides(batch,block)
     basilicaAisles(b,block,column)
-    vault(b,column,9.92,2.84,0xc9ddd7)
-    for(const z of [-9,1,11])chandelier(b,z,12.52)
-    b.add('mosaic',0xffffff,0,.014,5.3,2.61,32.26,1,0,0,-pi/2)
+    vault(b,column)
+    for(const z of [-9,1,11]){
+      b.add('brass',gold,0,12.503,z,.062,.427,.062)
+      b.add('ring',gold,0,12.371,z,.832,.828,1.041,0,0,pi/2)
+      b.add('globe',0xfff4c5,0,12.223,z,.312,.281,.312)
+    }
+    b.add('aisle',0xffffff,0,.018,5.3,2.272,32.26,1,0,0,-pi/2)
+    for(const k of sides)b.add('wood',0x956250,k*3.022,-.021,4.284,3.775,.063,27.002)
     for(const k of sides)b.add('mosaic',0xffffff,k*5.36,.014,5.28,1.12,30.13,1,0,0,-pi/2)
   }
   altar(b,large)
@@ -242,36 +255,52 @@ export function nave(batch:Batch,walls:Walls,room:Room){
 }
 
 function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
-  const trim=0x72947e
-  const piers=[-18.016,...Array.from({length:8},(_,j)=>westEnd+bay*j)]
+  const jade=0x7fb89d,wheat=0xffc591
   for(const s of sides){
     b.add('wall',0xf4f1db,s*5.34,9.7,0,.31,6.68,42)
     block(s*towerX,20,2.412,2.875)
-    // Centre every arch over the paired lights or the portal it serves.
-    // The earlier 6 m spacing put the columns in the way of both doors.
-    for(const [j,z] of piers.entries()){
-      const x=s*column,y=4.45
-      const shaft=b.at(x,0,z)
-      block(x,z,.9,.9)
+    // Each bay meets its own pair of lights. The marble pilasters
+    // above the statues catch the ends of the ribs across the nave.
+    for(let j=0;j<=7;j++){
+      const x=s*column,z=westEnd+j*bay,y=3.98
+      const shaft=b.at(x,0,z,-s*pi/2)
+      block(x,z,.943,.939)
       shaft.add('shade',0x27170d,0,.035,0,2.43,1,2.5)
-      shaft.add('marblePost',0xbad4af,0,y/2,0,.69,y,.69)
-      for(const [h,d,c] of [[.21,1.07,trim],[.48,.97,cream],[.68,.88,trim],[y-.24,.88,trim],[y,.99,cream],[y+.18,1.12,gold]]){
-        shaft.add('post',c,0,h,0,d,h===.21?.42:.17,d)
+      shaft.add('marble',0x93949b,0,y*.5,0,.687,y,1.009)
+      shaft.add('marble',0xa9aaa3,0,5.253,0,.488,2.696,.881)
+      for(const k of sides){
+        const next=j+(k===s?0:1)
+        shaft.add('marble',next%2?wheat:jade,k*.384,y*.5,0,.261,y,.878)
       }
-      shaft.box(cream,0,y+.47,0,1.04,.47,1.07)
-      shaft.add('wood',oak,-s*.46,2.81,0,.12,1.44,.73)
-      shaft.add('brass',gold,-s*.539,2.79,0,.068,.89,.07)
-      shaft.add('brass',gold,-s*.54,2.96,0,.07,.061,.49)
-      if(j+1===piers.length)continue
-      const width=piers[j+1]-z
-      const arch=b.at(x,0,z+width/2,pi/2)
-      arch.add('arch',trim,0,y+.28,0,width+.14,4.54,1.39)
-      arch.add('arch',cream,0,y+.28,.02,width-.24,4.1,1.11)
-      const r=width*.5-.211
-      for(let a=0;a<12;a++){
-        const angle=(a+.5)*pi/12,c=Math.cos(angle),sn=Math.sin(angle)
-        const len=Math.hypot(r*sn,2.04*c)*pi/12
-        arch.box(a%2?0xe7d4b7:cream,c*r,y+.34+sn*2.04,0,len+.028,.33,.72,0,Math.atan2(-2.04*c,r*sn))
+      for(const [h,d,c] of [[.168,1.044,oak],[.336,.974,cream],[y-.152,.984,oak],[y,1.037,0xe3ad7e]])
+        shaft.box(c,0,h,0,d,h===.168?.333:.139,d)
+      shaft.add('marblePost',wheat,0,8.069,.264,.653,4.273,.648)
+      shaft.add('ball',0xce9d66,0,5.966,.258,.564,.599,.539)
+      for(const [h,d,c] of [[5.913,.608,gold],[6.126,.682,cream],[9.933,.696,gold],[10.044,.788,oak]])
+        shaft.add('post',c,0,h,.242,d,.162,d)
+      shaft.box(gold,0,10.147,.288,.818,.111,.811)
+      if(j===7)continue
+      const arch=b.at(x,0,z+bay/2,-s*pi/2)
+      const hue=j%2?0xfac79e:0x97c4af,edge=j%2?0xb3684c:0x537e7e
+      const span=bay-.974
+      arch.add('vault',hue,0,y,0,span,2.483,.81)
+      for(const k of sides)arch.box(hue,k*(span/2+.237),5.264,0,.492,2.438,.766)
+      arch.add('wall',hue,0,6.589,.128,bay,.278,.574)
+      for(const k of sides){
+        arch.add('arch',edge,0,y,k*.412,span/.92+.377,5.645,1.239)
+        arch.add('arch',cream,0,y,k*.442,span/.92+.053,5.368,1.112)
+        arch.add('arch',gold,0,y,k*.465,span/.92,5.383,.456)
+        arch.box(edge,0,6.784,k*.291,bay,.148,.452)
+        arch.box(gold,0,6.869,k*.308,bay,.046,.477)
+      }
+      arch.box(hue,0,8.487,.168,bay,3.087,.021)
+      for(const k of sides){
+        const tile=arch.at(k*1.503,6.161,.447)
+        for(let n=0;n<6;n++){
+          const a=n*pi/3
+          tile.add('blade',n%2?jade:edge,.165*Math.cos(a),.165*Math.sin(a),0,.328,.138,.059,0,a)
+        }
+        tile.add('gilding',gold,0,0,.042,.11,.11,.064)
       }
     }
     // Leave a clear walk from the top of the ramp and either side of
@@ -283,46 +312,4 @@ function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
       }
     }
   }
-}
-
-function basilicaAltarpiece(rear:Batch){
-  const trim=0x789985
-  rear.box(0xf6edd9,0,3.92,0,11.72,7.84,.43)
-  rear.add('disk',trim,0,5.14,.25,4.96,4.92,1)
-  rear.box(trim,0,2.57,.25,4.96,5.15,.09)
-  for(const r of [5.22,5.67,6.03]){
-    rear.add('arch',r===5.67?cream:gold,0,5.14,.39,r,r,.75)
-    for(const k of sides)rear.box(r===5.67?cream:gold,k*r*.46,2.56,.35,.15,5.13,.21)
-  }
-  for(const s of sides){
-    for(let n=0;n<3;n++){
-      const x=s*(3.23+n*.98),height=6.18-.35*n
-      rear.add('marblePost',0xfffff9,x,height/2,.61,.6,height,.6)
-      for(const end of [0,height-.14])for(let j=0;j<4;j++)
-        rear.add('post',j%2===0?gold:cream,x,end+.11*j,.61,.97-.08*j,.125,.97-.08*j)
-      for(let i=-2;i<=2;i++)rear.add('gilding',gold,x+.138*i,height+.26,.96,.116,.32,.14,0,-.14*i)
-      for(const y of [1.2,3.1,5])rear.add('gilding',gold,x,y,.935,.13,.23,.12)
-    }
-    for(let j=0;j<3;j++)rear.box(j===1?gold:cream,s*4.27,6.83+j*.19,.53,3.68,.22,1.26,0,-s*.077)
-    for(let i=0;i<2;i++){
-      rear.add('ring',gold,s*(3+i*1.53),7.49-i*.09,.72,.9,.84,1)
-      rear.add('blade',trim,s*(3+i*1.53),7.47-i*.09,.73,.35,.51,.25)
-    }
-    rear.add('arch',gold,s*3.19,7.3,.51,1.66,1.55,.7)
-  }
-  // Gilded rays behind the carved cross.
-  for(let i=0;i<48;i++){
-    const a=i*pi/24
-    rear.add('brass',i%2?0xd5a35a:0xf9d585,Math.sin(a)*1.4,4.6+Math.cos(a)*1.49,.44,
-      .052,i%2?1.55:1.18,.061,0,-a)
-  }
-  rear.add('disk',0xf7cf78,0,4.6,.49,1.78,1.78,1)
-  rear.add('ring',gold,0,4.6,.54,1.9,1.9,.92)
-  for(const [w,h,d,c] of [[.29,4.43,.65,0x623423],[.13,4.29,.79,gold]]){
-    rear.box(c,0,4.03,d,w,h,.2)
-    rear.box(c,0,4.67,d,2.51,w,.2)
-  }
-  for(let i=0;i<3;i++)rear.add('marble',cream,0,.23+i*.45,1.09,7.7-i*1.25,.47,2.2-i*.54)
-  rear.add('brass',gold,0,1.91,1.08,1.22,1.25,.88)
-  rear.add('arch',gold,0,2.49,1.4,1.3,.93,.7)
 }

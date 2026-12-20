@@ -8,6 +8,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {habit} from './friar'
+import {basilicaArt} from './basilicaArt'
 import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -162,7 +163,7 @@ export async function materials() {
     bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     curl:[relief.curl,flat],architrave:[relief.architrave,flat],
-    ...decor(),
+    ...decor(),...basilicaArt(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
     brick:[cube,brick],azulejo:[cube,azulejo()],
@@ -235,7 +236,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['disk','plane','shade','mosaic','lancet','flame','balcony'].includes(type)
+      mesh.castShadow=!['disk','plane','shade','mosaic','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

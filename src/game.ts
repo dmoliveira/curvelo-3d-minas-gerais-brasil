@@ -210,7 +210,7 @@ export class Game {
     if(painted)this.sky.color.lerp(new T.Color(0x91c9ff),.56)
     this.sun.intensity=(.56+moonlight*.52)*night+day*(wet?.84:3.42+high*1.05)
     this.sun.color.copy(sunColor)
-    this.m.types.lancet[1].color.setScalar(.19+day*1.5)
+    for(const glass of ['lancet','ruby','sapphire'] as const)this.m.types[glass][1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
     this.m.panes.night.value=night
     this.m.rain.value=Number(wet)

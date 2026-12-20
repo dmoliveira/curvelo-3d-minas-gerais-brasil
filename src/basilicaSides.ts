@@ -134,7 +134,11 @@ function highWall(b:Batch,s:number){
       row.add('arch',trim,x,11.691,.141,1.221,1.296,1.261)
       row.box(cream,x,10.917,.144,.059,1.867,.068)
       row.box(iron,x,11.274,.154,1.072,.051,.058)
-      b.add('lancet',0xfff0be,s*5.134,base+9.884,z+k*.661,1.218,2.946,1,-s*pi/2)
+      const light=b.at(s*5.134,base+8.486,z+k*.661,-s*pi/2)
+      light.box(0x55424a,0,-.279,-.023,1.196,2.361,.074)
+      light.add(k===s?'ruby':'sapphire',0xfff5e4,0,0,.033,1.044,2.919,1)
+      light.add('arch',0xbe895b,0,.947,.034,1.218,1.217,.903)
+      light.box(0xc19d6f,0,-1.47,.038,1.223,.089,.139)
     }
     row.box(trim,bay/2,11.919,.053,.318,3.922,.471)
     row.add('gable',trim,bay/2,14.109,.068,.385,.484,.427)
