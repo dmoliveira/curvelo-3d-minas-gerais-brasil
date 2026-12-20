@@ -24,9 +24,13 @@ try{
       if(touch)await p.touchscreen.tap(a,b)
       else await p.mouse.click(a,b)
     }
-    await p.locator('#search').fill('Voluntários')
-    await p.locator('#search').press('Enter')
-    assert.equal(await p.locator('#sights').inputValue(),'Praça Voluntários da Pátria')
+    for(const [query,place] of [
+      ['Abrigo da Praça Voluntários','Abrigo da Praça Voluntários'],['JK com Voluntários','Esquina da JK'],
+      ['Praça Voluntários','Praça Voluntários da Pátria'],['Voluntários','Praça Voluntários da Pátria']]){
+      await p.locator('#search').fill(query)
+      await p.locator('#search').press('Enter')
+      assert.equal(await p.locator('#sights').inputValue(),place,query)
+    }
     await press('#visit')
     await p.locator('#world').waitFor()
     const view=await p.evaluate(()=>{
@@ -77,6 +81,7 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual] of [
+      ['Av. JK, 20','Número 20 da JK'],['Avenida Juscelino Kubitschek, 20','Número 20 da JK'],
       ['Rua Uberaba, 1','RC Agro Pet Center'],['Rua Juvenal Gonzaga, 132','RC Agro Pet Center'],
       ['Rua Uberaba, 21','Núcleo de Medicina'],['Rua Uberaba, 39','Casa dos Idosos'],
       ['Rua Uberaba, 49','Protege JP'],['Rua Uberaba, 65','Cooperativa Dedo de Gente'],
