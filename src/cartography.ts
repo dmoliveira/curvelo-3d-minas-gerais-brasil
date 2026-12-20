@@ -3,7 +3,7 @@ import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
-import {courtWallJK,streetTreeJK,northFurniture,jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
+import {treesAt123,courtWallJK,streetTreeJK,northFurniture,jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
   gatePoles,gateTrees,stumpAt,jkHouseSign,jkGarage,lotCorner,frontPath,verandaWall,jkObjects,shadeTree,workshop,jkBin,jkSign,workshopTree,jkFrontage} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
@@ -111,10 +111,10 @@ export class Cartography {
       const [u,v]=basilicaFrame.world(...wall[i-1]),[x,z]=basilicaFrame.world(...wall[i])
       solid((x+u)/2,(z+v)/2,Math.atan2(v-z,x-u),Math.hypot(x-u,z-v),.218)
     }
-    for(const point of [shadeTree,streetTreeJK]){
-      const [ax,az]=basilicaFrame.world(...point)
-      this.squareCrowns.moveTo(ax+4.86,az)
-      this.squareCrowns.arc(ax,az,4.86,0,Math.PI*2)
+    for(const [x,z,,d] of [[...shadeTree,0,9.72],[...streetTreeJK,0,9.72],...treesAt123]){
+      const [ax,az]=basilicaFrame.world(x,z)
+      this.squareCrowns.moveTo(ax+d/2,az)
+      this.squareCrowns.arc(ax,az,d/2,0,Math.PI*2)
     }
     const side=gardenWall
     for(const [u,v,,d] of gateTrees){

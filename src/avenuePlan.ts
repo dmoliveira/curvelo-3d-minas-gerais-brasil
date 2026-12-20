@@ -11,6 +11,12 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // The two low shutters at 117 occupy the missing west strip of MS 495
+  // and OB 472. The three-storey block stops at a steel fence, leaving the
+  // small tile roof behind it set back from the pavement.
+  roof(-472,9,'b',[0],[[254.294,-751.658],[263.659,-753.53],[261.624,-771.09],[251.401,-769.6]]),
+  roof(495,23,'a',[0],[[263.659,-753.53],[275.677,-755.272],[273.648,-773.059],[261.624,-771.09]]),
+  roof(3091,8,'h',[0],[[274.843,-762.775],[281.646,-763.513],[281.369,-771.646],[273.836,-771.522]]),
   // North face of JK. On 16927 the projecting wing belongs to number 97.
   // The two orange bays share one public counter. The small door and the
   // red grille at 107 lie under the next roof. Retain the side garage separately.

@@ -183,7 +183,7 @@ export function streetWood(cut=false){
   return finish()
 }
 
-export function clippedTree(b:Batch,h:number,d:number,seed:number,split=false){
+export function clippedTree(b:Batch,h:number,d:number,seed:number,split=false,full=false){
   if(split)b.add('splitWood',0xffffff,0,0,0,1,h/10.73,1,seed)
   else b.add('streetWood',0xffffff,0,0,0,d/8,h/6.48,d/8,seed)
   b.add('shade',0x393527,0,.023,0,d*.644,1,d*.631)
@@ -195,7 +195,12 @@ export function clippedTree(b:Batch,h:number,d:number,seed:number,split=false){
     const w=(.373+.121*Math.sin(j*2.281))*d,high=(j%2?.374:.443)*h
     for(let i=0;i<3;i++)
       bush.add('leaf',c,0,0,0,w,high,1,i*1.241,.351*Math.sin(a+i),.319*Math.cos(a+3*i))
-    bush.add('leaf',0x476638,0,-.836,0,w,high,1,a,0,1.462)
+    if(full){
+      // On untrimmed trees some branches hang much lower than the rest.
+      const fall=Math.min(h*(.066+.111*Math.cos(a*4)),y-.603-high*.564-2.307)
+      for(const s of [-1,1])
+        bush.add('leaf',s<0?0x405e35:0x57703a,0,-.603-fall,.185*s,w*.808,high,1,a+s,fall*.349,s*.562)
+    }else bush.add('leaf',0x476638,0,-.836,0,w,high,1,a,0,1.462)
   }
 }
 

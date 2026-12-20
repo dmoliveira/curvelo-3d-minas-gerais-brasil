@@ -4,6 +4,7 @@ import * as T from 'three'
 // Each cell is a mask. Ink colour comes from the vertices and the width
 // of the panel is set in metres by the individual frontage.
 const lines=[
+  '117','123','ESTAMPADORA','DE PLACAS','VEICULARES','CREDENCIADA','PELO DETRAN-MG',
   '89','97','107','HAMBURGUERIA','PÃO DE QUEIJO',
   'ÁGUA DE COCO','GELADA','TEMOS','PÃO','DE','QUEIJO','COM','SUCO','DE LARANJA',
   '42','20','Pça. Central do Brasil','Matriz de S. Antônio','Art. Dedo de Gente','Basílica de','São Geraldo',

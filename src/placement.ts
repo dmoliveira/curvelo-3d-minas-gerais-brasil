@@ -39,7 +39,7 @@ export function eastPavement(x:number,z:number){
   // Include the rounded landing at the turn between the two paths.
   if(u>=-.51&&u<=frontPath+.12&&v>=.52&&v<gateCurb)return true
   const [a,c]=basilicaFrame.local(x,z)
-  if(a>94.93&&a<136.4&&c>22.424+Math.max(0,(a-112)*.041)&&c<northCurb(a))return true
+  if(a>94.93&&a<166.8&&c>22.424+Math.max(0,(a-112)*.041)&&c<northCurb(a))return true
   if(a>113.59&&a<114.27&&c>=36.8&&c<55)return true
   if(a>=74.34&&a<113.59&&c>=jkSouth(a)&&c<=36.262)return true
   return a>=lotCorner[0]-2.517&&a<113.59&&c>=jkSouth(a)&&c<=lotCorner[1]-.51

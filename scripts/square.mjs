@@ -144,7 +144,7 @@ try{
     check(drop>3.38&&drop<3.78,'JK fall '+drop)
     // Thread between the tables, the cart and the board at number 97.
     const cafePath=[[95.922,22.953],[108.42,23.005],[113,23.11],[114.601,23.635],[116.9,23.65],
-      [118.703,23.891],[119.56,23.908],[120.65,23.77],[136.611,24.05]]
+      [118.703,23.891],[119.56,23.908],[120.65,23.77],[136.611,24.05],[142.17,24.116],[157.95,24.618],[164.5,25.026]]
     let trips=0
     for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
       const move=(key,metres,inside=false)=>{
@@ -283,5 +283,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('JK both ways to Sete de Setembro, corner, bus bay and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('JK both ways to Sete de Setembro, both restaurants and the sidewalk to 123, corner, bus bay and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

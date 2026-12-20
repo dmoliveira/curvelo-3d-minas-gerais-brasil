@@ -8,7 +8,7 @@ export const jkKerb=(x:number)=>x<81?upper(x):x<95?upper(81)+(x-81)*(northCurb(9
 export const wallEdge=(x:number)=>jkKerb(x)-2.276
 export const jkGate=[33.067,37.383] as const
 export const shelter={x:44.102,z:21.19,w:2.813}
-export const jkPoles:Pair[]=[17.517,49.925,70.349,94.995,114.274].map((x):Pair=>[x,jkKerb(x)-.316])
+export const jkPoles:Pair[]=[17.517,49.925,70.349,94.995,114.274,149.44].map((x):Pair=>[x,jkKerb(x)-.316])
 export const jkStop:Pair=[81.125,20.232]
 export const shrineSign:Pair=[-12.187,24.37]
 export const jkGarden=(x:number,z:number)=>x>14&&x<82&&z> -35&&z<24
@@ -32,7 +32,7 @@ export function jkFall(x:number,z:number,h:number,base:number){
     return level*(1-t)+h*t
   }
   if(x>15&&z>3){
-    const edge=Math.max((x-132)/24,(17-z)/14,(z-37)/23)
+    const edge=Math.max((x-165)/32,(17-z)/14,(z-37)/23)
     h=mix(base-(x-15)*.0573+Math.max(0,x-113)*.014,edge)
   }
   // The side street falls again on its way to Uberaba, alongside
@@ -84,7 +84,7 @@ export const jkSign:Pair=[64.544,33.881]
 export const jkBin:Pair=[65.178,33.925]
 export const workshopTree=[76.586,33.972,8.627,7.703] as const
 export const jobSite=(x:number,z:number)=>Math.abs(x-workshop.x)<workshop.width/2+.32&&z>workshop.z-workshop.apron-.32&&z<workshop.z+workshop.depth+.32
-export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48||x>91&&x<137&&z>18&&z<27
+export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48||x>91&&x<168&&z>18&&z<28
 
 // The raised verandas terminate just before Rua Sete de Setembro.
 // Use the same public side of the wall for map pins and era transitions.
@@ -107,7 +107,16 @@ export const streetTreeJK:Pair=[108.42,24.089]
 export const cartJK:Pair=[119.552,23.01]
 export const boardJK:Pair=[120.122,24.793]
 export const pavementPosts=[115.879,117.408,118.894,120.379]
+export const ivyGate:Pair=[133.29,22.903]
+export const fenceJK:Pair=[161.24,24.047]
+export const northHump:Pair=[145.71,25.63]
+export const rackAt123:Pair=[150.076,26.094]
+export const treesAt123=[
+  [142.17,25.304,8.482,7.915],[159.871,25.95,7.325,6.837],[166.22,26.434,6.956,5.719]
+] as const
 export const northFurniture:[Pair,number,number][]=[
+  [ivyGate,6.052,.214],[fenceJK,6.711,.447],[northHump,.092,.092],[rackAt123,.808,.414],
+  ...treesAt123.map(([x,z]):[Pair,number,number]=>[[x,z],.716,.719]),
   [streetTreeJK,.912,.896],[cartJK,1.08,.89],[boardJK,.46,.333],
   [[115.918,22.697],1.336,.781],[[118.736,22.627],.679,.606],
   ...pavementPosts.map((x):[Pair,number,number]=>[[x,northCurb(x)-.153],.132,.132])

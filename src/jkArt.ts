@@ -83,3 +83,26 @@ export function jkBoard(grill=false){
   map.anisotropy=6
   return new T.MeshStandardMaterial({map,roughness:.86})
 }
+
+// The same shallow bow as the balcony. Extrude the entire outline so
+// the limewash crosses the two steps without seams on the street face.
+export function steppedCoping(){
+  const front=[]
+  for(let i=-16;i<=16;i++){
+    const x=i*.192
+    front.push(new T.Vector2(x,-1.075+.049*x*x))
+    if(Math.abs(i)===6)front.push(new T.Vector2(x+.002,-1.075+.049*x*x))
+  }
+  const plan=new T.Shape([...front,new T.Vector2(3.072,.117),new T.Vector2(-3.072,.117)])
+  const geo=new T.ExtrudeGeometry(plan,{depth:1,bevelEnabled:false}).rotateX(-Math.PI/2)
+  const {position,uv}=geo.attributes
+  for(let i=0;i<position.count;i++){
+    const x=position.getX(i)
+    const step=x> -1.151&&x<1.153?.309:0
+    const y=position.getY(i)*(1.803+step-.018*x*x)
+    position.setY(i,y)
+    uv.setXY(i,x,y/2.1)
+  }
+  geo.computeVertexNormals()
+  return geo
+}
