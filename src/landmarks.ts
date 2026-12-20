@@ -1,3 +1,4 @@
+import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
 import {buildParish} from './parish'
 import {sanctuary} from './sanctuary'
@@ -7,7 +8,7 @@ import {historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
+import {multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
@@ -650,6 +651,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     return root
   }
   const rooms=[...churches]
+  build(multiuso.frame.east,multiuso.frame.south,multiuso.frame.yaw,(b,root)=>multiuseHall(b,root,walls,rooms))
   build(market.frame.east,market.frame.south,market.frame.yaw,(b,root)=>marketHall(b,root,walls,rooms))
   const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,b=>{
     basilica(b);nave(b,walls,churches[0]);sanctuary(b,walls)

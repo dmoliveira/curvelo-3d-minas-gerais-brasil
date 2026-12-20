@@ -91,7 +91,9 @@ export type Parish=typeof parishes[number]
 
 export const market={name:'Mercado Municipal',square:'Rua Barão do Rio Branco',roof:17523,
   frame:frontage([-303.63,-125.84],[-366.05,-128.41],0),width:62.47,depth:22.91,setback:16.4,pitch:.126}
-export const districtHalls=[market]
+export const multiuso={name:'Antigo Matadouro · Espaço Multiuso',square:'Rua Santo Antônio da Estrada, 310 · Reconstrução aproximada',
+  roof:17792,frame:frontage([52.83,-1070.68],[62.61,-1067.62],0),width:10.25,depth:14.23,setback:14.5,pitch:.137}
+export const districtHalls=[market,multiuso]
 
 export const modelRoofs=new Set([...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
 

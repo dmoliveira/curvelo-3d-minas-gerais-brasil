@@ -4,7 +4,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -439,6 +439,18 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    if(near(multiuso.frame.east,multiuso.frame.south,250)){
+      const f=multiuso.frame
+      lawn.grid(...f.world(0,29),13.8,57,f.yaw,-.066,ground)
+      walk.grid(...f.world(0,32),3.26,65,f.yaw,-.021,ground)
+      for(const s of sides)for(const z of [6,16,29,45]){
+        const [u,v]=f.world(s*4.23,z)
+        const border=b.at(u,ground(u,v),v,f.yaw)
+        if(z===6)hedge(border,3.39,.86,127+s)
+        else tree(border,6.6+z*.09,z===29,Math.round(z*73+s))
+        walls.add(u,v,z===6?3.39:.45,.53,f.yaw)
+      }
+    }
     // Extend the 20 m elevation grid beneath the low-detail skyline.
     floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
@@ -603,7 +615,7 @@ export class City {
     const reserved=(u:number,v:number,r:number)=>
       districtHalls.some(({frame,width,depth})=>{
         const [a,c]=frame.local(u,v)
-        return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<5+r
+        return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<(frame===multiuso.frame?64:5)+r
       })||parishes.some(({frame,width,depth,apron})=>{
         const [a,c]=frame.local(u,v)
         return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<apron+r
