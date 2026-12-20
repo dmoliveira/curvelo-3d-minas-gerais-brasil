@@ -16,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [-28431,11.72], // two rows of windows over the agency and arched gate
+  [-28526,15.43],[9388,4.54], // balcony roof, then a sharp drop to the café
   [16932,11.971],[-19102,11.709],[-15806,11.423], // Tradição, paired balconies and tiled wing
   [-26621,10.972], // Casa Luciano, two tall floors plus a moulded parapet
   [15262,8.628], // gallery with a tall blind parapet and a single upper floor

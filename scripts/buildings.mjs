@@ -137,6 +137,19 @@ for(const [id,start,end] of [[-14169,-575.45,-570.71],[-6325,-567.43,-560.63]]){
   assert(a.x<161&&b.x<161&&a.y===start&&b.y===end,'west-facing Canabrava storefront')
   assert.equal(profile(roof,true).floors,1)
 }
+// The long block opposite the Matriz drops twice. Keep the garage
+// separate from the narrow lobby and stop both slabs at their party line.
+const eastBlock=[-28431,-28526,9388].map(id=>current.find(r=>r[2]===id))
+for(const [i,row] of eastBlock.entries()){
+  const p=outline(row),fronts=row[5]
+  assert.equal(profile(row,true).floors,[3,4,1][i])
+  assert.equal(profile(row,false).floors,1)
+  const lengths=fronts.map(j=>p[j].distanceTo(p[j+1]))
+  const expected=[[7.58,3.88,8.24],[7.45,7.45,1.81,3.13],[12.09]][i]
+  assert.equal(fronts.length,expected.length)
+  assert(lengths.every((n,j)=>Math.abs(n-expected[j])<.04))
+  if(i<2)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
+}
 // Each street door must use its own bay on the same roof edge. Avoid
 // duplicate fronts or unused slivers between neighbouring shop rooms.
 for(const id of new Set(sharedShops.map(s=>s.roof))){
