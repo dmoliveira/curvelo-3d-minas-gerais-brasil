@@ -204,7 +204,8 @@ function open(name:string) {
     case 'about':show('Curvelo',`<small>v${version} · Made by Diego Marinho</small>
       <p>Passeio pelo centro de Curvelo, Minas Gerais. A cidade é uma interpretação artística do traçado atual, com referências de 1963.</p>
       <p>Pesquisa: <a href="${inventory}" target="_blank">Inventário de Curvelo</a>, <a href="${plan}" target="_blank">Plano Diretor</a> e <a href="${places[2].url}" target="_blank">Curvelo Notícias</a>.</p>
-      <p>Ruas: <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL). Edificações: Microsoft Global ML Building Footprints. Relevo: Mapzen / USGS.</p>
+      <p>Ruas de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL). Relevo de Mapzen e USGS.</p>
+      <p>Contornos de Microsoft Global ML Building Footprints e Google Open Buildings. Alturas estimadas por satélite (Google, 2023) e usos aproximados com dados do IBGE (CNEFE, 2022). Fachadas e andares são interpretações.</p>
       <p>Arte de abertura: Codex. Música: “Volta à praça”, renderizada com FluidSynth.</p>
       <a class="source" href="https://github.com/dmoliveira/WorldCurvelo3D/blob/main/SOURCES.md" target="_blank">Fontes e licenças</a>`);break
     case 'pause':show('Jornada pausada',`<div class="choices">

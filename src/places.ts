@@ -1,3 +1,4 @@
+import type {Building} from './footprints'
 import {basilicaFrame,cinemaFrame,matrizFrame,stationFrame} from './placement'
 import {version} from '../package.json'
 
@@ -107,6 +108,6 @@ export async function data<T>(file:string):Promise<T> {
 }
 let atlas: Promise<Streets> | undefined
 export const streets = () => atlas ??= data<Streets>('streets')
-export type Blocks = {terrain:number[][],cells:Record<string,number[][]>}
+export type Blocks = {terrain:number[][],cells:Record<string,Building[]>}
 let buildings: Promise<Blocks> | undefined
 export const blocks = () => buildings ??= data<Blocks>('blocks')

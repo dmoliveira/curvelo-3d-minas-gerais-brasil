@@ -1,0 +1,273 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["shapely==2.2.0", "numpy==2.5.5", "pyproj==3.8.0", "rasterio==1.5.2"]
+# ///
+"""Join roof outlines to the Curvelo street plan, Open Buildings and CNEFE.
+
+Run offline after the Rust projection. See SOURCES.md for the input files.
+Only geometry, height estimates and coarse building classes leave this step.
+"""
+import csv
+import hashlib
+import io
+import json
+import math
+import shutil
+import zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import rasterio
+import shapely as geo
+from pyproj import Transformer
+
+RAW = Path(".handoff")
+STAGE = Path("target/atlas")
+OUTPUT = Path("public/city")
+TILES = {
+    "tile_V0OfBWLIf3A.tif": "d62572c566f239d32a50cf3b2d905429861be005eea70eb8ae58b527081f18d0",
+    "tile_wF5zS9wytBY.tif": "78468b001329b6fea44f15f36d23eacc93bfab2d559c06860ec773ffc3326e5f",
+}
+INPUTS = {
+    **TILES,
+    "curvelo.csv": "0b29e38bd12969800a15cbc24dd29fdf73930503b4cb52a7fc6841666781b3c0",
+    "3120904_CURVELO.zip": "32328db433cc4894410beabe35b29f58fe06470840b88e56ea5075594f62a799",
+}
+# These have bespoke meshes and mapped outlines in streets.json. The archive
+# and sports grounds include open space, so keep their individual roofs too.
+LANDMARKS = {
+    "w550186474", "w261098605", "w550181652", "w550183540", "w550184034",
+    "w550184607", "w550312351", "w558565161", "w1535960596", "w1535960597", "w491352729",
+}
+MODEL_ROOFS = {11838, 5525, 8084, 13714, 5992}
+
+
+def local(xy):
+    return (xy - [-44.43, -18.755]) * [105450, -110700]
+
+
+def polygon(cm):
+    return geo.Polygon(np.asarray(cm) / 100)
+
+
+def public_space(atlas):
+    # Cut just the overlapping portion. A roof centre can be well outside
+    # the carriageway while its long edge runs right across the traffic lane.
+    space = [geo.LineString(np.asarray(line)/100).buffer(w/2 + 1.25, quad_segs=3)
+             for w, line, *_ in atlas["roads"]]
+    space.extend(polygon(ring).buffer(.5) for _, ring in atlas["parks"])
+    space.extend(polygon(ring).buffer(.5) for _, kind, ring, *_ in atlas["plots"]
+                 if kind in {"grass", "pitch", "swimming_pool", "playground", "fitness_station", "fountain"})
+    space.extend(polygon(ring).buffer(1) for way, _, ring in atlas["sites"] if way in LANDMARKS)
+    # Include projecting entrances, the auditorium, the two covered courts,
+    # the bus bays and the municipal pitch (no individual OSM pitch here).
+    space.extend([
+        geo.box(108, -24, 163, 13), geo.box(106, 580, 165, 631),
+        geo.box(66, 642, 120, 690), geo.box(235, 594, 300, 611),
+        geo.box(235, 646, 251, 662), geo.box(148, -234, 165, -219),
+    ])
+    for way, kind, ring, *_ in atlas["plots"]:
+        if way in {"w130159493", "w341330789", "w510224877"}:
+            space.append(polygon(ring).buffer(13 if kind == "pitch" else 0))
+    return geo.STRtree(space)
+
+
+def candidates(roofs):
+    ids, shapes = zip(*[(i, polygon(r)) for i, r in roofs])
+    yield from zip(ids, shapes)
+    # At 0.844 the provider estimates 90% precision across S2 tile 00b.
+    # Allow lower scores only with independent census AND temporal support.
+    tree = geo.STRtree(shapes)
+    with (RAW/"curvelo.csv").open() as src:
+        rows = enumerate(csv.DictReader(src), 1)
+        for line, row in sorted(rows, key=lambda pair: -float(pair[1]["confidence"])):
+            score = float(row["confidence"])
+            if score < .747 or float(row["area_in_meters"]) < 18:
+                continue
+            poly = geo.transform(geo.from_wkt(row["geometry"]), local)
+            if not poly.is_valid or poly.interiors or poly.length > 400:
+                continue
+            if tree.query(poly, predicate="intersects").size:
+                continue
+            yield -line, poly
+
+
+def clean(poly, mask):
+    if not poly.is_valid:
+        return None
+    initial = poly.area
+    for i in sorted(mask.query(poly, predicate="intersects")):
+        poly = poly.difference(mask.geometries[i])
+        if poly.is_empty:
+            return None
+    # Keep one source owner. Don't manufacture extra buildings from slivers
+    # on the other side of a road, or bridge a hole with a solid roof.
+    poly = max(geo.get_parts(poly), key=lambda p: p.area).simplify(.12)
+    if poly.geom_type != "Polygon" or poly.interiors or poly.area < max(11, .5*initial) or poly.buffer(-.84).is_empty:
+        return None
+    poly = geo.set_precision(poly, .01)
+    if poly.geom_type != "Polygon" or poly.is_empty or poly.interiors:
+        return None
+    return geo.orient_polygons(poly, exterior_cw=True)
+
+
+def heights(polys):
+    # One metre centres inside each polygon. Collect across BOTH UTM tiles
+    # before taking the median, so seams don't split a building in two.
+    xs, zs, owners = [], [], []
+    for i, poly in enumerate(polys):
+        a, b, c, d = poly.bounds
+        x, z = np.meshgrid(np.arange(math.floor(a), c)+.5, np.arange(math.floor(b), d)+.5)
+        keep = geo.contains_xy(poly, x, z)
+        xs.append(x[keep])
+        zs.append(z[keep])
+        owners.append(np.full(keep.sum(), i, np.int32))
+    x, z, owner = map(np.concatenate, (xs, zs, owners))
+    crs = Transformer.from_crs(4326, 32723, always_xy=True)
+    u, v = crs.transform(x/105450-44.43, -18.755-z/110700)
+    values = np.zeros(len(x), np.float32)
+    for name in TILES:
+        with rasterio.open(RAW/name) as src:
+            assert src.crs.to_epsg() == 32723
+            col, row = ~src.transform * (u, v)
+            use = (col >= 0) & (col < src.width) & (row >= 0) & (row < src.height)
+            c, r = col[use].astype(int), row[use].astype(int)
+            window = ((r.min(), r.max()+1), (c.min(), c.max()+1))
+            h, presence = src.read([2, 3], window=window)[:, r-r.min(), c-c.min()]
+            values[use] = np.where((presence >= .4) & (h >= 2.5) & (h <= 100), h, 0)
+    result = []
+    for pixels in np.split(values, np.cumsum(np.bincount(owner, minlength=len(polys)))[:-1]):
+        good = pixels[pixels > 0]
+        result.append(round(float(np.median(good))*2) if len(good) >= max(6, len(pixels)*.35) else 0)
+    return result
+
+
+def census_use(polys):
+    # One vote per point and class. Dozens of flats can share a coordinate.
+    points = defaultdict(set)
+    with zipfile.ZipFile(RAW/"3120904_CURVELO.zip") as archive:
+        rows = csv.DictReader(io.TextIOWrapper(archive.open("3120904_CURVELO.csv"), encoding="utf8"), delimiter=";")
+        for row in rows:
+            lon, lat = float(row["LONGITUDE"]), float(row["LATITUDE"])
+            if row["NV_GEO_COORD"] != "1" or not (-44.446 <= lon <= -44.411 and -18.770 <= lat <= -18.735):
+                continue
+            category = row["COD_ESPECIE"]
+            if category == "1":
+                kind = "a" if row["COD_TIPO_ESPECI"] == "103" else "h"
+            elif category in {"4", "5", "8"}:
+                kind = "p"  # education, health or worship
+            elif category == "6":
+                description = row["DSC_ESTABELECIMENTO"]
+                if description.startswith(("VAGO", "VAZIO", "ESTACIONAMENTO", "GARAGEM", "SEM ")):
+                    continue
+                if description.startswith(("OFICINA", "DEPOSITO", "GALPAO", "FABRICA", "SERRALHERIA", "MARCENARIA")):
+                    kind = "w"
+                elif description.startswith(("PADARIA", "PANIFICADORA")):
+                    kind = "bakery"
+                elif description.startswith(("DROGARIA", "FARMACIA")):
+                    kind = "pharmacy"
+                elif description.startswith(("MERCEARIA", "MINIMERCADO", "MERCADINHO")):
+                    kind = "market"
+                else:
+                    kind = "b"
+            else:
+                continue
+            points[lon, lat].add(kind)
+    tree = geo.STRtree(polys)
+    queries = geo.points(local(np.array(list(points))))
+    indices, distances = tree.query_nearest(queries, max_distance=6, return_distance=True)
+    votes = defaultdict(Counter)
+    classes = list(points.values())
+    for (row, i), dist in zip(indices.T, distances):
+        for kind in classes[row]:
+            votes[i][kind] += 1/(1+dist)
+    def classify(count):
+        if not count:
+            return ""
+        # Prefer the use of the street level for mixed buildings.
+        return max(["bakery", "market", "pharmacy", *"bpwah"], key=lambda k: count[k])
+    return [classify(votes[i]) for i in range(len(polys))]
+
+
+def frontage(poly, streets, buildings):
+    # Clockwise ring in X/Z: the left normal points out of the wall.
+    # A visible road must be in front of this segment, with no intervening
+    # roof. Rank by distance, alignment and useful length, including corners.
+    faces = []
+    coords = list(poly.exterior.coords)
+    for j, ((x, z), (u, v)) in enumerate(zip(coords, coords[1:])):
+        length = math.hypot(x-u, z-v)
+        if length < 2.5:
+            continue
+        nx, nz = (z-v)/length, (u-x)/length
+        a, b = (x+u)/2, (z+v)/2
+        ray = geo.LineString([(a+.05*nx, b+.05*nz), (a+28*nx, b+28*nz)])
+        for i in streets.query(ray, predicate="intersects"):
+            road = streets.geometries[i]
+            depth = ray.boundary.geoms[0].distance(ray.intersection(road))
+            if depth > road.distance(geo.Point(a, b))*1.35:
+                continue
+            look = geo.LineString([ray.coords[0], (a+nx*depth, b+nz*depth)])
+            if not buildings.query(look, predicate="intersects").size:
+                faces.append((depth-min(length, 12)*.24, j))
+    return list(dict.fromkeys(j for _, j in sorted(faces)))
+
+
+def main():
+    for name, digest in INPUTS.items():
+        with (RAW/name).open("rb") as file:
+            if hashlib.file_digest(file, "sha256").hexdigest() != digest:
+                raise ValueError(f"Unexpected source revision: {name}")
+    source = json.loads((STAGE/"roofs.json").read_text())
+    atlas = json.loads((STAGE/"streets.json").read_text())
+    mask = public_space(atlas)
+    roads = geo.STRtree([geo.LineString(np.asarray(line)/100) for w, line, *_ in atlas["roads"] if w >= 4])
+    ids, polys = [], []
+    for i, poly in candidates(source["roofs"]):
+        shape = geo.orient_polygons(poly, exterior_cw=True) if i in MODEL_ROOFS else clean(poly, mask)
+        if shape is not None:
+            ids.append(i)
+            polys.append(shape)
+    height = heights(polys)
+    uses = census_use(polys)
+    with (RAW/"curvelo.csv").open() as file:
+        scores = {-(i+1): float(row["confidence"]) for i, row in enumerate(csv.DictReader(file))}
+    chosen = [j for j, i in enumerate(ids) if i >= 0 or scores[i] >= .844 or (uses[j] and height[j])]
+    # Deduplicate large overlaps within each source as well, favouring
+    # existing roofs and then the higher-confidence supplemental detection.
+    all_shapes = geo.STRtree(polys)
+    keep = set()
+    for j in chosen:
+        poly = polys[j]
+        if any(k in keep and poly.intersection(polys[k]).area > .15 * min(poly.area, polys[k].area)
+               for k in all_shapes.query(poly)):
+            continue
+        keep.add(j)
+    chosen = sorted(keep)
+    buildings = geo.STRtree([polys[j] for j in chosen])
+    cells = defaultdict(list)
+    for j in chosen:
+        poly, i = polys[j], ids[j]
+        x, z = np.rint(np.array(poly.centroid.coords[0])*100).astype(int).tolist()
+        offsets = (np.rint(geo.get_coordinates(poly.exterior)[:-1]*100).astype(int)-[x, z]).ravel().tolist()
+        faces = frontage(poly, roads, buildings)
+        cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[j], faces, *offsets])
+    print(f"{len(chosen)} roofs, {sum(ids[j]<0 for j in chosen)} additions, "
+          f"{sum(height[j]>0 for j in chosen)} heights, {sum(bool(r[5]) for a in cells.values() for r in a)} street fronts")
+    print(Counter(uses[j] for j in chosen))
+    # Recheck the final rounded geometry, including edges whose endpoints
+    # are clear but which span a curve or intersection.
+    lanes = [geo.LineString(np.asarray(line)/100).buffer(w/2+.5)
+             for w, line, *_ in atlas["roads"]]
+    if buildings.query(lanes, predicate="intersects").size:
+        raise ValueError("Roof inside a street clearance")
+    if not MODEL_ROOFS.issubset(ids[j] for j in chosen):
+        raise ValueError("Missing hand-modelled roof")
+    result = {"cells": cells, "terrain": source["terrain"]}
+    (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
+    shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")
+
+
+if __name__ == "__main__":
+    main()

@@ -85,6 +85,7 @@ In a second terminal, check traffic geometry and play through the production bui
 
 ```sh
 npx playwright install chromium --only-shell
+node scripts/buildings.mjs
 node scripts/traffic.mjs
 node scripts/capture.mjs
 node scripts/play.mjs
@@ -96,14 +97,14 @@ With the **development** server running, `node scripts/route.mjs http://127.0.0.
 
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
 - **Traffic:** zoom in to see arrows on 84 one-way street sections and four roundabouts checked against OpenStreetMap. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
-- **Rust:** `scripts/atlas.rs` projects street coordinates, validates 18,704 building footprints and groups them into 128 m cells. It retains 4,486 irregular rings alongside the simplified building proxies. To rebuild the checked-in data, extract the original handoff to `.handoff/Curvelo/atlas/` and run `npm run atlas` with a recent stable Rust toolchain.
+- **Buildings:** Microsoft and Google outlines give 18,960 roof polygons. In **Hoje**, 16,712 have satellite height estimates and 8,470 have an approximate use from the 2022 IBGE census. Doors face visible streets. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
 - **Three.js:** the browser builds nearby streets, buildings and foliage, and simulates walking at 60 fixed steps per second. Sun shadows, environment reflections and normal maps use WebGL 2. The illustrated menu is separate from the real-time 3D scene.
 - **Sound:** [Volta à praça](public/audio/praca.mp3) is an original 80-second loop for nylon guitar, flute, bass and percussion. [Score](scripts/seresta.py) · [MIDI](scripts/seresta.mid). Street sounds are synthesized in the browser.
 - **Hosting:** pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). The deployed site is static; there is no application server to maintain.
 
 ## 📚 Research and releases
 
-Both eras use the modern street plan. The 2026 municipal inventory, local photographs and the Virgínia restoration drawings informed the architecture. The 1963 scene and accessible interiors are interpretations. The city data includes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Microsoft Global ML Building Footprints, and terrain from Mapzen and USGS.
+Both eras use the modern street plan. The 2026 municipal inventory, local photographs and the Virgínia restoration drawings informed the architecture. The 1963 scene and accessible interiors are interpretations. The city data includes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Microsoft Global ML Building Footprints, Google Open Buildings, IBGE CNEFE and terrain from Mapzen and USGS.
 
 [Sources, rights and assumptions](SOURCES.md) · [Playtest log](docs/playtest.md) · [Release notes](CHANGELOG.md) · [GitHub releases](https://github.com/dmoliveira/WorldCurvelo3D/releases)
 

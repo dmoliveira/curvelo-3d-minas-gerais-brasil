@@ -1,3 +1,4 @@
+import {modelRoofs,outline} from './footprints'
 import {coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
@@ -85,22 +86,13 @@ export class Cartography {
     }
     // Within the archive and sports grounds, highlight the individual
     // Microsoft roof outlines instead of colouring the whole parcel.
-    const roofs=new Set([11838,5525,8084,13714,5992])
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
-        const [x,z,w,d,angle,id]=record
-        const p=roofs.has(id)?this.sites:tile
-        if(record.length>7){
-          p.moveTo((x+record[7])/100,(z+record[8])/100)
-          for(let n=9;n<record.length;n+=2)p.lineTo((x+record[n])/100,(z+record[n+1])/100)
-        }else{
-          const c=Math.cos(angle/1000),s=Math.sin(angle/1000)
-          p.moveTo((x-w*c/2+d*s/2)/100,(z-w*s/2-d*c/2)/100)
-          p.lineTo((x+w*c/2+d*s/2)/100,(z+w*s/2-d*c/2)/100)
-          p.lineTo((x+w*c/2-d*s/2)/100,(z+w*s/2+d*c/2)/100)
-          p.lineTo((x-w*c/2-d*s/2)/100,(z-w*s/2+d*c/2)/100)
-        }
+        const p=modelRoofs.has(record[2])?this.sites:tile
+        const points=outline(record)
+        p.moveTo(points[0].x,points[0].y)
+        for(let i=1;i<points.length;i++)p.lineTo(points[i].x,points[i].y)
         p.closePath()
       }
       this.cells.set(cell,tile)

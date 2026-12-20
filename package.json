@@ -1,13 +1,13 @@
 {
   "name": "world-curvelo-3d",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "atlas": "cargo run --release -- .handoff/Curvelo/atlas public/city"
+    "atlas": "cargo run --release -- .handoff/Curvelo/atlas target/atlas && uv run --python 3.12 scripts/buildings.py"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

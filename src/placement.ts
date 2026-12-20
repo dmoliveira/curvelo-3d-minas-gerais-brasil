@@ -35,7 +35,7 @@ export const gymCentre:Pair=[93,665.5]
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
 export const neighbours=[
   {id:'w1535960596',bounds:[118,384,32,15],floors:1,front:2,trim:0x1a5a7d,spawn:[59,374] as Pair,pitch:.065},
-  {id:'w1535960597',bounds:[108,426,26,14],floors:4,front:2,trim:0x497271,spawn:[59,413] as Pair,pitch:.19},
+  {id:'w1535960597',bounds:[108,426,26,14],floors:4,front:2,trim:0x497271,spawn:[62.8,421] as Pair,pitch:.19},
   {id:'w491352729',bounds:[277,637,41,25],floors:1,front:14,trim:0x386b71,spawn:[252,676] as Pair,pitch:.069}
 ]
 

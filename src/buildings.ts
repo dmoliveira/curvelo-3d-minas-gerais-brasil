@@ -1,0 +1,182 @@
+import * as T from 'three'
+import {Batch,clamp,Walls} from './kit'
+import {outline,profile,type Building,type Use} from './footprints'
+import type {Ground} from './landmarks'
+
+const walls=[0xebb784,0xffedce,0xe6ebdc,0xf0d18e,0x8bb5ad,0xd9a48b,0xa4b8bd,0xfff5de]
+const trims=[0x445d51,0x744437,0x354f5a,0x447886,0x926343,0x9e5639]
+const signs={bakery:'shop0',pharmacy:'shop1',market:'shop2'} as const
+const cream=0xf2e8d1
+
+// Each hipped roof ends on the actual four wall corners. Keep the ridge
+// parallel to the long sides, including where the block is slightly skewed.
+export class Roofs {
+  vertices:number[]=[]
+  uv:number[]=[]
+  triangle(a:T.Vector2,b:T.Vector2,c:T.Vector2,y:number,rise=0) {
+    this.vertices.push(a.x,y,a.y,b.x,y,b.y,c.x,y+rise,c.y)
+    this.uv.push(a.x,-a.y,b.x,-b.y,c.x,-c.y)
+  }
+  cover(points:T.Vector2[],top:number,maxRise:number) {
+    if(maxRise>0&&points.length===4){
+      let [a,b,c,d]=points
+      if(a.distanceTo(b)>b.distanceTo(c))[a,b,c,d]=[b,c,d,a]
+      const width=(a.distanceTo(b)+c.distanceTo(d))*.5
+      const u=a.clone().lerp(b,.5),v=c.clone().lerp(d,.5)
+      const inset=Math.min(.48,width*.42/u.distanceTo(v))
+      const p=u.clone().lerp(v,inset),q=v.clone().lerp(u,inset)
+      // A folded or deeply concave quadrilateral needs the full triangulator.
+      if([p,q].every(r=>points.every((s,i)=>{
+        const end=points[(i+1)%4]
+        return (end.x-s.x)*(r.y-s.y)<(end.y-s.y)*(r.x-s.x)
+      }))){
+        const rise=Math.min(1.5,width*.15,maxRise),y=top-rise
+        this.triangle(a,b,p,y,rise);this.triangle(b,c,q,y,rise)
+        this.triangle(q,p,b,top,-rise);this.triangle(c,d,q,y,rise)
+        this.triangle(d,a,p,y,rise);this.triangle(p,q,d,top,-rise)
+        return rise
+      }
+    }
+    for(const [a,b,c] of T.ShapeUtils.triangulateShape(points,[]))
+      this.triangle(points[c],points[b],points[a],top)
+    return 0
+  }
+  mesh(material:T.Material) {
+    const geometry=new T.BufferGeometry()
+    geometry.setAttribute('position',new T.Float32BufferAttribute(this.vertices,3))
+    geometry.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
+    geometry.computeVertexNormals()
+    const mesh=new T.Mesh(geometry,material)
+    mesh.castShadow=mesh.receiveShadow=true
+    return mesh
+  }
+}
+
+function windowBay(side:Batch,x:number,y:number,w:number,h:number,trim:number,detail:boolean) {
+  side.add('glass',0x466575,x,y,.066,w,h,.12)
+  if(!detail)return
+  side.box(cream,x,y-h/2,.16,w+.28,.13,.42)
+  side.box(trim,x,y,.14,.075,h,.07)
+  side.box(trim,x,y+h*.24,.14,w,.06,.07)
+  side.box(cream,x,y+h/2+.07,.13,w+.22,.17,.35)
+}
+
+function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:number) {
+  // Use the existing painted panels only for a matching type of business.
+  const sign=use==='market'||use==='bakery'||use==='pharmacy'?signs[use]:null
+  if(sign&&width>4.5){
+    side.add(sign,0xffffff,0,h/2,.145,width,h,1)
+  }else{
+    const n=Math.max(2,Math.round(width/1.42)),bay=width/n
+    const glass=h*.75
+    side.box(0x252c2f,0,glass/2,.055,width-.22,glass,.13)
+    for(let j=0;j<n;j++) {
+      const x=(j+.5)*bay-width/2
+      side.add('glass',j===0?0x364448:0x517782,x,glass/2,.15,bay-.12,glass-.14,.065)
+      side.box(0xc6c9c0,x-bay/2,glass/2,.212,.055,glass,.086)
+    }
+    side.box(cream,0,glass*.83,.218,width-.17,.061,.063)
+    side.box(0xdab576,-width/2+bay-.24,1.21,.265,.048,.59,.077)
+    side.box(trim,0,h*.875,.19,width,h*.25,.45)
+    side.box(cream,0,h-.14,.43,width,.057,.04)
+  }
+  const y=h*.75
+  side.box(cream,0,y,.68,width+.04,.14,1.43)
+  side.box(trim,0,y-.09,1.375,width,.2,.09)
+  if(seed%3===0)for(const k of [-1,1])
+    side.add('light',0xffedbf,k*width*.3,y-.085,.85,.58,.036,.21)
+}
+
+function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,modern:boolean,
+                {floors,shop,shed,use}:ReturnType<typeof profile>,primary:boolean){
+  const trim=trims[seed%trims.length],m=side.transform.elements
+  const step=top/floors
+  const bays=clamp(Math.round(width/(shed?6:8)),1,10),span=width/bays
+  for(let i=0;i<bays;i++){
+    const x=(i+.5)*span-width/2
+    const level=ground(m[12]+x*m[0],m[14]+x*m[2])-m[13]-.08
+    const h=Math.min(step-level-.14,4.25)
+    const bay=side.at(x,level,0)
+    if(shop)business(bay,span,h,trim,i===0?use:'b',seed+i)
+    else if(shed){
+      const tall=Math.min(h,4.1)
+      bay.box(0x555952,0,tall/2,.09,span-.56,tall,.18)
+      for(let k=1;k<13;k++)bay.box(0x99998c,0,tall*k/13,.2,span-.65,.064,.062)
+    }else if(primary&&modern&&span>4.4&&use!=='p'&&use!=='a'&&floors<4){
+      // The two other panels contain fictitious street numbers.
+      bay.add((seed+i)%2?'house1':'house3',0xffffff,0,h/2,.123,span,h,1)
+      bay.box(cream,0,h,.16,span+.07,.17,.48)
+    }else{
+      const door=i===0&&primary
+      const n=Math.max(1,Math.floor(span/2.4)),w=span/n
+      for(let j=0;j<n;j++){
+        const dx=(j+.5)*w-span/2
+        if(door&&j===0){
+          const height=Math.min(h-.15,2.65)
+          bay.box(trim,dx,height/2,.11,1.58,height,.24)
+          for(const k of [-1,1]){
+            bay.box(modern?0x355363:0x71412a,dx+k*.33,height/2,.25,.59,height-.18,.08)
+            bay.box(0xdabc79,dx+k*.09,1.16,.34,.045,.28,.077)
+          }
+          bay.box(cream,dx,height+.08,.26,1.84,.16,.61)
+        }else windowBay(bay,dx,h*.54,Math.min(1.58,w-.45),Math.min(h*.56,1.83),trim,true)
+      }
+    }
+    bay.box(cream,-span/2+.066,h/2,.14,.14,h,.33)
+  }
+}
+
+// Use one shell for the map, collision edges, pitched eaves and street bays.
+// Side walls may have upper windows. Only a clear street edge gets an entrance.
+export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
+                         ground:Ground,modern:boolean,distance:number) {
+  const [x,z,id,,,fronts]=record
+  const points=outline(record),seed=Math.abs(id)
+  const style=profile(record,modern)
+  const {height,floors,shop,shed}=style
+  const groundLevels=points.map(p=>ground(p.x,p.y))
+  const high=Math.max(...groundLevels),low=Math.min(...groundLevels)
+  const tiled=!shop&&!shed&&floors<=2
+  const roof=tiled?tiles:slabs
+  // Fit an estimated ridge over the centre, keeping the uphill eave clear.
+  const top=Math.max(ground(x/100,z/100)+height,high+3.4)
+  const rise=roof.cover(points,top,tiled?top-high-2.77*floors:0)
+  const h=top-rise-high,base=low-high-.72
+  const color=floors>3?0xe8e2d4:walls[seed%walls.length],trim=trims[seed%trims.length]
+  const detail=distance<125
+  for(let i=0;i<points.length;i++){
+    const a=points[i],b=points[(i+1)%points.length]
+    const u=(a.x+b.x)/2,v=(a.y+b.y)/2,width=a.distanceTo(b)
+    const angle=Math.atan2(a.y-b.y,b.x-a.x)
+    const side=batch.at(u,high,v,angle)
+    barriers.add(u,v,width,.21,angle)
+    side.add('wall',color,0,(h+base)/2,-.079,width+.13,h-base,.22)
+    side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
+    if(width<2.4)continue
+    const front=fronts.includes(i)
+    const primary=i===fronts[0]
+    if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary)
+    if(floors===1||(!front&&floors<3))continue
+    const count=clamp(Math.floor(width/3),1,14)
+    const w=width/count,step=h/floors
+    for(let j=detail&&front?1:0;j<floors;j++){
+      const y=step*j
+      if(!detail){
+        side.add('glass',0x577788,0,y+step*.54,.06,width*.78,step*.42,.09)
+        continue
+      }
+      side.box(cream,0,y,.12,width,.16,.46)
+      for(let k=0;k<count;k++){
+        const dx=(k+.5)*w-width/2
+        windowBay(side,dx,y+step*.54,Math.min(2.15,w*.68),step*.47,trim,front)
+      }
+      if(primary&&floors>=3&&width>=6){
+        const balcony=Math.min(width-.3,12)
+        side.box(cream,0,y,.59,balcony,.18,1.32)
+        side.box(trim,0,y+1.04,1.2,balcony,.079,.09)
+        side.add('glass',0x718389,0,y+.54,1.18,balcony,.94,.055)
+        for(let k=-1;k<=1;k++)side.box(trim,k*(balcony/2-.05),y+.5,1.21,.07,1.02,.077)
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
-//! Convert the Curvelo handoff to metre-scale walkable streets and tiled proxy buildings.
-use geo::{Area, Centroid, Euclidean, Length, LineString, MinimumRotatedRect, Polygon, Validation};
+//! Convert the Curvelo handoff to metre-scale walkable streets and validated roof outlines.
+use geo::{Area, Euclidean, Length, LineString, MinimumRotatedRect, Polygon, Validation};
 use rayon::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, env, fs, path::PathBuf};
@@ -187,8 +187,8 @@ fn main() {
         json!({"roads": streets,"route": route,"parks":parks,"plots":plots,"sites":sites,
                "waterways":waterways,"tracks":tracks,"points":points,"treeRows":tree_rows}),
     );
-    // Oriented rectangles are both foundations and collision proxies. Keep one
-    // centroid owner per 128 m cell. Meter precision is retained until export.
+    // Keep all corners, including those of skew quadrilaterals. The envelope
+    // is a size sanity check only. buildings.py will clip these against streets.
     let source = read("buildings.geojson");
     let buildings: Vec<_> = source["features"]
         .as_array()
@@ -201,45 +201,17 @@ fn main() {
                 return None;
             }
             let rect = poly.minimum_rotated_rect()?;
-            let centre = rect.centroid()?;
-            let (x, z) = (centre.x(), centre.y());
-            let (tx, tz) = ((x / 128.).floor() as i32, (z / 128.).floor() as i32);
             let p = &rect.exterior().0;
             let a = p[1] - p[0];
             let b = p[2] - p[1];
-            let angle = a.y.atan2(a.x);
-            let scale = (poly.unsigned_area() / rect.unsigned_area()).sqrt().min(1.) * 0.96;
-            let w = a.x.hypot(a.y) * scale;
-            let d = b.x.hypot(b.y) * scale;
+            let w = a.x.hypot(a.y);
+            let d = b.x.hypot(b.y);
             if w.min(d) < 1.7 || w.max(d) > 145. {
                 return None;
             }
-            let y = terrain[((z + 2200.) / 20.).round().clamp(0., 193.) as usize]
-                [((x + 1680.) / 20.).round().clamp(0., 184.) as usize];
-            // Retain the original outlines where a single rotated rectangle
-            // would lose wings or courtyards. Store offsets from the same owner.
-            let mut record = vec![
-                cm(x),
-                cm(z),
-                cm(w),
-                cm(d),
-                (angle * 1000.).round() as i32,
-                i as i32,
-                y,
-            ];
-            let ring = poly.exterior();
-            if ring.0.len() > 5 {
-                for p in ring.coords().take(ring.0.len() - 1) {
-                    record.extend([cm(p.x - x), cm(p.y - z)]);
-                }
-            }
-            Some((format!("{tx}:{tz}"), record))
+            Some((i, coordinates(poly.exterior())))
         })
         .collect();
-    let mut cells: BTreeMap<_, Vec<_>> = BTreeMap::new();
-    println!("{} proxy footprints", buildings.len());
-    for (id, b) in buildings {
-        cells.entry(id).or_default().push(b);
-    }
-    write("blocks.json", json!({"cells":cells,"terrain":terrain}));
+    println!("{} source footprints", buildings.len());
+    write("roofs.json", json!({"roofs":buildings,"terrain":terrain}));
 }

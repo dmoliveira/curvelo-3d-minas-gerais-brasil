@@ -83,9 +83,10 @@ export async function materials() {
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]
   } as const
+  const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
   const roof=tile.clone()
   roof.side=T.DoubleSide
-  return {types,stone,paving,sky,tar,lamp,glass,frontages,roof,grass,water,pool,soil}
+  return {types,concrete,stone,paving,sky,tar,lamp,glass,frontages,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

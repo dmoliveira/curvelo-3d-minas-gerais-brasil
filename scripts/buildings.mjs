@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import {ShapeUtils} from 'three'
+import {modelRoofs,outline,profile} from '../src/footprints.ts'
+import blocks from '../public/city/blocks.json' with {type:'json'}
+
+// The browser downloads no census points, establishment names or raw rasters.
+// Test the shipped data directly, without the large offline inputs.
+const ids=new Set()
+let additions=0,heights=0,fronts=0,known=0,tall=0
+for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
+  const [x,z,id,h,use,faces]=row
+  assert.equal(key,Math.floor(x/12800)+':'+Math.floor(z/12800))
+  assert(!ids.has(id))
+  ids.add(id)
+  assert(Number.isInteger(h)&&h>=0&&h<=200)
+  assert(['','a','b','h','p','w','market','bakery','pharmacy'].includes(use))
+  const points=outline(row)
+  assert(points.length>=3&&ShapeUtils.isClockWise(points),'outward wall normals at '+id)
+  assert(points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))
+  assert.equal(new Set(faces).size,faces.length)
+  for(const index of faces){
+    assert(index>=0&&index<points.length)
+    assert(points[index].distanceTo(points[(index+1)%points.length])>=2.49)
+  }
+  const today=profile(row,true),past=profile(row,false)
+  if(!h)assert(today.floors===1)
+  if(h>=7)assert.equal(today.height,h*.5)
+  assert.equal(past.floors,1)
+  assert.equal(past.use,'')
+  if(id<0)additions++
+  if(h)heights++
+  if(faces.length)fronts++
+  if(use)known++
+  if(today.floors>=4)tall++
+}
+for(const id of modelRoofs)assert(ids.has(id))
+assert(ids.size>18000&&heights>15000&&fronts>12000&&additions>300&&known>7500&&tall>0)
+console.log({roofs:ids.size,additions,heights,fronts,known,tall})

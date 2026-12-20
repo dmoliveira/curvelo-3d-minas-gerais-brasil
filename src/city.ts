@@ -1,3 +1,5 @@
+import {building,Roofs} from './buildings'
+import {modelRoofs} from './footprints'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
@@ -33,105 +35,7 @@ export function elevation(grid:number[][]):Ground {
     return h
   }
 }
-const pastel=[0xebb784,0xffedce,0xe6ebdc,0xf0d18e,0x8bb5ad,0xd9a48b,0xa4b8bd,0xfff5de]
-const trims=[0x445d51,0x744437,0x354f5a,0x447886,0x926343,0x9e5639]
 const sides=[-1,1]
-const shops=['shop0','shop1','shop2','shop3'] as const
-const homes=['house0','house1','house2','house3'] as const
-function frontage(side:Batch,width:number,seed:number,commercial:boolean,ground:Ground) {
-  const bays=clamp(Math.round(width/8.6),1,7)
-  const w=width/bays
-  const m=side.transform.elements
-  for(let n=0;n<bays;n++) {
-    const x=(n+.5-bays*.5)*w
-    const shop=commercial&&n===0
-    const variant=(seed+3*n)%4
-    // Step each shop threshold down to the pavement instead of hanging the
-    // entire row at the elevation of the centre of a deep, sloped lot.
-    const level=ground(m[12]+x*m[0],m[14]+x*m[2])-m[13]
-    const top=3.85+Math.min(0,level)
-    side.add(shop?shops[variant]:homes[variant],0xffffff,x,(top+level-.11)/2,.134,w,top-level+.11,1)
-    side.box(0xe7d8bb,x,top+.02,.21,w+.03,.16,.56)
-    side.box(0xa19580,x-w/2,level+.89,.17,.12,2,.17)
-    if(shop&&variant===0) {
-      const y=level+(top-level)*.65
-      side.box(0x23665b,x,y,.83,w*.82,.07,1.42,0,0,.31)
-      side.box(0x356e5d,x,y-.28,1.51,w*.82,.18,.09)
-    }
-  }
-}
-function house(base:Batch,w:number,d:number,seed:number,detail:boolean,commercial:boolean,ground:Ground,depth:number) {
-  const rng=random(seed*17+51)
-  const trim=trims[seed%trims.length], color=pastel[seed%pastel.length]
-  // Larger lots can have apartments in the modern layer. Heights are estimates.
-  if(prefs.era==='Hoje'&&w*d>175&&seed%7===0) {
-    const count=4+seed%5,h=3.1*count
-    base.add('wall',0xeeeadd,0,(h-depth)/2,0,w,h+depth,d)
-    base.box(0xece5d7,0,h+.15,0,w+.45,.3,d+.45)
-    base.box(0xc0b6a2,0,h+1,0,w*.41,2,d*.56)
-    for(let k=0;k<4;k++){
-      const width=k%2?d:w
-      const face=base.at(0,0,0,k*pi/2).at(0,0,(k%2?w:d)/2)
-      if(detail&&width>4)frontage(face,width,seed+k,commercial,ground)
-      for(let j=detail&&width>4?1:0;j<count;j++){
-        const y=j*3.1+(detail&&width>4?.78:0)
-        face.box(0xdad2bf,0,y,.19,width,.22,.58)
-        face.add('glass',0x628598,0,y+1.34,.064,width*.83,1.56,.14)
-        if(detail){
-          for(let q=-3;q<=3;q++)face.box(0x334645,q*width*.134,y+1.34,.159,.066,1.56,.06)
-          face.box(0x34494d,0,y+1.8,.167,width*.83,.055,.05)
-          face.box(0xd7cfc3,0,y+.55,.22,width*.84,.125,.42)
-          if(j%2===1&&width>8){
-            face.box(0xe2deca,width*.31,y+.32,.34,.86,.52,.48)
-            face.add('disk',0x75807b,width*.32,y+.32,.59,.38,.38,1)
-          }
-        }
-      }
-      const start=detail&&width>4?3.9:0
-      for(let j=1;j<7;j++)face.box(j%3?0xe6ddc4:trim,(j-3.5)*width*.134,(h+start)/2,.16,width*.039,h-start,.17)
-    }
-    return
-  }
-  const floors=seed%12===0?3:seed%4===0?2:1
-  const h=3.9+(floors-1)*3.26+rng()*.6
-  base.add('wall',color,0,(h-depth)/2,0,w,h+depth,d)
-  const slope=Math.min(.38,4/d)
-  for(const s of sides) base.add('roof',0xffe5d1,0,h+d*slope/4,s*d*.25,w+.65,.19,Math.hypot(d/2,d*slope/2)+.7,0,0,s*slope)
-  base.add('gable',color,0,h+d*slope/4,0,d,d*slope/2,w,pi/2)
-  if(!detail)return
-  base.box(trim,0,.2,0,w+.16,.69,d+.16)
-  base.box(0xffebca,0,h-.21,0,w+.29,.22,d+.29)
-  for(let j=0;j<4;j++) {
-    const width=j%2?d:w
-    const side=base.at(0,0,0,j*pi/2).at(0,0,(j%2?w:d)/2)
-    const modern=prefs.era==='Hoje'&&width>4.2
-    if(modern)frontage(side,width,seed+j*5,commercial,ground)
-    const count=clamp(Math.floor(width/2.55),1,10)
-    for(let i=0;i<count;i++) {
-      const x=(i+.5-count*.5)*width/count
-      for(let floor=modern?1:0;floor<floors;floor++) {
-        const door=!floor&&i===Math.floor(count/2)
-        const y=3.26*floor+(door?1.43:1.97)
-        const height=door?2.95:1.82
-        side.box(0xffeac3,x,y,.04,1.57,height+.27,.18)
-        side.box(trim,x,y,.14,1.34,height,.12)
-        side.box(0xfff1ce,x,y+height/2+.18,.16,1.78,.13,.39)
-        if(!door) {
-          side.add('glass',0x273e44,x,y,.22,1.13,1.59,.05)
-          side.box(trim,x,y,.26,.079,1.63,.04)
-          side.box(trim,x,y+.33,.26,1.14,.085,.04)
-          side.box(0xf4e4c1,x,y-.94,.23,1.56,.12,.38)
-        } else for(const s of sides) side.box(0x573525,x+s*.31,y,.22,.5,2.46,.055)
-      }
-    }
-    for(const s of sides)side.box(trim,s*(width/2-.12),h/2,.04,.24,h,.16)
-    if(!modern&&seed%3===0 && count>1){
-      side.box(trim,0,3.22,.84,width+.21,.09,1.83,0,0,.21)
-      side.box(trim,0,2.94,1.72,width+.19,.25,.12)
-      for(let i=0;i<width-.38;i+=.51)side.box(0xffe4b9,i-width/2+.25,3.275,.84,.22,.035,1.83,0,0,.21)
-    }
-  }
-}
 function palm(b:Batch,h:number){
   for(let i=0;i<14;i++) {
     b.add('post',i%2?0x95816a:0x897359,0,h*(i+.5)/14,0,.36-i*.005,h/14+.01,.36-i*.005)
@@ -277,14 +181,6 @@ class Surface {
   vertices:number[]=[]
   uv:number[]=[]
   indices:number[]=[]
-  polygon(points:T.Vector2[],height:number) {
-    const index=this.vertices.length/3
-    for(const {x,y} of points){
-      this.vertices.push(x,height,y)
-      this.uv.push(x,-y)
-    }
-    for(const [a,b,c] of T.ShapeUtils.triangulateShape(points,[]))this.indices.push(index+c,index+b,index+a)
-  }
   // Sample inside the actual park/lake boundary. Split long triangular faces
   // until their interiors follow the same terrain grid as the nearby streets.
   patch(points:Pair[],ground:Ground,offset:number) {
@@ -383,7 +279,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const woods:Pair[][]=[]
-    const road=new Surface(),floor=new Surface(),walk=new Surface(),roofs=new Surface()
+    const road=new Surface(),floor=new Surface(),walk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
@@ -494,68 +390,17 @@ export class City {
         return Math.abs(a)<w/2+12+r&&Math.abs(c)<d/2+5+r
       })
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
+    const tiles=new Roofs(),slabs=new Roofs()
     for(let i=cx-2;i<=cx+2;i++) for(let j=cz-2;j<=cz+2;j++) {
       for(const record of this.blocks.cells[`${i}:${j}`]??[]) {
-        const [px,pz,width,depth,rot,id]=record
-        const u=px/100,v=pz/100,w=width/100,d=depth/100,angle=-rot/1000
-        if(!near(u,v,245)||reserved(u,v,Math.hypot(w,d)/2)||onStreet(u,v,.75))continue
-        const cos=Math.cos(angle),sin=Math.sin(angle)
-        let low=ground(u,v),high=low
-        const sample=(x:number,z:number)=>{
-          const h=ground(x,z)
-          low=Math.min(low,h);high=Math.max(high,h)
-        }
-        // Shrink road-facing setbacks so an estimated roof cannot seal the street.
-        let scale=1,commercial=false
-        for(const l of this.near){
-          if(l.w>=8&&distanceTo(l,u,v)<Math.max(w,d)*.55+10)commercial=true
-          if(distanceTo(l,u,v)>Math.hypot(w,d)/2+l.w/2+1)continue
-          const radius=(Math.abs(l.v*cos+l.u*sin)*w+Math.abs(l.v*sin-l.u*cos)*d)/(2*l.l)
-          scale=Math.min(scale,(distanceTo(l,u,v)-l.w/2-.48)/radius)
-        }
-        // Keep concave walls and setbacks on mapped non-rectangular lots. When
-        // detection overlaps a street, fall back to the inset collision box.
-        if(record.length>7){
-          const points:T.Vector2[]=[]
-          for(let q=7;q<record.length;q+=2)points.push(new T.Vector2(u+record[q]/100,v+record[q+1]/100))
-          if(!points.some(p=>onStreet(p.x,p.y,.9))){
-            for(const p of points)sample(p.x,p.y)
-            const y=high,h=4.1+(id%4===0?3.36:0),depth=y-low+.85
-            if(!T.ShapeUtils.isClockWise(points))points.reverse()
-            roofs.polygon(points,y+h)
-            for(let q=0;q<points.length;q++) {
-              const a=points[q],end=points[(q+1)%points.length]
-              const cx=(a.x+end.x)/2,cz=(a.y+end.y)/2,len=a.distanceTo(end)
-              const ry=Math.atan2(a.y-end.y,end.x-a.x)
-              const side=b.at(cx,y,cz,ry)
-              side.add('wall',pastel[id%8],0,(h-depth)/2,-.08,len+.12,h+depth,.22)
-              side.box(0xb46845,0,h,-.04,len+.24,.23,.52)
-              if(near(u,v,118)&&len>3.8) {
-                const modern=prefs.era==='Hoje'
-                if(modern)frontage(side,len,id+q,commercial,ground)
-                for(let k=0;k<Math.floor(len/3);k++){
-                  const px=(k+.5)*len/Math.floor(len/3)-len*.5
-                  for(let floor=modern?1:0;floor<Math.round(h/3.8);floor++){
-                    side.box(0xe5d5b9,px,2+floor*3.3,.07,1.66,1.86,.2)
-                    side.add('glass',0x2d4141,px,2+floor*3.3,.21,1.42,1.62,.1)
-                    side.box(0x624b39,px,2+floor*3.3,.28,.06,1.63,.07)
-                  }
-                }
-              }
-              walls.add(cx,cz,len,.23,ry)
-            }
-            continue
-          }
-        }
-        if(scale<.53) continue
-        for(const a of sides)for(const c of sides){
-          sample(u+(cos*a*w+sin*c*d)*scale/2,v+(cos*c*d-sin*a*w)*scale/2)
-        }
-        house(b.at(u,high,v,angle),w*scale,d*scale,id,near(u,v,113),commercial&&id%3!==0,ground,high-low+.85)
-        walls.add(u,v,w*scale,d*scale,angle)
+        const [px,pz,id]=record
+        const distance=Math.hypot(px/100-x,pz/100-z)
+        if(distance>=245||modelRoofs.has(id))continue
+        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance)
       }
     }
-    if(roofs.indices.length)group.add(roofs.mesh(this.m.roof))
+    if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))
+    if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
     const addTree=(u:number,v:number,h:number,flower=false)=>{
       if(!near(u,v))return
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
