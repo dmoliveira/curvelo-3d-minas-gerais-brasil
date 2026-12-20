@@ -54,9 +54,11 @@ export class Roofs {
 }
 
 function windowBay(side:Batch,x:number,y:number,w:number,h:number,trim:number,detail:boolean) {
-  side.add('glass',0x466575,x,y,.066,w,h,.12)
+  side.add('window',0x739198,x,y,.066,w,h,.12)
   if(!detail)return
+  for(const k of [-1,1])side.box(cream,x+k*(w*.5+.046),y,.1,.103,h,.19)
   side.box(cream,x,y-h/2,.16,w+.28,.13,.42)
+  side.box(0x928276,x,y-h/2-.093,.14,w+.19,.043,.3)
   side.box(trim,x,y,.14,.075,h,.07)
   side.box(trim,x,y+h*.24,.14,w,.06,.07)
   side.box(cream,x,y+h/2+.07,.13,w+.22,.17,.35)
@@ -73,7 +75,7 @@ function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:numb
     side.box(0x252c2f,0,glass/2,.055,width-.22,glass,.13)
     for(let j=0;j<n;j++) {
       const x=(j+.5)*bay-width/2
-      side.add('glass',j===0?0x364448:0x517782,x,glass/2,.15,bay-.12,glass-.14,.065)
+      side.add('window',j===0?0x5c6d73:0x82a4ad,x,glass/2,.15,bay-.12,glass-.14,.065)
       side.box(0xc6c9c0,x-bay/2,glass/2,.212,.055,glass,.086)
     }
     side.box(cream,0,glass*.83,.218,width-.17,.061,.063)
@@ -94,6 +96,14 @@ function business(side:Batch,width:number,h:number,trim:number,use:Use,seed:numb
   }
   const y=h*.75
   side.box(cream,0,y,.68,width+.04,.14,1.43)
+  if(!shop&&seed%5===1){
+    const n=2*Math.floor(width/.79)+1
+    for(let i=0;i<n;i++){
+      const x=(i+.5)*width/n-width/2,color=i%2?cream:trim
+      side.box(color,x,y+.23,.79,width/n+.003,.068,1.63,0,0,.29)
+      side.box(color,x,y-.086,1.565,width/n,.25,.065)
+    }
+  }
   if(shop){
     for(let i=0;i<11;i++)side.box(i%2?cream:trim,(i-5)*width/11,y-.094,1.44,width/11,.23,.079)
   }
@@ -171,6 +181,18 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     if(width<2.4)continue
     const front=fronts.includes(i)
     const primary=i===fronts[0]
+    if(detail&&front){
+      // Skirting, eaves and downpipes follow the measured edge, including slopes.
+      side.add('brick',tiled?0xc9a78d:0xa2a29d,0,(base+.38)/2,.058,width,.38-base,.12)
+      if(tiled&&width>4){
+        const pipe=width*.5-.16
+        side.add('post',0xc6ba9f,pipe,h*.5,.27,.104,h,.104)
+        for(let j=1;j<h;j+=1.72)side.add('post',0x655c54,pipe,j,.27,.132,.054,.132)
+        side.add('post',0x895746,0,h-.14,.23,.17,width,.17,0,Math.PI/2)
+        for(let dx=.09;dx<width;dx+=.42)
+          side.box(0x6e3d29,dx-width*.5,h-.168,.097,.081,.133,.387)
+      }
+    }
     if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined)
     if(floors===1||(!front&&floors<3))continue
     const count=clamp(Math.floor(width/3),1,14)
@@ -190,7 +212,15 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
         const balcony=Math.min(width-.3,12)
         side.box(cream,0,y,.59,balcony,.18,1.32)
         side.box(trim,0,y+1.04,1.2,balcony,.079,.09)
-        side.add('glass',0x718389,0,y+.54,1.18,balcony,.94,.055)
+        if((seed%3)===1){
+          for(let dx=.1;dx<balcony;dx+=.164)
+            side.box(trim,dx-balcony/2,y+.54,1.18,.038,.96,.056)
+        }else side.add('glass',0x718389,0,y+.54,1.18,balcony,.94,.055)
+        if(seed%4===2){
+          const pot=side.at(-balcony*.33,y+.1,.89)
+          pot.add('post',0xb96e4e,0,.183,0,.46,.365,.46)
+          for(let i=0;i<3;i++)pot.add('leaf',0x8fba66,0,.92,0,1.04,1.29,1,i*1.06)
+        }
         for(let k=-1;k<=1;k++)side.box(trim,k*(balcony/2-.05),y+.5,1.21,.07,1.02,.077)
       }
     }

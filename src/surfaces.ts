@@ -1,0 +1,77 @@
+import * as T from 'three'
+
+// Intersect the sightline with a small room behind each pane. Blinds stay
+// on the glass while the lit ceiling, rear opening and side walls move in
+// perspective. The seed comes from the window position, never a frame time.
+export function glazing(){
+  const night={value:0}
+  const material=new T.MeshStandardMaterial({color:0xafc6d4,metalness:.43,roughness:.135})
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.night=night
+    const varyings=`
+      varying vec3 sight;
+      varying vec2 pane;
+      varying vec2 size;
+      varying float seed;
+    `
+    shader.vertexShader=varyings+shader.vertexShader.replace('#include <project_vertex>',`
+      #include <project_vertex>
+      mat3 axes=mat3(modelMatrix*instanceMatrix);
+      size=vec2(length(axes[0]),length(axes[1]));
+      vec3 eye=cameraPosition-(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+      sight=vec3(dot(eye,normalize(axes[0])),dot(eye,normalize(axes[1])),dot(eye,normalize(axes[2])));
+      pane=position.xy+.5;
+      seed=fract(dot(instanceMatrix[3].xyz,vec3(.371,.741,.452)));
+    `)
+    shader.fragmentShader='uniform float night;\n'+varyings+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      vec3 ray=normalize(sight);
+      vec2 ratio=max(size,vec2(.1));
+      vec3 path=vec3(-ray.xy/ratio,-max(.001,ray.z)*.4);
+      vec3 start=vec3(pane,1.);
+      vec3 reach=(step(vec3(0.),path)-start)/(path+vec3(.00001));
+      vec3 hit=start+path*min(reach.x,min(reach.y,reach.z));
+      float top=step(.999,hit.y);
+      float rear=1.-step(.001,hit.z);
+      float opening=rear*step(.22,hit.x)*step(hit.x,.71)*step(hit.y,.78);
+      float glow=top*(1.-smoothstep(.075,.13,length((hit.xz-.5)*vec2(1.,3.))));
+      float occupied=smoothstep(.29,.39,seed);
+      float shade=step(.68,seed)*step(1.4-seed,pane.y);
+      float slats=.55+.45*smoothstep(.09,.39,fract(pane.y*size.y*16.));
+      float curtain=(1.-smoothstep(.12,.185,min(pane.x,1.-pane.x)))*step(seed,.43);
+      float fabric=max(curtain*(.8+.2*sin(74.*pane.x)),shade*slats);
+      vec3 light=mix(vec3(.95,.5,.21),vec3(1.,.81,.59),seed);
+      float falloff=(.13+.18*hit.y+.12*top+.04*rear)*(1.-.73*opening);
+      vec3 room=mix(vec3(.022,.028,.031)*falloff,light*(falloff+glow*1.9)*occupied,night);
+      float edge=pow(1.-max(0.,ray.z),3.);
+      float frame=smoothstep(0.,.056,min(min(pane.x,1.-pane.x),min(pane.y,1.-pane.y)));
+      diffuseColor.rgb=mix(diffuseColor.rgb*(.66+falloff+edge),vec3(.38,.33,.27),fabric)*(.49+.51*frame);
+      totalEmissiveRadiance+=room*frame*(1.-edge)*mix(1.,.56,fabric);
+      totalEmissiveRadiance+=vec3(.074,.144,.2)*(1.-night)*smoothstep(-.18,.26,-ray.y)*(.4+edge);
+    `)
+  }
+  return {material,night}
+}
+
+// Mix in a broad, rotated sample of the same aggregate to break up regular
+// repeats. The road UVs are in world metres, shared across intersections.
+export function asphalt(material:T.MeshStandardMaterial){
+  const rain={value:0}
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.rain=rain
+    shader.fragmentShader='uniform float rain;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      vec2 uvRoad=mat2(.175,.081,-.081,.175)*vMapUv;
+      float wear=texture2D(map,uvRoad).r;
+      float puddle=rain*smoothstep(.09,.22,wear);
+      diffuseColor.rgb*=mix(.79,1.19,smoothstep(.06,.25,wear))*(1.-.46*puddle);
+    `).replace('#include <roughnessmap_fragment>',`
+      #include <roughnessmap_fragment>
+      roughnessFactor=mix(roughnessFactor,.085,puddle);
+    `).replace('#include <normal_fragment_maps>',`
+      #include <normal_fragment_maps>
+      normal=normalize(mix(normal,nonPerturbedNormal,.94*puddle));
+    `)
+  }
+  return rain
+}

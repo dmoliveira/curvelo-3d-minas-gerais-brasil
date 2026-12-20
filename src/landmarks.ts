@@ -450,14 +450,14 @@ function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,rooms:Room
     for(let k=0;k<bays;k++){
       const u=(k+.5)*interval-width/2
       if(i!==lot.front||Math.abs(u)>1.68+interval/2){
-        side.add('glass',0x547686,u,1.88,.13,interval-.32,3.36,.14)
+        side.add('window',0x73979b,u,1.88,.13,interval-.32,3.36,.14)
         side.box(0xd9d8c7,u,1.9,.23,.069,3.43,.08)
         side.box(0xd9d8c7,u,2.53,.23,interval-.28,.083,.08)
       }
       for(let j=1;j<lot.floors;j++){
         const y=3.1+j*3.06
         side.box(white,u,y,.05,2.44,1.93,.31)
-        side.add('glass',0x638593,u,y,.23,2.14,1.68,.12)
+        side.add('window',0x8da1ac,u,y,.23,2.14,1.68,.12)
         side.box(lot.trim,u,y,.31,.12,1.74,.11)
         side.box(cream,u,y-1,.26,2.64,.18,.73)
       }

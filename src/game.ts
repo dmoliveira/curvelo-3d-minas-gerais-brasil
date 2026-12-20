@@ -187,8 +187,11 @@ export class Game {
     this.m.lamp.emissiveIntensity=.36+night*5
     this.m.frontages[0].emissiveIntensity=.045*night
     this.m.frontages[1].emissiveIntensity=.36*night
-    this.m.stone.roughness=wet?.22:.82
-    this.m.paving.roughness=this.m.tar.roughness=wet?.29:1
+    this.m.panes.night.value=night
+    this.m.rain.value=Number(wet)
+    this.m.pavers.roughness=this.m.stone.roughness=wet?.22:.82
+    this.m.paving.roughness=wet?.35:1
+    this.m.tar.roughness=wet?.5:1
     this.rain.visible=wet
     const haze=new T.Color(0x182843).lerp(new T.Color(wet?0xa1b0b6:0xffe3c1),day)
     this.scene.fog=new T.FogExp2(haze,wet?.013:.0075)

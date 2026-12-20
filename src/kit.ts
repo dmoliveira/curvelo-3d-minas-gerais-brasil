@@ -1,3 +1,4 @@
+import {asphalt,glazing} from './surfaces'
 import {decor} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -22,17 +23,18 @@ export async function materials() {
   }
   async function surface(name:string,scale:number) {
     const [map,normalMap,orm]=await Promise.all([
-      load(name==='asfalto'?'rua':name+'_base'),load(name+'_normal',false),
+      load(name+'_base'),load(name+'_normal',false),
       name==='stone'?null:load(name+'_orm',false)
     ])
     for(const texture of [map,normalMap,orm])texture?.repeat.setScalar(1/scale)
     return new T.MeshStandardMaterial({map,normalMap,aoMap:orm,roughnessMap:orm,roughness:orm?1:.87})
   }
-  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,shops,brick,soil,turf,wood,marble,terracotta]=await Promise.all([
-    surface('stone',3.6),surface('reboco',2),surface('telha',2),
-    surface('piso',2),surface('asfalto',4),load('leaves'),load('ipe'),load('sky'),load('casas'),load('lojas'),
+  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,shops,brick,soil,turf,wood,marble,terracotta,pavers]=await Promise.all([
+    surface('stone',3.6),surface('white_plaster_02',3.1),surface('telha',2),
+    surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),load('casas'),load('lojas'),
     surface('tijolo',1.6),surface('terra',3),load('grama'),
-    surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85)
+    surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85),
+    surface('brick_pavement_02',3.2)
   ])
   wood.roughness=.61
   marble.roughness=.46
@@ -41,9 +43,13 @@ export async function materials() {
   const grass=new T.MeshStandardMaterial({map:turf,roughness:1})
   const water=new T.MeshStandardMaterial({color:0x356468,roughness:.21,metalness:.34})
   const pool=new T.MeshStandardMaterial({color:0x249dad,roughness:.29,metalness:.13})
-  plaster.normalScale.setScalar(.46)
-  tar.normalScale.setScalar(.38)
-  tar.color.set(0xc6c7cb)
+  const panes=glazing(),rain=asphalt(tar)
+  plaster.normalScale.setScalar(.43)
+  plaster.color.setScalar(1.94)
+  tar.normalScale.setScalar(.76)
+  tar.color.set(0x9b9ea5)
+  pavers.color.setScalar(1.36)
+  paving.color.setScalar(1.39)
   sky.mapping=T.EquirectangularReflectionMapping
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
   for(const mat of [plaster,tile,brick,wood,marble,terracotta]) {
@@ -88,7 +94,7 @@ export async function materials() {
     house0:panel(0),house1:panel(1),house2:panel(2),house3:panel(3),
     shop0:panel(0,true),shop1:panel(1,true),shop2:panel(2,true),shop3:panel(3,true),
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
-    wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
+    window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
     gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
@@ -100,7 +106,7 @@ export async function materials() {
   const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
   const roof=tile.clone()
   roof.side=T.DoubleSide
-  return {types,concrete,stone,paving,sky,tar,lamp,glass,frontages,roof,grass,water,pool,soil}
+  return {types,concrete,stone,paving,pavers,sky,tar,rain,panes,lamp,glass,frontages,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

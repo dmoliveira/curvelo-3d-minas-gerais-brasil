@@ -57,15 +57,18 @@ function palm(b:Batch,h:number){
 function tree(b:Batch,h:number,flower:boolean,seed:number) {
   const rng=random(seed)
   const bark=0x5a402e
+  b.add('shade',0x302d1f,0,.026,0,h*.41,1,h*.39)
+  const hue=[0x8aaa6a,0xa9b678,0x86a857,0x9c9c6e,0x729259][Math.abs(seed)%5]
   b.add('trunk',bark,0,h*.242,0,h*.083,h*.53,h*.083)
   for(let i=0;i<9;i++) {
     const a=i*2.4, fork=b.at(0,0,0,a)
     const y=.3+rng()*.25
     fork.add('trunk',bark,h*.095,h*y,0,h*.038,h*.36,h*.038,0,-.67)
-    const crown=fork.at(h*.22,h*(y+.32),0)
+    const reach=.201+Math.sin(seed+2*i)*.064
+    const crown=fork.at(h*reach,h*(y+.31+Math.cos(seed+i)*.041),0)
     for(let j=0;j<4;j++) {
       const width=h*(.53+rng()*.26)
-      crown.add(flower?'ipe':'leaf',flower?0xffcf72:0xa79f72,0,rng()*.9,0,width,width,1,rng()+j*pi/4,rng()-.85,rng()-.5)
+      crown.add(flower?'ipe':'leaf',flower?0xffcf72:hue,0,rng()*.9,0,width,width,1,rng()+j*pi/4,rng()-.85,rng()-.5)
     }
   }
 }
@@ -89,13 +92,14 @@ function lamp(b:Batch) {
   b.add('ball',iron,0,5.01,0,.11,.18,.11)
 }
 function bench(b:Batch) {
+  b.add('shade',0x453b30,0,.011,0,3.44,1,1.4)
   for(const s of sides){
     b.box(0x263833,s*.82,.25,0,.082,.5,.55)
     b.box(0x263833,s*.82,.68,-.29,.069,.82,.08,0,0,-.17)
   }
   for(let i=0;i<4;i++) {
-    b.box(0x97633a,0,.5,i*.15-.24,2.18,.068,.138)
-    b.box(0x97633a,0,.635+i*.13,-.235-i*.022,2.18,.108,.069,0,0,-.17)
+    b.add('wood',0xb88866,0,.5,i*.15-.24,2.18,.068,.138)
+    b.add('wood',0xb88866,0,.635+i*.13,-.235-i*.022,2.18,.108,.069,0,0,-.17)
   }
 }
 
@@ -127,7 +131,54 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
     const tilt=Math.atan2(ground(px-dx,pz-dz)-ground(px+dx,pz+dz),step)
     b.box(i%3?0xbab29f:0xcac1ac,px,height,pz,.18,.205,step/Math.cos(tilt)-.012,yaw,0,tilt)
-    b.box(0x6f6960,px-s*.19*v/l,height+.012,pz+s*.19*u/l,.22,.018,step,yaw,0,tilt)
+    const edge=b.at(px,height,pz,yaw)
+    edge.box(0x78746a,-s*.235,.012,0,.305,.023,step-.019,0,0,tilt)
+    edge.box(0x464039,-s*.092,.028,0,.035,.026,step,0,0,tilt)
+    if(i%9===3&&Math.hypot(x-px,z-pz)<77){
+      edge.box(0x494746,-s*.29,.031,0,.396,.021,.92,0,0,tilt)
+      for(let j=-5;j<=5;j++)
+        edge.box(0x232322,-s*.29,.045-j*.074*Math.sin(tilt),j*.074,.314,.012,.042,0,0,tilt)
+    }
+  }
+}
+
+// Overhead services follow long, straight street edges. Spans terminate before
+// intersections, clear mapped approaches and share a sag profile in metres.
+function services(b:Batch,link:Link,ground:Ground,walls:Walls,clear:(x:number,z:number)=>boolean){
+  const {x,z,u,v,l,w}=link
+  const angle=Math.atan2(u,v)
+  const line=b.at(x,0,z,angle)
+  const side=(Math.floor(x+z)%2?1:-1)*(w/2+.53)
+  let prev=0,level=0
+  const spans=Math.ceil((l-12)/34)
+  for(let i=0;i<=spans;i++){
+    const t=6+i*(l-12)/spans
+    const px=x+(u*t+v*side)/l,pz=z+(v*t-u*side)/l
+    if(!clear(px,pz)){prev=0;continue}
+    const y=ground(px,pz),pole=line.at(side,y,t)
+    pole.add('post',0xa59f93,0,4.31,0,.219,8.91,.219)
+    pole.add('post',0x767069,0,.67,0,.26,1.54,.26)
+    pole.box(0x604b37,0,8.52,0,2.03,.106,.11)
+    pole.box(0x514f49,0,6.91,0,.63,.083,.12)
+    for(const k of [-1,0,1])pole.add('post',0x4f4941,k*.82,8.68,0,.105,.24,.105)
+    if(i%3===1){
+      pole.add('post',0x767977,0,7.59,.32,.51,.81,.51)
+      for(const h of [7.21,7.28,7.98])pole.add('post',0x4c534e,0,h,.32,.55,.035,.55)
+    }
+    walls.add(px,pz,.23,.23)
+    if(prev){
+      const segment=(t-prev)/9
+      for(const [dx,h,sag] of [[-.82,8.79,.4],[0,8.79,.42],[.82,8.79,.4],[-.26,6.94,.79],[.24,6.94,.69]]){
+        const height=(a:number)=>level+h+(y-level)*a-4*sag*a*(1-a)
+        for(let j=0;j<9;j++){
+          const from=height(j/9),to=height((j+1)/9)
+          const diameter=h<8?.045:.028
+          line.box(0x353331,side+dx,(from+to)/2,prev+(j+.5)*segment,
+            diameter,diameter,Math.hypot(segment,from-to)+.01,0,0,Math.atan2(from-to,segment))
+        }
+      }
+    }
+    prev=t;level=y
   }
 }
 
@@ -280,7 +331,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const woods:Pair[][]=[]
-    const road=new Surface(),floor=new Surface(),walk=new Surface()
+    const road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
@@ -364,7 +415,7 @@ export class City {
       const {x:a,z:c,u,v,l,w,dirt}=link
       const angle=Math.atan2(u,v)
       const args=[a+u/2,c+v/2] as const
-      walk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
+      sidewalk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
       const surface=dirt?earth:w<=2?walk:road
       surface.grid(...args,w,l+1.35,angle,w<=2?-.018:.009,ground,2.5)
       if(link.crossing!==undefined&&this.era==='Hoje')crosswalk(b,link,ground,road)
@@ -382,7 +433,7 @@ export class City {
     }
     for(const [geom,mat] of [[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
-    group.add(floor.mesh(this.m.stone),walk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
+    group.add(floor.mesh(this.m.stone),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     const reserved=(u:number,v:number,r:number)=>
       reservedLots.some(([cx,cz,w,d])=>Math.abs(u-cx)<w+r&&Math.abs(v-cz)<d+r)||
@@ -402,6 +453,12 @@ export class City {
     }
     if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
+    if(this.era==='Hoje')for(const link of this.near){
+      if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
+      services(b,link,ground,walls,(u,v)=>
+        near(u,v,148)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
+    }
     const nearNave=(u:number,v:number)=>{
       for(const frame of [basilicaFrame,matrizFrame]){
         const [a,c]=frame.local(u,v)
