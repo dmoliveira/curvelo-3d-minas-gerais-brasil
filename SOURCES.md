@@ -124,6 +124,10 @@ The [basilica’s account of its four bells](https://www.basilicasaogeraldo.org.
 
 The last segment of [way 144977701](https://www.openstreetmap.org/way/144977701) meets [way 261097129](https://www.openstreetmap.org/way/261097129). Street views show the high and low spans, gate, stepped brick piers, bus shelter, white zebra, signs and overhead service lines. Distances and grades are approximations tied to the local ground model. The garden is an interpretation. Only the street face of the gate is visible in the references. The traffic routes respect the mapped one-way streets. The vehicle models and timing are illustrative.
 
+## C2 · Avenida JK and Praça Voluntários
+
+[January 2026 views of the corner, number 20, the workshop and the bus bay](docs/avenida.md#c2--south-side-of-jk) place the house behind the gate and the low roof above the downhill garages. Microsoft footprints 6452 and 7810 anchor the house and number 20. The garage cover, exterior wall and street face of the adjacent steel shed are separate meshes. No footprint in the two local layers matched the shed. Its depth, structural details, recesses and the rooms visible through glass are interpretations. The closed lots have no public entrance in the game.
+
 ## Public grounds in Tibira
 
 * The [municipal directory](https://pmagil.curvelo.mg.gov.br/pmAgilNet/Default.aspx) gives Rua João Evangelista, 120 for Cemitério das Palmeiras. [Way 261412063](https://www.openstreetmap.org/way/261412063) defines the perimeter. The [street approach](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.761270,-44.428444&heading=172&pitch=4&fov=104) and [overhead view](https://www.google.com/maps/@?api=1&map_action=map&center=-18.762160,-44.42833&zoom=18&basemap=satellite) inform the north gate, palms, blue-trimmed wall and two long paths. The game uses anonymous memorials in approximate rows, replacing generic roof records 2406, 4545, 8612 and 13603. It includes no personal inscriptions or surveyed burial locations.

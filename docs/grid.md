@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · South of JK in v0.38.0
+
+[Walk from the stone wall to the bus shelter](avenida.md#c2--south-side-of-jk). The corner now has a continuous footway, an inner gate and a forked tree beside the first lamp. Downhill, number 20 and the shed have separate frontages. Check the two balconies, four shutter leaves and two garage doors.
+
+![Looking uphill, the windows of number 20, the cut trunk and the bus stop](images/jk-20.jpg)
+
 ### C2 · East of the basilica in v0.37.0
 
 [Walk the garden wall](avenida.md#c2--avenida-jk) from the crossing to the shelter. The brickwork steps down to Rua Santo Antônio da Estrada. The west and east sides now give two different views of the same bell chamber. The low square next to the aisle remains in place.

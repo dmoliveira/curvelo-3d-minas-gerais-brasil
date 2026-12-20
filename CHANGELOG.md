@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.38.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.38.0) · Da JK ao abrigo da Praça Voluntários
+
+- Comece na [esquina da JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=esquina-da-jk). Suba ao lado das quatro grades, vire à esquerda no fim do muro de pedra e passe pelo tronco cortado. A calçada segue até o [abrigo da Praça Voluntários](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=abrigo-da-praca-voluntarios) a caminho da Matriz.
+- Do outro lado da avenida, procure o [número 20](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=numero-20-da-jk). A varanda menor fica sobre a vidraça. O painel vinho passa da altura do telhado. Ao lado ficam quatro portas de aço sob uma treliça aberta.
+- Os pedestres passam por trás das árvores. Ao marcar o jardim ou a rampa do galpão no mapa, você chega pelo lado de fora. As três partidas estão em português, inglês e espanhol. A busca por **Voluntários** continua levando à praça.
+- O passeio com ajuda de IA continua experimental. Comparamos as fachadas com o Street View de janeiro de 2026. A profundidade do galpão e o que aparece atrás dos vidros são estimativas. As casas mais abaixo ainda precisam de revisão.
+- Veja [as quatro vistas do jogo](docs/images/jk-20.jpg) e [os pontos de comparação](docs/avenida.md#c2--south-side-of-jk).
+
 ## [0.37.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.37.0) · As três torres vistas da Avenida JK
 
 - Na [travessia da Avenida JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=travessia-da-avenida-jk), siga em frente sobre as nove faixas brancas. Do outro lado, vire à esquerda para os degraus da Basílica ou à direita para descer junto ao muro. Os carros seguem pela rotatória e pelas ruas do quarteirão.

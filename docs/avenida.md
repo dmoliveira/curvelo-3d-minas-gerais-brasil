@@ -77,6 +77,19 @@ From the [crossing](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/
 
 The west view is dated December 2024. The JK and roundabout comparisons use January 2026. The grade, exact crown positions, distance between the walls and height of the towers remain estimates. The night lighting is an interpretation.
 
+## C2 · South side of JK
+
+Start on the [south pavement](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=esquina-da-jk). Walk uphill for about 22 m and turn left towards the Matriz. Stay on the house side of the tree stumps and lamp posts. The [bus shelter](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=abrigo-da-praca-voluntarios) is on the right. For a second look at the garages and workshop, start opposite [number 20](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=numero-20-da-jk) and face downhill.
+
+| January 2026 street view | In the game |
+| --- | --- |
+| [Looking across the corner](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484413,-44.428549&heading=163.51&pitch=7.16&fov=75) and [along the wall](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484273,-44.4284508&heading=122.93&pitch=9.33&fov=75) | Four metal grilles, the long lintel above the stonework, then a cream and a grey garage door. |
+| [Two balconies](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484133,-44.4283535&heading=146.99&pitch=18.81&fov=75) and [the window at the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484273,-44.4284508&heading=148&pitch=2&fov=74) | The burgundy panel runs above the roofline. The small balcony projects over the left set of sliding doors. Stairs and seats are visible in separate glazed bays. |
+| [Steel doors](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483969,-44.4282536&heading=155.74&pitch=8.08&fov=75) and [open truss](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483969,-44.4282536&heading=130.22&pitch=8.36&fov=75) | Look for four ribbed leaves, the shallow roof, a raised apron and a pruned street tree. |
+| [View from the fork](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=71&pitch=2&fov=85) and [toward the stop](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=92.98&pitch=6.8&fov=78) | The kerb sweeps round a cut trunk. Two forked crowns stand between the stump and the shelter. |
+
+The public walk stops at the gate. The backs of the houses, rooms behind the glass, depth of the shed and height of the walls are approximate.
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.
