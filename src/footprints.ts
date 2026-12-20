@@ -24,6 +24,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [18081,7.35],[1308,8.2], // projecting flat-roofed wings on Dom Pedro II
   [1108,6.8],[12609,7.1], // two-storey homes, including tiled eaves
   [6635,4.95],[12293,4.6] // shopfronts below parapets
 ])

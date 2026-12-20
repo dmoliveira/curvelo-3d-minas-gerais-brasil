@@ -4,9 +4,9 @@ import type {Ground} from './landmarks'
 // Northern end of Av. Dom Pedro II, facing São Geraldo. These treatments
 // follow individual roof edges. Side coordinates run left to right as seen
 // from the pavement, with positive Z towards the viewer.
-const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x803f42
+const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
-  13715:0xfffdfa,18081:0xf7f4ee,1308:0xe8e6e1,5274:0xd9d6c6,11830:0xbabac3,
+  13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xffebaa
 }
 
@@ -20,36 +20,119 @@ function grille(b:Batch,x:number,y:number,w:number,h:number,close:boolean){
   }
 }
 
-function office(b:Batch,w:number,h:number,edge:number,close:boolean){
-  const ledge=h*.48
-  // The upper floor projects over the parking apron.
-  b.box(white,0,ledge+.16,.19,w+.13,.38,.7)
-  b.box(white,0,h-.24,.076,w+.13,.52,.29)
-  const n=Math.max(1,Math.round(w/5.8)),span=w/n
-  for(let i=0;i<n;i++){
-    const x=(i+.5)*span-w/2
-    if(edge!==1||i===0){
-      for(const s of [-1,1])grille(b,x+s*span*.162,h*.714,span*.286,h*.205,close)
-    }
-    if(edge!==0)continue
-    b.box(white,x-span*.45,ledge/2,.38,.38,ledge,.83)
-    if(i===0){
-      b.add('glass',0x465657,x,1.45,.07,2.47,2.94,.12)
-      b.box(iron,x,1.46,.165,.063,2.92,.068)
-      b.box(white,x,3.08,.89,4,.2,1.85)
-      b.box(iron,x,3.19,1.77,3.67,.5,.12)
-      b.add('civil',0xffffff,x,3.19,1.838,3.61,.46,1)
-    }else grille(b,x,1.93,span*.52,1.39,close)
+// The slab facing Praça São Geraldo, the narrow wing and the taller
+// service window have separate roofs. There is only one public canopy.
+function office(b:Batch,id:number,w:number,h:number,edge:number,close:boolean){
+  const floor=3.37
+  b.box(white,0,h-.24,.11,w+.16,.54,.34)
+  b.box(white,0,floor,.22,w+.14,.28,.68)
+  if(edge===1){
+    if(id===13715){
+      for(let i=0;i<3;i++)grille(b,-w*.5+1.59+2.49*i,h*.70,2.25,1.57,close)
+      airUnit(b,w*.34,h*.66)
+    }else if(id===1308)grille(b,0,h*.67,1.92,1.81,close)
+    return
   }
+  if(id===1308){
+    // The deep, white frame is visible in silhouette looking south.
+    for(const s of [-1,1])b.box(white,s*(w/2-.14),(floor+h)/2,.42,.39,h-floor,.95)
+    b.box(white,0,h-.18,.46,w+.16,.43,1.05)
+    b.box(white,0,floor+.06,.45,w+.17,.38,1.04)
+    grille(b,-w*.295,h*.683,1.21,1.26,close)
+    for(let j=0;j<2;j++)grille(b,.35+2.24*j,h*.68,2.11,1.78,close)
+    for(const s of [-1,1])grille(b,s*w*.245,2.31,w*.43,1.09,close)
+    b.box(white,0,floor/2,.28,.21,floor,.69)
+    return
+  }
+  if(id===18081){
+    for(let i=0;i<2;i++)grille(b,-w/2+1.53+2.41*i,h*.70,2.19,1.64,close)
+    for(let i=-1;i<=1;i++)grille(b,i*w/3,1.91,w*.262,1.46,close)
+    return
+  }
+  // On the long east wall only the first 8 metres are exposed. Divide
+  // that gap into three shallow barrel awnings, sharing their uprights.
+  const bay=2.53,x=-w/2+bay*1.5+.3
+  const doors=b.at(x,0,0)
+  for(let i=-1;i<=1;i++){
+    const a=doors.at(i*bay,0,0)
+    grille(a,0,h*.706,2.14,1.53,close)
+    a.add('window',0x384c50,0,1.39,.12,2.32,2.89,.17)
+    a.box(iron,0,1.43,.222,.068,2.9,.06)
+    for(let j=-4;j<=4;j++){
+      const angle=j*.139
+      a.box(white,1.99*Math.sin(angle),1.39+1.99*Math.cos(angle),1.42,.29,.092,2.93,0,-angle)
+      a.box(0xd8d7cc,1.99*Math.sin(angle),1.34+1.99*Math.cos(angle),2.91,.29,.179,.084,0,-angle)
+    }
+  }
+  for(let i=0;i<=3;i++)doors.add('post',white,(i-1.5)*bay,1.48,2.72,.121,3.05,.121)
+  doors.add('civil',0xffffff,0,2.78,.267,3.61,.46,1)
+}
+
+function airUnit(b:Batch,x:number,y:number){
+  b.box(0xe0ddd2,x,y,.47,.87,.54,.47)
+  b.add('disk',gray,x+.1,y,.717,.406,.406,1)
+}
+
+function forte(b:Batch,w:number,h:number,close:boolean){
+  b.box(white,0,h-.26,.14,w+.14,.48,.46)
+  for(const [y,height] of [[1.65,2.92],[h*.716,1.91]]){
+    b.box(iron,0,y,.12,w-.48,height+.16,.24)
+    b.add('window',0x23323b,0,y,.249,w-.6,height,.036)
+    for(let i=-4;i<=4;i++)b.box(0x263136,i*(w-.54)/8,y,.296,.064,height+.16,.08)
+    b.box(white,0,y-height/2-.135,.18,w-.32,.19,.59)
+  }
+  b.box(white,0,3.32,.65,w,.19,1.51)
+  b.box(0xede9df,0,3.835,.19,2.75,.69,.22)
+  b.add('forte',0xffffff,0,3.835,.308,2.31,.53,1)
+  if(close){
+    for(let j=0;j<2;j++)b.box(white,w*.37,1.09+j*.94,.43,w*.225,.069,.07)
+    for(let i=0;i<17;i++)b.box(white,w*(.264+i*.0132),1,.42,.035,2.09,.055)
+  }
+}
+
+// Turn the horizontal friezes round both sides of the grey corner.
+// The orange entrance faces Rua João Camilo, not the long avenue wall.
+function laundry(b:Batch,w:number,h:number,edge:number,close:boolean){
+  const chalk=0xe0dfe2,orange=0xec6419
+  b.add('wall',0x6e6d71,0,.43,.088,w+.09,1.14,.154)
+  for(const [y,height,d] of [[1.02,.092,.38],[3.14,.08,.32],[h-.95,.23,.54],[h-.61,.12,.39],[h-.107,.226,.32]]){
+    b.box(chalk,0,y,d/4,w+d/2,height,d)
+  }
+  if(edge===3){
+    for(const x of [-w*.348,-w*.078,w*.201])grille(b,x,2.144,1.17,1.708,close)
+    for(let j=0;j<3;j++)b.box(chalk,w/2-.29-.34*j,h*.601,.22,.162,h*.79,.252)
+    return
+  }
+  const left=-w/2+2.17
+  const shop=b.at(left,0,.25)
+  shop.box(orange,0,2.16,.018,4.23,4.49,.39)
+  shop.box(0xf8f3de,0,1.608,.219,3.67,3.299,.164)
+  shop.add('window',0x355366,0,1.53,.313,3.41,3.059,.087)
+  for(const x of [-.96,.86])shop.box(white,x,1.57,.369,.057,3.11,.073)
+  shop.box(orange,0,3.19,.36,4.19,.12,.87)
+  shop.add('laundry',0xffffff,0,3.893,.226,3.74,.615,1)
+  shop.add('company',0xffffff,.48,3.49,.228,2.62,.395,1)
+  for(const x of [-.038,.25])b.box(chalk,x,h*.59,.193,.128,h*.805,.253)
+  grille(b,1.24,2.14,1.26,1.63,close)
+  b.box(white,3.23,1.463,.19,2.26,2.99,.255)
+  if(close)for(let i=0;i<13;i++)b.box(0xcdc9bf,2.231+i*.166,1.463,.337,.041,2.91,.047)
 }
 
 // Corner across Rua João Camilo. The red return conceals the ends of the
 // slab. Vertical fins divide the pale recessed bays above the shop glazing.
 function corner(b:Batch,w:number,h:number,edge:number,close:boolean,ground:Ground){
   if(edge===11){
-    b.box(iron,0,1.4,.09,w,3,.24)
-    b.add('window',0x465359,0,1.4,.226,w-.39,2.74,.05)
-    b.box(wine,0,h*.68,.16,w+.34,h*.64,.46)
+    b.box(white,0,1.44,.17,w,3.14,.37)
+    b.box(0xb7b6ac,0,1.4,.387,w-.64,2.94,.119)
+    if(close)for(let i=0;i<25;i++)b.box(0xeae6da,0,.09+i*.114,.454,w-.71,.071,.051)
+    b.box(wine,0,h*.68,.16,w+.06,h*.64,.46)
+    b.box(0xddd9cc,0,h*.393,.32,w+.1,.17,.84)
+    // Curved tiled return from João Camilo to Dom Pedro II.
+    const radius=.4
+    for(let j=0;j<7;j++){
+      const a=(j+.5)*Math.PI/14
+      b.box(j%2?wine:0x833d43,w/2+radius*Math.sin(a),h*.68,radius*Math.cos(a),.103,h*.64,.064,a)
+    }
     for(const s of [-1,1])b.box(iron,s*.49,h*.74,.413,.41,.54,.063)
     return
   }
@@ -69,42 +152,32 @@ function corner(b:Batch,w:number,h:number,edge:number,close:boolean,ground:Groun
     const shift=sign*x<0?0:-sign*.43
     grille(b,x+shift,h*.613,s*.51,1.48,close)
     b.box(white,x,h*.431,.18,s-.23,.38,.44)
-    if(j===1&&close){
-      b.box(0xe0ddd2,x+shift+.29,h*.736,.47,.87,.54,.47)
-      b.add('disk',gray,x+shift+.4,h*.736,.717,.406,.406,1)
+    if(edge===12){
+      const store=b.at(x,0,0)
+      const trim=j===0?0x187154:0xedd24d
+      const top=h*.392
+      store.box(0xb4afa3,0,top,.74,s-.047,.21,1.62)
+      store.box(j===0?trim:0x282624,0,top-.39,.39,s-.17,.61,.36)
+      store.box(trim,0,top-.71,.578,s-.18,.082,.079)
+      for(const a of [-1,1])store.box(trim,a*(s/2-.153),(top+foot)/2,.287,.105,top-foot,.162)
+      if(!j){
+        store.add('pharmacy',0xffffff,.216,top-.386,.58,s-.811,.505,1)
+        for(const t of [0,1])store.box(white,-s*.39,top-.39,.589,t?.121:.431,t?.431:.121,.063)
+      }
     }
+    if(j===1&&close)airUnit(b,x+shift+.29,h*.736)
   }
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===13715&&(edge===0||edge===1)){
-    office(b,w,h,edge,close)
+  if((id===13715||id===18081)&&(edge===0||edge===1)||id===1308&&(edge===1||edge===2)){
+    office(b,id,w,h,edge,close)
   }else if(id===13715&&edge===5){
-    b.box(white,0,h-.26,.14,w+.14,.48,.46)
-    b.box(white,0,3.21,.87,w,.21,1.85)
-    b.add('glass',0x495555,0,1.54,.08,2.66,3.18,.18)
-    b.box(iron,0,1.51,.21,.073,3.12,.063)
-    for(const s of [-1,1]){
-      grille(b,s*w*.312,1.83,2.24,1.56,close)
-      b.box(white,s*w*.415,1.51,1.56,.29,3.41,.32)
-    }
-    for(let j=-2;j<=2;j++)grille(b,j*w/5,h*.727,w*.154,h*.17,close)
-  }else if(id===18081&&(edge===0||edge===1)){
-    office(b,w,h,edge,close)
-  }else if(id===1308&&(edge===1||edge===2)){
-    const n=edge===1?1:2
-    b.box(white,0,h-.19,.15,w+.14,.51,.42)
-    for(let i=0;i<n;i++)grille(b,(i-(n-1)/2)*w/n,2.13,2.19,1.49,close)
+    forte(b,w,h,close)
   }else if(id===5274&&edge>=10){
     corner(b,w,h,edge,close,ground)
   }else if(id===11830&&(edge===0||edge===3)){
-    b.box(gray,0,.48,.059,w,.98,.14)
-    b.box(0xd7d9de,0,h-.36,.13,w+.16,.74,.39)
-    const s=edge===0?-1:1
-    for(let j=0;j<3;j++){
-      b.box(0xcecdd4,s*(w/2-.29-.34*j),h*.71,.22,.17,h*.64,.24)
-      grille(b,(j-1)*w*.258,2.09,1.37,1.66,close)
-    }
+    laundry(b,w,h,edge,close)
   }else if(id===850&&edge===5){
     b.add('brick',0xbc805f,0,.38,.055,w,.84,.13)
     for(let i=-2;i<=2;i++)grille(b,i*w/5,2.01,1.64,1.79,close)

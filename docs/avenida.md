@@ -1,0 +1,16 @@
+# From São Geraldo to the Matriz
+
+Walk south in **Hoje**. The left side of the walk is east, the right side west. Grid C2 ends in the middle of the block at the forecourt. C3 continues to Praça Tiradentes. The numbers below are roof IDs in the game's building index. Multiple roofs can form one building and a shop can occupy part of a single edge.
+
+The Google Street View links are for comparison. They can open a neighbouring panorama or a more recent capture. All geometry, lettering and materials in the game are drawn separately. Location and orientation come from the [local map and roof layers](../SOURCES.md). Heights, colours, recesses and furniture are visual estimates. Passing the route test checks access, not resemblance.
+
+## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
+
+The images consulted for these views were dated January 2026.
+
+| Look from the street | What to check in the game |
+| --- | --- |
+| [South from the roundabout](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=182&pitch=2&fov=95) and [the fork](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7488773,-44.4287763&heading=182&pitch=2&fov=95) | Pass the shelter on your left and the small palm bed on your right. Look for a windowless lower wall and a band of upper windows ahead on the right. |
+| [West over the parking area](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7490932,-44.4286164&heading=260&pitch=6&fov=95) | 18081 and 1308 form two distinct two-storey projections off 13715. The taller one has a deep white frame. Three shallow canopies cover one entrance. The glazed return on the south of the forecourt reads FORTE. |
+| [Back northeast to the corner](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7490932,-44.4286164&heading=47&pitch=5&fov=95) | The grey wall with three barred windows on 11830 runs along the avenue. The orange laundry entrance opens on João Camilo. |
+| [East across the road](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7490932,-44.4286164&heading=100&pitch=6&fov=95) | 5274 turns the corner in burgundy with a white shutter. A green pharmacy front faces the avenue. The lettering is an interpretation. The shops behind the corner are less certain. |
