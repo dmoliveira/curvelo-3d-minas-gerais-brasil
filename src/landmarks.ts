@@ -681,7 +681,8 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     const {east,south,yaw}=plan.frame
     build(east,south,yaw,(b,root)=>streetSigns.push(meetingHall(b,root,walls,rooms,plan)))
   }
-  streetSigns.push(...historicFronts(site,m,walls,blocks,rooms))
+  const {signs,updateDoor}=historicFronts(site,m,walls,blocks,rooms)
+  streetSigns.push(...signs)
   streetSigns.push(archive(site(...archiveCentre,0),m,walls,rooms))
   streetSigns.push(sign(site(...gymCentre,gymYaw),'GINÁSIO · PRAÇA DE ESPORTES',0,4.43,23.81,10.8,1,0,'#f5edd2','#245366'))
   for(const {stand,frame,side,name,trim} of stadiums(atlas)){
@@ -831,5 +832,5 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       if(far)far.visible=!model.visible&&d<skylineRange
     }
   }
-  return {models,rooms,era,coaches,setTime,spray,updateRange}
+  return {models,rooms,era,coaches,setTime,spray,updateRange,updateDoor}
 }

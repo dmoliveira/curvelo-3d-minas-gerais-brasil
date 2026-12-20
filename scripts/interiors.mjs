@@ -50,6 +50,21 @@ try{
             test(!g.walls.blocked(...point)&&!g.city.walls.blocked(...point),'through aisle to the second door')
           }
         }
+        if(name==='Prefeitura Municipal'){
+          const panels=g.sites.models.map(m=>m.getObjectByName('prefeitura-487')).find(Boolean)
+          test(!!panels&&panels.parent.visible===(g.era==='Hoje'),'panels only in Hoje')
+          const leaves=panels.children.filter(p=>p.name==='móvel')
+          test(leaves.length===2,'central pair')
+          const check=z=>{
+            g.sites.updateDoor(...frame.world(door,z))
+            test(Math.abs(leaves[1].position.x+leaves[0].position.x)<.002,'symmetrical door')
+            return leaves[1].position.x-.639
+          }
+          test(check(7)===0&&check(3)>.1&&check(3)<1.27,'opens on approach')
+          for(const z of [1.57,.87,0,-.48,-.90])test(check(z)>1.27,'panels clear of visitor')
+          test(check(-6.123)===0&&check(-1.102)>1.27,'also opens from inside')
+          test(check(9)===0,'closes on departure')
+        }
         if(name==='Matriz de Santo Antônio'){
           for(const s of [-1,1]){
             test(g.walls.blocked(...frame.world(3.34*s,22.17)),'planter at the portal')

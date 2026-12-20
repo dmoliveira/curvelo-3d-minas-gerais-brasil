@@ -470,6 +470,7 @@ export class Game {
     while(this.ticks>=1/60) {this.step(1/60);this.ticks-=1/60}
     const [x,z]=this.position
     this.city.update(x,z)
+    if(this.era==='Hoje')this.sites.updateDoor(x,z)
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
     const shop=this.era==='Hoje'?insideEntry(x,z):undefined

@@ -84,6 +84,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   index.set('Centro Cultural',places[0])
   index.set('Praça da Estação',places[0])
   index.set('Cine Virgínia',places[2])
+  index.set('Edifício Sede Prefeito Olavo de Matos',places[3])
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   // Keep the address list separate. One street can have many destinations
