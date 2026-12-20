@@ -1,6 +1,7 @@
 import {clearArrival,nearestStreet} from './arrivals'
 import {cartography} from './cartography'
 import {t,language} from './locale'
+import {Flock} from './birds'
 import {Blossoms} from './aquarela'
 import {Optics} from './optics'
 import {approach,inside,roomFloor,furnishLights,type Room} from './rooms'
@@ -32,6 +33,7 @@ export class Game {
   renderer:T.WebGLRenderer
   optics?:Optics
   blossoms=new Blossoms()
+  flock=new Flock()
   sun=new T.DirectionalLight()
   sky=new T.HemisphereLight(0xfffaff,0xffd9af)
   lamps=Array.from({length:3},()=>new T.PointLight(0xffbe7b,0,28))
@@ -95,7 +97,7 @@ export class Game {
     this.dome=skyDome(m.sky)
     this.scene.environment=m.sky
     this.scene.fog=new T.FogExp2(0xffe4bf,.007)
-    this.scene.add(this.blossoms.mesh,this.dome,this.sky,this.sun,this.sun.target,...this.lamps)
+    this.scene.add(this.flock.mesh,this.blossoms.mesh,this.dome,this.sky,this.sun,this.sun.target,...this.lamps)
     this.sun.castShadow=true
     const shadow=this.sun.shadow
     Object.assign(shadow.camera,{near:2,far:221,left:-55,right:55,top:55,bottom:-55})
@@ -461,6 +463,7 @@ export class Game {
     this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
+    this.flock.update(dt,this.camera.position,this.yaw,!indoors&&prefs.weather!=='Chuva'&&this.night<.6)
     if(distance(this.position,this.lastShadow)>14){
       this.lastShadow=[x,z]
       this.sun.target.position.set(x,ground,z)
