@@ -4,6 +4,14 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · Uberaba in v0.35.0
+
+The north sidewalk of [Rua Uberaba](avenida.md#c2--rua-uberaba) now passes five separate façades behind the São Geraldo cross. The game treats the gate at number 39 as a boundary. You can visit the other four shops or reception areas. The walk test samples the public footway at intervals under 5 cm and replays the same route at three speeds and three frame rates. The views compare two different capture dates.
+
+![The craft shop, pottery, view to the cross and open bays of Protege JP](images/artesanato.jpg)
+
+![The painted wall, medical centre and two sides of the yellow corner shop](images/esquina-uberaba.jpg)
+
 ### C2 · Square in v0.34.0
 
 The [walk from the pergola](avenida.md#c2--cruzeiro-e-pergolado) crosses the diagonal and the one-way street to the basilica. The outdoor altar has a raised platform, two side ramps and a cross along the Rua Uberaba edge. Paths under the canopy remain partly inferred. The park and stage have four new starting points in **Hoje**. The 1963 layout omits these additions.

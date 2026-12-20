@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.35.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.35.0) · A Rua Uberaba atrás do cruzeiro
+
+- Comece atrás do cruzeiro na [Cooperativa Dedo de Gente](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cooperativa-dedo-de-gente), no 65. Suba os dois degraus, passe pela porta de madeira e olhe de volta para a rua pelas janelas azuis. No 49, as duas entradas da [Protege JP](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=protege-jp) passam por baixo da varanda.
+- Ao sair da loja, vire à direita. Na [Casa dos Idosos](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-dos-idosos), procure a pequena basílica no mural e a bicicleta à direita. A visita fica do lado de fora da grade. No 21, atravesse os dois portais do [Núcleo de Medicina](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nucleo-de-medicina).
+- Na [esquina da Rua Juvenal Gonzaga](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rc-agro-pet-center), a parede amarela da loja dá lugar à casa azul no 134. O mapa encontra a mesma loja pela Rua Uberaba, 1 e pela Rua Juvenal Gonzaga, 132.
+- As cinco paradas estão em **Hoje**. As fachadas seguem referências de dezembro de 2024 e janeiro de 2026. O mural é uma nova interpretação. Os interiores são imaginados. O passeio continua experimental, com ajuda de IA e revisão por trechos.
+- Confira [o artesanato e a varanda](docs/images/artesanato.jpg), [o mural, os portais e a esquina](docs/images/esquina-uberaba.jpg) e os [pontos de comparação no Street View](docs/avenida.md#c2--rua-uberaba).
+
 ## [0.34.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.34.0) · Do pergolado ao cruzeiro de São Geraldo
 
 - Na [Praça São Geraldo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cruzeiro-da-praca-sao-geraldo), o cruzeiro fica atrás da cobertura do altar ao ar livre. Suba pela [rampa do lado da basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rampa-da-praca-sao-geraldo), vire à esquerda junto à grade e desça pela outra ponta. Os dois degraus da frente levam ao patamar mais baixo.

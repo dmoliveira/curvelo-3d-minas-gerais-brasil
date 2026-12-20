@@ -35,6 +35,20 @@ Start [facing the cross](https://dmoliveira.github.io/curvelo-3d-minas-gerais-br
 
 ![Outdoor altar, east ramp, rear cross and pedestrian link to the basilica](images/cruzeiro.jpg)
 
+## C2 · Rua Uberaba
+
+Behind the outdoor altar, keep the cross on your left as you walk west. In **Hoje**, look up any of the five addresses under **Map**. Hold **W** to reach each counter. At Casa dos Idosos the walk stays on the public side of the fence.
+
+| Street View | What to look for in the game |
+| --- | --- |
+| [Rolled tiles and split door](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478025,-44.4291213&heading=341&pitch=1.5&fov=99) | At [65, Dedo de Gente](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=cooperativa-dedo-de-gente), look through the open lower sashes. Step up past the lit lanterns and turn back to see Rua Uberaba between the pottery displays. |
+| [Blue balcony and garage](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478173,-44.4292296&heading=345&pitch=6&fov=85) | Try both bays of [49, Protege JP](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=protege-jp). The arched door marked 101 and 102 and the shutter beyond it stay closed. |
+| [Painted terrace](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.747827,-44.4293299&heading=333.95&pitch=5.84&fov=75) and [the left panel](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478363,-44.4294277&heading=350&pitch=3&fov=80) | At [39, Casa dos Idosos](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=casa-dos-idosos), the church is on the left, the bicycle on the right. The illustrations are new artwork. |
+| [Two portals](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478618,-44.4295589&heading=29.47&pitch=10.19&fov=75) | The left wing at [21, Núcleo de Medicina](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=nucleo-de-medicina) projects towards the glass fence. Walk between the two lawns to reception. |
+| [Upper eaves](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478795,-44.4296863&heading=38.18&pitch=6.08&fov=75) and [around the corner](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478411,-44.429792&heading=36.88&pitch=5.1&fov=75) | At [1, RC Agro Pet Center](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rc-agro-pet-center), follow the paw prints round the yellow wall to Rua Juvenal Gonzaga, 132. The blue section with a white door is number 134. |
+
+The Uberaba panoramas are from December 2024. The view along Juvenal Gonzaga is from January 2026. Dates can change in Google Maps. The names describe what was visible in those images. The room layouts and contents are imagined. The porch depths, poles, roof heights and curb positions are estimates.
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.
