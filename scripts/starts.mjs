@@ -81,6 +81,8 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual] of [
+      ['Av. JK, 97','Sucos & Salgados São Geraldo'],['Av. JK, 107','Churrasquinho JK'],
+      ['Avenida Juscelino Kubitschek, 107','Churrasquinho JK'],['Avenida Juscelino Kubitschek, 97','Sucos & Salgados São Geraldo'],
       ['Av. JK, 42','Varandas da JK'],['Avenida Juscelino Kubitschek, 42','Varandas da JK'],
       ['Av. JK, 20','Número 20 da JK'],['Avenida Juscelino Kubitschek, 20','Número 20 da JK'],
       ['Rua Uberaba, 1','RC Agro Pet Center'],['Rua Juvenal Gonzaga, 132','RC Agro Pet Center'],

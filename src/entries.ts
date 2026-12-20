@@ -1,3 +1,4 @@
+import {snackRoom,grillRoom} from './jkRestaurants'
 import {secretariaRoom,shopSide} from './secretaria'
 import {petCounter} from './agroPet'
 import {clinicLobby} from './nucleo'
@@ -188,6 +189,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===11256)return snackRoom(b,table,y,barrier)
+  if(id===4731)return grillRoom(b,table,y,barrier)
   if(id===16663)return secretariaRoom(b,table,y,barrier)
   if(id===1214)return petCounter(b,table,y,barrier)
   if(id===214)return clinicLobby(b,table,y,barrier)

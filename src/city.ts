@@ -1,3 +1,6 @@
+import {jkCafe} from './jkRestaurants'
+import {courtyard} from './jkCourtyard'
+import {northFurniture} from './jkPlan'
 import {verandaStreet} from './jkVerandas'
 import {steelWorkshop} from './jkShed'
 import {jkPavement} from './jkPavement'
@@ -116,7 +119,7 @@ export function elevation(grid:number[][]):Ground {
   const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
     let h=grade(x,z)
-    if(x>124&&x<246&&z> -852&&z< -682)
+    if(x>124&&x<286&&z> -852&&z< -682)
       h=jkFall(...basilicaFrame.local(x,z),h,sanctuaryBase)
     // The blend south of the Matriz used to put one door of Passo
     // Certo 40 cm below the other. Keep a small fall toward the corner
@@ -263,7 +266,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
-    if(link.name==='Avenida Juscelino Kubitschek'&&east<116&&south>29)continue
+    if(link.name==='Avenida Juscelino Kubitschek'&&(east<116&&south>29||east>90.5&&east<137&&south<26.47))continue
     if(link.name==='Rua Sete de Setembro'&&east<117&&south<55.38&&south>30)continue
     if(px>129&&px<149&&pz> -707&&pz< -666&&gardenWall.local(px,pz)[1]<18)continue
     if(east> -34&&east<25.134&&south>22&&south<48)continue
@@ -1134,6 +1137,9 @@ export class City {
       if(this.era==='Hoje'){
         jkPavement(b,ground,walk)
         verandaStreet(b,walls,ground)
+        courtyard(b,walls,ground)
+        jkCafe(b,ground)
+        for(const [p,w,d] of northFurniture)walls.add(...basilicaFrame.world(...p),w,d,basilicaFrame.yaw)
         steelWorkshop(b,walls,ground,near(190,-723,89))
         jkStreet(b,walls,ground,this.lights,tree,near(150,-740,121))
       }

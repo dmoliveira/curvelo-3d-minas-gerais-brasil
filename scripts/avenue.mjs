@@ -169,6 +169,8 @@ try{
     ['protege-jp','Protege JP'],
     ['nucleo-de-medicina','Núcleo de Medicina'],
     ['rc-agro-pet-center','RC Agro Pet Center'],
+    ['sucos-salgados-sao-geraldo','Sucos & Salgados São Geraldo'],
+    ['churrasquinho-jk','Churrasquinho JK'],
     ['secretaria-e-loja-da-basilica','Secretaria e Loja da Basílica'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
@@ -180,7 +182,7 @@ try{
     try{await indoors()}finally{await p.keyboard.up('w')}
     assert.equal(await p.locator('#street').innerText(),name)
     if(name==='Casas Bahia'||name==='Secretaria e Loja da Basílica')assert.match(await p.locator('#region').innerText(),/3 saídas/)
-    if(/Geraldo Diniz|Restaurante Tradição/.test(name))
+    if(/Geraldo Diniz|Restaurante Tradição|Sucos & Salgados/.test(name))
       assert.match(await p.locator('#region').innerText(),/2 saídas/)
     await p.locator('#mini').click()
     await p.locator('#sights:enabled').waitFor()

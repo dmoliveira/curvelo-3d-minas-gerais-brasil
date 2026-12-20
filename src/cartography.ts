@@ -3,7 +3,7 @@ import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
-import {jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
+import {courtWallJK,streetTreeJK,northFurniture,jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
   gatePoles,gateTrees,stumpAt,jkHouseSign,jkGarage,lotCorner,frontPath,verandaWall,jkObjects,shadeTree,workshop,jkBin,jkSign,workshopTree,jkFrontage} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
@@ -106,14 +106,16 @@ export class Cartography {
     solid(east,south,0,.536,.536)
     this.squareCrowns.moveTo(east+crown/2,south)
     this.squareCrowns.arc(east,south,crown/2,0,Math.PI*2)
-    for(const [p,w,d] of jkObjects)solid(...basilicaFrame.world(...p),basilicaFrame.yaw,w,d)
-    for(let i=1;i<verandaWall.length;i++){
-      const [u,v]=basilicaFrame.world(...verandaWall[i-1]),[x,z]=basilicaFrame.world(...verandaWall[i])
+    for(const [p,w,d] of [...jkObjects,...northFurniture])solid(...basilicaFrame.world(...p),basilicaFrame.yaw,w,d)
+    for(const wall of [verandaWall,courtWallJK])for(let i=1;i<wall.length;i++){
+      const [u,v]=basilicaFrame.world(...wall[i-1]),[x,z]=basilicaFrame.world(...wall[i])
       solid((x+u)/2,(z+v)/2,Math.atan2(v-z,x-u),Math.hypot(x-u,z-v),.218)
     }
-    const [ax,az]=basilicaFrame.world(...shadeTree)
-    this.squareCrowns.moveTo(ax+4.86,az)
-    this.squareCrowns.arc(ax,az,4.86,0,Math.PI*2)
+    for(const point of [shadeTree,streetTreeJK]){
+      const [ax,az]=basilicaFrame.world(...point)
+      this.squareCrowns.moveTo(ax+4.86,az)
+      this.squareCrowns.arc(ax,az,4.86,0,Math.PI*2)
+    }
     const side=gardenWall
     for(const [u,v,,d] of gateTrees){
       const [x,z]=side.world(u,v)

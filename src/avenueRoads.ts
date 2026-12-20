@@ -47,6 +47,10 @@ export function avenueRoads(atlas:Streets):Streets{
     else if(id==='w261081386'||id==='w261080652'||id==='w261080653'){
       const approach=line.map(p=>p[0]===8645&&p[1]===-71435?squareJunction:p)
       roads.push([id==='w261081386'?diagonalWidth:width,approach,row[2],id,surface,dir])
+    }else if(id==='w144977701'||id==='w261098011'){
+      // Keep the two legs on one node. The old turning path brushed the
+      // north kerb in front of number 97 on the way back to the church.
+      roads.push([width,line.map(p=>p[0]===23803&&p[1]===-74326?[23835,-74180]:p),row[2],id,surface,dir])
     }else roads.push(row)
   }
   roads.push(alley)

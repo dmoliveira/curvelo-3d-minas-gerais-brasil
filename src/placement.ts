@@ -1,4 +1,4 @@
-import {shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
+import {inCourtyard,northCurb,northPath,shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
@@ -29,6 +29,7 @@ export function outsideGate(x:number,z:number){
   if(u>=-.48&&u<=frontPath+.48&&v<.52&&v>=-6.258)
     return gardenWall.world(Math.max(.2,Math.min(frontPath-.4,u)),3.145)
   const [a,c]=basilicaFrame.local(x,z)
+  if(inCourtyard(a,c))return basilicaFrame.world(Math.max(95.7,a),northPath(a))
   if(inVerandas(a,c))return a>107&&c>40?basilicaFrame.world(113.887,c):basilicaFrame.world(a,35.584)
   if(jobSite(a,c)||a>lotCorner[0]&&a<jkGarage+.48&&c>lotCorner[1]-.48&&c<48.75)
     return basilicaFrame.world(a,jkSouth(a)+1.476)
@@ -38,6 +39,7 @@ export function eastPavement(x:number,z:number){
   // Include the rounded landing at the turn between the two paths.
   if(u>=-.51&&u<=frontPath+.12&&v>=.52&&v<gateCurb)return true
   const [a,c]=basilicaFrame.local(x,z)
+  if(a>94.93&&a<136.4&&c>22.424+Math.max(0,(a-112)*.041)&&c<northCurb(a))return true
   if(a>113.59&&a<114.27&&c>=36.8&&c<55)return true
   if(a>=74.34&&a<113.59&&c>=jkSouth(a)&&c<=36.262)return true
   return a>=lotCorner[0]-2.517&&a<113.59&&c>=jkSouth(a)&&c<=lotCorner[1]-.51
@@ -95,8 +97,8 @@ export const plazaViews=[
     at:gardenWall.world(30.964,6.648),entry:gardenWall.world(30.964,3.145),
     spawn:gardenWall.world(1.548,3.145),pitch:.034},
   {name:'Varandas da JK',square:'Avenida Juscelino Kubitschek',translateLabel:true,
-    at:basilicaFrame.world(94.995,36.693),entry:basilicaFrame.world(95.486,35.51),
-    spawn:basilicaFrame.world(95.486,21.963),pitch:.147},
+    at:basilicaFrame.world(94.995,36.693),entry:basilicaFrame.world(95.922,35.51),
+    spawn:basilicaFrame.world(95.922,22.953),pitch:.147},
   {name:'Jardim da Sete de Setembro',square:'Rua Sete de Setembro',translateLabel:true,
     at:basilicaFrame.world(113.264,38.395),entry:basilicaFrame.world(113.887,44.873),
     spawn:basilicaFrame.world(122.857,37.874),pitch:.105},
@@ -398,6 +400,10 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:11256,edge:0,name:'Sucos & Salgados São Geraldo',square:'Avenida Juscelino Kubitschek, 97',
+    offset:.609,width:10.09,depth:4.838,clearance:2.734,floor:.108,setback:13.236,pitch:.117,aisles:[2.621,-1.541]},
+  {roof:4731,edge:0,name:'Churrasquinho JK',square:'Avenida Juscelino Kubitschek, 107',
+    offset:.818,width:4.006,depth:4.993,clearance:2.264,floor:.132,setback:12.356,pitch:.117,door:[0,1.426]},
   {roof:16663,edge:3,name:'Secretaria e Loja da Basílica',square:'Praça São Geraldo',
     offset:0,width:6.041,depth:5.975,clearance:2.804,floor:0.184,setback:9.239,pitch:0.229,aisles:[1.509,-1.509]},
   {roof:1214,edge:2,name:'RC Agro Pet Center',square:'Rua Uberaba, 1 · Rua Juvenal Gonzaga, 132',

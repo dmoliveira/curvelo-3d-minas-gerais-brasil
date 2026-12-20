@@ -1,3 +1,4 @@
+import {snackFront,grillFront} from './jkRestaurants'
 import {chapelWing} from './chapelWing'
 import {secretariaWall} from './secretaria'
 import {agroPet} from './agroPet'
@@ -51,6 +52,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
+  11256:0xe8a164,4731:0xc5584e,
   13407:0xf3dfb1,16663:0xf3dfb1,
   1214:0xf6ce71,[-9118]:0xebe4d9,
   214:0xf1e7d9,11836:0x90c9e7,740:0xfff7e9,5619:0x23345f,
@@ -337,6 +339,10 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
+  if(id===11256||id===4731){
+    if(edge===0)(id===11256?snackFront:grillFront)(b,w,h,close)
+    return true
+  }
   if(id===13407){
     chapelWing(b,edge,w,h,close)
   }else if(id===16663){

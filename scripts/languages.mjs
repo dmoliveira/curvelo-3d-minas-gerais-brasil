@@ -51,6 +51,8 @@ try{
       ['Avenida JK corner','Esquina de la Avenida JK','Esquina da JK'],
       ['20 Avenida JK','Avenida JK 20','Número 20 da JK'],
       ['Praça Voluntários bus shelter','Parada de la Praça Voluntários','Abrigo da Praça Voluntários'],
+      ['Juice bar','Bar de jugos','Sucos & Salgados São Geraldo'],
+      ['JK grill','Parrilla JK','Churrasquinho JK'],
       ['Avenida JK verandas','Porches de la Avenida JK','Varandas da JK'],
       ['Sete de Setembro garden','Jardín de Sete de Setembro','Jardim da Sete de Setembro'],
       ['Avenida JK crossing','Cruce de la Avenida JK','Travessia da Avenida JK'],

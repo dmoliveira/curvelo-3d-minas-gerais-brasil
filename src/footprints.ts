@@ -53,6 +53,7 @@ export const reviewedHeights=new Map([
   [9211,4.69],[10853,4.98],[14387,10.81], // veranda, tiled frontage and two balcony levels
   [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house
   [2239,4.42],[4309,9.44],[1397,4.78], // terrace, stepped parapet and low stone base
+  [10379,3.147],[16927,5.214],[11256,3.466],[4731,3.914], // Number 89, the snack bar and Churrasquinho JK
   [6722,6.66],[14987,6.207],[9570,5.113], // the verandas and terrace on JK
   [7810,9.878], // terrace roof behind the taller tiled parapet on JK
   [6452,6.685],[8174,5.296], // low tiled houses by the bus shelter

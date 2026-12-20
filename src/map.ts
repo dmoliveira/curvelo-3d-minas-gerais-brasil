@@ -93,6 +93,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Sucos & Salgados São Geraldo':['Av. JK, 97','JK 97','Sucos e Salgados São Geraldo','Água de coco','Juice bar','Bar de jugos'],
+    'Churrasquinho JK':['Av. JK, 107','JK 107','Churrasquinho','JK grill','Parrilla JK'],
     'Secretaria e Loja da Basílica':['Secretaria da Basílica','Loja da Basílica','Praça do Santuário','Basilica shop','Tienda de la basílica'],
     'Cooperativa Dedo de Gente':['Artesanato','Dedo de Gente','Craft cooperative','Cooperativa artesanal'],
     'Protege JP':['EPI','Equipamentos de proteção','Safety equipment','Equipo de protección'],

@@ -189,9 +189,9 @@ export class Life {
     // A pavement from a side street can end in the JK carriageway.
     // Stop it at the kerb even if the midpoint is far from the junction.
     const inJK=(x:number,z:number)=>{
-      if(period||x<135||x>239||z< -767||z> -687)return false
+      if(period||x<135||x>264||z< -767||z> -687)return false
       const [u,v]=church.local(x,z)
-      return u>24&&u<115&&v>jkKerb(u)-.29&&v<jkSouth(u)+.29
+      return u>24&&u<136&&v>jkKerb(u)-.29&&v<jkSouth(u)+.29
     }
     const walk=(a:Pair,b:Pair,count:number,spacing=.64)=>{
       const length=distance(a,b),n=Math.ceil(length/.154)
@@ -279,6 +279,8 @@ export class Life {
       // two metres. Use both measured kerbs and the path behind the trees.
       walk(church.world(21.444,jkSouth(21.444)+1.162),church.world(73.986,jkSouth(73.986)+1.162),1)
       walk(church.world(74.008,35.482),church.world(112.344,35.476),2,.377)
+      walk(church.world(95.727,22.97),church.world(111.317,23.126),1)
+      walk(church.world(114.815,23.765),church.world(132.216,24.103),1)
       walk(church.world(17.778,jkKerb(17.778)-.991),church.world(41.096,jkKerb(41.096)-.991),1)
       walk(church.world(47.056,jkKerb(47.056)-1.355),church.world(76.271,jkKerb(76.271)-1.355),1)
       walk(gardenWall.world(1.844,4.095),gardenWall.world(37.199,4.095),2)

@@ -499,7 +499,7 @@ export class Game {
     }
     if(shop&&shop.frame.local(x,z)[1]<0){
       el('street').textContent=shop.name||avenueStops.find(stop=>stop.roof===shop.id)!.name
-      const twoExits=inDiniz(shop.id,shop.edge)||shop.name==='Restaurante Tradição'
+      const twoExits=inDiniz(shop.id,shop.edge)||shop.name==='Restaurante Tradição'||shop.id===11256
       el('region').textContent=t(twoExits?'Interior imaginado · 2 saídas':
         shop.id===16663||shop.name==='Casas Bahia'?'Interior imaginado · 3 saídas':'Interior imaginado · Saia pela entrada')
       return

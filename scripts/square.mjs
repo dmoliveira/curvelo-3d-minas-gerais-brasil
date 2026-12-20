@@ -22,7 +22,7 @@ try{
     g.pause()
     const {cartography}=await import('/src/cartography.ts')
     const {altarFrame:f,plazaViews,streetFrame}=await import('/src/placement.ts')
-    const {insideEntry,entryFloor}=await import('/src/entries.ts')
+    const {insideEntry,entryFloor,openShops}=await import('/src/entries.ts')
     const {frame:shop}=streetFrame(16663,3)
     const patio=plazaViews.find(v=>v.name==='Pátio da Secretaria')
     const {courtWall,diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees,northPoles,northPlots}=await import('/src/plazaRows.ts')
@@ -96,7 +96,7 @@ try{
     // the narrow bypass between the shelter seat and the white curb.
     const {basilicaFrame:jk,gardenWall:side}=await import('/src/placement.ts')
     const {jkWall,jkPoles,jkTrees,jkStop,shelter,shrineSign,jkKerb,jkSouth,
-      workshop,jkSign,jkBin,workshopTree,verandaWall,jkObjects,jkHouseSign,stumpAt,gatePoles,gateTrees,benchStop}=await import('/src/jkPlan.ts')
+      northFurniture,courtWallJK,workshop,jkSign,jkBin,workshopTree,verandaWall,jkObjects,jkHouseSign,stumpAt,gatePoles,gateTrees,benchStop}=await import('/src/jkPlan.ts')
     g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
     for(const {x,z} of jkWall){
       const p=jk.world(x,z)
@@ -111,12 +111,12 @@ try{
       const p=side.world(u,v)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Voluntários street furniture '+[u,v])
     }
-    for(const [pt] of jkObjects){
+    for(const [pt] of [...jkObjects,...northFurniture]){
       const p=jk.world(...pt)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Lower JK furniture '+pt)
     }
-    for(let i=1;i<verandaWall.length;i++){
-      const [x,z]=verandaWall[i-1],[a,c]=verandaWall[i]
+    for(const line of [verandaWall,courtWallJK])for(let i=1;i<line.length;i++){
+      const [x,z]=line[i-1],[a,c]=line[i]
       for(let k=0;k<=12;k++){
         const p=jk.world(x+(a-x)*k/12,z+(c-z)*k/12)
         check(g.city.walls.blocked(...p)&&map.obstructed(p),'Gate gap '+i+' at '+p)
@@ -142,6 +142,9 @@ try{
     }
     const drop=g.city.streetLevel(...jk.world(...bypass[0]))-prev
     check(drop>3.38&&drop<3.78,'JK fall '+drop)
+    // Thread between the tables, the cart and the board at number 97.
+    const cafePath=[[95.922,22.953],[108.42,23.005],[113,23.11],[114.601,23.635],[116.9,23.65],
+      [118.703,23.891],[119.56,23.908],[120.65,23.77],[136.611,24.05]]
     let trips=0
     for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
       const move=(key,metres,inside=false)=>{
@@ -245,6 +248,27 @@ try{
       move('KeyD',18.93)
       const [down,along]=jk.local(...g.position)
       check(Math.hypot(down-113.886,along-54.43)<.03,'Missed Sete de Setembro '+[down,along])
+      g.travel({...linked,custom:true,spawn:jk.world(...cafePath[0])})
+      g.pace=pace
+      for(const q of cafePath.slice(1)){
+        const p=jk.world(...q),dx=p[0]-g.position[0],dz=p[1]-g.position[1]
+        g.yaw=Math.atan2(-dx,-dz)
+        move('KeyW',Math.hypot(dx,dz))
+        check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'JK north pavement '+q+' reached '+jk.local(...g.position))
+      }
+      for(const id of [11256,4731]){
+        const {frame,aisles}=openShops.find(shop=>shop.id===id)
+        const [x,u]=aisles??[0,0]
+        g.travel({...linked,custom:true,spawn:frame.world(x,1.756),entry:frame.world(x,0)})
+        g.pace=pace
+        move('KeyW',2.893,true)
+        if(x>u)move('KeyA',x-u,true)
+        move('KeyW',1.424,true)
+        const [a,c]=frame.local(...g.position)
+        check(insideEntry(...g.position)?.id===id&&Math.hypot(a-u,c+2.561)<.031,'JK counter '+[id,a,c])
+        move('KeyS',4.317)
+        check(Math.abs(frame.local(...g.position)[1]-1.756)<.031,'JK exit '+id)
+      }
       trips++
     }
     const point=f.world(.557,1.486)

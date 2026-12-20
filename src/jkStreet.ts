@@ -112,7 +112,7 @@ export function jkStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[],tree:Tr
   const {x,z,w}=shelter
   busShelter(at(x,z))
   walls.add(...f.world(x,z+.131),w,.693,f.yaw)
-  powerLine(b,walls,ground,jkPoles.map(p=>[...f.world(...p),f.yaw+pi/2]),[[0,1],[1,2],[2,3]])
+  powerLine(b,walls,ground,jkPoles.map(p=>[...f.world(...p),f.yaw+pi/2]),[[0,1],[1,2],[2,3],[3,4]])
   // Low service lines end on the tiled return at number 20.
   const service:Pair=[61.984,35.822]
   const insulator=at(...service)

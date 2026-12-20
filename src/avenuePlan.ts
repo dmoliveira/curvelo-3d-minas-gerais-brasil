@@ -11,6 +11,16 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // North face of JK. On 16927 the projecting wing belongs to number 97.
+  // The two orange bays share one public counter. The small door and the
+  // red grille at 107 lie under the next roof. Retain the side garage separately.
+  roof(10379,6,'h',[0],[[218.328,-744.885],[221.833,-745.55],[220.668,-751.534],[216.838,-750.854]]),
+  roof(16927,10,'h',[0],[[221.833,-745.55],[231.117,-747.47],[229.491,-754.959],[229.288,-754.919],
+    [227.406,-764.354],[215.653,-760.766],[214.86,-760.593],[216.838,-750.854],
+    [220.668,-751.534]]),
+  roof(11256,9,'b',[0],[[231.117,-747.47],[242.33,-749.601],[240.78,-757.819],[233.867,-756.244],
+    [233.943,-755.847],[229.491,-754.959]]),
+  roof(4731,8,'b',[0],[[242.33,-749.601],[248.448,-750.345],[247.084,-758.808],[240.78,-757.819]]),
   // The raised JK verandas. The middle bay projects onto the pavement.
   // The third house turns the corner into Sete de Setembro.
   roof(6722,13,'h',[0],[[208.486,-723.707],[199.783,-721.834],[202.697,-708.294],[201.302,-707.994],
