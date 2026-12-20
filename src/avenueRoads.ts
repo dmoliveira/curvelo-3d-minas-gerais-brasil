@@ -7,6 +7,7 @@ export const beco='Beco Manuel Rocha'
 export const viriato='Rua Doutor Viriato Mascarenhas Gonzaga'
 export const raimunda='Rua Raimunda Souza Marques'
 export const barata='Rua Desembargador Barata'
+export const travessa='Travessa da Praça Tiradentes'
 export const levindo='Rua Coronel Levindo Augusto Pereira'
 export const roadAliases:Record<string,string>={
   'Rua Silveira Lobo':viriato,'Rua Dr. Viriato Mascarenhas Gonzaga':viriato,
@@ -29,6 +30,10 @@ export function avenueRoads(atlas:Streets):Streets{
     // Its eastern endpoint is already the head of the named section.
     else if(id==='w261098679')
       roads.push([width,line,barata,id,surface,dir])
+    // Both cross streets carry this name on the IBGE 201 sheet.
+    // They flank the Matriz and are not a continuous through road.
+    else if(id==='w261098606'||id==='w261098611')
+      roads.push([width,line,travessa,id,surface,dir])
     // Sector 095 faces 022-003 and 021-002 meet at Viriato. Keep
     // the original travel direction and join on the very same node.
     else if(id==='w509922113'){

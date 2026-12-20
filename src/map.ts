@@ -1,4 +1,4 @@
-import {alley,beco,roadAliases} from './avenueRoads'
+import {alley,beco,roadAliases,travessa} from './avenueRoads'
 import {explored} from './exploration'
 import {sectors,sectorAt,west,east,north,south,cellWidth,cellHeight} from './grid'
 import {favorites} from './favorites'
@@ -88,7 +88,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   // Keep the address list separate. One street can have many destinations
   // and even an identical number on two different streets (e.g. 615).
-  const addresses:[string,Waypoint][]=[]
+  const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
     'Cemitério das Palmeiras':['Cemetery','Cementerio'],
