@@ -150,6 +150,18 @@ for(const [i,row] of eastBlock.entries()){
   assert(lengths.every((n,j)=>Math.abs(n-expected[j])<.04))
   if(i+1<eastBlock.length)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
 }
+// First two doors before the next cross street. Only the third door
+// faces diagonally into the junction. Follow the clinic lobby onto Sica Pio.
+const [retail,clinic,tileFront]=[17403,-6634,-24407].map(id=>current.find(r=>r[2]===id))
+assert.deepEqual([retail,clinic,tileFront].map(r=>profile(r,true).floors),[1,4,4])
+const bevel=outline(clinic)
+assert(outline(retail)[2].equals(bevel[0])&&bevel[4].equals(outline(tileFront)[0]))
+assert(bevel[5].equals(outline(tileFront)[5])&&bevel[5].equals(outline(retail)[3]))
+const officeCorner=streetFrame(-6634,1)
+assert(Math.abs(officeCorner.width-3.19)<.01)
+assert(officeCorner.frame.yaw<-.92&&officeCorner.frame.yaw>-1.05)
+for(const [i,n] of [12.516,3.731].entries())assert(Math.abs(streetFrame(17403,i).width-n)<.015)
+assert(Math.abs(streetFrame(-6634,2).frame.yaw-streetFrame(-6634,3).frame.yaw)<.005)
 // Follow the clipped concrete slab and the tiled lean-to to their
 // shared edge. The clipped surface must not fill in the raised corner.
 const shops522=outline(eastBlock[3]),slab522=garageSlab(shops522)

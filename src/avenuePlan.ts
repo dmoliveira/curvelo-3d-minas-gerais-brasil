@@ -149,6 +149,16 @@ export const avenueRoofs=[
   // Keep the state office setback and trim the back corner at 17403. Its
   // north wall faces the service lane, not a second shopfront.
   roof(10381,21,'p',[0],[[203.36,-283.83],[197.32,-268.47],[221.78,-259.51],[227.75,-274.35]]),
+  // 17403 included the entire corner. The two retail signs end at
+  // the first glass pier. The office wing continues around the bevel
+  // onto Sica Pio. Keep the east seam by the return on -24407.
+  roof(17403,12,'b',[0,1],[[191.965,-267.178],[186.605,-255.874],[185.008,-252.5],
+    [216.189,-242.645],[224.26,-242.07],[228.73,-257.53],[225.41,-258.32],[223.87,-259.05],
+    [223.8,-258.79],[219.61,-259.97],[219.39,-259.19]]),
+  roof(-6634,31,'b',[0,1,2,3],[[185.008,-252.5],[180.579,-243.15],[182.342,-240.488],
+    [207.081,-232.667],[212.497,-230.955],[216.189,-242.645]]),
+  roof(-24407,28,'b',[0,1],[[212.497,-230.955],[218.949,-228.916],[223.14,-226.83],
+    [227.25,-241.22],[224.26,-242.07],[216.189,-242.645]]),
   // The north and east arms of 16932 wrapped around another roof.
   // Retain the notch for 8075, split the two neighbours at their
   // changes in parapet and cut back the corner for the dining room.
