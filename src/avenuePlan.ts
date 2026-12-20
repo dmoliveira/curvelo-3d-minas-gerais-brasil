@@ -152,7 +152,12 @@ export const avenueRoofs=[
   // under its shared canopy have very different widths and depths.
   roof(15262,17,'b',[0,1,2,3,4],[[147.44,-299.74],[147.507,-301.08],
     [147.7395,-305.73],[147.8585,-308.11],[148.08,-312.54],[148.25,-315.962],
-    [135.97,-315.91],[135.84,-313.11],[114.67,-314.09],[114.57,-311.92],[116.12,-301.19]])
+    [135.97,-315.91],[135.84,-313.11],[114.67,-314.09],[114.57,-311.92],[116.12,-301.19]]),
+  // The clipped roof at 507 lost both end bays. The complete Open
+  // Buildings row 26621 spans about 14.3 m. Retain the narrow lane
+  // to the Prefeitura, the step back from the arcade and roof 12684.
+  roof(-26621,22,'b',[0],[[144.56,-285.16],[145.51,-299.73],
+    [133.48,-300.19],[133.06,-287.17],[132.4,-287.2],[132.38,-286.02]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

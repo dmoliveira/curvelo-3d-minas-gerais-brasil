@@ -64,6 +64,7 @@ async function desktop() {
   assert.deepEqual(neighbours.sort(),['Gerência de Recursos HumanosPraça Tiradentes, 541','ItaúPraça Tiradentes, 541'])
   for(const [q,name] of [['Departamento de Pessoal','Gerência de Recursos Humanos'],['Banco Itau','Itaú'],
       ['dom pedro ii 615','Hotel Bandeirante'],['praca tiradentes, 615','Magazine Luiza'],
+      ['Tiradentes 507','Casa Luciano'],
       ['Dom Pedro II 525','Pastelaria Oriental'],['Dom Pedro II 529','Galeria Grão Mogol'],
       ['Dom Pedro II 533','Loja Yan'],['Dom Pedro II 535','Creditiva'],
       ['Tiradentes 577','Tok Final'],['Dom Pedro II 577','Tok Final'],
@@ -234,7 +235,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),77)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),78)
   await p.locator('#search').fill('615')
   const result=p.locator('#matches button').filter({hasText:'Praça Tiradentes, 615'})
   assert(await result.evaluate(b=>b.scrollWidth<=b.clientWidth))

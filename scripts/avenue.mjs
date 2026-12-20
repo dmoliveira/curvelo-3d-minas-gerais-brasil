@@ -31,6 +31,13 @@ try{
     }finally{await p.keyboard.up('w')}
     console.log(name,'linked walk inside OK')
   }
+  await visit('casa-luciano')
+  assert.equal(await p.locator('#sights').inputValue(),'Casa Luciano')
+  await p.locator('#visit').click()
+  await p.locator('#world').waitFor()
+  await p.waitForFunction(()=>document.querySelector('#street')?.textContent==='Casa Luciano')
+  assert.doesNotMatch(await p.locator('#region').innerText(),/Interior imaginado/)
+  console.log('Casa Luciano exterior viewpoint OK')
   await visit('beco-manuel-rocha')
   assert.equal(await p.locator('#search').inputValue(),'Beco Manuel Rocha')
   await p.locator('#visit').click()

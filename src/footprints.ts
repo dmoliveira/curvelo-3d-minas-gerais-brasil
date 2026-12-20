@@ -17,6 +17,7 @@ export function outline(row:Building) {
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
   [16932,11.971],[-19102,11.709],[-15806,11.423], // Tradição, paired balconies and tiled wing
+  [-26621,10.972], // Casa Luciano, two tall floors plus a moulded parapet
   [15262,8.628], // gallery with a tall blind parapet and a single upper floor
   [17789,7.842], // continuous tiled parapet at 541
   [-4475,7.883], // low tiled house over Rota do Corpo
@@ -80,7 +81,7 @@ export function profile(row:Building,modern:boolean) {
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2
   const height=site?.height??(modern?reviewedHeights.get(row[2]):undefined)??estimate
-  const floors=site?.floors??(shed?1:Math.max(1,Math.floor((height+.65)/3.3)))
+  const floors=site?.floors??(modern&&row[2]===-26621?2:shed?1:Math.max(1,Math.floor((height+.65)/3.3)))
   return {height,floors,shop,shed,use,site}
 }
 

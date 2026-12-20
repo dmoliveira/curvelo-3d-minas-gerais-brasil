@@ -107,6 +107,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Snack bar','Cafetería'],
     'Magazine Luiza':['Magalu','Department store','Grandes almacenes'],
     'Gerência de Recursos Humanos':['RH da Prefeitura','Departamento de Pessoal','Human resources','Recursos humanos municipales'],
+    'Casa Luciano':['Fachada da Casa Luciano','Casarão Luciano','Luciano House','Avenida Dom Pedro II, 507'],
     'Galeria Grão Mogol':['Edifício Grão Mogol','Galleria Grão Mogol','Shopping arcade'],
     'Loja Yan':['Presentes','Variedades','Regalos','Gifts'],
     'Pastelaria Oriental':['Pastel','Yakisoba','Salgados'],

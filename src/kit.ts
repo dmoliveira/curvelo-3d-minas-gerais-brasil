@@ -154,6 +154,7 @@ export async function materials() {
     civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
     bell:[bellGeometry(),metal],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
+    curl:[relief.curl,flat],architrave:[relief.architrave,flat],
     ...decor(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),

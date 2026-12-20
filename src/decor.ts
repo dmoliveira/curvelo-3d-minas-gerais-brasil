@@ -180,7 +180,28 @@ export function reliefs(){
   fronton.bezierCurveTo(3.51,12.98,5.09,12.04,5.26,11.03)
   fronton.lineTo(5.26,9.83)
   fronton.closePath()
-  return {arch:panel(arch),rise:panel(rise),crown:panel(crown),fronton:panel(fronton)}
+  // Casa Luciano. A tapered plaster scroll, mirrored around the key
+  // above each opening. Also used edge-on for the balcony corbels.
+  const curl=new T.Shape()
+  curl.moveTo(0,.9)
+  curl.bezierCurveTo(.11,.51,.49,-.08,.826,.219)
+  curl.bezierCurveTo(.985,.35,.851,.679,.693,.543)
+  curl.bezierCurveTo(.628,.493,.688,.379,.764,.437)
+  curl.bezierCurveTo(.779,.398,.692,.283,.592,.374)
+  curl.bezierCurveTo(.432,.582,.641,.882,.882,.739)
+  curl.bezierCurveTo(1.132,.584,.986,.033,.709,.014)
+  curl.bezierCurveTo(.261,-.066,.059,.332,0,.573)
+  curl.closePath()
+  // Low segmental moulding. Its thickness stays constant across
+  // the crown, unlike the top half of an elliptical torus.
+  const architrave=new T.Shape()
+  architrave.moveTo(-.5,0)
+  architrave.quadraticCurveTo(0,1.5,.5,0)
+  architrave.lineTo(.5,.242)
+  architrave.quadraticCurveTo(0,1.742,-.5,.242)
+  architrave.closePath()
+  return {arch:panel(arch),rise:panel(rise),crown:panel(crown),fronton:panel(fronton),
+    curl:panel(curl),architrave:panel(architrave)}
 }
 
 // One shared, arched palm frond. The paired leaflets bend away from the

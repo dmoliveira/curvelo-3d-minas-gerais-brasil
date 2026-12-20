@@ -12,6 +12,7 @@ import {apartment} from './bras'
 import {ochreHouse,pinkPorch} from './quintais'
 import {alleySide,supermarketReturn} from './hortifruti'
 import {agata,rochaFront,workshop} from './rocha'
+import {casaLuciano} from './casaLuciano'
 import {graoMogol} from './graoMogol'
 import {administration,agency} from './tiradentes541'
 import {dentalCentre,embala,grisInfantil,number742,roseShops,verandaHouse,westTower} from './embala'
@@ -28,7 +29,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
-  15262:0xf7f2e9,17789:0x565858,[-15806]:0xf7f1e7,[-4475]:0xf6f0e1,[-19102]:0xf8f4e8,16932:0xebe2cd,3636:0xf7f4e8,10212:0xf3f2e7,[-12769]:0x454951,8358:0xf3c93a,845:0xdb755a,7353:0x4382bd,13406:0xfffcf3,16928:0xf8eddd,11921:0xf5f5ed,2802:0xe4ab60,1209:0xefc0a3,[-7344]:0xffecd1,[-1441]:0xc15d44,[-29379]:0xd79e5c,
+  [-26621]:0xc17766,15262:0xf7f2e9,17789:0x565858,[-15806]:0xf7f1e7,[-4475]:0xf6f0e1,[-19102]:0xf8f4e8,16932:0xebe2cd,3636:0xf7f4e8,10212:0xf3f2e7,[-12769]:0x454951,8358:0xf3c93a,845:0xdb755a,7353:0x4382bd,13406:0xfffcf3,16928:0xf8eddd,11921:0xf5f5ed,2802:0xe4ab60,1209:0xefc0a3,[-7344]:0xffecd1,[-1441]:0xc15d44,[-29379]:0xd79e5c,
   12278:0xfefdf6,12858:0xd5b597,[-9285]:0xfff7ee,10220:0xfff5eb,
   13928:0xfff8e3,13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
@@ -306,7 +307,9 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===15262){
+  if(id===-26621){
+    if(edge===0)casaLuciano(b,w,h,close,ground)
+  }else if(id===15262){
     if(edge<5)graoMogol(b,edge,w,h,close)
   }else if(id===17789){
     if(edge===0)administration(b,w,h,close)

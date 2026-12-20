@@ -291,6 +291,15 @@ try{
           }
         }
       }
+      if(g.era==='Hoje'){
+        const {frame:facade,width}=streetFrame(-26621,0)
+        g.city.update(facade.east,facade.south)
+        for(let x=-width/2;x<width/2;x+=.125)
+          if(!blocked(...facade.world(x,2.51))||blocked(...facade.world(x,3.134)))
+            obstacles.push(['Casa Luciano screen or sidewalk',x])
+        for(let x=139.2;x<147.8;x+=.09)
+          if(blocked(x,-284.194))obstacles.push(['City Hall side passage',x])
+      }
       const views=[...places,...g.sights]
       for(const {name,entry,spawn} of views){
         g.city.update(...spawn)
@@ -374,7 +383,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?83:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?84:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

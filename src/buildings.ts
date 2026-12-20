@@ -6,7 +6,7 @@ import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
 import {aguaBoa,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
-import {bayCount,paneCount,shopByRoof,type Store} from './placement'
+import {hoardingDepth,bayCount,paneCount,shopByRoof,type Store} from './placement'
 import {houseFront} from './houses'
 import type {Ground} from './landmarks'
 
@@ -310,6 +310,10 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     side.add('wall',id===6460?0xfff5e4:color,0,(h+base)/2,-.079,width+.13,h-base,.22)
     side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
     if(detail&&modern&&streetColors[id]){
+      if(id===-26621&&i===0){
+        const site=side.at(0,0,hoardingDepth/2).transform.elements
+        barriers.add(site[12],site[14],width,hoardingDepth+.086,angle)
+      }
       if(id===-19102&&i===0){
         const front=side.at(0,0,.407).transform.elements
         barriers.add(front[12],front[14],width-.22,.482,angle)

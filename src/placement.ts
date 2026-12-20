@@ -323,9 +323,13 @@ export const squareShops=[
   {roof:-12769,edge:3,name:'Posto São Geraldo',square:'Rua Desembargador Barata, 10',
     offset:-.01,width:3.038,depth:3.984,clearance:2.643,floor:.09,setback:10.228,pitch:.127}
 ]
+export const luciano=streetFrame(-26621,0)
+export const hoardingDepth=2.57
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.
 export const avenueStops=[
+  {roof:-26621,name:'Casa Luciano',square:'Praça Tiradentes, 507',at:luciano.frame.world(0,0),
+    entry:luciano.frame.world(0,hoardingDepth+.611),spawn:luciano.frame.world(0,11.465),pitch:.373},
   ...squareShops.map(({roof,edge,name,square,offset,setback,pitch})=>{
     const {frame}=streetFrame(roof,edge)
     return {roof,name,square,at:frame.world(offset,-.06),entry:frame.world(offset,.475),spawn:frame.world(offset,setback),pitch}
