@@ -124,7 +124,7 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   powerLine(b,walls,ground,[
     [136.71,-692.19],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
     [153.54,-621.56],[140.98,-623.33],
-    [154.69,-592.57],[141.21,-593.03],[154.7,-567.75],[141.78,-564.61]
+    [154.69,-592.57],[141.21,-593.03],[154.7,-567.75],[142.14,-565.91]
   ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],[6,8],[7,9],[8,9,true]])
 }
 
@@ -194,6 +194,7 @@ export function galleryParking(b:Batch,walls:Walls,ground:Ground){
   for(const sign of [-1,1]){
     const side=sign===1?3.79:-3.19
     for(let z=lane.start+2;z<lane.finish-1;z+=2.73){
+      if(sign<0&&z> -569.98)continue
       stripe(lane.x(z)+side,z,lane.x(z+1.42)+side,z+1.42,.102,chalk)
     }
   }
@@ -203,7 +204,7 @@ export function galleryParking(b:Batch,walls:Walls,ground:Ground){
     [-634.36,5.021,0x464749],[-628.79,5.021,0x343437],[-623.38,5.021,0xe7e8e3],
     [-617.92,5.021,0xbfc0c2],[-604.36,5.021,0x828586],
     [-596.31,-4.14,0x303641],[-583.73,-4.14,0x883d35],
-    [-589.54,5.021,0x484750],[-583.58,5.021,0x1c456e],[-576.56,5.021,0xe8e8e5],[-570.91,5.021,0x444545]
+    [-589.54,5.021,0x484750],[-583.58,5.021,0x1c456e],[-576.56,5.021,0xe8e8e5],[-564.93,5.021,0x28292d]
   ]
   for(const [z,offset,color] of cars){
     const x=lane.x(z)+offset
@@ -223,7 +224,12 @@ export function galleryParking(b:Batch,walls:Walls,ground:Ground){
     for(let i=0;i<count;i++){
       const v=z+i*1.188,x=lane.x(v)+(side===1?5:-4.06)
       const yaw=side*1.914+.116*Math.sin(i*57)
-      motorcycle(b.at(x,ground(x,v)+.012,v,yaw),[0x2b3032,0xe5e6dd,0x8e2e20,0x342c36][i%4])
+      const bike=b.at(x,ground(x,v)+.012,v,yaw)
+      motorcycle(bike,[0x2b3032,0xe5e6dd,0x8e2e20,0x342c36][i%4])
+      if(count===8&&i%3===1){
+        bike.add('body',0x181a19,0,1.073,-.654,.511,.374,.446)
+        bike.box(0xffbd20,0,1.098,-.657,.517,.091,.457)
+      }
       walls.add(x,v,.681,1.83,yaw)
     }
   }

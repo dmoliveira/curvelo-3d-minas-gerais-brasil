@@ -336,6 +336,10 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
   }else if(id===16472&&edge===14){
     // This wall is inside the extension to the shop.
     return true
+  }else if(id===16298&&edge===3){
+    b.add('wall',0x525a56,0,.539,.102,w,1.601,.14)
+    b.box(0xe3dcc2,0,h+.549,-1.663,w+.442,.132,4.505,0,0,.275)
+    for(let j=0;j<4;j++)grille(b,w/2-1.513-1.864*j,2.309,1.179,.951,close)
   }else if(id===16298&&edge===4){
     rankWall(b,w,h,close)
   }else if(id===4309&&edge===0){

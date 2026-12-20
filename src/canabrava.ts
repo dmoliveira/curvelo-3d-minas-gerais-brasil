@@ -59,11 +59,14 @@ export function twinWindows(b:Batch,w:number,h:number,close:boolean){
     b.add('ball',chalk,.162*Math.cos(a),h+.393+.162*Math.sin(a),.288,.146,.146,.107)
   }
   b.box(0xebe6db,0,4.558,.116,1.003,.279,.112)
-  b.add('brick',0xb8ada0,0,.126,.457,3.773,.392,.434)
-  b.box(0x3f422a,0,.318,.457,3.642,.041,.375)
+  b.box(0x7c7e82,0,.89,.338,1.917,.459,.071)
+  b.box(0xfafaf7,0,.89,.381,1.877,.417,.036)
+  b.add('ring',0x445468,0,.918,.412,.148,.154,.361)
+  b.add('brick',0x8b8579,0,.066,.457,3.773,.279,.434)
+  b.box(0x3f422a,0,.206,.457,3.642,.041,.375)
   for(let j=-5;j<=5;j++){
-    const plant=b.at(j*.317,.316,.475,j*1.751)
-    for(const t of [-1,0,1])plant.add('blade',t?0x50713a:0x819542,t*.112,t?.15:.206,0,.167,t?.431:.525,.156,0,-t*.606)
+    const plant=b.at(j*.317,.225,.475,j*1.751)
+    for(const t of [-1,0,1])plant.add('blade',t?0x50713a:0x819542,t*.112,t?.221:.308,0,.167,t?.606:.832,.156,0,-t*.606)
   }
 }
 
@@ -87,11 +90,12 @@ export function festa(b:Batch,w:number,h:number,close:boolean){
       b.box(pink,x+.377*Math.sin(a),3.336+.377*Math.cos(a),.467,.04,.781,.043,0,-a)
     }
     for(const t of [-1,1])b.box(pink,x+t*.612,2.578,.449,.109,3.312,.197)
-    b.box(pink,x,1.496,.483,1.06,.631,.072)
+    b.box(violet,x,1.496,.483,1.06,.631,.072)
     b.box(0xffca32,x,1.496,.53,.979,.537,.042)
-    b.box(pink,x,1.496,.567,.88,.453,.035)
+    b.box(violet,x,1.496,.567,.88,.453,.035)
     for(const t of [-1,1])b.add('ring',0xffd871,x+t*.207,1.499,.603,.379,.31,.81)
-    b.add('arch',pink,x,h-.223,.367,1.667,.732,1.721,0,Math.PI)
+    b.add('arch',pink,s*2.514,h-.151,.367,1.44,.91,1.721,0,Math.PI)
+    b.box(pink,s*2.662,h-.279,.36,.114,.749,.174)
     b.box(pink,s*(w/2-.255),2.528,.284,.101,h,.162)
   }
   // Shop threshold, shelves, projecting canopy and its scalloped valance.
@@ -154,6 +158,8 @@ export function drive(b:Batch,walls:Walls,ground:Ground){
 export function rankWall(b:Batch,w:number,h:number,close:boolean){
   const slate=0x525a56
   b.add('wall',slate,0,.548,.109,w,1.563,.139)
+  b.add('wood',0x564337,0,h+.017,.279,w+.237,.147,.57)
+  b.box(0xe3dcc2,0,h+.573,-1.608,w+.331,.133,4.419,0,0,.273)
   b.box(0x9faaa0,0,1.33,.151,w,.067,.193)
   b.box(0x708066,0,h-.094,.156,w+.042,.169,.309)
   for(let i=0;i<4;i++){

@@ -95,6 +95,14 @@ try{
         if(last<.45||!blocked(158.17,-625)||!blocked(157.32,-633.58))obstacles.push('terrace landing or rail')
       }
       g.city.update(149,-569)
+      if(g.era==='Hoje'){
+        for(let z=-577;z< -561.25;z+=.13){
+          if(blocked(141.64,z))obstacles.push(['rank pavement',z])
+        }
+        for(let z=-562.44;z<=-553;z+=.16){
+          if(blocked(138.78,z))obstacles.push(['Fleury crossing',z])
+        }
+      }
       for(let x=155.7;x<=165.5;x+=.2)for(const z of [-569.78,-569.1,-568.5]){
         if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['Canabrava drive',x,z])
       }

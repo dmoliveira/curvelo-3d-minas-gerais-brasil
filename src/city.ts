@@ -8,6 +8,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
 import {forecourtGate,galleryLane,galleryParking,galleryPassage,northStreets} from './pedroStreet'
 import {Roofs} from './roofs'
@@ -336,6 +337,16 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   const {start,finish,west,east,x:axis,yaw:grade}=galleryLane
   const mid=(start+finish)/2
   road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,grade,.013,ground,1.91)
+  walk.grid(135,-562.23,15.47,3.29,-.031,-.021,ground,1.5)
+  walk.grid(137.46,-552.46,14.34,4.64,-.031,-.021,ground,1.5)
+  road.grid(148.025,-561.41,11.907,3.95,.018,.014,ground,1.35)
+  walk.grid(157.25,-560.77,5.87,4.86,-.084,-.019,ground,1.63)
+  fleuryCrossing(b,walls,ground)
+  for(const v of [-574.68,-571.93]){
+    const u=140.96
+    bench(b.at(u,ground(u,v),v,1.55))
+    walls.add(u,v,2.155,.474,1.55)
+  }
   galleryParking(b,walls,ground)
   galleryPassage(b,walls,ground)
   walk.grid(162.968,-569.13,7.134,3.791,.027,-.014,ground,1.27)
@@ -907,7 +918,7 @@ export class City {
         const n=Math.ceil(l/1.7),step=l/n
         for(let i=0;i<n;i++){
           const t=(i+.5)/n,px=a+u*t,pz=c+v*t
-          if(pz< -656.8)continue
+          if(pz< -656.8||pz> -560.39)continue
           const slope=ground(px+u/n/2,pz+v/n/2)-ground(px-u/n/2,pz-v/n/2)
           const y=ground(px,pz)+.033
           for(const s of sides)b.box(0xf6bc34,px+s*.127*v/l,y,pz-s*.127*u/l,.095,.012,Math.hypot(step,slope)+.02,angle,0,-Math.atan2(slope,step))
@@ -993,8 +1004,9 @@ export class City {
     // service forecourt and the shop entrances open between trunks.
     if(this.era==='Hoje'&&near(143,-632,246)){
       const east=[-600.52,-589.84,-582.49]
-      const west=[-599.51,-590.43,-578.86,-570.59]
+      const west=[-599.51,-590.43,-578.86]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
+        [142.3,-562.43],[137.263,-562.612],[132.142,-562.878],[142.285,-574.265],[142.284,-570.59],
         ...[-635.81,-623.44,-615.96,-606.23].map((z):Pair=>[galleryLane.x(z)+7.02,z]),
         ...[-634.1,-627.2,-613.03,-605.17].map((z):Pair=>[galleryLane.x(z)-5.447,z]),
         ...east.map((z):Pair=>[galleryLane.x(z)+7.1,z]),
