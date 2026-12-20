@@ -67,7 +67,7 @@ try{
         }
         if(name==='Basílica de São Geraldo'){
           const {basilicaEntries}=await import('/src/placement.ts')
-          const {halfNave,base,stair,stairDoor,rampDoor,onLanding,reach,incline}=await import('/src/basilicaPlan.ts')
+          const {halfNave,base,stair,stairDoor,rampDoor,onLanding,reach,incline,portals,entranceSteps}=await import('/src/basilicaPlan.ts')
           const at=(u,v)=>{
             const p=frame.world(u,v)
             if(g.walls.blocked(...p)||g.city.walls.blocked(...p))return NaN
@@ -100,6 +100,24 @@ try{
             test(Math.abs(last-(t===0?base:0))<.001,'landing meets pavement')
           }
           for(const [pace,speed] of [2.8,8.2,16.5].entries()){
+            g.pace=pace
+            for(const {x,gap} of portals){
+              let h=0
+              for(let z=front+entranceSteps.run+.04;z>front-3;z-=.05){
+                const next=at(x,z)
+                if(!(Math.abs(h-next)<.03)){test(false,'front step '+x+' '+z);break}
+                h=next
+              }
+              test(Math.abs(h-base)<.02,'threshold '+x)
+              for(const k of [-1,1])test(Number.isNaN(at(x+k*(gap/2+.07),21.08)),'door jamb '+x)
+              g.position=frame.world(x,front+3)
+              g.yaw=frame.yaw
+              const n=Math.round(7*60/speed)
+              advance('KeyW',n)
+              test(inside([room],...g.position)===room&&local()[1]<front-3.8,'front entrance '+x+' '+speed)
+              advance('KeyS',n)
+              test(Math.abs(local()[1]-front-3)<.02,'front exit '+x+' '+speed)
+            }
             for(const [i,view] of basilicaEntries.entries()){
               test(g.sights.some(p=>p.name===view.name),'map shortcut '+view.name)
               g.travel(view)

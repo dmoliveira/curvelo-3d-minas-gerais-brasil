@@ -10,7 +10,20 @@ export const stair={half:1.021,tread:.321,sill:.265,steps:7,offset:.603}
 export const reach=stair.sill+stair.tread*stair.steps
 export const rampName='Basílica · Rampa da Rua Uberaba'
 export const stairName='Basílica · Escada da Rua Uberaba'
-export const rearWest=-7.488
+export const rearWest=-7.488,roseHeight=11.958,towerX=5.153
+export const entranceSteps={count:7,run:2.65,returnX:10.492}
+export const portals=[-8.886,0,8.886].map(x=>({
+  x,width:x?5.23:12.317,gap:x?2.211:2.703,lintel:x?4.422:4.718
+}))
+
+// The staircase turns the corner under the smaller eastern turret.
+// At the opposite end a separate ramp follows the west wall.
+export function basilicaApproach(x:number,z:number){
+  if(x<=-halfNave)return westApproach(x,z)
+  if(z<front)return 0
+  const {run,returnX}=entranceSteps
+  return base*Math.max(0,1-Math.max(z-front,x-returnX)/run)
+}
 
 // Give the walk the same slope in both directions. Around the second
 // door the seven steps return along both sides, with a raised sill.

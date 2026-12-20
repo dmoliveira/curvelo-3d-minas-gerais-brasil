@@ -173,6 +173,7 @@ export async function materials() {
     balcony:[cube,new T.MeshStandardMaterial({roughness:.26,metalness:.13,transparent:true,opacity:.47,depthWrite:false})],
     vault:[vault,flat],gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
     octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],
+    pyramid:[new T.ConeGeometry(Math.SQRT1_2,1,4,1,false,pi/4),flat],
     globe:[new T.SphereGeometry(.5,12,9),lamp],
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     produce:[new T.SphereGeometry(.5,7,5),flat],

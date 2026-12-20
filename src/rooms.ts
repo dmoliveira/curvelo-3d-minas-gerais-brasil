@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
-import {base,bay,front,halfNave,rearWest,westApproach,westEnd} from './basilicaPlan'
+import {base,bay,basilicaApproach,entranceSteps,front,halfNave,portals,rearWest,towerX,westEnd} from './basilicaPlan'
 import {basilicaSides} from './basilicaSides'
 import {parishAisles} from './matrizNave'
 import {churchFloor} from './matrizPlan'
@@ -15,7 +15,7 @@ export type Room={
   stairs?:{width:number,run:number,landing:number}
 }
 export const churches:Room[]=[
-  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:2*halfNave,front,back:-21,floor:base,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
+  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:2*halfNave,front,back:-21,floor:base,door:0,lightHeight:6.5,church:true,stairs:{width:halfNave*2,run:entranceSteps.run,landing:0}},
   {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:churchFloor,door:0,lightHeight:5.5,church:true,stairs:{width:3.63,run:.799,landing:.117}}
 ]
 
@@ -32,8 +32,8 @@ export function approach(rooms:Room[],x:number,z:number){
     if(!room.stairs)continue
     const {width,run,landing}=room.stairs
     const [u,v]=room.frame.local(x,z)
-    if(room.frame===basilicaFrame&&u<=-halfNave&&v<21.739){
-      const rise=westApproach(u,v)
+    if(room.frame===basilicaFrame){
+      const rise=basilicaApproach(u,v)
       if(rise>0)return rise
       continue
     }
@@ -189,9 +189,12 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   }
   if(large){
     for(const z of [-20.85,20.85])b.add('wall',wall,0,10,z,11,6.13,.31)
-    for(const x of [-8.42,0,8.42]){
-      opening(batch,x,20.91,x===0?11:6.12,8,2.7,4.72,wall)
-      for(const k of sides)block(x+k*((x===0?11:6.12)+2.7)/4,21.06,((x===0?11:6.12)-2.7)/2,.78)
+    for(const {x,width,gap,lintel} of portals){
+      opening(batch,x,20.91,width,8.123,gap,lintel,wall)
+      for(const k of sides){
+        block(x+k*(width+gap)/4,21.06,(width-gap)/2,.78)
+        block(x+k*(gap/2+.051),20.655-gap/4,.132,gap/2)
+      }
     }
   }else{
     const {gap,lintel}=matrizEntry
@@ -243,7 +246,7 @@ function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
   const piers=[-18.016,...Array.from({length:8},(_,j)=>westEnd+bay*j)]
   for(const s of sides){
     b.add('wall',0xf4f1db,s*5.34,9.7,0,.31,6.68,42)
-    block(s*4.55,20,2.29,2.53)
+    block(s*towerX,20,2.412,2.875)
     // Centre every arch over the paired lights or the portal it serves.
     // The earlier 6 m spacing put the columns in the way of both doors.
     for(const [j,z] of piers.entries()){

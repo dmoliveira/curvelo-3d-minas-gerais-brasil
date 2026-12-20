@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {loadAsset} from './assets'
 import {Batch,pi} from './kit'
+import {roseHeight} from './basilicaPlan'
 
 // Glass behind the pierced stone. Geometry carries the silhouette and
 // daylight shadows; a shared painted texture supplies the smaller leadwork.
@@ -56,10 +57,10 @@ export async function roseWindow(root:T.Group,loader:GLTFLoader){
   molding.position.z=.096
   for(const side of [1,-1]){
     const frame=new T.Group()
-    frame.position.set(0,11.24,side>0?21.29:20.49)
+    frame.position.set(0,roseHeight,side>0?21.29:20.49)
     if(side<0)frame.rotation.y=pi
     const panel=new T.Mesh(pane,new T.MeshStandardMaterial({
-      map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:side>0?.29:1.55,roughness:.35
+      map,emissiveMap:map,emissive:0xffffff,color:side>0?0x675d6a:0xffffff,emissiveIntensity:side>0?.055:1.55,roughness:.35
     }))
     panel.position.z=-.104
     frame.add(panel,stone.clone(),molding.clone())
@@ -69,7 +70,7 @@ export async function roseWindow(root:T.Group,loader:GLTFLoader){
 
 export function roseTrim(b:Batch){
   for(const side of [1,-1]){
-    const front=b.at(0,11.24,side>0?21.29:20.49,side>0?0:pi)
+    const front=b.at(0,roseHeight,side>0?21.29:20.49,side>0?0:pi)
     front.add('ring',0x65826a,0,0,0,4.51,4.51,1.64)
     front.add('ring',0xf6deb1,0,0,.103,.92,.92,.54)
   }

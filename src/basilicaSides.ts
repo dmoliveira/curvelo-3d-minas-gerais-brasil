@@ -102,8 +102,8 @@ function lower(b:Batch,s:number,block:Block){
   const ledge=b.at(x,0,mid,s*pi/2)
   cornice(ledge,length,top)
   ledge.box(trim,0,top-.619,.079,length,.066,.101)
-  ledge.box(cream,0,top+.563,-.092,length,.878,.201)
-  ledge.box(trim,0,top+.993,-.052,length,.131,.302)
+  ledge.box(cream,s*.507,top+.563,-.092,length-1.014,.878,.201)
+  ledge.box(trim,s*.507,top+.993,-.052,length-1.014,.131,.302)
   for(let i=0;i<=7;i++){
     const z=westStart-i*bay
     const post=b.at(x,0,z,s*pi/2)
@@ -140,9 +140,14 @@ function highWall(b:Batch,s:number){
     row.add('gable',trim,bay/2,14.109,.068,.385,.484,.427)
   }
   for(const z of [westStart,westEnd])b.box(trim,s*5.55,11.927,z,.47,3.93,.469)
-  const roof=b.at(s*8.472,9.211,mid)
-  roof.add('roof',0xe9a472,0,0,0,6.48,.211,length+.065,0,-s*.321)
-  roof.add('gable',cream,0,.095,-length/2,5.933,2.048,.257)
+  // The parapet and front towers hide the eaves at the square.
+  // Return the roof behind the gable instead of slicing through its face.
+  const end=westStart-1.088
+  const roof=b.at(s*8.472,9.144,(westEnd+end)/2)
+  roof.add('roof',0xe9a472,0,0,0,6.262,.147,end-westEnd+.014,0,-s*.321)
+  for(const z of [westEnd,end])b.add('ramp',cream,s*8.472,9.131,z,5.933,2.047,.174,s<0?0:pi)
+  b.add('ramp',cream,s*8.464,8.493,19.551,3.171,.848,5.9,pi/2)
+  b.box(trim,s*8.464,8.556,19.549,5.942,.122,3.326,0,0,.262)
   b.box(cream,s*8.459,base+6.862,mid,6.129,.206,length-.128)
 }
 
