@@ -231,6 +231,52 @@ function timberHouse(b:Batch,w:number,h:number,close:boolean){
   }
 }
 
+// Stepped white upper storey with projecting window hoods. The wide
+// vehicle gate and the smaller office occupy separate lower bays.
+function duarte(b:Batch,w:number,h:number,close:boolean){
+  const steel=0x343538,trim=0xd2d2ca,red=0x93312b
+  b.box(white,0,h-.129,.094,w+.19,.295,.45)
+  b.box(white,0,h+.25,.111,w*.286,.681,.387)
+  b.box(white,0,h+.611,.161,w*.308,.125,.526)
+  for(const s of [-1,1]){
+    const x=s*w*.281
+    b.add('window',0x3d4b51,x,h*.705,.137,2.13,1.843,.211)
+    b.box(white,x,h*.705,.27,.051,1.89,.092)
+    b.box(white,x,h*.705+1.051,.521,2.94,.186,1.108)
+    b.box(white,x,h*.705-1.075,.388,2.94,.154,.923)
+    for(const y of [-.451,-.217])b.box(steel,x,h*.705+y,.776,2.68,.051,.063)
+    for(const j of [-1,0,1])b.box(steel,x+j*1.305,h*.705-.611,.776,.047,.806,.049)
+  }
+  b.add('window',0x3b494d,0,h*.733,.127,1.548,1.529,.134)
+  b.box(white,0,h*.733-.817,.183,1.728,.107,.533)
+  const gate=-w*.28,office=w*.229
+  b.box(white,0,3.688,.461,w,.209,1.134)
+  b.box(0x61514b,gate,1.711,.127,w*.43,3.571,.296)
+  b.box(steel,gate,1.407,.323,w*.304,2.931,.116)
+  if(close)for(let i=-10;i<=10;i++)
+    b.box(0x766e61,gate+i*.194,1.394,.412,.049,2.836,.036)
+  b.box(white,gate,3.132,.312,w*.419,.42,.218)
+  b.add('brick',0x91555a,office,1.744,.166,w*.539,3.638,.257)
+  b.add('window',0x484e46,office+.37,1.334,.32,w*.361,2.711,.098)
+  b.box(0xf8f6e6,office+.37,2.781,.428,w*.378,.711,.346)
+  b.letters('DUARTE',red,office+.37,2.921,.61,3.27,.42)
+  b.letters('DESPACHANTE',steel,office+.37,2.601,.61,3.05,.25)
+  b.box(0x494337,office,3.226,.389,w*.504,.125,.89)
+  b.box(steel,office+.367,1.22,.396,.087,2.391,.047)
+}
+
+function greyHouse(b:Batch,w:number,h:number,close:boolean){
+  b.box(0x646d71,-w*.174,1.946,.103,w*.633,2.775,.19)
+  b.add('brick',0xc4a580,0,.321,.147,w,.913,.216)
+  if(close)for(let j=0;j<14;j++)
+    b.box(0x7d8587,-w*.174,.89+j*.174,.218,w*.627,.032,.063)
+  grille(b,-w*.208,2.25,w*.319,1.487,close)
+  b.add('window',0x313836,w*.293,2.087,.158,w*.305,1.821,.161)
+  b.box(white,w*.298,1.073,.211,w*.307,.435,.342)
+  b.box(0xe3dace,0,h-.176,.12,w+.12,.26,.468)
+  b.box(0xece4da,0,3.417,.223,w+.1,.16,.361)
+}
+
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
   if((id===13715||id===18081)&&(edge===0||edge===1)||id===1308&&(edge===1||edge===2)){
     office(b,id,w,h,edge,close)
@@ -249,6 +295,13 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     timberHouse(b,w,h,close)
   }else if(id===13715&&edge===5){
     forte(b,w,h,close)
+  }else if(id===5274&&edge===1){
+    // The low orange wall and steps sit in front of this blind return.
+    b.box(white,0,h-.141,.136,w+.17,.329,.411)
+  }else if(id===2239&&edge===3){
+    b.add('window',0x374544,0,1.874,.112,w-.31,2.751,.191)
+    b.box(white,0,h-.348,.411,w+.14,.761,1.073)
+    for(let i=-3;i<=3;i++)b.box(iron,i*(w-.29)/6,1.847,.244,.052,2.898,.096)
   }else if(id===5274&&edge>=10){
     corner(b,w,h,edge,close,ground)
   }else if(id===11830&&(edge===0||edge===3)){
@@ -267,16 +320,10 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     }
   }else if(id===8174&&edge===8){
     for(let i=-2;i<=2;i++)grille(b,i*w/5,1.83,1.68,1.76,close)
-  }else if((id===4309||id===1397)&&edge===0){
-    b.box(0x6c747d,0,h*.25,.09,w,h*.52,.21)
-    b.box(white,0,h*.51,.16,w,.27,.47)
-    b.add('brick',0xaf9378,0,.32,.23,w,.69,.19)
-    for(const s of [-1,1]){
-      grille(b,s*w*.262,1.91,w*.31,1.6,close)
-      if(h>5.7)grille(b,s*w*.262,h*.72,w*.31,1.76,close)
-    }
-    b.add('glass',0x3c5454,0,1.34,.29,1.92,2.72,.12)
-    b.box(white,0,2.81,.41,2.32,.16,.89)
+  }else if(id===4309&&edge===0){
+    duarte(b,w,h,close)
+  }else if(id===1397&&edge===1){
+    greyHouse(b,w,h,close)
   }else return false
   return true
 }

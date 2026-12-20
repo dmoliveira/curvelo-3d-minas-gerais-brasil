@@ -1,3 +1,4 @@
+import {terraceHeight} from './terrace'
 import {clearArrival,nearestStreet} from './arrivals'
 import {cartography} from './cartography'
 import {t,language} from './locale'
@@ -456,7 +457,7 @@ export class Game {
     this.city.update(x,z)
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
-    const ground=this.city.ground(x,z)
+    const ground=this.city.ground(x,z)+(this.era==='Hoje'?terraceHeight(x,z):0)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
     const room=inside(this.sites.rooms,x,z)
     if(room!==this.room){

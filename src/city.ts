@@ -1,3 +1,4 @@
+import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
 import {roadProfile} from './roads'
@@ -328,6 +329,8 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   walk.grid(140.27,-617.54,4.41,38.19,.018,-.028,ground,1.8)
   walk.grid(134.85,-617.23,10.18,3.86,.116,-.021,ground,1.64)
   galleryPassage(b,walls,ground)
+  walk.grid(155.63,-628.6,6.89,15.31,.016,-.02,ground,1.71)
+  terrace(b,walls,ground)
   walk.grid(153.7,-660,7.13,41,-.076,-.028,ground,2)
   walk.grid(139.65,-686.18,3.83,10,.321,-.02,ground)
   const x=139.6,z=-686.2,yaw=-1.25

@@ -21,6 +21,7 @@ try{
     g.pause()
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
+    const {terraceHeight}=await import('/src/terrace.ts')
     const {stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
@@ -84,6 +85,15 @@ try{
         if(blocked(...p)||map.obstructed(p))obstacles.push(['gallery passage',...p])
       }
       if(!map.obstructed([137,-606])||!blocked(139.83,-606))obstacles.push('missing white house')
+      if(g.era==='Hoje'){
+        let last=0
+        for(let x=155.3;x<160;x+=.08){
+          const floor=terraceHeight(x,-629.31)
+          if(floor<last||floor-last>.04||blocked(x,-629.31))obstacles.push(['terrace stair',x])
+          last=floor
+        }
+        if(last<.45||!blocked(158.17,-625)||!blocked(157.32,-633.58))obstacles.push('terrace landing or rail')
+      }
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)
       for(const [x,z] of [[128.1,-691.36],[133.98,-659.62],[135.98,-647.41]]){
