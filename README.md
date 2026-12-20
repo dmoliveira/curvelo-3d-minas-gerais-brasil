@@ -228,6 +228,8 @@ With the **development** server running, use `node scripts/starts.mjs http://127
 
 Both eras use the modern street plan. The 2026 municipal inventory, local photographs and the Virgínia restoration drawings informed the architecture. The 1963 scene and accessible interiors are interpretations. The city data includes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Microsoft Global ML Building Footprints, Google Open Buildings, IBGE CNEFE and terrain from Mapzen and USGS.
 
+For each new package version, add a separate entry at the top of [CHANGELOG.md](CHANGELOG.md), including patch versions. Run `node scripts/release-notes.mjs` for the GitHub release body and add `--title` for the title. Pass a version such as `0.9.1` to preview an older entry. The script checks the current version and resolves local references against the matching tag. Publish the notes with the tag on that version’s final commit.
+
 [Sources, rights and assumptions](SOURCES.md) · [Playtest log](docs/playtest.md) · [Release notes](CHANGELOG.md) · [GitHub releases](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases)
 
 Made by **Diego Marinho**.

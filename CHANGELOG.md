@@ -1,21 +1,27 @@
 # Release notes
 
-## 0.10.0 · Um passeio por 25 áreas
+## [0.10.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.10.0) · Um passeio por 25 áreas
 
 - Abra o mapa com **M** ou pelo minimapa. O contador mostra quantas das 25 áreas você visitou neste navegador. Escolha uma delas e toque no ponto onde quer começar. Os [registros por área](docs/grid.md) incluem uma foto do jogo e os resultados da comparação com o OpenStreetMap.
-- Em C3, as portas da Matriz de Santo Antônio agora se abrem para o norte. O coreto fica no jardim em frente à igreja, com a escada voltada para a Avenida Dom Pedro II. Favoritos salvos pelo nome acompanham a mudança. Vistas pessoais continuam na posição escolhida.
 - Visite a Caixa d’Água da Copasa, entre pelo portão do Cemitério das Palmeiras e procure os dois reservatórios na Rua Lino de Oliveira. Veja também os cajueiros ao lado da academia ao ar livre.
 - Aves cruzam o céu em pequenos bandos durante o dia. Nos trechos de campo, a vegetação acompanha os dados do ESA WorldCover e o capim se move com o vento na qualidade alta.
 - A revisão das ruas acrescentou sentidos de circulação em 191 trechos. As vias em obras aparecem tracejadas no mapa. Avenidas ganharam canteiros e postes nos locais identificados.
 
-## 0.9.0 · Da praça para a avenida
+## [0.9.1](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.9.1) · De frente para a Praça Tiradentes
+
+- A Matriz de Santo Antônio abre para o norte. Ao sair pela porta principal, atravesse a rua para chegar ao jardim maior. O Coreto da Praça Tiradentes fica à direita, com a escada voltada para a Avenida Dom Pedro II. Os dois canteiros ao sul ficam atrás da igreja.
+- A praça ganhou canteiros curvos, bancos, palmeiras e luminárias. Na lateral da Matriz, procure as janelas redondas. Do lado da Prefeitura, observe a janela em forma de cruz e os telhados mais baixos.
+- As entradas, o mapa e a bússola acompanham a nova orientação. Os favoritos salvos pelo nome da Matriz ou do Coreto apontam para os locais corrigidos. Vistas pessoais continuam onde você as salvou.
+- Veja a [fachada da Matriz](docs/images/matriz.jpg), a [escada do Coreto](docs/images/coreto.jpg) e a [vista pelo jardim](docs/images/jardim.jpg).
+
+## [0.9.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.9.0) · Da praça para a avenida
 
 - Escolha **Praça Voluntários da Pátria** no mapa para começar de costas para a basílica. Passe pelo abrigo verde e pelas palmeiras, atravesse a Rua João Camilo de Oliveira e siga pela Avenida Dom Pedro II. A nova rosácea de São Geraldo pode ser vista de dentro e de fora da igreja.
 - Toque no mapa ou pesquise uma rua e escolha **Começar aqui**. O jogo procura um ponto livre perto do local escolhido.
 - Use a estrela para guardar até dez lugares no navegador. **Favoritos → Salvar onde estou** também guarda a direção do olhar. Toque no nome para voltar.
 - O mapa ganhou 51 contornos de telhado e 576 paredes receberam janelas, grades ou cobogós. As [fontes e limitações](SOURCES.md#how-the-buildings-were-placed) explicam como estimamos a posição das construções e os detalhes das fachadas.
 
-## 0.8.0 · Cinco passeios por Curvelo
+## [0.8.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.8.0) · Cinco passeios por Curvelo
 
 - Play in [Português (Brasil)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/). Switch in settings without leaving the street. The map accepts searches such as “city market” and “estación de tren”.
 - Walk through Mercado Municipal in Centro, the reading hall at Antigo Matadouro to the north and a classroom at Escola Maria Amália to the west. The [source notes](SOURCES.md#architecture) describe the estimated location of the northern hall and the imagined interiors.
@@ -23,7 +29,7 @@
 - See softer plaster colours and shading below the eaves. Both art styles share the same building footprints.
 - The project moved to [curvelo-3d-minas-gerais-brasil](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil). Update saved Pages links using the language links above.
 
-## 0.7.0 · Curvelo em aquarela
+## [0.7.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.7.0) · Curvelo em aquarela
 
 - Choose **Aquarela** or **Natural** under **Configurações → Estilo visual**. The illustrated view adds ink outlines, painted foliage and drifting ipê flowers. It keeps the same geography, time and weather. The screen effects require floating-point colour buffers. Devices without them retain the illustrated foliage and lighting.
 - Walk inside Imaculada Conceição, Sagrada Família, Capela do ISA and Nossa Senhora do Rosário. The map now offers 31 arrivals in Hoje and 27 in 1963. The [reference notes](SOURCES.md#architecture) distinguish photographed features from reconstructed details.
@@ -31,21 +37,21 @@
 - See roof ridges and valleys over irregular outlines. Residential frontages now use three-dimensional doors, shutters, ceramic screens and window boxes. Tree groups and ground shading follow satellite canopy estimates.
 - [Compare the two styles and explore the gallery](README.md#-in-the-game).
 
-## 0.6.0 · As ruas de Curvelo
+## [0.6.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.6.0) · As ruas de Curvelo
 
 - See the tall bell tower beside the nave at **São Geraldo**. The adjoining buildings, garden, red crossings and traffic markings follow [aerial views and roof outlines](SOURCES.md). Walk across the paved approach to the white façade of the **Matriz de Santo Antônio**.
 - Walk around the bell in **Museu da Cidade**. The station now has paired arched end windows, the CURVELLO sign, white eaves, hedges and palms.
 - Explore 19,013 roof outlines, including 53 recovered where roof edges overlapped. The 2022 census helped place 1,030 likely street openings along 866 roofs. Only Hoje shows the 173 generic category signs. Current use can differ.
 - Follow the skyline beyond the detailed streets. Simplified walls and roofs use the same map and height estimates out to 640 m.
 
-## 0.5.0 · Portas abertas
+## [0.5.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.5.0) · Portas abertas
 
 - Walk through the main doors of the **Basílica de São Geraldo** and the **Matriz de Santo Antônio**. Explore the side aisles, vaulted ceilings, windows, pews and altars. Press **E** for the history card.
 - Visit the station museum and library, the municipal archive, City Hall, the bus terminal, both hotel lobbies, the supermarket, Curvelo Clube, the Liceu and the municipal school. Climb the bandstand in Praça Tiradentes. All 14 new spaces are available in both eras. The interiors are [artist’s reconstructions](SOURCES.md).
 - Tap **Shift** to run or **R** or **Ctrl** to sprint. Tap again to walk. Walking, running and sprinting now cover 2.8, 8.2 and 16.5 metres per second. The shortcut bar, **H** help screen, touch buttons and pace badge show how to change speeds.
 - Look for concrete sidewalks, tiled paths, storm drains, overhead wires, awnings and lit windows. **Alta** adds contact shadows and light halos. Set the weather to **Chuva** to see reflections in the asphalt.
 
-## 0.4.0 · Fachadas de Curvelo
+## [0.4.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.4.0) · Fachadas de Curvelo
 
 - Visit **Prefeitura Municipal** on Avenida Dom Pedro II. The long office windows, the lettering beside the entrance and the flags above 487 follow the city photograph. The maps distinguish the building from the open part of the lot.
 - Find **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** and **Escola Municipal Dr. Viriato Diniz Mascarenhas** in **M → Outros lugares**. In **Hoje**, four more stops show shops whose names and street numbers agree across OpenStreetMap and IBGE.
