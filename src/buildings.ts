@@ -1,3 +1,4 @@
+import {carport,greyTile} from './squareHomes'
 import {dinizTower} from './dinizTower'
 import {diningRoom} from './tradicao'
 import {serviceGate} from './santaHelena'
@@ -278,7 +279,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   // Fit an estimated ridge over the centre, keeping the uphill eave clear.
   const top=Math.max(ground(x/100,z/100)+height,high+3.4)
   const garage=modern&&id===9390
-  const rise=roof.cover(garage?garageSlab(points):points,top,tiled?top-high-2.77*floors:0,x,z,id,distance<82,plan)
+  const bySquare=modern&&id===6452
+  const available=tiled?top-high-2.77*floors:0
+  const rise=roof.cover(garage?garageSlab(points):points,top,bySquare?Math.min(available,1.508):available,
+    x,z,id,distance<82,plan,bySquare?greyTile:undefined)
+  if(bySquare)carport(batch,barriers,tiles,ground,distance<83)
   const h=top-rise-high,base=low-high-.72
   const color=(modern&&id===12411&&(floors===5?0xf5e7d4:0xfffcf2))||
     (modern&&(id===1108||id===12609)&&0xeee7d9)||(modern&&streetColors[id])||(floors>3?0xe8e2d4:walls[seed%walls.length]),trim=trims[seed%trims.length]

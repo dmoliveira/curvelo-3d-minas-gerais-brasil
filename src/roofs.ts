@@ -63,7 +63,7 @@ export class Roofs {
       this.uv.push(j*.05,0,j*.05,span,(j+1)*.05,0,(j+1)*.05,0,j*.05,span,(j+1)*.05,span)
     }
   }
-  cover(outline:T.Vector2[],top:number,maxRise:number,x:number,z:number,id:number,detail:boolean,plan?:HipPlan){
+  cover(outline:T.Vector2[],top:number,maxRise:number,x:number,z:number,id:number,detail:boolean,plan?:HipPlan,tint?:number){
     const slope=pitched(outline,maxRise,x,z,plan)
     const start=this.vertices.length
     if(!slope){
@@ -94,7 +94,7 @@ export class Roofs {
       }
     }
     if(this.tiled){
-      const c=colors[Math.abs(id)%colors.length]
+      const c=tint===undefined?colors[Math.abs(id)%colors.length]:new T.Color(tint)
       for(let i=start;i<this.vertices.length;i+=3)this.colors.push(c.r,c.g,c.b)
     }
     return slope?.rise??0

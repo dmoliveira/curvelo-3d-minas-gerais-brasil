@@ -1,3 +1,4 @@
+import {cornerHouse,shelterHouse} from './squareHomes'
 import {idealFront} from './idealFront'
 import {felicioFront,smallShutter} from './felicioCorner'
 import {hotelFront} from './felicioStores'
@@ -52,7 +53,7 @@ export const streetColors:Record<number,number>={
   12278:0xfefdf6,12858:0xd5b597,[-9285]:0xfff7ee,10220:0xfff5eb,
   13928:0xfff8e3,13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
-  850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
+  6452:0xf1d8b1,850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
   [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae,
   15894:0xd89c89,[-22175]:0xffe6a0,3738:0xf5f6ef,[-17528]:0xa4cabe,[-4215]:0xf8fdff,5889:0xf2ebcf,4212:0xf6f7ef,
   [-8342]:0xf2dfbc,[-27771]:0xe5e4df,949:0xf9f3ea,11169:0xf9f8f1,15470:0xf2e8d2,
@@ -457,7 +458,10 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
       b.add('wood',0x714329,x,1.19,.42,1.52,.31,.47)
       for(let k=-1;k<=1;k++)b.add('leaf',0x62944d,x+.4*k,1.46,.41,.68,.47,1,k*.39)
     }
+  }else if(id===6452){
+    cornerHouse(b,w,h,edge,close)
   }else if(id===8174&&edge===8){
+    shelterHouse(b,w,h,close)
     for(let i=-2;i<=2;i++)grille(b,i*w/5,1.83,1.68,1.76,close)
   }else if(id===9211&&edge===5){
     westVeranda(b,w,h,close,ground)
