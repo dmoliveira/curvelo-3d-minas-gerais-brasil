@@ -156,7 +156,12 @@ const [retail,clinic,tileFront]=[17403,-6634,-24407].map(id=>current.find(r=>r[2
 assert.deepEqual([retail,clinic,tileFront].map(r=>profile(r,true).floors),[1,4,4])
 const bevel=outline(clinic)
 assert(outline(retail)[2].equals(bevel[0])&&bevel[4].equals(outline(tileFront)[0]))
-assert(bevel[5].equals(outline(tileFront)[5])&&bevel[5].equals(outline(retail)[3]))
+assert(bevel[5].equals(outline(tileFront)[4])&&bevel[6].equals(outline(retail)[3]))
+const imageFront=outline(current.find(r=>r[2]===944))
+assert(imageFront[0].equals(outline(tileFront)[1])&&imageFront[4].equals(outline(tileFront)[2]))
+for(const [roof,i,w] of [[-6634,2,33.26],[-6634,3,5.125],[-24407,0,5.305],[944,0,11.49]]){
+  assert(Math.abs(streetFrame(roof,i).width-w)<.017)
+}
 const officeCorner=streetFrame(-6634,1)
 assert(Math.abs(officeCorner.width-3.19)<.01)
 assert(officeCorner.frame.yaw<-.92&&officeCorner.frame.yaw>-1.05)

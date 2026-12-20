@@ -1,3 +1,4 @@
+import {imagingRoom} from './sicaTiles'
 import {clinicRoom} from './sicaPio'
 import {retailRoom} from './americanas'
 import {receptionHall} from './fazenda'
@@ -143,6 +144,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
   if(id===10381)return receptionHall(b,table)
+  if(id===944)return imagingRoom(b,table)
   if(id===-6634)return clinicRoom(b,table,barrier,y,shop.edge)
   if(id===17403)return retailRoom(b,table,barrier,y,shop.edge)
   if(id===9388||id===9390)return helenaRoom(b,table,id,shop.edge,barrier,y)

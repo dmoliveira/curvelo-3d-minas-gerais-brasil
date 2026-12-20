@@ -97,6 +97,7 @@ try{
     ['tim','TIM'],
     ['vamos-sorrir','Vamos Sorrir'],
     ['clinica-santo-antonio','Clínica Santo Antônio'],
+    ['central-imagem','Central Imagem'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

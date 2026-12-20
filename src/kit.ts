@@ -3,7 +3,7 @@ import {signs} from './venues'
 import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
-import {asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
+import {azulejo,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
 import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -158,7 +158,7 @@ export async function materials() {
     ...decor(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
-    brick:[cube,brick],
+    brick:[cube,brick],azulejo:[cube,azulejo()],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],

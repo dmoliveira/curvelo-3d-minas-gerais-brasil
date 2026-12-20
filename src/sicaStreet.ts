@@ -17,16 +17,16 @@ export const clinicTree=lane.world(29.488,-4.269)
 
 // Replace the regular street lamps on the two furnished sidewalks.
 export function sicaFootway(x:number,z:number){
-  if(x<172||x>226||z< -273||z> -223)return false
+  if(x<172||x>237||z< -273||z> -220)return false
   const [a,b]=lane.local(x,z),[c,d]=sica.local(x,z)
-  return (a>6&&a<41&&b< -3&&b> -8)||(c>4&&c<53&&d< -3&&d> -8)
+  return (a>6&&a<41&&b< -3&&b> -8)||(c>4&&c<65.275&&d< -3&&d> -8)
 }
 
 // Crosswalk and paving start on the curb, including on the outside
 // of the bend. Keep the clipped corner flush with both sidewalks.
 function paving(walk:Surface,ground:Ground){
   const p=[lane.world(7.861,-4.018),lane.world(39.265,-4.018),
-    sica.world(4.982,-4.025),sica.world(53.012,-4.025),[223.142,-226.812],[218.95,-228.899],
+    sica.world(4.982,-4.025),sica.world(65.21,-4.025),[234.952,-223.836],[218.95,-228.899],
     [212.492,-230.919],[182.33,-240.472],[180.567,-243.152],[191.953,-267.166]]
   walk.patch(p.map(([x,z]):Pair=>[100*x,100*z]),ground,.045,1.23)
 }
@@ -44,8 +44,9 @@ function fixtures(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const angles=[lane.yaw+pi/2,sica.yaw+pi/2]
   const high=loadingPole,transformer=lane.world(21.177,-4.211)
   const corner=sica.world(5.16,-4.286),lower=sica.world(29.256,-4.215)
+  const bottom=sica.world(57.672,-4.212)
   powerLine(b,walls,ground,[[...high,angles[0]],[...transformer,angles[0]],
-    [...corner,angles[1]],[...lower,angles[1]]],[[0,1],[1,2],[2,3]],1)
+    [...corner,angles[1]],[...lower,angles[1]],[...bottom,angles[1]]],[[0,1],[1,2],[2,3],[3,4]],1)
   const [x,z]=transformer
   const pole=b.at(x,ground(x,z),z,angles[0])
   pole.add('body',0xb7bab3,-.532,7.52,0,1.036,.788,.852)
@@ -54,7 +55,7 @@ function fixtures(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
     pole.add('post',iron,j*.228-.536,8.193,-.153,.087,.373,.087)
     pole.add('ring',0x24201d,.197,5.903+j*.083,.104,.734,.732,.668,0,0,j*.139)
   }
-  for(const [u,v] of [corner,lower]){
+  for(const [u,v] of [corner,lower,bottom]){
     const p=b.at(u,ground(u,v),v,u===corner[0]?lane.yaw:sica.yaw)
     p.add('post',silver,0,7.582,1.164,.082,2.565,.082,0,0,1.173)
     p.add('post',silver,0,8.044,2.876,.091,1.148,.091,0,0,pi/2)
@@ -102,7 +103,10 @@ export function sicaStreet(b:Batch,walls:Walls,ground:Ground,walk:Surface,lights
     moto(sica,13.501+j*.948,3+j)
     moto(sica,24.562+j*.976,7+j)
   }
-  for(const [u,tone] of [[21.292,0xdad7ce],[32.269,0xeceae0],[40.51,0x4f5559]]){
+  for(let j=0;j<5;j++)moto(sica,46.279+j*1.052,8+j)
+  moto(sica,57.026,2)
+  for(const [u,tone] of [[21.292,0xdad7ce],[32.269,0xeceae0],[40.51,0xbbbfc3],
+    [53.826,0xf4f4ed],[64.764,0xeeeae3]]){
     const [x,z]=sica.world(u,-2.963),yaw=sica.yaw-pi/2
     const vehicle=b.at(x,ground(x,z)+.022,z,yaw)
     car(vehicle,tone,false)

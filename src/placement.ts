@@ -311,6 +311,8 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:944,edge:0,name:'Central Imagem',square:'Rua Sica Pio Fernandes, 53',
+    offset:2.622,width:3.439,depth:5.15,clearance:2.794,floor:0.104,setback:6.412,pitch:0.221,door:[-0.592,1.576]},
   {roof:17403,edge:0,name:'Lojas Americanas',square:'Praça Tiradentes, 484',
     offset:-2.53,width:6.766,depth:8.812,clearance:2.974,floor:0.073,setback:6.596,pitch:0.246,aisles:[1.613,-1.509]},
   {roof:17403,edge:1,name:'TIM',square:'Praça Tiradentes, 478',
@@ -318,7 +320,7 @@ export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
   {roof:-6634,edge:1,name:'Vamos Sorrir',square:'Praça Tiradentes, 470',
     offset:0.025,width:2.67,depth:5.113,clearance:2.52,floor:0.097,setback:7.923,pitch:0.251},
   {roof:-6634,edge:3,name:'Clínica Santo Antônio',square:'Rua Sica Pio Fernandes, 27',
-    offset:-1.731,width:2.117,depth:4.697,clearance:2.519,floor:0.105,setback:5.942,pitch:0.216},
+    offset:-1.593,width:1.899,depth:4.697,clearance:2.519,floor:0.105,setback:5.942,pitch:0.216},
   {roof:9388,edge:0,name:'Doce & Cia',square:'Praça Tiradentes, 540',
     offset:0,width:5.361,depth:7.189,clearance:2.774,floor:0.087,setback:6.697,pitch:0.147,door:[0.024,1.996]},
   {roof:9390,edge:0,name:'Auto Escola Santa Helena',square:'Praça Tiradentes, 534',

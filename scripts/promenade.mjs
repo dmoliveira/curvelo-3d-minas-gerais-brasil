@@ -78,7 +78,7 @@ try{
            190.43-(t+278.02)*19.49/40.2}
     sidewalk(eastPark,1,-369,-242.5,5.82)
     const sica={west:4.255,x:u=>-237.82+(u-170.94)*28/88.57}
-    sidewalk(sica,-1,178.31,221.54,5.672,true)
+    sidewalk(sica,-1,178.31,233.85,5.672,true)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)

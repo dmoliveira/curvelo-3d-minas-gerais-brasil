@@ -238,7 +238,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),97)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),98)
   await p.locator('#search').fill('615')
   const result=p.locator('#matches button').filter({hasText:'Praça Tiradentes, 615'})
   assert(await result.evaluate(b=>b.scrollWidth<=b.clientWidth))

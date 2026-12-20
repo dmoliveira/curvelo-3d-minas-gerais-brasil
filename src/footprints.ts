@@ -16,7 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
-  [17403,5.879],[-6634,15.613],[-24407,14.26], // shop roof below the glazed Sica Pio corner
+  [17403,5.879],[-6634,15.613],[-24407,14.26],[944,12.242], // shop roof below the glazed Sica Pio corner
   [10381,10.734], // state office, sign band and recessed upper windows
   [-28431,11.72], // two rows of windows over the agency and arched gate
   [-28526,12.956],[9388,4.419],[9390,4.263], // balcony roof, then a sharp drop to the café
