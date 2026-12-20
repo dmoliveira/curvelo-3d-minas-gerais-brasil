@@ -359,3 +359,17 @@ progress {width:135px;accent-color:var(--gold);height:6px}
   #hint {bottom:13%;max-width:46%}
   #guide {max-width:240px}
 }
+
+.language {
+  position:fixed;top:calc(max(20px,3.9vh) + env(safe-area-inset-top));left:var(--edge);
+  display:flex;align-items:center;gap:7px;border:1px solid #fffae14f;border-radius:24px;
+  background:#111e1dd9;color:#fff6e5;padding:0 12px;backdrop-filter:blur(12px)
+}
+.language svg {width:18px;height:18px;color:var(--gold)}
+.language select {border:none;background:transparent;max-width:none;padding:10px 0;font-size:13px}
+.language option {background:#172725}
+.language:focus-within {outline:2px solid var(--gold)}
+@media(max-width:700px),(max-height:520px) {
+  .language {top:max(16px,env(safe-area-inset-top));left:16px}
+  .language select {padding:7px 0;font-size:12px}
+}

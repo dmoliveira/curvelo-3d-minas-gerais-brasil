@@ -2,6 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
+    <base href="./">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#111b19">
     <meta name="description" content="Explore as ruas e praças de Curvelo em 3D. Entre na Basílica de São Geraldo, visite a antiga estação e compare a cidade de hoje com uma recriação de 1963.">
@@ -43,6 +44,14 @@
           <button data-open="settings"><i data-i="Settings"></i>Configurações</button>
         </nav>
       </main>
+      <label class="language">
+        <i data-i="Languages"></i>
+        <select id="language" translate="no" aria-label="Idioma">
+          <option value="pt-BR" lang="pt-BR">Português (BR)</option>
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+      </label>
       <div class="location">
         <button id="current"><i data-i="MapPin"></i><span aria-live="polite">Basílica de São Geraldo</span></button>
         <button class="round" id="prev" aria-label="Local anterior"><i data-i="ChevronLeft"></i></button>

@@ -1,3 +1,4 @@
+import {t,language} from './locale'
 import {Blossoms} from './aquarela'
 import {Optics} from './optics'
 import {approach,inside,roomFloor,furnishLights,type Room} from './rooms'
@@ -69,7 +70,7 @@ export class Game {
     el('hud').dataset.pace=String(this.pace)
     const pace=el('pace')
     pace.hidden=this.pace===0
-    pace.textContent=this.pace===1?'Correndo':this.pace===2?'Sprint':''
+    pace.textContent=t(this.pace===1?'Correndo':this.pace===2?'Sprint':'')
     this.hint(this.pace===0?'Caminhando':mobile?'Toque de novo para caminhar':'Pressione de novo para caminhar',1130)
   }
   lastTime=0
@@ -115,7 +116,7 @@ export class Game {
   guide(target:Waypoint){
     this.destination=target
     this.lastHUD=0
-    this.hint('Bússola · '+target.name)
+    this.hint(t('Bússola')+' · '+target.name)
   }
   applyEra(){
     if(this.era===prefs.era)return
@@ -141,7 +142,7 @@ export class Game {
       }
     }
     this.sites.era(present)
-    el('era').querySelector('span')!.textContent=this.era
+    el('era').querySelector('span')!.textContent=t(this.era)
     this.lastShadow=[Infinity,Infinity]
     this.lastHUD=0
     localStorage.setItem('curvelo-prefs',JSON.stringify(prefs))
@@ -245,7 +246,7 @@ export class Game {
   }
   hint(message:string,ms=2400) {
     const label=el('hint')
-    label.textContent=message
+    label.textContent=t(message)
     label.hidden=false
     clearTimeout(this.hintTimer)
     this.hintTimer=window.setTimeout(()=>{label.hidden=true},ms)
@@ -271,14 +272,21 @@ export class Game {
     this.ticks=0
     this.draw(this.lastTime)
   }
+  updateLanguage(){
+    const directions=language==='en'?['N','NE','E','SE','S','SW','W','NW']:
+      ['N','NE',language==='es'?'E':'L','SE','S','SO','O','NO']
+    this.labels.forEach((tick,i)=>{if(i%3===0)tick.textContent=directions[i/3]})
+    el('era').querySelector('span')!.textContent=t(this.era||prefs.era)
+    this.lastHUD=0
+  }
   setup() {
     el('guide').querySelector('svg')!.setAttribute('aria-hidden','true')
     for(let i=0;i<24;i++) {
       const tick=document.createElement('span')
-      if(i%3===0)tick.textContent=['N','NE','L','SE','S','SO','O','NO'][i/3]
       el('scale').append(tick)
       this.labels.push(tick)
     }
+    this.updateLanguage()
     el('era').onclick=()=>this.switchEra()
     el('clock').onclick=()=>{
       prefs.time=prefs.time==='Hora de Curvelo'?'Tarde':'Hora de Curvelo'
@@ -397,17 +405,17 @@ export class Game {
     const prompt=el('interact')
     prompt.hidden=this.target<0&&!near
     const name=!id&&prefs.era==='Hoje'?'Centro Cultural':places[id].name
-    const action=this.target>=0?`Conhecer ${name}`:near?.kind==='dog'?this.life.follow?'Despedir-se':'Chamar cachorro':'Conversar'
-    if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${action}`
+    const action=this.target>=0?`${t('Conhecer')} ${name}`:near?.kind==='dog'?this.life.follow?'Despedir-se':'Chamar cachorro':'Conversar'
+    if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${t(action)}`
     if(this.room){
       el('street').textContent=this.room.name
-      el('region').textContent=this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior · Saída pela entrada principal'
+      el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior · Saída pela entrada principal')
       return
     }
     const local=this.sights.find(p=>p.name===this.destination.name&&distance(this.position,p.entry)<34)
       ??(this.target<0?this.sights.find(p=>distance(p.entry,this.position)<Math.min(16,nearest)):undefined)
     el('street').textContent=local?.name??(nearest<45?name:this.city.street(...this.position))
-    el('region').textContent=local?.square??(nearest<45?places[id].square:'Curvelo · Minas Gerais')
+    el('region').textContent=local?.square.replace('Reconstrução aproximada',t('Reconstrução aproximada'))??(nearest<45?places[id].square:'Curvelo · Minas Gerais')
   }
   draw=(now:number)=>{
     if(!this.active)return

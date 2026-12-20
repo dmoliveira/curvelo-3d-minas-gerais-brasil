@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/editions.mjs",
     "preview": "vite preview",
     "atlas": "cargo run --release -- .handoff/Curvelo/atlas target/atlas && uv run --python 3.12 scripts/buildings.py"
   },

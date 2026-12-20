@@ -1,5 +1,6 @@
+import {t,language,localize,setLanguage} from './locale'
 import './style.css'
-import {ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
+import {Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
   LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
@@ -10,7 +11,7 @@ import {version} from '../package.json'
 const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
-const icons={ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
+const icons={Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
 let disposeMap:(()=>void)|undefined
 function dismiss(){
   // A dialog's native close event may arrive after the next map has opened.
@@ -48,7 +49,7 @@ let muted=localStorage.getItem('curvelo-muted')==='yes'
 function updateSound() {
   music.volume=prefs.volume
   const audible=!muted&&prefs.volume>0
-  const label=audible?'Desativar som':'Ativar som'
+  const label=t(audible?'Desativar som':'Ativar som')
   $('#sound').replaceChildren(createElement(audible?Volume2:VolumeX))
   $('#sound').setAttribute('aria-label',label)
   $('#sound').title=label
@@ -71,7 +72,7 @@ $('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>{
   $('#full').replaceChildren(createElement(document.fullscreenElement?Minimize:Maximize))
-  $('#full').title=document.fullscreenElement?'Sair da tela cheia':'Tela cheia'
+  $('#full').title=t(document.fullscreenElement?'Sair da tela cheia':'Tela cheia')
   $('#full').setAttribute('aria-label',$('#full').title)
 }
 function mode(inGame:boolean) {
@@ -109,6 +110,7 @@ function show(title:string, content:string, wide=false) {
   dialog.classList.toggle('wide',wide)
   panel.innerHTML=`<h2 id="heading">${title}</h2>${content}`
   dialog.setAttribute('aria-labelledby','heading')
+  localize(panel)
   renderIcons()
   if(!dialog.open) dialog.showModal()
   dialog.scrollTop=0
@@ -132,24 +134,25 @@ function discover(i:number) {
   const p=places[i]
   const coverIndex=covers.indexOf(i)
   const next=i===5?0:i+1
-  const passages=prefs.english?[p.todayEn,p.en]:[p.today,p.pt]
+  const passages=language==='en'?[p.todayEn,p.en]:language==='es'?[p.todayEs,p.es]:[p.today,p.pt]
   if(prefs.era==='1963')passages.reverse()
   show(p.name,`<small>${p.square} · ${seen.length} / 6</small>
-    ${coverIndex<0?'':`<img class="postcard" src="${images[coverIndex].getAttribute('src')}" alt="Ilustração de ${p.name}">`}
+    ${coverIndex<0?'':`<img class="postcard" src="${images[coverIndex].getAttribute('src')}" alt="${t('Ilustração de')} ${p.name}">`}
     <p>${passages[0]}</p><p>${passages[1]}</p>
     <p class="fine">Documentado · <a href="${p.url}" target="_blank" rel="noopener">${p.source}</a><br>
     ${p.more?`<a href="${p.more}" target="_blank" rel="noopener">Saiba mais</a> · `:''}
-    ${i===2?'Hipótese · Implantação e interior':'Estimado · Arquitetura e cores'}</p>
+    ${t(i===2?'Hipótese · Implantação e interior':'Estimado · Arquitetura e cores')}</p>
     <button class="gold" data-open="close">Continuar</button>
-    <button class="waypoint" id="next-stop"><i data-i="Navigation2"></i>Guiar até ${places[next].name}</button>`)
+    <button class="waypoint" id="next-stop"><i data-i="Navigation2"></i>${t('Guiar até')} ${places[next].name}</button>`)
   $('#next-stop').onclick=()=>{game?.guide(places[next]);close()}
 }
 function settings() {
   const row=(label:string,content:string)=>`<label class="row">${label}${content}</label>`
-  const select=(key:keyof typeof prefs,options:string[])=>`<select id="${key}">${options.map(o=>`<option ${prefs[key]===o?'selected':''}>${o}</option>`).join('')}</select>`
+  const select=(key:keyof typeof prefs,options:string[])=>`<select id="${key}">${options.map(o=>`<option value="${o}" ${prefs[key]===o?'selected':''}>${o}</option>`).join('')}</select>`
   const range=(key:keyof typeof prefs,min=0,max=1)=>`<input id="${key}" type="range" min="${min}" max="${max}" value="${prefs[key]}" step=".01">`
   const check=(key:keyof typeof prefs)=>`<input id="${key}" type="checkbox" ${prefs[key]?'checked':''}>`
   show('Configurações',[
+    row('Idioma',`<select id="game-language" translate="no">${$('#language').innerHTML}</select>`),
     row('Estilo visual',select('style',['Aquarela','Natural'])),
     row('Qualidade gráfica',select('quality',['Leve','Alta'])),
     row('Época',select('era',['Hoje','1963'])),
@@ -159,13 +162,20 @@ function settings() {
     row('Sensibilidade',range('sensitivity',.25,2)),
     row('Balanço ao caminhar',check('bob')),
     row('Minimapa',check('minimap')),
-    row('Textos históricos em inglês',check('english')),
     '<button class="gold" data-open="close">Concluído</button>',
     '<p style="text-align:center"><button class="link" data-open="about">Sobre e créditos</button></p>'
   ].join(''))
+  $<HTMLSelectElement>('#game-language').value=language
   panel.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input, select').forEach(input=>{
     input.oninput=()=>{
       const value=input instanceof HTMLSelectElement?input.value:input.type==='checkbox'?input.checked:input.valueAsNumber
+      if(input.id==='game-language'){
+        setLanguage(input.value)
+        game?.updateLanguage()
+        settings()
+        $('#game-language').focus()
+        return
+      }
       Object.assign(prefs,{[input.id]:value})
       localStorage.setItem('curvelo-prefs',JSON.stringify(prefs))
       if(input.id==='volume'){
@@ -181,10 +191,10 @@ function open(name:string) {
     case 'map': {
       show('Mapa da cidade',`<div class="map-layout">
         ${mapPanel}<div class="itinerary">
-        <small>Centro · 1,48 km &nbsp; / &nbsp; ${seen.length} de 6 descobertos</small>
+        <small>Centro · 1,48 km &nbsp; / &nbsp; ${seen.length} ${t('de 6 descobertos')}</small>
         <p>${playing?'Nome para viajar · Seta para guiar':'Escolha um lugar para ir até lá.'}</p>
         ${places.map((p,i)=>`<div class="map-stop"><button class="place"><b>${i+1}</b>${p.name}<i data-i="${seen.includes(i)?'Check':'ChevronRight'}"></i></button>
-          ${playing?`<button class="navigate ${game?.destination===p?'selected':''}" aria-label="Guiar até ${p.name}" title="Marcar na bússola"><i data-i="Navigation2"></i></button>`:''}</div>`).join('')}
+          ${playing?`<button class="navigate ${game?.destination===p?'selected':''}" aria-label="${t('Guiar até')} ${p.name}" title="Marcar na bússola"><i data-i="Navigation2"></i></button>`:''}</div>`).join('')}
         <label class="more-places"><i data-i="MapPin"></i><select id="sights" aria-label="Outros lugares de Curvelo" disabled>
           <option value="">Outros lugares</option>
         </select></label>
@@ -194,7 +204,7 @@ function open(name:string) {
       const el=$<HTMLCanvasElement>('#map')
       drawMap(el,playing?game:undefined,start,p=>{game?.guide(p);close()})
         .then(dispose=>{if(dispose)disposeMap=dispose})
-        .catch(error=>{console.error(error);el.parentElement!.textContent='Não foi possível carregar o mapa.'})
+        .catch(error=>{console.error(error);el.parentElement!.textContent=t('Não foi possível carregar o mapa.')})
       break
     }
     case 'controls':show('Controles',`
@@ -205,7 +215,7 @@ function open(name:string) {
     case 'settings':settings();break
     case 'about':show('Curvelo',`<small>v${version} · Made by Diego Marinho</small>
       <p>Passeio pelo centro de Curvelo, Minas Gerais. A cidade é uma interpretação artística do traçado atual, com referências de 1963.</p>
-      <p>Pesquisa: <a href="${inventory}" target="_blank">Inventário de Curvelo</a>, <a href="${plan}" target="_blank">Plano Diretor</a> e <a href="${places[2].url}" target="_blank">Curvelo Notícias</a>.</p>
+      <p>${t('Pesquisa')} · <a href="${inventory}" target="_blank">Inventário de Curvelo</a>, <a href="${plan}" target="_blank">Plano Diretor</a> e <a href="${places[2].url}" target="_blank">Curvelo Notícias</a>.</p>
       <p>Ruas de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL). Relevo de Mapzen e USGS.</p>
       <p>Contornos de Microsoft Global ML Building Footprints e Google Open Buildings. Alturas estimadas por satélite (Google, 2023) e usos aproximados com dados do IBGE (CNEFE, 2022). Fachadas, andares, interiores e acessos são interpretações.</p>
       <p>Copas estimadas a partir de CHMv2, Meta e WRI (2026), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Imagens de origem © 2016 Vantor.</p>
@@ -227,9 +237,10 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('keydown',e=>{
   if(busy||e.repeat)return
+  if(e.target instanceof HTMLSelectElement)return
   if(e.target instanceof HTMLInputElement&&e.target.type==='search')return
   if(dialog.open) {
-    if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent==='Controles') close()
+    if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent===t('Controles')) close()
     return
   }
   if(e.code==='KeyH'&&playing&&!e.metaKey&&!e.ctrlKey)open('controls')
@@ -244,3 +255,8 @@ document.addEventListener('visibilitychange',()=>{
   } else unlock()
 })
 $('#play').onpointerenter=()=>{void streets().catch(()=>{})}
+
+$<HTMLSelectElement>('#language').onchange=event=>{
+  setLanguage((event.currentTarget as HTMLSelectElement).value)
+  game?.updateLanguage()
+}

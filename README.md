@@ -27,7 +27,7 @@ Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gat
 
 **Visit at local time.** Tap the clock beside **Hoje**, or choose **Configurações → Horário → Hora de Curvelo**. The sun and moon follow the current date in Curvelo. Choose a fixed hour to compare the two eras under the same light.
 
-The interface is in Brazilian Portuguese. For English landmark notes, enable **Configurações → Textos históricos em inglês**.
+Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/) at the top of the title screen or in settings. Search for `railway station` or `estación de tren` to find Antiga Estação Ferroviária. Place names and signs keep their original Portuguese spelling.
 
 ## 📷 In the game
 
@@ -152,6 +152,7 @@ node scripts/canopy.mjs
 node scripts/traffic.mjs
 node scripts/capture.mjs
 node scripts/play.mjs
+node scripts/languages.mjs
 ```
 
 With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (31 in **Hoje**, 27 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.

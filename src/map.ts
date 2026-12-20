@@ -1,3 +1,4 @@
+import {t} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
 import {localSights,sportsName} from './placement'
@@ -45,13 +46,26 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const avenues:Label[]=[]
   const index=new Map<string,Waypoint>()
   for(const p of places)index.set(p.name,p)
+  // Search also accepts visitor terms. The marker keeps the local name.
+  const aliases=[['Railway station','Estación de tren'],['Fan stage','Escenario'],['Cinema','Cine'],
+    ['City Hall','Ayuntamiento'],['Parish church','Iglesia matriz'],['Basilica of Saint Gerard','Basílica de San Gerardo']]
+  aliases.forEach((terms,i)=>terms.forEach(term=>index.set(term,places[i])))
   index.set('Centro Cultural',places[0])
   index.set('Praça da Estação',places[0])
   index.set('Cine Virgínia',places[2])
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
+  const visitorTerms:Record<string,string[]>={
+    'Terminal Rodoviário':['Bus station','Terminal de autobuses'],
+    'Museu da Cidade':['City museum','Museo de la ciudad'],
+    'Biblioteca Pública Infantil':["Children’s library",'Biblioteca infantil'],
+    'Coreto da Praça Tiradentes':['Bandstand','Quiosco de música'],
+    'Capela do ISA':['ISA Chapel','Capilla del ISA'],
+    'Fonte Luminosa · Leque':['Fountain','Fuente luminosa']
+  }
   for(const sight of sights){
     index.set(sight.name,sight)
+    for(const term of visitorTerms[sight.name]??[])index.set(term,sight)
     more.add(new Option(sight.name,sight.name))
     if(sight.name==='Praça de Esportes')index.set(sportsName,sight)
     if(sight.name==='Estádio Paulo Salvo Filho')index.set('Estádio Salvo Filho',sight)
@@ -276,7 +290,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       button.onclick=()=>focus(p)
       return button
     }))
-    if(!matches.length)results.textContent='Nenhum lugar encontrado.'
+    if(!matches.length)results.textContent=t('Nenhum lugar encontrado.')
   }
   search.onkeydown=e=>{
     if(e.key==='Enter'&&!results.hidden)results.querySelector('button')?.click()
