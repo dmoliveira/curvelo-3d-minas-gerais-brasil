@@ -56,6 +56,39 @@ function barTables(b:Batch,walls:Walls,ground:Ground){
   walls.add(x,-549.743,.091,.091)
 }
 
+// Portable blackboards are on the shop side of the sidewalk. Keep
+// sight lines and the path from the curb to each individual door open.
+function slate(b:Batch){
+  for(const s of [-1,1]){
+    for(const i of [-1,1])b.add('wood',0x865832,i*.315,.576,s*.139,.058,1.223,.054,0,0,s*.217)
+    b.box(0x232727,0,.655,s*.122,.606,.892,.038,0,0,s*.217)
+    const face=b.at(0,0,0,s<0?Math.PI:0)
+    face.letters('PROMOÇÃO',0xf4da83,0,.945,.097,.553,.102)
+    for(let i=0;i<4;i++){
+      const y=.809-i*.139,z=.114+.03*i
+      face.box(0xf5ebde,-.052,y,z,i%2?.299:.366,.025,.01,0,.032)
+      face.box(0xe7a582,.187,y,z,.099,.026,.01)
+    }
+  }
+  b.add('wood',0x734827,0,1.146,0,.771,.06,.093)
+}
+
+function alleyTables(b:Batch,walls:Walls,ground:Ground){
+  for(const z of [-474.959,-470.829,-469.006]){
+    const x=lane.x(z)-5.722
+    table(b.at(x,ground(x,z),z,lane.yaw),0xc3291b)
+    walls.add(x,z,.722,1.814,lane.yaw)
+  }
+  for(const [z,d,yaw] of [[-460.221,5.627,1.641],[-457.017,5.692,1.438],[-456.198,5.629,1.582],[-453.093,7.328,2.241]]){
+    const x=lane.x(z)-d
+    slate(b.at(x,ground(x,z),z,yaw))
+    walls.add(x,z,.684,.489,yaw)
+  }
+  const z=-451.332,x=lane.x(z)-9.713
+  table(b.at(x,ground(x,z),z,lane.yaw+Math.PI/2),0x9d5c31,0x583821)
+  walls.add(x,z,1.812,.722,lane.yaw)
+}
+
 function parked(b:Batch,walls:Walls,ground:Ground,z:number,side:number,color:number,delivery=false){
   const x=lane.x(z)+side,yaw=lane.yaw+(side>0?Math.PI:0)
   const p=b.at(x,ground(x,z)+.017,z,yaw)
@@ -75,6 +108,7 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
   for(const [z,offset,color] of [
     [-520.769,west,0x42454b],[-515.488,west,0xf2b21b],[-506.713,west,silver],
     [-485.612,west,0xf0eee6],[-475.149,west,0xe7e6dd],
+    [-446.551,west,silver],[-441.296,west,0xf2ede2],[-436.221,west,0x64666a],
     [-530.527,east,0x283540],[-523.273,east,0x414743],[-514.394,east,silver],
     [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033]
   ]){
@@ -87,7 +121,8 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
   // A short gap in the western row keeps a direct line to the café.
   const paints=[0x312e30,0x212827,0xc52b21,0xe0e3da,0x393c3e,0x494754]
   for(const [start,side,count] of [[-533.19,west,2],[-528.256,west,5],[-499.362,west,2],
-    [-482.311,west,1],[-517.411,east,1],[-499.519,east,1],[-488.929,east,15]]){
+    [-482.311,west,1],[-460.774,west,1],[-456.461,west,1],[-452.701,west,1],
+    [-517.411,east,1],[-499.519,east,1],[-488.929,east,15]]){
     const sign=Math.sign(side)
     for(let j=0;j<count;j++){
       const z=start+j*1.193,x=lane.x(z)+side
@@ -114,6 +149,7 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
 export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const stripe=markings(b,ground)
   barTables(b,walls,ground)
+  alleyTables(b,walls,ground)
   curbside(b,walls,ground)
   // Dashed white limits and the two-bay motorcycle apron by the bar.
   for(const d of [-3.188,3.797]){
@@ -136,20 +172,25 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const cone=lane.x(-543.419)-4.017
   trafficCone(b.at(cone,ground(cone,-543.419)+.017,-543.419))
   walls.add(cone,-543.419,.214,.214)
-  for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022],[157.11,-524.66],[147.081,-487.827],[148.746,-466.66]]){
-    const plate=b.at(x,ground(x,z),z,x<150?2.802:-.421)
+  for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022],[157.11,-524.66],[147.081,-487.827],[lane.x(-466.66)-5.632,-466.66],
+    [lane.x(-448.545)-5.632,-448.545],[lane.x(-439.751)-5.632,-439.751]]){
+    const plate=b.at(x,ground(x,z),z,x<lane.x(z)?2.802:-.421)
     plate.add('post',0x393736,0,1.328,0,.066,2.958,.066)
     plate.box(0xfff5e3,0,2.499,0,.56,.896,.074)
     plate.add('ring',0xc23530,0,2.649,.052,.426,.426,.341)
     plate.letters('E',0x242326,0,2.647,.069,.23,.371)
-    plate.letters('ROTATIVO',0x214a36,0,2.282,.072,.509,.149)
+    if(z> -450)plate.letters('TÁXI',0x262623,0,2.263,.072,.442,.176)
+    else plate.letters('ROTATIVO',0x214a36,0,2.282,.072,.509,.149)
     walls.add(x,z,.091,.091)
   }
   const poles:Pair[]=[[143.97,-534.117],[156.61,-537.02],
     [lane.x(-513.174)-5.627,-513.174],[lane.x(-511.523)+6.754,-511.523],
-    [lane.x(-476.498)-5.653,-476.498],[lane.x(-482.467)+6.741,-482.467]]
+    [lane.x(-476.498)-5.653,-476.498],[lane.x(-482.467)+6.741,-482.467],
+    [lane.x(-452.581)-5.678,-452.581],[lane.x(-449.038)+6.848,-449.038],
+    [lane.x(-424.539)-5.654,-424.539]]
   powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[
-    [0,2],[1,3],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true]
+    [0,2],[1,3],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],
+    [6,8],[7,9],[8,9,true],[8,10]
   ],2)
   for(const [x,z] of poles){
     const side=x<lane.x(z)?1:-1

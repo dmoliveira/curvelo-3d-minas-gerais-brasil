@@ -2,7 +2,6 @@ import {shopfront} from './hortifruti'
 import {packingCounter} from './embala'
 import {checkout,coffeeCounter} from './superminas'
 import {frontage,sharedShops,streetFrame} from './placement'
-export {streetFrame} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 
@@ -35,7 +34,7 @@ for(const shop of openShops){
 }
 
 export function insideEntry(x:number,z:number){
-  for(const shop of openShops.values()){
+  for(const shop of openShops){
     const {frame,width,counter}=shop
     if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>12)continue
     const [u,v]=frame.local(x,z)
@@ -79,6 +78,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     const x=s*(w/2-jamb/2)
     b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
+    if(shop.name==='Hortifruti Central')barrier(s*(w/2-.71),-1.081,1.043,.671)
     if(grocery)barrier(s*w*.299,.585,1.962,.936)
     if(id===-22175&&s>0)barrier(2.602,1.393,2.831,.788)
     if(cafe&&s>0)barrier(2.178,-1.118,1.491,.831)

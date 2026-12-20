@@ -11,7 +11,6 @@ import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
-import {streetFrame} from './entries'
 import {officeGardens} from './conselho'
 import {marketLane,marketStreet} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
@@ -23,7 +22,7 @@ import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
 import {approaches,chapels,chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {palmeiras} from './palmeiras'
-import {palmsFrame,palmsGate,palmsRow,cashews} from './placement'
+import {streetFrame,palmsFrame,palmsGate,palmsRow,cashews} from './placement'
 import {coach,car} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -1033,7 +1032,7 @@ export class City {
       const west=[-599.51,-590.43,-578.86]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
         [143.204,-547.852],[143.543,-543.623],
-        ...[-524.091,-517.92,-506.029,-500.458,-490.169,-485.467,-479.779].map((z):Pair=>[marketLane.x(z)-5.641,z]),
+        ...[-524.091,-517.92,-506.029,-500.458,-490.169,-485.467,-479.779,-473.776].map((z):Pair=>[marketLane.x(z)-5.641,z]),
         ...[-550.941,-545.438,-538.925,-533.69,-527.182,-522.811,-515.209,-506.854,-499.36,
           -493.834,-486.252,-475.374,-469.878].map((z):Pair=>[marketLane.x(z)+6.889,z]),
         [142.3,-562.43],[137.263,-562.612],[132.142,-562.878],[142.285,-574.265],[142.284,-570.59],

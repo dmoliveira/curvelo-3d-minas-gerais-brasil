@@ -3,7 +3,7 @@ import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import {atGrade} from './fleury'
 import {shutter} from './fleuryShops'
-import {streetFrame} from './entries'
+import {streetFrame} from './placement'
 
 const white=0xf8f7ed,steel=0x838586,ink=0x2e3434,tile=0x43446a,rose=0xb76561
 
