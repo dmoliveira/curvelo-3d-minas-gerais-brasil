@@ -1,3 +1,4 @@
+import {checkout,coffeeCounter} from './superminas'
 import {avenueRoofs} from './avenuePlan'
 import {outline} from './footprints'
 import {frontage} from './placement'
@@ -23,6 +24,7 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
 }
 type Entry=ReturnType<typeof entry>
 export const openShops=new Map([
+  entry(-8342,0,5.224,.135,3.17,[-.79,9.18]),
   entry(11169,3,4.47,.146,3.02,[.824,3.604]),
   entry(-27771,3,4.074,.124,3.143,[2.051,6.17]),
   entry(-19907,0,4.111,.111,3.023),
@@ -102,6 +104,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     }
     return
   }
+  if(cafe)return coffeeCounter(table)
+  if(id===-8342)return checkout(table,w)
   const palette=party?[0xee6298,0xd39539,0x944cb8,0x45869c]:[0x31583d,0x924732,0xd99c3c,0x466080]
   for(let i=0;i<3;i++){
     const v=1.129+i*.406

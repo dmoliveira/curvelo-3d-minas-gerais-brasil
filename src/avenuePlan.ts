@@ -51,6 +51,10 @@ export const avenueRoofs=[
   roof(11169,14,'b',[3],[[138.71,-517.83],[115.92,-513.46],[115.98,-496.87],[140.06,-500.88]]),
   roof(15470,23,'b',[1],[[136.15,-483.56],[138.55,-485.38],[137.36,-500.28],[127.36,-496.4],
     [127.43,-494.16],[120.08,-493.93],[120.37,-484.76],[136.05,-485.15]]),
+  // The red-brick market is south of the dental yard. Retain the
+  // street end of -8342 only. 5356 and 9850 cover the rear.
+  roof(-8342,26,'market',[0],[[146.16,-474.46],[145.31,-485.39],[138.62,-484.92],
+    [136.29,-483.34],[127.83,-482.84],[127.97,-473.37]]),
   // Open Buildings 13142 joins the corner bar to the lower shutters.
   // Separate their tiled roofs, keeping the Canabrava service wing.
   roof(-13142,11,'h',[0,3],[[159.27,-551.79],[159.838,-545.32],[176.89,-546.14],[176.798,-550.64]]),
