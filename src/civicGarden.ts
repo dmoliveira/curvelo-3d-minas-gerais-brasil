@@ -3,15 +3,21 @@ import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
 import type {Pair} from './places'
 
-// Compact feather palms. The fronds have different lengths in the
-// inner and outer whorls, drooping just above the bed or planter.
+// Different frond lengths in the inner and outer whorls. The tall palms
+// at the end of the square have a long, nearly cylindrical trunk.
 export function featherPalm(b:Batch,h:number,r:number){
   for(let i=0;i<9;i++){
-    const t=i/9,d=.078*r+.066+.021*Math.cos(t*6)
-    b.add('trunk',i%2?0x81603b:0x967055,0,h*(i+.5)/9,0,d,h/9+.028,d)
+    const t=i/9,d=h>6?.386-.138*t:.078*r+.066+.021*Math.cos(t*6)
+    const bark=h>6?(i%2?0x94806a:0x93816c):(i%2?0x81603b:0x967055)
+    b.add(h>6?'post':'trunk',bark,0,h*(i+.5)/9,0,d,h/9+.028,d)
     b.add('post',0x594735,0,h*t,0,d+.016,.036,d+.016)
   }
   b.add('ball',0x594125,0,h-.123,0,r*.21,r*.364,r*.21)
+  if(h>6)for(let i=0;i<15;i++){
+    const scale=r*(.297+.034*Math.sin(i*1.632))
+    b.add('trailing',[0x365626,0x4c6b2c,0x789042][i%3],0,h-.222,0,scale,scale,scale,
+      i*2.4+h+.63,-.156+.331*Math.sin(i*4.628),.142*Math.cos(i*3.14))
+  }
   for(let i=0;i<17;i++){
     const scale=r*(.344+.017*Math.sin(i*5.19)),a=i*2.4+h
     b.add('frond',[0x455d29,0x627b36,0x7d903e,0x93a050][Math.floor(i/5)],

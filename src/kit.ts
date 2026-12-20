@@ -4,6 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {azulejo,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
+import {habit} from './friar'
 import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -152,7 +153,7 @@ export async function materials() {
     pharmacy:[quad,lettering('Drogaria Centro Minas',3.13,.505,'#ffffff',null)],
     forte:[quad,lettering('FORTE',2.31,.53,'#283741',null)],
     civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
-    bell:[bellGeometry(),metal],
+    bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     curl:[relief.curl,flat],architrave:[relief.architrave,flat],
     ...decor(),
@@ -171,6 +172,7 @@ export async function materials() {
     produce:[new T.SphereGeometry(.5,7,5),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
     tuft:[strapLeaves(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
+    trailing:[palmFrond(true),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     lightPane:[new T.CircleGeometry(.5,8,0,pi/3),lamp],

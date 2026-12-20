@@ -206,11 +206,19 @@ export function reliefs(){
 
 // One shared, arched palm frond. The paired leaflets bend away from the
 // midrib and taper to a point. Roll and inclination vary per instance.
-export function palmFrond(){
+export function palmFrond(trailing=false){
   const vertices:number[]=[],colors:number[]=[]
   const point=(t:number,s:number,along=0)=>{
     const length=.1+.49*Math.sin(t*Math.PI)**.67
     const f=Math.abs(s)
+    // The older fronds of the avenue palms hang almost vertically.
+    // Turn the leaflets as well as the spine at the outer end of the arc.
+    if(trailing){
+      const a=1.743*t*t
+      const span=f*(.069+.31*t)+along
+      return [2.45*Math.sin(t*1.472)+span*Math.cos(a),
+        2.75*t-4.91*t**2.32-length*f*f*(.54+t*.33)-span*Math.sin(a),length*s*.862]
+    }
     return [t*2.67+f*(.08+.38*t)+along,
       t*(2.46-3.85*t)-length*f*f*(.54+t*.33),length*s]
   }
