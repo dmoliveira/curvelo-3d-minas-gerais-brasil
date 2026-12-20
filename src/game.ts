@@ -17,7 +17,7 @@ export class Game {
   static async create(canvas:HTMLCanvasElement,open:(name:string)=>void,discover:(i:number)=>void) {
     const resources=await Promise.all([materials(),blocks(),streets()])
     const game=new Game(canvas,open,discover,...resources)
-    game.sites=await landmarks(game.scene,game.m,game.city.ground,game.walls,game.city.atlas)
+    game.sites=await landmarks(game.scene,game.m,game.city.ground,game.walls,game.city.atlas,game.city.blocks)
     game.setup()
     return game
   }

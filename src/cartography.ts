@@ -1,5 +1,5 @@
-import {modelRoofs,outline} from './footprints'
-import {coretoCentre,rowTrees,stadiums} from './placement'
+import {outline} from './footprints'
+import {modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
 // The main map and the HUD share these paths. Map coordinates are local

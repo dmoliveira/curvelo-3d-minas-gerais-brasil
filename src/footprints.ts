@@ -4,7 +4,6 @@ import * as T from 'three'
 // centroid. Negative IDs are rows of the local Open Buildings extract.
 export type Use=''|'h'|'a'|'w'|'p'|'b'|'bakery'|'market'|'pharmacy'
 export type Building=[x:number,z:number,id:number,halfMetres:number,use:Use,fronts:number[],...offsets:number[]]
-export const modelRoofs=new Set([11838,5525,8084,13714,5992])
 
 export function outline(row:Building) {
   const points:T.Vector2[]=[]

@@ -1,0 +1,286 @@
+import * as T from 'three'
+import {Batch,pi,sign,Walls,type Materials} from './kit'
+import {outline} from './footprints'
+import {facades} from './placement'
+import type {Blocks} from './places'
+
+const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
+const sides=[-1,1]
+type Block=(x:number,z:number,width:number,depth:number,yaw?:number)=>void
+
+function sash(b:Batch,x:number,y:number,z:number,w:number,h:number,color=cream){
+  b.box(color,x,y,z,w+.22,h+.25,.21)
+  b.add('glass',0x486371,x,y,z+.108,w,h,.075)
+  for(const s of sides)b.box(color,x+s*w/6,y,z+.16,.054,h,.065)
+  b.box(color,x,y+h*.24,z+.16,w,.068,.065)
+  b.box(color,x,y-h/2-.12,z+.12,w+.36,.14,.4)
+}
+function pitched(b:Batch,x:number,y:number,z:number,w:number,h:number,d:number){
+  b.add('gable',white,x,y+h/2,z,w,h,d)
+  for(const s of sides){
+    const slope=-s*Math.atan2(h,w/2)
+    b.add('roof',0xf5d6ba,x+s*w/4,y+h/2,z,Math.hypot(w/2,h)+.88,.19,d+.92,0,slope)
+    b.box(wood,x+s*(w/4+.12),y+h/2-.13,z+d/2+.4,Math.hypot(w/2,h)+.49,.19,.12,0,slope)
+  }
+}
+function rails(b:Batch,x:number,z:number,y:number,w:number,h:number,n:number,paint=iron){
+  for(let i=0;i<=n;i++)b.box(paint,x+w*(i/n-.5),y+h/2,z,.043,h,.047)
+  for(const a of [.1,h-.12,h])b.box(paint,x,y+a,z,w+.05,.047,.058)
+}
+
+// EAU 08. Six tall openings below the stepped crest. The roof returns
+// along two classroom wings on the IBGE sector 015 aerial.
+function school(b:Batch,block:Block){
+  const burgundy=0x883934,ochre=0xbb8048,stone=0xf7e3be
+  pitched(b.at(-10,0,-23,.064),0,5.75,0,11.2,1.72,34)
+  pitched(b.at(11.7,0,-26,.064),0,5.75,0,11.45,1.72,39.4)
+  pitched(b.at(0,0,-3.9,pi/2),0,5.75,0,7.7,1.26,19.2)
+  b.box(stone,0,3,.03,19.42,6.12,.26)
+  b.box(burgundy,0,.43,.09,19.65,1.03,.4)
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*3.08
+    b.box(ochre,x,3.11,.18,2.24,3.97,.18)
+    sash(b,x,3.18,.3,1.79,3.24,cream)
+    for(const k of sides){
+      b.box(white,x+k*.97,3.02,.53,.123,3.22,.26)
+      b.box(burgundy,x+k*.97,4.73,.52,.29,.21,.34)
+      b.box(ochre,x+k*.87,1.25,.48,.21,.41,.28)
+    }
+    for(let n=-4;n<=4;n++)b.box(0x736353,x+n*.196,2.87,.56,.026,2.53,.036)
+    b.box(cream,x,4.32,.48,2.3,.13,.33)
+    b.box(burgundy,x,5.04,.36,2.68,.15,.56)
+    b.box(ochre,x,5.2,.34,2.35,.15,.42)
+    b.add('gable',stone,x,5.42,.26,2.31,.31,.45)
+    b.box(white,x,5.08,.55,.24,.43,.22)
+  }
+  for(const x of [-9.32,-4.59,0,4.59,9.32]){
+    for(let j=0;j<14;j++)b.box(white,x,1.09+j*.35,.275,.51,.319,.31)
+    b.box(burgundy,x,5.86,.32,.76,.16,.47)
+  }
+  b.box(stone,0,6.47,0,19.54,1.24,.45)
+  for(const y of [5.76,6.06,7.02])b.box(burgundy,0,y,.22,19.83,.13,.72)
+  b.box(ochre,0,6.82,.255,19.52,.057,.13)
+  for(const x of [-9.45,-3.16,3.16,9.45]){
+    b.box(cream,x,6.6,.26,.45,1.08,.44)
+    b.box(burgundy,x,7.14,.28,.55,.13,.54)
+    b.add('ball',ochre,x,7.37,.28,.34,.41,.34)
+  }
+  b.add('disk',stone,0,7.02,.45,4,2.5,1)
+  b.add('arch',burgundy,0,7.02,.52,4.16,2.64,1)
+  b.add('disk',burgundy,0,7.33,.6,.87,.85,1)
+  b.add('ring',cream,0,7.33,.64,.71,.71,.77)
+  b.box(stone,0,8.14,.55,.42,.61,.38)
+  // Recessed flank behind the gate.
+  for(const x of [11.38,14.28,17.12])sash(b,x,3.08,-5.12,1.7,2.75,ochre)
+  for(const x of [-13.73,-11.49])sash(b,x,3,-5.66,1.38,2.7,ochre)
+  // The gate is beside the front block, clear of the classroom windows.
+  for(const x of [9.78,12.52]){
+    b.box(ochre,x,1.22,-.21,.41,2.55,.46)
+    b.add('spire',burgundy,x,2.72,-.21,.68,.48,.68)
+  }
+  rails(b,11.15,-.18,0,2.72,2.36,20,cream)
+  block(11.15,-.21,3.08,.38)
+}
+
+// EAU 39. Three upstairs bays, dark timber eaves, ochre window surrounds
+// and an open veranda with a fretted apron, as pictured in the inventory.
+function liceu(b:Batch,block:Block){
+  const trim=0xbd8343
+  pitched(b,0,7.26,-6,14.64,2.16,12.36)
+  pitched(b.at(4.22,0,-14.94),0,7.26,0,6.2,1.22,5.92)
+  for(const y of [.26,3.74,7.18])b.box(y<1?0x6d6257:wood,0,y,.064,14.72,.22,.26)
+  for(const x of [-4.66,0,4.66]){
+    b.box(trim,x,5.57,.14,2.14,2.77,.26)
+    sash(b,x,5.58,.3,1.62,2.27,wood)
+    b.box(trim,x,7,.18,2.41,.16,.36)
+    for(const s of sides)b.box(wood,x+s*.4,5.39,.51,.73,1.87,.08)
+  }
+  for(const x of [-5.64,-.85,3.52]){
+    b.box(trim,x,1.8,.11,2.19,3.02,.21)
+    if(x===-.85)sash(b,x,2.13,.25,1.74,2.05,wood)
+    else for(const s of sides){
+      b.box(wood,x+s*.45,1.72,.28,.86,2.87,.15)
+      b.add('glass',0x35546a,x+s*.45,2.86,.4,.74,.49,.051)
+      b.box(0x885035,x+s*.45,1.38,.4,.69,2.05,.1)
+    }
+  }
+  for(const [x,w] of [[-12.14,9.58],[9.24,3.86]]){
+    b.box(0xada694,x,.36,.15,w,.9,.4)
+    b.box(white,x,.85,.15,w+.14,.14,.48)
+    rails(b,x,.14,.9,w,1.19,Math.round(w/.18),wood)
+    block(x,.14,w,.47)
+  }
+  for(const x of [-6.7,6.7])b.box(white,x,3.64,.13,.34,7.3,.36)
+  b.box(0xaba498,0,.13,1.3,14.83,.37,2.73)
+  b.add('roof',0xffdec9,0,3.66,1.33,15.04,.15,3.54,0,0,.17)
+  b.box(wood,0,3.34,2.91,15.06,.21,.19)
+  for(let j=0;j<5;j++)b.box(wood,j*3.58-7.16,1.83,2.44,.16,3.21,.16)
+  for(let j=0;j<49;j++){
+    const x=(j-24)*.301
+    for(const s of sides)b.box(wood,x+s*.076,3.12,2.86,.055,.35,.08,0,s*.73)
+    b.add('ball',wood,x,2.99,2.86,.109,.112,.106)
+  }
+  for(const [x,w] of [[-6.25,2.15],[2.19,10.13]]){
+    rails(b,x,2.42,.25,w,.89,Math.ceil(w/.16),white)
+    block(x,2.42,w,.15)
+  }
+  for(let j=0;j<3;j++)b.box(0xb3a69b,-4,.04+j*.08,3-j*.25,2.55,.12,.32)
+}
+
+// EAU 09. A ribbon of glazing curves round the right-hand end. The deep
+// terrace occupies the notch in the combined club and commercial roof.
+function club(b:Batch,block:Block){
+  const ivory=0xf5efdc,rail=0xc7c8be
+  b.box(0xe0b573,-2.28,2.24,-2.48,8.94,4.55,.32)
+  b.box(ivory,-2.42,4.81,-.69,10.28,.39,4.83)
+  b.box(0xcac6b2,-2.42,.37,-.38,10.1,.81,5.14)
+  for(let j=0;j<5;j++)b.box(0xded5bd,-2.13,.08+j*.154,2.69-j*.33,4.04,.17,.46)
+  for(const x of [-6.35,-.21,2.16]){
+    b.add('post',red,x,2.65,1.03,.41,4.25,.41)
+    b.add('post',cream,x,.91,1.03,.56,.42,.56)
+  }
+  for(let j=0;j<5;j++)b.add('glass',0x435665,-5.65+j*1.57,2.54,-2.21,1.46,3.44,.13)
+  for(const y of [5.12,5.48,5.84])b.box(rail,-2.53,y,1.59,10,.058,.07)
+  for(let i=0;i<=10;i++)b.box(rail,-7.38+i*.97,5.39,1.59,.058,1,.068)
+  const radius=3.35
+  b.add('post',ivory,4.26,2.39,-.86,6.62,4.94,6.62)
+  b.add('post',ivory,4.26,4.8,-.86,7.14,.48,7.14)
+  for(let j=-8;j<=8;j++){
+    const angle=j*pi/16
+    const edge=b.at(4.26+radius*Math.sin(angle),0,-.86+radius*Math.cos(angle),angle)
+    edge.add('glass',0x3c535c,0,3.55,.035,.67,1.55,.095)
+    edge.box(iron,0,3.55,.1,.058,1.6,.083)
+    edge.box(white,0,2.7,.13,.74,.14,.35)
+    for(const y of [5.12,5.48,5.84])edge.box(rail,0,y,.116,.71,.06,.067)
+    if(j%2===0)edge.box(rail,0,5.4,.115,.063,1,.078)
+  }
+  // Tropical planting behind the perimeter rail in the inventory photo.
+  for(let j=0;j<7;j++){
+    const shrub=b.at(-7.03+j*.44,.94,2.33)
+    for(let n=0;n<5;n++)shrub.add('blade',n%2?0x536a35:0x748242,0,.26,0,.31,.91,.24,n*1.26,.55)
+  }
+  for(const [x,w] of [[-5.92,3.44],[3.56,7.87]]){
+    b.box(0x43454a,x,.34,3.18,w,.8,.29)
+    rails(b,x,3.18,.69,w,1.74,Math.ceil(w/.21))
+  }
+  rails(b,-2.26,3.18,0,3.82,2.1,21)
+  block(0,3.18,15.1,.3)
+  // Adjoining bays on the same machine-detected outline.
+  for(let j=0;j<4;j++){
+    const x=-10.38-j*5.92,z=j<2?.99:-1.01
+    b.add('glass',0x536366,x,1.76,z,5.52,3.55,.22)
+    for(const k of [-1,0,1])b.box(cream,x+k*2.7,1.7,z+.16,.093,3.56,.15)
+    b.box(j%2?0x406d70:0x844337,x,3.83,z+.21,5.96,.74,.84)
+    b.box(cream,x,4.26,z+.23,5.99,.17,1.04)
+  }
+}
+
+// Two-storey corner hotel on Dom Pedro II. The upper floor spans the
+// forecourt. The recessed shop and the supports are solid at street level.
+function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
+  const blue=0x7798ae,yellow=0xf8d78b
+  b.box(yellow,-1.19,6.16,-.07,15.92,3.42,.23)
+  for(const x of [-5.11,-1.75,1.34,4.12,7.83])sash(b,x,6.06,.079,2.15,1.91,white)
+  for(const y of [4.54,7.86]){
+    b.box(white,-1.23,y,.86,15.94,.28,2.04)
+    b.add('post',white,-8.96,y,1.03,1.72,.28,1.72)
+  }
+  for(const x of [-8.95,-4.88,-.82,3.25,6.46])b.box(blue,x,6.24,1.68,.15,3.38,.2)
+  b.box(yellow,-1.3,4.94,1.68,15.58,.38,.21)
+  b.box(blue,-1.32,5.82,1.68,15.62,.085,.14)
+  for(let j=0;j<61;j++)for(const s of sides)
+    b.box(red,-8.83+j*.25,5.45,1.7,.081,.73,.088,0,s*.48)
+  b.box(blue,0,4.22,.67,18.41,.34,1.75)
+  // Only the right-hand part of the frontage reaches the pavement.
+  // The adjoining hotel forecourt has a low perforated screen.
+  b.box(white,3.61,1.93,-4.42,10.67,4.35,6.96)
+  block(3.61,-4.42,10.67,6.96)
+  b.box(0x253960,3.61,3.42,-.74,10.9,1,.76)
+  for(const x of [-.37,2.28,4.93,7.58]){
+    b.add('glass',0x638090,x,1.52,-.87,2.36,2.71,.12)
+    b.box(white,x,2.48,-.79,2.4,.098,.1)
+    b.box(white,x,1.49,-.74,.073,2.91,.067)
+    b.add('light',0xfff1bb,x,2.92,-.54,.44,.047,.21)
+  }
+  sign(modern,'Colchões Ortobom',3.61,3.42,-.34,3.83,.68,0,'#ffffff','#253960')
+  for(const y of [.14,1.09])b.box(blue,-6.42,y,.11,5.94,.23,.32)
+  for(let j=0;j<22;j++)for(const s of sides)
+    b.box(red,-9.16+j*.26,.61,.11,.087,.84,.12,0,s*.48)
+  b.box(blue,-3.52,.63,.11,.26,1.21,.31)
+  block(-6.42,.11,5.94,.32)
+  // Turn the shop windows into the shaded portico.
+  const returns=b.at(-1.73,0,-4.42,-pi/2)
+  for(let j=0;j<3;j++){
+    returns.add('glass',0x476472,(j-1)*2.19,1.44,.07,2.03,2.71,.09)
+    returns.box(white,(j-1)*2.19,1.44,.14,.071,2.82,.13)
+  }
+  returns.box(0x253960,0,3.42,.19,7.36,1,.68)
+  const wing=b.at(-9.17,0,-.11,-pi/2+.109)
+  for(let j=0;j<12;j++)sash(wing,-j*3.91-1.74,6.28,.07,1.4,1.53,white)
+  wing.box(blue,-23.4,4.12,.22,46.85,.39,.68)
+  for(let j=0;j<5;j++){
+    const at=j*5.26
+    wing.box(blue,-at,2,.28,.42,4.16,.48)
+    for(const s of sides)wing.box(blue,-at+s*.46,3.77,.28,1.12,.43,.53,0,s*.45)
+    block(-9.4-at*.109,-at,.58,.53)
+  }
+  b.box(white,-.72,1.96,-15.05,14.1,4.4,15.14)
+  block(-.72,-15.05,14.1,15.14)
+  b.box(cream,-3.56,1.98,-34.16,14.22,4.56,23.61, .109)
+  block(-3.56,-34.16,14.22,23.61,.109)
+  for(let j=0;j<4;j++){
+    const x=-5.44-j*4.5
+    wing.add('light',0xfff1bb,x,4.08,-1.64,1.01,.079,.4)
+    if(!j)continue
+    const entrance=wing.at(x,0,-2.84)
+    entrance.add('glass',0x31444a,0,1.11,0,2.21,2.25,.13)
+    entrance.add('disk',0x31444a,0,2.22,.13,2.21,2.18,1)
+    entrance.add('arch',cream,0,2.22,.19,2.4,2.4,1.4)
+    entrance.box(cream,0,1.16,.14,.085,2.38,.12)
+  }
+  b.box(0xdacbb4,-5.56,.026,-3.73,7.6,.089,8.28)
+  b.box(white,-5.82,1.99,-7.36,8.06,4.51,.28)
+  block(-5.82,-7.36,8.06,.28)
+  sash(b,-7.42,1.56,-7.14,2.48,2.72,blue)
+  sash(b,-4.12,1.56,-7.14,2.48,2.72,blue)
+  sign(modern,'HOTEL BANDEIRANTE',-6,3.67,-7.18,5.35,.58,0,'#5b3526','#ffefcf')
+  b.box(blue,-9.25,3.07,.32,.62,2.32,.55)
+  root.add(modern)
+  for(const [j,letter] of [...'HOTEL'].entries())
+    sign(modern,letter,-9.25,3.97-j*.45,.62,.6,.46,0,'#2d2320','#ffb74d')
+}
+
+export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:Materials,walls:Walls,blocks:Blocks){
+  const modern=new T.Group()
+  const records=Object.values(blocks.cells).flat()
+  for(const {frame,id} of facades){
+    const root=site(frame.east,frame.south,frame.yaw),b=new Batch()
+    const block:Block=(x,z,w,d,yaw=0)=>walls.add(...frame.world(x,z),w,d,frame.yaw+yaw)
+    const points=outline(records.find(row=>row[2]===id)!)
+    const ring=points.map(p=>{
+      const [x,z]=frame.local(p.x,p.y)
+      return new T.Vector2(x,-z)
+    })
+    const base=id===2408?4.22:-1.3
+    const top=id===8272?5.75:id===2329?7.26:id===2408?8.57:4.92
+    const shell=new T.ExtrudeGeometry(new T.Shape(ring),{depth:top-base,bevelEnabled:false})
+    const plaster=m.types.wall[1].clone()
+    // Scale the shell UVs once so colour, normal and roughness stay aligned.
+    const uv=shell.getAttribute('uv')
+    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.54,uv.getY(i)*.54)
+    plaster.color.set(id===2408?0xffedc7:0xfff7e4)
+    const body=new T.Mesh(shell.rotateX(-pi/2).translate(0,base,0),plaster)
+    body.castShadow=body.receiveShadow=true
+    root.add(body)
+    if(base<0)for(let i=0;i<points.length;i++){
+      const a=points[i],p=points[(i+1)%points.length]
+      walls.add((a.x+p.x)/2,(a.y+p.y)/2,a.distanceTo(p),.21,Math.atan2(a.y-p.y,p.x-a.x))
+    }
+    if(id===13816)club(b,block)
+    if(id===2329)liceu(b,block)
+    if(id===8272)school(b,block)
+    if(id===2408)hotel(b,block,root,modern)
+    root.add(b.build(m))
+  }
+  return [modern]
+}

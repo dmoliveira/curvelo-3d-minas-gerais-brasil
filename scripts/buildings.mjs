@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {modelRoofs,outline,profile} from '../src/footprints.ts'
+import {modelRoofs,facades} from '../src/placement.ts'
+import {outline,profile} from '../src/footprints.ts'
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
 // The browser downloads no census points, establishment names or raw rasters.
@@ -34,5 +35,11 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(today.floors>=4)tall++
 }
 for(const id of modelRoofs)assert(ids.has(id))
+// A new source order or a clipped frontage must not displace the model.
+for(const {id,frame} of facades){
+  const points=outline(Object.values(blocks.cells).flat().find(row=>row[2]===id))
+  const edge=points.map(p=>frame.local(p.x,p.y)).filter(([,z])=>Math.abs(z)<1.1)
+  assert(edge.some(([x])=>x>2)&&edge.some(([x])=>x< -2),'front corners '+id)
+}
 assert(ids.size>18000&&heights>15000&&fronts>12000&&additions>300&&known>7500&&tall>0)
 console.log({roofs:ids.size,additions,heights,fronts,known,tall})

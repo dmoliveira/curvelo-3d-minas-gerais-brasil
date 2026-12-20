@@ -31,6 +31,21 @@ export const archiveName='Acervo Municipal Newton Corrêa'
 export const sportsCentre:Pair=[139.86,626.14]
 export const gymCentre:Pair=[93,665.5]
 
+// Front edge in local metres. The school and hotel corners follow the
+// clipped roof. The club edge spans the recessed court of its shared roof.
+export const facades=[
+  {id:13816,name:'Curvelo Clube',square:'Praça Benedito Valadares, 235',
+   frame:frontage([10.41,-19.27],[10.88,-34.18],0),spawn:[33,-32],door:[-2.1,3.91],pitch:.074},
+  {id:8272,name:'Escola Municipal Dr. Viriato Diniz Mascarenhas',square:'Praça Cesário Alvim, 271',
+   frame:frontage([-8.68,-614.25],[-1.45,-632.10],0),spawn:[16,-616],door:[11.15,1.05],pitch:.10},
+  {id:2329,name:'Antigo Liceu Mineiro',square:'Avenida Dom Pedro II, 651',
+   frame:frontage([149.15,-433.39],[148.81,-448],0),spawn:[168,-437],door:[-3.85,3.4],pitch:.147},
+  {id:2408,name:'Hotel Bandeirante',square:'Avenida Dom Pedro II, 615',
+   frame:frontage([151.35,-378.67],[152.69,-397.00],0),spawn:[170,-373],door:[-2.67,.76],pitch:.107},
+] satisfies {id:number,name:string,square:string,frame:ReturnType<typeof frontage>,spawn:Pair,door:Pair,pitch:number}[]
+
+export const modelRoofs=new Set([11838,5525,8084,13714,5992,...facades.map(p=>p.id)])
+
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
 export const neighbours=[
@@ -101,6 +116,9 @@ export function localSights(atlas:Streets):(Viewpoint & {at:Pair,square:string})
       const square=lot.id==='w491352729'?'Praça Tancredo Neves':'Avenida Antônio Olinto'
       return {name,square,entry,at:[lot.bounds[0],lot.bounds[1]] as Pair,spawn:lot.spawn,pitch:lot.pitch}
     }),
+    ...facades.map(({name,square,frame,spawn,door,pitch})=>({
+      name,square,at:frame.world(0,-4),look:frame.world(0,0),entry:frame.world(...door),spawn,pitch
+    })),
     ...stadiums(atlas).map(lot=>lot.view)
   ]
 }

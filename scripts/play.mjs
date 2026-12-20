@@ -118,7 +118,10 @@ async function desktop() {
   await search.press('Enter')
   await p.locator('#set-guide').click()
   assert.match(await guide.innerText(),/Avenida Dom Pedro II · 11 m/)
-  for(const [query,name] of [['coreto','Coreto da Praça Tiradentes'],['newton correa','Acervo Municipal Newton Corrêa'],['salvo filho','Estádio Paulo Salvo Filho'],['fonte luminosa','Fonte Luminosa · Leque']]){
+  for(const [query,name] of [['coreto','Coreto da Praça Tiradentes'],
+      ['curvelo clube','Curvelo Clube'],['liceu','Antigo Liceu Mineiro'],['bandeirante','Hotel Bandeirante'],
+      ['viriato diniz','Escola Municipal Dr. Viriato Diniz Mascarenhas'],
+      ['newton correa','Acervo Municipal Newton Corrêa'],['salvo filho','Estádio Paulo Salvo Filho'],['fonte luminosa','Fonte Luminosa · Leque']]){
     await key('m')
     await p.locator('#ruler:not(:empty)').waitFor()
     await search.fill(query)
@@ -151,7 +154,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),12)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),16)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

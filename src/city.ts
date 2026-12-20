@@ -1,9 +1,8 @@
 import {building,Roofs} from './buildings'
-import {modelRoofs} from './footprints'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {busBays,coretoCentre,gymCentre,localSights,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -11,10 +10,11 @@ import type {Ground} from './landmarks'
 
 const foundations=[
   [117,-745,40,62],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
-  [116,404,36,37],[277,632,41,34],[132,630,69,61],
+  [-17,-627,34,32],[142,-440,14,11],[133,-387,27,12],[116,404,36,37],[277,632,41,34],[132,630,69,61],
   [218,1318,55,63],[950,987,65,53],[-1049,333,76,70],
 ]
 const reservedLots=[
+  ...facades.map(({frame})=>[frame.east,frame.south,7,12]),
   [116,-745,17,26],[-25,405,9,49],[136,-6,26,16],[172,-288,11,23],[132,-273,15,17],
   [...coretoCentre,5,5],[117,-703,25,15],[55,-25,33,33],[-6,397,16,47],[173,-259,11,7],
   [5,479,17,23],[...gymCentre,26,22],[...sportsCentre,40,42],...neighbours.map(n=>n.bounds)
