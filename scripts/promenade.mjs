@@ -120,7 +120,7 @@ try{
     for(const era of ['Hoje','1963']){
       if(era!==g.era)g.switchEra()
       let walks=0
-      for(const p of [[116,-720],[168,-729],[203,-760],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256],[131,-216]]){
+      for(const p of [[116,-720],[168,-729],[215,-736],[236,-729],[203,-760],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256],[131,-216]]){
         g.city.update(...p)
         g.life.populate(p)
         for(const actor of g.life.actors){
@@ -131,7 +131,7 @@ try{
             const a=x+(u-x)*i/n,c=z+(v-z)*i/n
             if(era==='Hoje'){
               const [e,s]=basilicaFrame.local(a,c)
-              if(e>25&&e<72&&s>jkKerb(e)+.16&&s<jkSouth(e)-.16)
+              if(e>25&&e<112&&s>jkKerb(e)+.16&&s<jkSouth(e)-.16)
                 throw new Error('Pedestrian in a JK traffic lane at '+[e,s])
             }
             if(g.city.walls.blocked(a,c)||g.walls.blocked(a,c))

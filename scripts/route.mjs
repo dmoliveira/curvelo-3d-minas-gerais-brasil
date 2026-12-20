@@ -552,7 +552,8 @@ try{
     g.switchEra()
     if(blocked(...g.position))throw new Error('Player trapped inside the fitness station on return to Hoje')
     const privateLots=[2.312,10.965,22.407,31.719].map(u=>gardenWall.world(u,-3.193))
-    for(const p of [...privateLots,basilicaFrame.world(44.7,37.63),basilicaFrame.world(68.35,40.17)]){
+    for(const p of [...privateLots,basilicaFrame.world(44.7,37.63),basilicaFrame.world(68.35,40.17),
+      ...[[81.102,38.107],[89.546,38.234],[103.799,39.098],[111.846,49.947]].map(q=>basilicaFrame.world(...q))]){
       if(!map.obstructed(p))throw Error('Pin behind the gate at '+p)
       g.travel({name:'Jardim',spawn:p,entry:p,pitch:.03,custom:true})
       if(blocked(...g.position)||map.obstructed(g.position))throw Error('Trapped by a fence after travel')

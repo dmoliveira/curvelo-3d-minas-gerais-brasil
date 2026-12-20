@@ -96,7 +96,7 @@ try{
     // the narrow bypass between the shelter seat and the white curb.
     const {basilicaFrame:jk,gardenWall:side}=await import('/src/placement.ts')
     const {jkWall,jkPoles,jkTrees,jkStop,shelter,shrineSign,jkKerb,jkSouth,
-      workshop,jkSign,jkBin,workshopTree,jkHouseSign,stumpAt,gatePoles,gateTrees,benchStop}=await import('/src/jkPlan.ts')
+      workshop,jkSign,jkBin,workshopTree,verandaWall,jkObjects,jkHouseSign,stumpAt,gatePoles,gateTrees,benchStop}=await import('/src/jkPlan.ts')
     g.travel(plazaViews.find(v=>v.name==='Travessia da Avenida JK'))
     for(const {x,z} of jkWall){
       const p=jk.world(x,z)
@@ -110,6 +110,21 @@ try{
     for(const [u,v] of [stumpAt,...gatePoles,...gateTrees,[benchStop[0],benchStop[1]-.37]]){
       const p=side.world(u,v)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Voluntários street furniture '+[u,v])
+    }
+    for(const [pt] of jkObjects){
+      const p=jk.world(...pt)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Lower JK furniture '+pt)
+    }
+    for(let i=1;i<verandaWall.length;i++){
+      const [x,z]=verandaWall[i-1],[a,c]=verandaWall[i]
+      for(let k=0;k<=12;k++){
+        const p=jk.world(x+(a-x)*k/12,z+(c-z)*k/12)
+        check(g.city.walls.blocked(...p)&&map.obstructed(p),'Gate gap '+i+' at '+p)
+      }
+    }
+    for(let x=74.36;x<=113.54;x+=.042){
+      const p=jk.world(x,35.5)
+      check(clear(p)&&map.openSpace(p),'Narrow sidewalk by the verandas at '+x)
     }
     for(let x=19.84;x<=78;x+=.045)
       check(34.946>jkSouth(x)+.3&&clear(jk.world(x,34.946)),'South JK pavement at '+x)
@@ -223,6 +238,13 @@ try{
       g.pace=pace
       move('KeyW',29.416)
       check(Math.hypot(...g.position.map((v,i)=>v-stop.entry[i]))<.021,'Tree or bus bay')
+      const bend=jk.world(113.886,35.5),start=jk.world(74.36,35.5)
+      g.travel({...linked,custom:true,spawn:start,entry:bend})
+      g.pace=pace
+      move('KeyW',39.526)
+      move('KeyD',18.93)
+      const [down,along]=jk.local(...g.position)
+      check(Math.hypot(down-113.886,along-54.43)<.03,'Missed Sete de Setembro '+[down,along])
       trips++
     }
     const point=f.world(.557,1.486)
@@ -237,5 +259,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('JK both ways, corner, bus bay and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('JK both ways to Sete de Setembro, corner, bus bay and zebra, Rua Uberaba footway, courtyard to both shop aisles, old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}
