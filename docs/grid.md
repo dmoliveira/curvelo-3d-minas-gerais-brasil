@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Inside Praça Tiradentes in v0.21.0
+
+[Face the bandstand](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=coreto-da-praca-tiradentes) from the west. Look back for the three steps from the avenue. Go up to the stage, then walk down and turn left toward the Matriz. The [street views](avenida.md#c3--coreto-and-the-church-crossing) show the lower door on the southeast diagonal and the two different crossings along the Travessa. The longer of the two leads to the church.
+
+![Three garden steps, twelve tiled risers, the diagonal door and the church crossing](images/canteiros.jpg)
+
 ### C3 · The west sidewalk in v0.20.0
 
 Start at the [cut corner](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=restaurante-tradicao). Look back at the hotel through the narrow doorway and leave through the other door. To the west, two workshops share a long white frontage. To the south, the stair gate, pastry shop and dark shopfront lead to a blue awning. [Compare the six stops](avenida.md#c3--tradição-and-the-west-sidewalk) with the street views. The walking test covers both sides of the avenue and the south side of Rua Raimunda Souza Marques.

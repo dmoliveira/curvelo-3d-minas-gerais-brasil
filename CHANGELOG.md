@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.21.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.21.0) · Dos três degraus da praça à porta da Matriz
+
+- Na área C3, entre na praça pela Avenida Dom Pedro II. Suba os três degraus do jardim e siga até os doze espelhos de ladrilho do [Coreto](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=coreto-da-praca-tiradentes). A escada se alarga na base e os oito pilares redondos sustentam a cobertura. A portinha de baixo fica na diagonal sudeste.
+- Os bancos curvos acompanham os canteiros. Troncos inclinados, folhas compridas, flores e luminárias duplas ajudam a reconhecer os dois caminhos. Há espaço para passar entre as árvores e os carros dos dois lados da praça.
+- Vire à esquerda ao descer do palco. Atravesse a faixa elevada de cinco listras para entrar pela porta norte da [Matriz](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). Na outra ponta da rua, há uma faixa pintada depois do sinal de pare.
+- Busque `Tiradentes 520` para chegar à igreja. O mapa identifica a Travessa da Praça Tiradentes em frente e atrás dela. [Compare os pontos de vista de janeiro de 2026](docs/avenida.md#c3--coreto-and-the-church-crossing). As medidas, a vegetação e os desníveis são estimativas.
+
+![Os degraus do jardim, o Coreto e a chegada à Matriz](docs/images/canteiros.jpg)
+
 ## [0.20.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.20.0) · Da esquina do Tradição às vitrines em frente ao Coreto
 
 - Na área C3, atravesse a Rua Raimunda Souza Marques junto ao bicicletário amarelo. Entre no [Restaurante Tradição](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=restaurante-tradicao) pela porta da esquina, passe entre as mesas e saia pela Avenida Dom Pedro II.

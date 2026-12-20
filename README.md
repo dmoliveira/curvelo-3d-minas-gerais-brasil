@@ -56,6 +56,10 @@ Pela direita, atravesse a Rua Raimunda Souza Marques. Entre no [Restaurante Trad
 
 [![O restaurante da esquina e as vitrines em frente à praça](docs/images/tradicao.jpg)](docs/avenida.md#c3--tradição-and-the-west-sidewalk)
 
+Suba os três degraus da praça. Siga em frente até a escada de ladrilhos do [Coreto](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=coreto-da-praca-tiradentes). Ao descer, vire à esquerda e atravesse a faixa de piso vermelho para entrar na [Matriz de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). A busca por `Tiradentes 520` também leva à igreja.
+
+[![Da entrada do jardim aos degraus da Matriz](docs/images/canteiros.jpg)](docs/avenida.md#c3--coreto-and-the-church-crossing)
+
 Para dar a volta pela esquerda, siga o vidro escuro da [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=magazine-luiza) até o ponto de ônibus. Entre na Sete de Setembro para ver o [Nelliu’s Lanches](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=nelliu-s-lanches) de frente. Passe pela [autoescola amarela](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-do-povo) e atravesse até a varanda de telhas do número 570.
 
 [![A fachada azul, o ponto de ônibus e as duas entradas da esquina](docs/images/sete.jpg)](docs/avenida.md#c3--sete-de-setembro)
@@ -117,6 +121,8 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 **Find a numbered entrance.** Search `615` to compare Hotel Bandeirante on Avenida Dom Pedro II with Magazine Luiza on Praça Tiradentes. The map also accepts `Dom Pedro II 615` and `Praça Tiradentes, 615`.
 
 **Follow the motorcycles toward the Coreto.** Walk through [Restaurante Tradição](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=restaurante-tradicao) and leave by the avenue door. Find [Tok Final](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=tok-final) under the four balcony rails. The map accepts both `Praça Tiradentes 577` and `Dom Pedro II 577`. The [side street walk](docs/avenida.md#c3--tradição-and-the-west-sidewalk) includes the music shop and electronics workshop.
+
+**Cross the garden.** Take the three steps from Dom Pedro II, then climb the tiled stair up to the [bandstand](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=coreto-da-praca-tiradentes). Turn left on the way down toward the [parish church](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=matriz-de-santo-antonio). Five white bands on red pavers mark the crossing to the door. [Compare the two approaches](docs/avenida.md#c3--coreto-and-the-church-crossing).
 
 **Follow the north side of Praça Tiradentes.** Start at [Magazine Luiza](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=magazine-luiza), walk past the bus stop to [Habitar Imóveis](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=habitar-imoveis) and turn left for the snack bar. The [Street View reference walk](docs/avenida.md#c3--sete-de-setembro) includes the school on the opposite corner and the raised crossing to the service station.
 
@@ -269,7 +275,7 @@ node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (66 in **Hoje**, 36 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check both sidewalks on the reviewed blocks of Dom Pedro II. Run `node scripts/clearance.mjs http://127.0.0.1:5173/` to check the van body against the walls, trees and parked vehicles in both eras. Use `node scripts/sightline.mjs http://127.0.0.1:5173/` to check the towers from four points along the walk and the transition between the two levels of detail. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route, the two sets of stairs on the square and all arrival points (77 in **Hoje**, 36 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check 17 stretches along the reviewed blocks of Dom Pedro II and across Praça Tiradentes. Run `node scripts/clearance.mjs http://127.0.0.1:5173/` to check the van body against the walls, trees and parked vehicles in both eras. Use `node scripts/sightline.mjs http://127.0.0.1:5173/` to check the towers from four points along the walk and the transition between the two levels of detail. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
