@@ -76,6 +76,10 @@ try{
       x:t=>t< -353.92?226.82-(t+378.15)*8.63/24.23:218.19-(t+353.92)*13.46/37.78}
     sidewalk(eastPark,1,-369,-348,5.82)
     sidewalk(eastPark,-1,-368,-347,7.28)
+    const {westLane,southWalk}=await import('/src/westPark.ts')
+    sidewalk(westLane,-1,-365.85,-332.49,5.496)
+    sidewalk(westLane,1,-367.75,-332.49,6.652)
+    sidewalk(southWalk,1,109,148,4.897,true)
     return rows
   })
   for(const {side,start,end,failures} of results)

@@ -225,7 +225,7 @@ export function empadas(b:Batch,table:Batch,block:Block){
   flag.at(0,1.167,.042,0).letters('Empadas',cream,0,0,.009,.556,.238)
   block(1.537,.615,.654,.412)
   table.box(orange,0,.565,.318,3.49,.806,.093)
-  table.letters('Delícias da Empada',cream,-.408,.582,.384,2.268,.321)
+  table.letters('Delícias da Empada',cream,-.556,.608,.384,1.909,.297)
   for(const x of [-.913,.057,.981]){
     const pie=b.at(x,1.933,-4.119)
     pie.box(bronze,0,0,0,.868,1.142,.083)

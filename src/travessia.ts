@@ -4,6 +4,7 @@ import type {Ground} from './landmarks'
 import type {Pair} from './places'
 import {markings} from './pedroStreet'
 import {hotelCurb} from './busStop'
+import {westLane} from './westPark'
 import {decks,half,run,rise,refuge,stationIsland,painted} from './raised'
 
 const pi=Math.PI,chalk=0xfff6de,ink=0x26262b,brick=0xb45346,amber=0xf8b937
@@ -134,6 +135,9 @@ export function travessia(b:Batch,walls:Walls,ground:Ground,walk:Surface,road:Su
   for(const [from,to] of [[-418,-394.2],[-394.2,-378.635]])
     edge(b,ground,hotelCurb(from),from,hotelCurb(to),to,true)
   for(const z of [-376.304,-369.508])edge(b,ground,146.21,z,151.438,z,true)
+  const left=(z:number)=>westLane.x(z)-westLane.west
+  edge(b,ground,151.438,-369.508,152.79,-367.33,true)
+  edge(b,ground,left(-367.33),-367.33,left(-332.41),-332.41,true)
   // Double yellow opens into a chevron. The red table has its own
   // white stop line on the approach from São Geraldo.
   for(const s of [-1,1]){

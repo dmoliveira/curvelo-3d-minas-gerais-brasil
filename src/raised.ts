@@ -1,11 +1,13 @@
 // Four raised crossings at the hotel junction. At the other corner,
 // approach triangles are visible from Barata and the eastern edge of
-// the park. The remaining two zebras look flush with the pavement.
+// the park. The two crossings beyond the corner and the one in front
+// of the restaurant look flush with the pavement.
 function shape([x,z,u,v,n]:number[]){
   const length=Math.hypot(u-x,v-z),c=(u-x)/length,s=(v-z)/length
   return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
 }
 export const painted=[
+  [152.79,-367.33,160.138,-366.953,9],
   [217.67,-383.333,216.55,-373.717,12],
   [223.449,-386.763,231.471,-386.067,10]
 ].map(shape)

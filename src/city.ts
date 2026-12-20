@@ -19,6 +19,7 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {squareLane} from './squareLane'
+import {westLane,westPark} from './westPark'
 import {salesRamp} from './department'
 import {villaGarden} from './villa'
 import {hotelCars} from './bandeirante'
@@ -180,6 +181,8 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(px>151&&px<167.54&&pz> -418.15&&pz< -378.63)continue
     if(px>146.21&&px<152.5&&pz> -378.63&&pz< -368.84)continue
     if(px>164.22&&px<176.46&&pz> -397.86&&pz< -386.6)continue
+    if(px>149.7&&px<152.7&&pz> -369.7&&pz< -332.46)continue
+    if(px>159.3&&px<160.69&&pz> -369.1&&pz< -365.33)continue
     // Four crossings, the small station island and the wider bus bay.
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue
     if(px>=239.954&&px<264.075&&pz> -375&&pz< -368)continue
@@ -922,6 +925,12 @@ export class City {
     if(this.era==='Hoje'&&near(196,-381,213)){
       travessia(b,walls,ground,walk,road)
       squareLane(b,walls,ground,this.lights)
+      westPark(b,walls,ground,walk,this.lights)
+      for(const [z,h,d] of [[-362.79,4.47,4.44],[-357.746,4.29,4.117],[-347.057,5.36,5.21]]){
+        const u=westLane.x(z)-3.421
+        tree(b.at(u,ground(u,z),z),h,false,Math.round(-z*8),d,near(u,z,91))
+        walls.add(u,z,.257,.257)
+      }
       salesRamp(b,walls,ground)
       arcadeGarden(b,walls,walk,lawn,ground,near(225,-355,112))
       const {frame}=streetFrame(7353,2)
@@ -1061,6 +1070,7 @@ export class City {
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
         near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)
+        &&!(u>108&&u<165&&v>= -370&&v< -330)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
@@ -1210,6 +1220,7 @@ export class City {
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
+        if(px>108&&px<165&&pz> -370&&pz< -330)continue
         if(px>170&&px<264.1&&pz> -408&&pz< -355)continue
         if(link.crossing!==undefined&&Math.abs(n-link.crossing)<(link.parking?22:4))continue
         if(px>69&&px<90&&v>0&&(Math.abs(pz-425)<6||Math.abs(pz-382)<6))continue
