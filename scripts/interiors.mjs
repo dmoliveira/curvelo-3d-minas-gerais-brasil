@@ -78,7 +78,8 @@ try{
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
   if(photos){
     await p.addStyleTag({content:'#hint,#interact{display:none!important}'})
-    // Named poses use the doorway coordinates from the movement tests.
+    // Room poses use the doorway coordinates from the movement tests.
+    // Street views use absolute atlas metres facing the surveyed edges.
     for(const [file,name,pose,time='Tarde',weather='Sol'] of [
       ['santuario','Basílica de São Geraldo',[31,60,0,17,-.395,27]],
       ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
@@ -86,6 +87,8 @@ try{
       ['museu','Museu da Cidade',[0,-1.4,0,-10,0]],
       ['curvello','Museu da Cidade',[72,-7,48,-7,.113]],
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
+      ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
+      ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
       ['noite','Basílica de São Geraldo',null,'Noite'],
       ['chuva','Prefeitura Municipal',null,'Noite','Chuva']
     ]){
@@ -94,9 +97,13 @@ try{
         g.pause();g.pace=0
         const {places}=await import('/src/places.ts')
         const view=[...places,...g.sights].find(v=>v.name===name)
-        const f=g.sites.rooms.find(r=>r.name===name).frame
+        const frame=g.sites.rooms.find(r=>r.name===name)?.frame
+        const point=(x,z)=>frame?frame.world(x,z):[x,z]
         Object.assign(window.testPrefs,{time,weather})
-        g.travel(pose?{...view,spawn:f.world(pose[0],pose[1]),look:f.world(pose[2],pose[3]),pitch:pose[4]}:view)
+        if(pose){
+          const spawn=point(pose[0],pose[1]),look=point(pose[2],pose[3])
+          g.travel({name,entry:look,...view,spawn,look,pitch:pose[4]})
+        }else g.travel(view)
         // One elevated inspection angle for comparing roofs with the
         // sanctuary photograph. No flying control is added to the game.
         if(pose?.[5])g.height=pose[5]

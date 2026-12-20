@@ -1,5 +1,13 @@
 # Curvelo browser and route checks
 
+## 0.6.0 · 20 December 2026
+
+- Rebuilt the atlas from the local inputs. The two exports of `blocks.json` were byte-identical. All previous roof IDs survived. All 53 new adjoining outlines have a height, census support and no intersection with a retained roof. The import checked clearances against every mapped street.
+- Checked the 1,030 matched openings, their edge indices, the order and width of adjacent bays, and the 173 category signs. The route test checked the ice cream sign on Avenida Dom Pedro II in both eras.
+- Sampled 2,999 points over 1,483.394 m in each direction, with no blocked steps. All 27 Hoje and 23 historical arrival points passed. Walked into and out of 14 interiors in each era at three speeds. Both aisles around the museum bell are passable and the pedestal blocks movement.
+- Checked eight traffic circuits at 22,757 poses. The production build passed the desktop and emulated touch checks in Chromium. Physical phones were not tested.
+- In a short local 1280 × 720 Chromium sample near São Geraldo, extending the skyline increased the scene from 69 to 70 draw calls. The median frame interval rounded to 17 ms in both runs. Median scenery rebuilds at 73 m intervals along Centro took 42 ms before and 45–51 ms after. A rebuild can still cause a brief hitch. These timings are specific to this machine.
+
 ## 0.5.0 · 20 December 2026
 
 - **Interiors.** `scripts/interiors.mjs` runs the game’s fixed 60 Hz movement in Chromium. Each of 14 new spaces passed in Hoje and 1963 at 2.8, 8.2 and 16.5 m/s. Each check covers the approach from the map viewpoint, the return, a separate crossing of the threshold and movement back outside. The church checks reach the sanctuary steps. The bandstand, club, Liceu, archive and basilica checks also compare the top step with the floor.

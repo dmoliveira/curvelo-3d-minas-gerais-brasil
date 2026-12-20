@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.6.0 · As ruas de Curvelo
+
+- See the tall bell tower beside the nave at **São Geraldo**. The adjoining buildings, garden, red crossings and traffic markings follow [aerial views and roof outlines](SOURCES.md). Walk across the paved approach to the white façade of the **Matriz de Santo Antônio**.
+- Walk around the bell in **Museu da Cidade**. The station now has paired arched end windows, the CURVELLO sign, white eaves, hedges and palms.
+- Explore 19,013 roof outlines, including 53 recovered where roof edges overlapped. The 2022 census helped place 1,030 likely street openings along 866 roofs. Only Hoje shows the 173 generic category signs. Current use can differ.
+- Follow the skyline beyond the detailed streets. Simplified walls and roofs use the same map and height estimates out to 640 m.
+
 ## 0.5.0 · Portas abertas
 
 - Walk through the main doors of the **Basílica de São Geraldo** and the **Matriz de Santo Antônio**. Explore the side aisles, vaulted ceilings, windows, pews and altars. Press **E** for the history card.

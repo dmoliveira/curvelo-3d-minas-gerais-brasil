@@ -17,7 +17,7 @@
 
 **Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 21 extra destinations in **Hoje** and 17 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
-**Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Visit the railway exhibits, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
+**Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
 Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gate at **Escola Municipal Dr. Viriato Diniz Mascarenhas** to reach a classroom. Visit the tables inside **Curvelo Clube**, the shaded lobby at **Hotel Bandeirante** and the stairs of the **Coreto** in Praça Tiradentes. The [sources](SOURCES.md) explain where the models rely on interpretation.
 
@@ -29,13 +29,25 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 
 ![First-person view of the Basílica de São Geraldo with the compass pointing to its doors](docs/images/basilica.jpg)
 
+Compare the side bell tower, the adjoining tiled roofs and the junction with the [sanctuary’s aerial view](https://www.basilicasaogeraldo.org.br/historia). The elevated angle below uses a test camera. The station end can be reached on foot from the platform.
+
+| São Geraldo from above | The CURVELLO sign at the station |
+|---|---|
+| ![The bell tower beside the nave, red crossings and garden](docs/images/santuario.jpg) | ![Two arched windows under the original spelling of Curvelo](docs/images/curvello.jpg) |
+
 | Inside the Basílica | Inside the Matriz |
 |---|---|
 | ![Green columns, stained glass and mosaic aisle](docs/images/nave.jpg) | ![Wooden pews flanking the red carpet](docs/images/paroquia.jpg) |
 | **Museu da Cidade** | **Biblioteca Pública Infantil** |
-| ![Railway exhibits at the station](docs/images/museu.jpg) | ![Books, tables and stools in the reading room](docs/images/biblioteca.jpg) |
+| ![The bell and orange exhibition panels at the station](docs/images/museu.jpg) | ![Books, tables and stools in the reading room](docs/images/biblioteca.jpg) |
 | **Praça Voluntários da Pátria at night** | **Rain on Avenida Dom Pedro II** |
 | ![Street lighting and the basilica at night](docs/images/noite.jpg) | ![City Hall reflected in the wet road](docs/images/chuva.jpg) |
+
+**Street-level details.** Follow Avenida Dom Pedro II south from Praça Benedito Valadares. Look for several shops below a single row of upstairs windows. The [2022 census matches](SOURCES.md#present-day-storefronts) give an approximate use for each opening where the street and roof agree. Colours, awnings and displays are illustrative.
+
+| Avenida Dom Pedro II | Rua Santa Helena |
+|---|---|
+| ![Separate shopfronts beneath a shared roof](docs/images/dom-pedro.jpg) | ![Bakery façade with a striped awning and display counter](docs/images/santa-helena.jpg) |
 
 **Along Avenida Dom Pedro II.** Choose **M → Prefeitura Municipal** and look for 487 under the flags. Compare the view with the [municipal photograph](https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg). Further along the avenue, look for the hotel’s blue columns at 615 and the Liceu veranda at 651.
 
@@ -125,7 +137,7 @@ With the **development** server running, `node scripts/route.mjs http://127.0.0.
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
 - **Traffic:** zoom in to see arrows on 84 one-way street sections and four roundabouts checked against OpenStreetMap. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
 - **Buildings:** Microsoft and Google outlines give 19,013 roof polygons. In **Hoje**, 16,765 have satellite height estimates and 8,514 have an approximate use from the 2022 IBGE census. We matched 1,030 likely openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
-- **Three.js:** the browser builds nearby streets, buildings and foliage, and simulates walking at 60 fixed steps per second. Sun shadows, environment reflections and normal maps use WebGL 2. The illustrated menu is separate from the real-time 3D scene.
+- **Three.js:** the browser builds nearby streets, buildings and foliage, and simulates walking at 60 fixed steps per second. Detailed buildings extend to 245 m from the centre of the loaded area. A single mesh carries simplified walls and roof outlines out to 640 m on the elevation grid. Sun shadows, environment reflections and normal maps use WebGL 2. The illustrated menu is separate from the real-time 3D scene.
 - **Sound:** [Volta à praça](public/audio/praca.mp3) is an original 80-second loop for nylon guitar, flute, bass and percussion. [Score](scripts/seresta.py) · [MIDI](scripts/seresta.mid). Street sounds are synthesized in the browser.
 - **Hosting:** pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). The deployed site is static; there is no application server to maintain.
 
