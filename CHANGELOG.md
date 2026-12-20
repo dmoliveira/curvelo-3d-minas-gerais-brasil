@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.32.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.32.0) · Duas vitrines na Avenida Dom Pedro II
+
+- Cruze a avenida a partir da Monfarma para visitar a [A Ideal Modas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=a-ideal-modas) e a [Drogaria Cristina](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=drogaria-cristina). Cada loja tem duas entradas e um salão visitável em **Hoje**.
+- A faixa de azulejos, a barraca azul, as bicicletas, as grades de vidro e o portão de metal ajudam a reconhecer este trecho. As prateleiras, os balcões e a posição dos veículos são interpretações.
+- A calçada agora passa por dois bicicletários, uma vaga reservada e as fileiras de motos. A guia duplicada e o caminho de pedestres que cruzava as vagas foram corrigidos.
+- Uma picape de cabine dupla e um utilitário esportivo completam a cena. O teste de colisão percorre os nove circuitos de trânsito nas duas épocas.
+- Compare as [cenas do jogo](docs/images/ideal.jpg) com as [referências de janeiro de 2026](docs/avenida.md#c3--a-ideal-and-drogaria-cristina).
+
 ## [0.31.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.31.0) · A outra calçada da Joaquim Felício
 
 - Em **Hoje**, atravesse a faixa ao lado da Rabello. A [Monfarma, 405](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=monfarma) e o [Mega Beef, 13](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=mega-beef-frigorifico) agora dividem a quina. Contorne o prédio para ver as duas fileiras de janelas e as quatro portas vermelhas do açougue.

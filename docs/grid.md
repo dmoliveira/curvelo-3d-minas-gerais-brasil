@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Ideal and Cristina in v0.32.0
+
+[The crossing from Monfarma](avenida.md#c3--a-ideal-and-drogaria-cristina) ends beside A Ideal Modas. The original service road continued through an empty plot next to the pharmacy. A sliding gate and fence now close it. The curb, bike racks and motorcycle bays follow the small bend in the frontage. The first render showed a second curb running through the parking area. It also put pedestrians between the parked cars and traffic. The new walking lines stay between the displays and the trees.
+
+![Both sides of the shop entrances and the view down Dom Pedro II](images/ideal.jpg)
+
 ### C3 · Joaquim Felício in v0.31.0
 
 Six outlines now distinguish the chamfered pharmacy and butcher block, the low shutter, the hotel, two adjacent retail roofs and the shoe shop on Dom Pedro II. [Follow the south sidewalk](avenida.md#c3--joaquim-felício) from the two-part crossing past seven new starts. The terrain blend used to put the two shoe shop doors about 40 cm apart vertically. It now keeps a gentle grade at the doors. The sidewalk test caught the first bike in the rack crowding the corner pier. Both new stretches have a continuous walking line.

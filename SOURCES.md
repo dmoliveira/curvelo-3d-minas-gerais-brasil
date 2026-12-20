@@ -82,6 +82,12 @@ The [January 2026 comparisons](docs/avenida.md#c3--joaquim-felício) show the ph
 
 Microsoft outlines 14683, 10040 and 14017 and Open Buildings rows 5249, 10189 and 12339 informed the estimates. Shared boundaries, heights, the two traffic islands and the extra width along [Joaquim Felício](https://www.openstreetmap.org/way/261098609) are approximations. The model softens the height blend between adjacent blocks at the two doors of Passo Certo. Only the two central butcher bays were treated as open for walking. Interiors, displays, parked vehicles and signs were modeled for play. The build includes no Street View photography.
 
+## A Ideal and Drogaria Cristina
+
+The [January 2026 comparison views](docs/avenida.md#c3--a-ideal-and-drogaria-cristina) informed the continuous tile band, separate canopies, two pairs of entrances, the outside displays, the gate and the change to a pale wall after the corrugated panels. The addresses at [400, A Ideal Modas](https://www.solutudo.com.br/empresas/mg/curvelo/roupas-e-acessorios/a-ideal-modas-curvelo-22339434) and [394, Drogaria Cristina](https://cnes2.datasus.gov.br/Mod_Conjunto.asp?VCo_Unidade=3120900705640) agree with CNEFE. The 2022 survey also lists parking at 354. That point does not establish a present-day property line or an open entrance.
+
+The game uses the existing joint outline based on Microsoft 13400 and Open Buildings 19436. The [mapped service road](https://www.openstreetmap.org/way/1280848196) remains behind the gate. The height, fence lengths, doorway spacing and parking layout are estimates. The shop interiors and merchandise are original models. No Street View imagery is included.
+
 ## Public grounds in Tibira
 
 * The [municipal directory](https://pmagil.curvelo.mg.gov.br/pmAgilNet/Default.aspx) gives Rua João Evangelista, 120 for Cemitério das Palmeiras. [Way 261412063](https://www.openstreetmap.org/way/261412063) defines the perimeter. The [street approach](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.761270,-44.428444&heading=172&pitch=4&fov=104) and [overhead view](https://www.google.com/maps/@?api=1&map_action=map&center=-18.762160,-44.42833&zoom=18&basemap=satellite) inform the north gate, palms, blue-trimmed wall and two long paths. The game uses anonymous memorials in approximate rows, replacing generic roof records 2406, 4545, 8612 and 13603. It includes no personal inscriptions or surveyed burial locations.

@@ -347,6 +347,21 @@ The bicycles, parked vehicles and balloons are a snapshot of the street. The sho
 
 [![The two frontages of the corner, hotel and window displays in the game](images/felicio.jpg)](images/felicio.jpg)
 
+## C3 · A Ideal and Drogaria Cristina
+
+Cross the two traffic islands from Monfarma. On the far side of the avenue a white band of tiles with red and blue stripes runs over two shops. The two signs below it are at different heights.
+
+| January 2026 comparison | In the game |
+| --- | --- |
+| [Looking past the last pink shop](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7532718,-44.4285483&heading=107&pitch=13&fov=73) | At [A Ideal Modas, 400](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=a-ideal-modas), find the small blue tent on the left and the toy cars beside the second door. Look back through the window at the parked bicycles. |
+| [Looking across the blue bay](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7533562,-44.4285856&heading=124.15&pitch=5.91&fov=75) | The green canopy stops at the pharmacy. Follow the rail to either entrance of [Drogaria Cristina, 394](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=drogaria-cristina). Inside, cross behind the centre pillar. |
+| [The gate next door](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7535265,-44.4286556&heading=98.58&pitch=9.37&fov=75) | A turquoise post marks the end of the shop. Look above the metal gate to see the dark wall and its cooling units. |
+| [On the way south](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7536103,-44.4286875&heading=125.27&pitch=4.05&fov=75) | Continue beside the motorcycle bays. Look for the change from ribbed metal to a pale wall and the second bicycle rack. |
+
+The comparison is for the exterior. Positions, widths, stock and parked vehicles are estimates. The two sales floors are imagined. The gate is closed in this scene.
+
+[![The shops, displays and pavement in the game](images/ideal.jpg)](images/ideal.jpg)
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.
