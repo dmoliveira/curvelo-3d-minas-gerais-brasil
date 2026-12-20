@@ -504,7 +504,7 @@ export class City {
         const [px,pz,id]=record
         const distance=Math.hypot(px/100-x,pz/100-z)
         if(distance>=245||modelRoofs.has(id))continue
-        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance)
+        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id])
       }
     }
     if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))

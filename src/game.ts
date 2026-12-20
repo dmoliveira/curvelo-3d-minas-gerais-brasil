@@ -187,8 +187,7 @@ export class Game {
     this.sun.color.copy(sunColor)
     this.m.types.lancet[1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
-    this.m.frontages[0].emissiveIntensity=.045*night
-    this.m.frontages[1].emissiveIntensity=.36*night
+    this.m.houses.emissiveIntensity=.045*night
     this.m.panes.night.value=night
     this.m.rain.value=Number(wet)
     this.m.pavers.roughness=this.m.stone.roughness=wet?.22:.82

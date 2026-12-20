@@ -23,3 +23,44 @@ export function profile(row:Building,modern:boolean) {
   const floors=shed?1:Math.max(1,Math.floor((height+.65)/3.3))
   return {height,floors,shop,shed,use}
 }
+
+// Categories are intentionally generic. No establishment names from CNEFE
+// or address coordinates are exported. Colors are illustrative.
+export const trades={
+  bakery:['PADARIA',0x994424],pharmacy:['FARMÁCIA',0x126966],market:['MERCADO',0x23634b],
+  fruit:['SACOLÃO',0x49712e],meat:['AÇOUGUE',0x952d2b],hair:['SALÃO',0x674763],
+  fashion:['MODA',0x754353],optics:['ÓTICA',0x175964],garage:['MECÂNICA',0x314967],
+  tyres:['BORRACHARIA',0x453731],bar:['BAR',0x95511d],food:['LANCHONETE',0xa53729],
+  pizza:['PIZZARIA',0x7d302b],ice:['SORVETERIA',0x96505e],dining:['RESTAURANTE',0x763b2a],
+  paper:['PAPELARIA',0x405683],hotel:['HOTEL',0x695339],pet:['PET SHOP',0x306b68],
+  hardware:['CONSTRUÇÃO',0x8b4b20]
+} as const
+export type Trade=keyof typeof trades
+export type Front=[edge:number,halfMetres:number,kind:Trade|'shutter'|'shop']
+type Bay={x:number,span:number,kind?:Front[2]}
+
+// Bound storefronts by the midpoints between consecutive observations.
+// Fill long unobserved gaps separately rather than stretching a sign over
+// a block. Input positions increase from the first vertex of this wall.
+export function frontageBays(width:number,count:number,points:Front[]):Bay[]{
+  const bays:Bay[]=[]
+  function fill(a:number,b:number,n=Math.max(1,Math.round((b-a)/8))){
+    const span=(b-a)/n
+    for(let i=0;i<n;i++)bays.push({x:a+(i+.5)*span-width/2,span})
+  }
+  if(!points.length)fill(0,width,count)
+  else{
+    let start=0
+    for(let i=0;i<points.length;i++){
+      const [,tick,kind]=points[i],pos=tick/2
+      const next=points[i+1]
+      const end=next?Math.min(width-2.5*(points.length-i-1),Math.max(start+2.5,(tick+next[1])/4)):width
+      const a=pos-start>7?pos-4:start,b=end-pos>7?pos+4:end
+      if(a>start)fill(start,a)
+      bays.push({x:(a+b-width)/2,span:b-a,kind})
+      if(b<end)fill(b,end)
+      start=end
+    }
+  }
+  return bays
+}

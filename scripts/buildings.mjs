@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
 import {bellTower,basilicaFrame,conventWings,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
-import {outline,profile} from '../src/footprints.ts'
+import {frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -9,6 +9,7 @@ import blocks from '../public/city/blocks.json' with {type:'json'}
 // Test the shipped data directly, without the large offline inputs.
 const ids=new Set()
 const records=Object.values(blocks.cells).flat()
+let signs=0,openings=0,multiple=0
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   const [x,z,id,h,use,faces]=row
@@ -30,6 +31,27 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(h>=7)assert.equal(today.height,h*.5)
   assert.equal(past.floors,1)
   assert.equal(past.use,'')
+  const entries=blocks.fronts[id]??[]
+  if(entries.length>1)multiple++
+  for(const [edge,tick,kind] of entries){
+    assert(faces.includes(edge)&&Number.isInteger(tick))
+    assert(tick>=0&&tick/2<=points[edge].distanceTo(points[(edge+1)%points.length])+.25)
+    assert(['shop','shutter'].includes(kind)||Object.hasOwn(trades,kind))
+    if(Object.hasOwn(trades,kind))signs++
+    openings++
+  }
+  for(const edge of new Set(entries.map(entry=>entry[0]))){
+    const width=points[edge].distanceTo(points[(edge+1)%points.length])
+    const matches=entries.filter(entry=>entry[0]===edge)
+    const bays=frontageBays(width,1,matches)
+    assert.deepEqual(bays.map(b=>b.kind).filter(Boolean),matches.map(m=>m[2]))
+    let x=-width/2
+    for(const bay of bays){
+      assert(bay.span>=2.5-1e-6&&Math.abs(x+bay.span/2-bay.x)<1e-6,'bay gap or overlap on roof '+id)
+      x+=bay.span
+    }
+    assert(Math.abs(x-width/2)<1e-6)
+  }
   if(id<0)additions++
   if(h)heights++
   if(faces.length)fronts++
@@ -67,4 +89,6 @@ for(const {roof,edge,at,entry} of stores){
   assert((entry[0]-at[0])*(b.y-a.y)<(entry[1]-at[1])*(b.x-a.x),'entrance faces outwards')
 }
 assert(ids.size>18000&&heights>15000&&fronts>12000&&additions>300&&known>7500&&tall>0)
-console.log({roofs:ids.size,additions,heights,fronts,known,tall})
+assert(openings>1000&&signs>150&&multiple>100)
+assert(Object.keys(blocks.fronts).every(id=>ids.has(+id)))
+console.log({roofs:ids.size,openings,signs,multiple,additions,heights,fronts,known,tall})

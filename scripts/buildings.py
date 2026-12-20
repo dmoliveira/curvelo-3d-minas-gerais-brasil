@@ -13,6 +13,7 @@ import io
 import json
 import math
 import shutil
+import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -143,9 +144,89 @@ def heights(polys):
     return result
 
 
+# Publish only broad street-level uses, never free text or addresses.
+TRADES = {
+    "bakery": ("PADARIA", "PANIFICADORA"),
+    "pharmacy": ("DROGARIA", "FARMACIA"),
+    "market": ("MERCEARIA", "MINIMERCADO", "MERCADINHO", "SUPERMERCADO", "SUPER MERCADO"),
+    "fruit": ("SACOLAO", "HORTIFRUTI"),
+    "meat": ("ACOUGUE", "CASA DE CARNES"),
+    "hair": ("SALAO DE BELEZA", "SALAO DE CABELEIREIRO", "CABELEIREIRO", "BARBEARIA"),
+    "fashion": ("LOJA DE ROUPA", "LOJA DE ROUPAS", "LOJA DE VESTUARIO", "LOJA DE CONFECCOES"),
+    "optics": ("OTICA", "OPTICA"),
+    "garage": ("MECANICA", "OFICINA MECANICA", "AUTO MECANICA"),
+    "tyres": ("BORRACHARIA",),
+    "bar": ("BAR", "BOTECO"),
+    "food": ("LANCHONETE", "LANCHES"),
+    "pizza": ("PIZZARIA",),
+    "ice": ("SORVETERIA",),
+    "dining": ("RESTAURANTE",),
+    "paper": ("PAPELARIA",),
+    "hotel": ("HOTEL",),
+    "pet": ("PET SHOP", "PETSHOP"),
+    "hardware": ("MATERIAL DE CONSTRUCAO", "MATERIAIS DE CONSTRUCAO"),
+}
+
+
+def upper(text):
+    return " ".join(unicodedata.normalize("NFD", text or "").encode("ascii", "ignore").decode().upper().split())
+
+
+def trade(description):
+    text = upper(description) + " "
+    for code, words in TRADES.items():
+        if any(text.startswith(w + " ") for w in words):
+            return code
+    if text.startswith(("GARAGEM ", "GALPAO ", "DEPOSITO ", "SERRALHERIA ", "OFICINA ", "MARCENARIA ", "FABRICA ")):
+        return "shutter"
+    if text.startswith(("VAGO ", "VAZIO ")):
+        return None
+    if text.startswith(("ESTACIONAMENTO ", "SEM ", "BARRACA ")):
+        return None
+    return "shop"
+
+
+def storefronts(poly, faces, names, points):
+    # One point can support only one wall. Use the named road the outward
+    # ray first reaches. Reject side and back walls and points past a corner.
+    sides = {}
+    coords = list(poly.exterior.coords)
+    for edge, road in faces.items():
+        wall = geo.LineString(coords[edge:edge+2])
+        if wall.length >= 3 and names[road]:
+            sides[edge] = wall, names[road]
+    matches = defaultdict(list)
+    for point, street, kind in points:
+        choices = []
+        for edge, (wall, name) in sides.items():
+            if street != name or wall.distance(point) > 6:
+                continue
+            offset = wall.project(point)
+            if 0 < offset < wall.length:
+                choices.append((wall.distance(point), edge, offset))
+        if choices:
+            _, edge, offset = min(choices)
+            matches[edge].append((round(offset*2), kind))
+    # Quantize along the edge to half-metres. Combine coincident surveys,
+    # suppress conflicting uses and require space for separate openings.
+    result = []
+    for edge, entries in sorted(matches.items()):
+        groups = []
+        for pos, code in sorted(entries):
+            if not groups or pos - groups[-1][-1][0] >= 6:
+                groups.append([])
+            groups[-1].append((pos, code))
+        for group in groups:
+            if len(set(code for _, code in group)) == 1:
+                pos, code = group[len(group)//2]
+                result.append([edge, pos, code])
+    return result
+
+
 def census_use(polys):
     # One vote per point and class. Dozens of flats can share a coordinate.
     points = defaultdict(set)
+    businesses = defaultdict(set)
     with zipfile.ZipFile(RAW/"3120904_CURVELO.zip") as archive:
         rows = csv.DictReader(io.TextIOWrapper(archive.open("3120904_CURVELO.csv"), encoding="utf8"), delimiter=";")
         for row in rows:
@@ -159,6 +240,9 @@ def census_use(polys):
                 kind = "p"  # education, health or worship
             elif category == "6":
                 description = row["DSC_ESTABELECIMENTO"]
+                if code := trade(description):
+                    street = upper(" ".join(row[key] for key in ("NOM_TIPO_SEGLOGR", "NOM_TITULO_SEGLOGR", "NOM_SEGLOGR")))
+                    businesses[lon, lat].add((street, code))
                 if description.startswith(("VAGO", "VAZIO", "ESTACIONAMENTO", "GARAGEM", "SEM ")):
                     continue
                 if description.startswith(("OFICINA", "DEPOSITO", "GALPAO", "FABRICA", "SERRALHERIA", "MARCENARIA")):
@@ -187,7 +271,14 @@ def census_use(polys):
             return ""
         # Prefer the use of the street level for mixed buildings.
         return max(["bakery", "market", "pharmacy", *"bpwah"], key=lambda k: count[k])
-    return [classify(votes[i]) for i in range(len(polys))]
+    shops = defaultdict(list)
+    locations = list(points)
+    count = Counter(indices[0])
+    for row, i in indices.T:
+        matches = businesses.get(locations[row])
+        if count[row] == 1 and matches and len(matches) == 1:
+            shops[i].append((queries[row], *next(iter(matches))))
+    return [classify(votes[i]) for i in range(len(polys))], shops
 
 
 def frontage(poly, streets, buildings):
@@ -203,6 +294,7 @@ def frontage(poly, streets, buildings):
         nx, nz = (z-v)/length, (u-x)/length
         a, b = (x+u)/2, (z+v)/2
         ray = geo.LineString([(a+.05*nx, b+.05*nz), (a+28*nx, b+28*nz)])
+        hits = []
         for i in streets.query(ray, predicate="intersects"):
             road = streets.geometries[i]
             depth = ray.boundary.geoms[0].distance(ray.intersection(road))
@@ -210,8 +302,11 @@ def frontage(poly, streets, buildings):
                 continue
             look = geo.LineString([ray.coords[0], (a+nx*depth, b+nz*depth)])
             if not buildings.query(look, predicate="intersects").size:
-                faces.append((depth-min(length, 12)*.24, j))
-    return list(dict.fromkeys(j for _, j in sorted(faces)))
+                hits.append((depth, i))
+        if hits:
+            depth, road = min(hits)
+            faces.append((depth-min(length, 12)*.24, j, road))
+    return {edge: road for _, edge, road in sorted(faces)}
 
 
 def main():
@@ -230,7 +325,7 @@ def main():
             ids.append(i)
             polys.append(shape)
     height = heights(polys)
-    uses = census_use(polys)
+    uses, shops = census_use(polys)
     with (RAW/"curvelo.csv").open() as file:
         scores = {-(i+1): float(row["confidence"]) for i, row in enumerate(csv.DictReader(file))}
     chosen = [j for j, i in enumerate(ids) if i >= 0 or scores[i] >= .844 or (uses[j] and height[j])]
@@ -246,13 +341,20 @@ def main():
         keep.add(j)
     chosen = sorted(keep)
     buildings = geo.STRtree([polys[j] for j in chosen])
+    names = [upper(n) for w, _, n, *_ in atlas["roads"] if w >= 4]
+    fronts = {}
     cells = defaultdict(list)
     for j in chosen:
         poly, i = polys[j], ids[j]
         x, z = np.rint(np.array(poly.centroid.coords[0])*100).astype(int).tolist()
         offsets = (np.rint(geo.get_coordinates(poly.exterior)[:-1]*100).astype(int)-[x, z]).ravel().tolist()
         faces = frontage(poly, roads, buildings)
-        cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[j], faces, *offsets])
+        # Hand-modelled signs have separate OSM and CNEFE checks.
+        if j in shops and i not in MODEL_ROOFS | {13715, 13606, 18199, 14485}:
+            signs = storefronts(poly, faces, names, shops[j])
+            if signs:
+                fronts[i] = signs
+        cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[j], list(faces), *offsets])
     print(f"{len(chosen)} roofs, {sum(ids[j]<0 for j in chosen)} additions, "
           f"{sum(height[j]>0 for j in chosen)} heights, {sum(bool(r[5]) for a in cells.values() for r in a)} street fronts")
     print(Counter(uses[j] for j in chosen))
@@ -264,7 +366,9 @@ def main():
         raise ValueError("Roof inside a street clearance")
     if not MODEL_ROOFS.issubset(ids[j] for j in chosen):
         raise ValueError("Missing hand-modelled roof")
-    result = {"cells": cells, "terrain": source["terrain"]}
+    print(f"{sum(map(len, fronts.values()))} storefronts across {len(fronts)} roofs")
+    print(Counter(kind for entries in fronts.values() for _, _, kind in entries))
+    result = {"cells": cells, "fronts": fronts, "terrain": source["terrain"]}
     (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
     shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")
 
