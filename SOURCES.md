@@ -127,3 +127,11 @@ The two church interiors interpret the photographs in the tourism records above.
 * [SunCalc](https://github.com/mourner/suncalc) computes solar and lunar direction at −18.755°, −44.43°. The live clock displays `America/Sao_Paulo`; the sky, reflected light, artificial lights and weather are artistic approximations. The bodywork and glass profiles in `src/motor.ts` are original parametric models, not replicas of particular car makes.
 * The original piece “Volta à praça” was sequenced as [MIDI](scripts/seresta.mid), rendered with FluidSynth and FluidR3 GM (Frank Wen, MIT) and encoded for the web. Loop: 0–80 s at 96 BPM.
 * [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) (MIT), [Lucide](https://lucide.dev/license) (ISC and MIT), [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) and [Cinzel](https://github.com/google/fonts/tree/main/ofl/cinzel) (SIL OFL). The GitHub mark links to the project repository.
+
+## Residential frontages
+
+The [offline frontage pass](scripts/homes.py) uses the 2022 IBGE CNEFE source listed above. It accepts level 1 locations with only residential uses, a unique nearest clipped roof within 3 m and a street name that matches the road reached by the outward wall ray. It skips custom models, mapped storefronts and rear or annex labels. A candidate must project inside the wall, at least 50 cm from either end, within 4 m of the wall. A second plausible wall within 1 m of the best distance makes the match ambiguous and we omit it.
+
+We consolidate observations less than 4 m apart along the same edge. Only the edge index and rounded metre bins along the wall ship with the game. We do not publish house numbers, raw locations, names or counts of residents. These data suggest which way a home faces. They cannot identify the exact door, number of dwellings, paint, garage or window pattern. The game uses the matches in Hoje only.
+
+Of 2,279 roof matches, 49 lie outside the walking limits. Within the playable area, 2,230 roofs have 2,421 inferred entrances. On 235 roofs none of the matches faced the previously preferred wall. On 168 roofs we found more than one possible entrance. We left the roof geometry intact where the datasets disagreed on separate structures. The [checks](scripts/homes.mjs) work on the published atlas alone.

@@ -881,7 +881,7 @@ export class City {
         const [px,pz,id]=record
         const distance=Math.hypot(px/100-x,pz/100-z)
         if(distance>=streetRange||modelRoofs.has(id))continue
-        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id],this.blocks.hips?.[id],this.blocks.exposed?.[id])
+        building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id],this.blocks.hips?.[id],this.blocks.exposed?.[id],this.blocks.homes?.[id])
       }
     }
     group.add(this.horizon.mesh(this.blocks,ground,x,z,this.era==='Hoje'))

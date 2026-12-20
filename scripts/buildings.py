@@ -26,6 +26,7 @@ from pyproj import Transformer
 from canopy import canopy
 from roof_plans import plan_roofs
 from sides import exposed_walls
+from homes import home_fronts
 
 RAW = Path(".handoff")
 STAGE = Path("target/atlas")
@@ -279,10 +280,11 @@ def storefronts(poly, faces, names, points):
     return result
 
 
-def census_use(polys, original=None):
+def census_use(polys, original=None, homes=None):
     # One vote per point and class. Dozens of flats can share a coordinate.
     points = defaultdict(set)
     businesses = defaultdict(set)
+    residential = defaultdict(set)
     with zipfile.ZipFile(RAW/"3120904_CURVELO.zip") as archive:
         rows = csv.DictReader(io.TextIOWrapper(archive.open("3120904_CURVELO.csv"), encoding="utf8"), delimiter=";")
         for row in rows:
@@ -291,6 +293,9 @@ def census_use(polys, original=None):
                 continue
             category = row["COD_ESPECIE"]
             if category == "1":
+                if homes is not None and row["NOM_COMP_ELEM1"] not in {"FUNDOS", "ANEXO", "BARRACAO"}:
+                    residential[lon, lat].add(upper(" ".join(row[k] for k in (
+                        "NOM_TIPO_SEGLOGR", "NOM_TITULO_SEGLOGR", "NOM_SEGLOGR"))))
                 kind = "a" if row["COD_TIPO_ESPECI"] == "103" else "h"
             elif category in {"4", "5", "8"}:
                 kind = "p"  # education, health or worship
@@ -340,8 +345,12 @@ def census_use(polys, original=None):
         return max(["bakery", "market", "pharmacy", *"bpwah"], key=lambda k: count[k])
     shops = defaultdict(list)
     locations = list(points)
-    for row, i in indices.T:
+    for (row, i), dist in zip(indices.T, distances):
         matches = businesses.get(locations[row])
+        if homes is not None and not matches and count[row] == 1 and dist <= 3:
+            streets = residential.get(locations[row])
+            if streets and len(streets) == 1 and classes[row] <= {"h", "a"}:
+                homes[i].append((queries[row], next(iter(streets))))
         if count[row] == 1 and matches and len(matches) == 1:
             shops[i].append((queries[row], *next(iter(matches))))
     return [classify(votes[i]) for i in range(len(polys))], shops
@@ -436,14 +445,19 @@ def main():
     print(f"{len(selected)-start} additional census-supported roofs")
     buildings = geo.STRtree(selected)
     # A candidate removed during de-duplication cannot own a final point.
-    uses, shops = census_use(selected)
+    homes = defaultdict(list)
+    uses, shops = census_use(selected, homes=homes)
     for idx, j in enumerate(chosen):
         if j in adjacent:
             if not uses[idx] or not height[j] or len(buildings.query(polys[j], predicate="intersects")) != 1:
                 raise ValueError(f"Unverified adjacent outline {ids[j]}")
     print(f"{len(keep & adjacent)} original adjacent outlines")
     names = [upper(n) for w, _, n, *_ in atlas["roads"] if w >= 4]
+    custom = MODEL_ROOFS | {13715, 18081, 1308, 5274, 11830, 850, 8174, 4309, 1397, 9211, 6460,
+                            5269, 3675, 4984, 17282, 17523, 17792, 15410, 13816, 8272, 2329, 2408,
+                            9754, 17404, 12273, 2406, 4545, 8612, 13603, 13606, 18199, 14485}
     fronts = {}
+    entries = {}
     cells = defaultdict(list)
     for idx, j in enumerate(chosen):
         poly, i = polys[j], ids[j]
@@ -455,6 +469,10 @@ def main():
             signs = storefronts(poly, faces, names, shops[idx])
             if signs:
                 fronts[i] = signs
+        if idx in homes and uses[idx] in {"h", "a"} and i not in fronts and i not in custom:
+            doors = home_fronts(poly, faces, names, homes[idx])
+            if doors:
+                entries[i] = doors
         cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[idx], list(faces), *offsets])
     print(f"{len(chosen)} roofs, {sum(ids[j]<0 for j in chosen)} additions, "
           f"{sum(height[j]>0 for j in chosen)} heights, {sum(bool(r[5]) for a in cells.values() for r in a)} street fronts")
@@ -470,11 +488,10 @@ def main():
     print(f"{sum(map(len, fronts.values()))} storefronts across {len(fronts)} roofs")
     print(Counter(kind for entries in fronts.values() for _, _, kind in entries))
     trees = canopy(RAW/"CHM-2110220221.tif", atlas, buildings, OUTPUT/"cover.png")
-    custom = MODEL_ROOFS | {13715, 18081, 1308, 5274, 11830, 850, 8174, 4309, 1397, 9211, 6460,
-                            5269, 3675, 4984, 17282, 17523, 17792, 15410, 13816, 8272, 2329, 2408}
     exposed = exposed_walls(cells, atlas, buildings, custom)
     print(f"{sum(map(len, exposed.values()))} exposed side walls on {len(exposed)} roofs")
-    result = {"canopy": trees, "cells": cells, "exposed": exposed, "fronts": fronts,
+    print(f"{len(entries)} homes with street matches")
+    result = {"homes": entries, "canopy": trees, "cells": cells, "exposed": exposed, "fronts": fronts,
               "hips": plan_roofs(cells), "terrain": source["terrain"]}
     (OUTPUT/"blocks.json").write_text(json.dumps(result, separators=(",", ":"), sort_keys=True))
     shutil.copyfile(STAGE/"streets.json", OUTPUT/"streets.json")

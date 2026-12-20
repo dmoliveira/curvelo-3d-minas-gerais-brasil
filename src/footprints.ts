@@ -72,3 +72,14 @@ export function frontageBays(width:number,count:number,points:Front[]):Bay[]{
   }
   return bays
 }
+
+// One wall, then approximate entrance offsets from its first corner, in
+// metres. Neighbouring doorways share the intervening length equally.
+export type HomeFront=[edge:number,...metres:number[]]
+export function homeBays(width:number,[,...doors]:HomeFront){
+  return doors.map((at,i)=>{
+    const start=i?(doors[i-1]+at)/2:0
+    const end=i+1<doors.length?(at+doors[i+1])/2:width
+    return {x:(start+end-width)/2,span:end-start,door:at-(start+end)/2}
+  })
+}

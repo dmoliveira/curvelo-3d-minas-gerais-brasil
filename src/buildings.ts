@@ -1,8 +1,9 @@
 import type {HipPlan,Roofs} from './roofs'
 import {Batch,clamp,Walls} from './kit'
 import {pedroFront,streetColors} from './pedro'
-import {streetRecord,frontageBays,outline,profile,trades,type Building,type Front,type Trade} from './footprints'
+import {streetRecord,frontageBays,outline,profile,trades,type Building,type HomeFront,type Front,type Trade} from './footprints'
 import {bayCount,paneCount,shopByRoof,type Store} from './placement'
+import {houseFront} from './houses'
 import type {Ground} from './landmarks'
 
 const walls=[0xebb784,0xffedce,0xe6ebdc,0xf0d18e,0x8bb5ad,0xd9a48b,0xa4b8bd,0xfff5de]
@@ -254,7 +255,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Use one shell for the map, collision edges, pitched eaves and street bays.
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
-                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[]) {
+                         ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[],homes?:HomeFront[]) {
   record=streetRecord(record)
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
@@ -284,7 +285,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     }
     if(width<2.4)continue
     const front=fronts.includes(i)
-    const primary=i===fronts[0]
+    const matched=modern&&homes?.length
+    const primary=i===(matched?homes[0][0]:fronts[0])
     // The former oil works has a service court with clerestory vents
     // around the stack (EAU 14).
     if(id===6460&&i>=5&&i<=9){
@@ -298,7 +300,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     }
     if(detail&&front){
       // Skirting, eaves and downpipes follow the measured edge, including slopes.
-      side.add('brick',tiled?0xc9a78d:0xa2a29d,0,(base+.38)/2,.058,width,.38-base,.12)
+      if(!matched)side.add('brick',tiled?0xc9a78d:0xa2a29d,0,(base+.38)/2,.058,width,.38-base,.12)
       if(tiled&&width>4){
         const pipe=width*.5-.16
         side.add('post',0xc6ba9f,pipe,h*.5,.27,.104,h,.104)
@@ -308,7 +310,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
           side.box(0x6e3d29,dx-width*.5,h-.168,.097,.081,.133,.387)
       }
     }
-    if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined,
+    if(detail&&front&&matched){
+      const home=homes.find(([edge])=>edge===i)
+      if(home)houseFront(side,width,h/floors,ground,home,seed+i,distance<65,style.use==='a')
+      else sideLights(side,width,h/floors,1,trim,seed+i,distance<58)
+    }else if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined,
       modern&&frontsByUse?frontsByUse.filter(([edge])=>edge===i):[],distance<65)
     if(detail&&modern&&!front&&floors<=2&&exposed?.includes(i))
       sideLights(side,width,h,floors,trim,seed+i,distance<58)
