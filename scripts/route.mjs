@@ -372,6 +372,19 @@ try{
       g.switchEra()
       if(blocked(...g.position))throw new Error('Trapped on return to shop '+id)
     }
+    const booth=taxiBooth.world(0,.079)
+    g.travel({name:taxiView.name,entry:booth,spawn:booth,pitch:.023,custom:true})
+    if(Math.hypot(g.position[0]-booth[0],g.position[1]-booth[1])>.01)throw new Error('Lost booth favourite')
+    for(let i=0;i<2;i++){
+      g.switchEra()
+      if(blocked(...g.position)||taxiBooth.local(...g.position)[1]<1.247)
+        throw new Error('Trapped behind the taxi rank in '+g.era)
+    }
+    for(const p of [matrizFrame.world(10.745,3.762),matrizFrame.world(11.653,-18.598),matrizFrame.world(-1,-24.81)]){
+      if(!blocked(...p))throw new Error('Unprotected bank at '+p)
+      g.travel({name:'Praça Tiradentes',entry:p,spawn:p,pitch:.023,custom:true})
+      if(blocked(...g.position))throw new Error('Custom pin remained inside bank at '+p)
+    }
     g.position=stationFrame.world(15,-11)
     g.city.update(...g.position)
     g.switchEra()

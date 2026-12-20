@@ -147,8 +147,13 @@ function westGarden(b:Batch,walls:Walls,lawn:Surface,ground:Ground,lights:Pair[]
   const rear=wing(b,walls,ground,chapel,-1)
   const front=wall(north.at(-1)!,centre.at(-1)!,[9.388,6.178,3.254,.024],[3])
   const back=wall(rear.at(-1)!,gardenCorner,[-11.673,-14.757,-18.148,-21.588,-24.776,-27.79],[2,5])
-  lawn.patch([...north.slice(0,-1),...front,...centre.slice(0,-1).reverse()].map(cm),grass,0,.814)
-  lawn.patch([...rear.slice(0,-1),...back,f.world(9.766,-30.76),f.world(9.766,-21.015),f.world(9,-21.015)].map(cm),grass,0,.919)
+  for(const patch of [
+    [...north.slice(0,-1),...front,...centre.slice(0,-1).reverse()],
+    [...rear.slice(0,-1),...back,f.world(9.766,-30.76),f.world(9.766,-21.015),f.world(9,-21.015)]
+  ]){
+    lawn.patch(patch.map(cm),grass,0,.851)
+    walls.enclose(patch)
+  }
   for(const [u,v,h,r] of [[11.502,-10.652,3.138,2.103],[11.558,-13.958,3.232,2.375],[11.721,-17.479,3.453,2.245]]){
     const [x,z]=f.world(u,v)
     const root=b.at(x,grass(x,z),z,h)

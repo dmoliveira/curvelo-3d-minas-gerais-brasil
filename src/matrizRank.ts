@@ -142,7 +142,9 @@ export function parishRank(b:Batch,walls:Walls,ground:Ground,bank:Ground,corner:
     const low=ground(x,z)+.372
     return low+(bank(x,z)-low)*blend
   }
-  lawn.patch([...curve,f.world(9.766,-21.015),f.world(9.766,-30.76)].map(cm),turf,0,.691)
+  const garden=[...curve,f.world(9.766,-21.015),f.world(9.766,-30.76)]
+  lawn.patch(garden.map(cm),turf,0,.691)
+  walls.enclose(garden)
   const paved:Pair[]=[...curb,[181.91,-266.096],[181.758,-268.458],[161.216,-265.861],[156.92,-259.944]]
   walk.patch(paved.map(cm),ground,.043,.814)
   const bays:Pair[]=[...curb.slice(1,7),[176.496,-251.491],[162.82,-250.871],[154.499,-251.147]]

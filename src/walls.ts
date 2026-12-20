@@ -1,0 +1,51 @@
+import type {Pair} from './places'
+
+type Wall={x:number,z:number,w:number,d:number,c:number,s:number}
+type Boundary={west:number,east:number,north:number,south:number,ring:Pair[]}
+
+const tile=(x:number)=>Math.floor(x/12)
+const key=(u:number,v:number)=>u+v*65536
+
+export class Walls {
+  items:Wall[]=[]
+  private tiles=new Map<number,Wall[]>()
+  private closed:Boundary[]=[]
+  add(x:number,z:number,width:number,depth:number,angle=0){
+    const w=width/2+.32,d=depth/2+.32,c=Math.cos(angle),s=Math.sin(angle)
+    const wall={x,z,w,d,c,s}
+    this.items.push(wall)
+    // Index the entire rotated wall including the 32 cm walking radius.
+    // A query needs just one bucket, even along a diagonal street.
+    const dx=Math.abs(c)*w+Math.abs(s)*d,dz=Math.abs(s)*w+Math.abs(c)*d
+    for(let u=tile(x-dx);u<=tile(x+dx);u++){
+      for(let v=tile(z-dz);v<=tile(z+dz);v++){
+        const index=key(u,v),list=this.tiles.get(index)
+        if(list)list.push(wall)
+        else this.tiles.set(index,[wall])
+      }
+    }
+  }
+  // Narrow edging keeps a walker out but a pin can land right inside
+  // an enclosed bank. Reject the full planting polygon for both cases.
+  enclose(ring:Pair[]){
+    const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
+    this.closed.push({west:Math.min(...xs),east:Math.max(...xs),north:Math.min(...zs),south:Math.max(...zs),ring})
+  }
+  blocked(x:number,z:number){
+    const list=this.tiles.get(key(tile(x),tile(z)))
+    if(list)for(const a of list){
+      const dx=x-a.x,dz=z-a.z
+      if(Math.abs(dx*a.c-dz*a.s)<a.w&&Math.abs(dx*a.s+dz*a.c)<a.d)return true
+    }
+    for(const {west,east,north,south,ring} of this.closed){
+      if(x<west||x>east||z<north||z>south)continue
+      let inside=false
+      for(let j=0,i=ring.length-1;j<ring.length;i=j++){
+        const [a,c]=ring[i],[u,v]=ring[j]
+        if((c>z)!==(v>z)&&x<a+(u-a)*(z-c)/(v-c))inside=!inside
+      }
+      if(inside)return true
+    }
+    return false
+  }
+}

@@ -20,7 +20,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {avenueStops,taxiView,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -139,6 +139,7 @@ export class Game {
       this.destination={name:previous.square,entry:previous.entry}
     const shop=!present&&insideEntry(...this.position)
     if(shop)this.position=shop.frame.world(0,1.49)
+    if(!present&&inBooth(...this.position))this.position=taxiBooth.world(0,1.917)
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }
@@ -253,7 +254,7 @@ export class Game {
       const map=cartography(this.city.atlas,this.city.blocks)
       const clear=(p:Pair)=>!this.walls.blocked(...p)&&!this.city.walls.blocked(...p)
         &&(prefs.era!=='1963'||!this.sites.coaches.blocked(...p))
-        &&(!map.obstructed(p)||!!inside(this.sites.rooms,...p)||prefs.era==='Hoje'&&!!insideEntry(...p))
+        &&(!map.obstructed(p)||!!inside(this.sites.rooms,...p)||prefs.era==='Hoje'&&(!!insideEntry(...p)||inBooth(...p)))
       let safe=clearArrival(spawn,clear)
       if(!safe){
         const street=nearestStreet(this.city.atlas,spawn)!.at

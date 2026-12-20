@@ -264,16 +264,4 @@ export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:
   return obj
 }
 
-export class Walls {
-  items:{x:number;z:number;w:number;d:number;c:number;s:number}[]=[]
-  add(x:number,z:number,w:number,d:number,angle=0) {
-    this.items.push({x,z,w:w/2+.32,d:d/2+.32,c:Math.cos(angle),s:Math.sin(angle)})
-  }
-  blocked(x:number,z:number) {
-    for(const a of this.items) {
-      const dx=x-a.x,dz=z-a.z
-      if(Math.abs(dx*a.c-dz*a.s)<a.w && Math.abs(dx*a.s+dz*a.c)<a.d)return true
-    }
-    return false
-  }
-}
+export {Walls} from './walls'
