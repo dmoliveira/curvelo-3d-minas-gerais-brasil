@@ -1,5 +1,5 @@
 import type {Building} from './footprints'
-import {basilicaFrame,cinemaFrame,matrizFrame,stationFrame} from './placement'
+import {basilicaFrame,cinemaFrame,hallFrame,hallEntrance,matrizFrame,stationFrame} from './placement'
 import {version} from '../package.json'
 
 export type Pair = [number,number]
@@ -64,13 +64,14 @@ export const places: Place[] = [
     more:'https://curvelo.mg.gov.br/wp-content/uploads/2025/12/ATA-171-2.pdf#page=17',
   },
   {
-    name:'Prefeitura Municipal',square:'Avenida Dom Pedro II',spawn:[160,-273],entry:[144.6,-273],pitch:.18,
+    name:'Prefeitura Municipal',square:'Avenida Dom Pedro II, 487',
+    spawn:hallFrame.world(-2.55,18.6),entry:hallEntrance,pitch:.244,
     pt:'A sede da Prefeitura fica na Avenida Dom Pedro II, 487. Já a Câmara Municipal ocupa outro endereço, na Rua Prefeito Irineu Moreira Gonzaga.',
     en:'City Hall is at 487 Avenida Dom Pedro II. The City Council is a different building on Rua Prefeito Irineu Moreira Gonzaga.',
     source:'Prefeitura de Curvelo',url:'https://curvelo.mg.gov.br/',
-    today:'A avenida liga o centro cívico à região da Basílica. Perto daqui, o antigo Liceu, no nº 651, também faz parte do inventário de Curvelo.',
-    todayEn:'The avenue links the civic centre with the basilica district. Nearby, the former Liceu at no. 651 is also in the city’s heritage inventory.',
-    more:inventory,
+    today:'Procure o número 487 sob as bandeiras. A entrada fica à esquerda do centro da fachada. Nos dois andares acima, as janelas formam duas faixas compridas de vidro.',
+    todayEn:'Look for 487 beneath the flags. The entrance sits left of centre, below two long bands of windows across the upper floors.',
+    more:'https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg',
   },
   {
     name:'Matriz de Santo Antônio',square:'Praça Tiradentes',spawn:[166.65,-241],entry:matrizFrame.world(0,22),pitch:.28,

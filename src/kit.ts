@@ -130,7 +130,7 @@ export class Batch {
   }
 }
 
-export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:number,h:number,angle=0,ink='#2e302a',bg='#f8dfac') {
+export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:number,h:number,angle=0,ink='#2e302a',bg:string|null='#f8dfac') {
   const sheet=document.createElement('canvas')
   // Individual letters of the cinema sign need much smaller textures than
   // full-width banners. Keep the same drawing coordinates for both.
@@ -139,15 +139,17 @@ export function sign(parent:T.Object3D,text:string,x:number,y:number,z:number,w:
   const ctx=sheet.getContext('2d')!
   const height=1024*h/w
   ctx.scale(sheet.width/1024,sheet.height/height)
-  ctx.fillStyle=bg;ctx.fillRect(0,0,1024,height)
-  ctx.fillStyle=ctx.strokeStyle=ink
-  ctx.lineWidth=4;ctx.strokeRect(10,10,1004,height-20)
+  if(bg){
+    ctx.fillStyle=bg;ctx.fillRect(0,0,1024,height)
+    ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.strokeRect(10,10,1004,height-20)
+  }
+  ctx.fillStyle=ink
   ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.font=`bold ${height*.64}px Georgia`
+  ctx.font=`bold ${height*.64}px ${bg?'Georgia':'sans-serif'}`
   ctx.fillText(text,512,height*.55,950)
   const map=new T.CanvasTexture(sheet)
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-  const obj=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}))
+  const obj=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,alphaTest:bg?0:.4}))
   obj.rotation.y=angle;obj.position.set(x,y,z)
   parent.add(obj)
   return obj

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {modelRoofs,facades} from '../src/placement.ts'
+import {modelRoofs,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {outline,profile} from '../src/footprints.ts'
 import blocks from '../public/city/blocks.json' with {type:'json'}
 
@@ -35,6 +35,10 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(today.floors>=4)tall++
 }
 for(const id of modelRoofs)assert(ids.has(id))
+// The civic lot includes a garden. Check the door against the public
+// office address point at number 487 and the projected office frontage.
+assert(Math.hypot(hallEntrance[0]-144.2,hallEntrance[1]+268.9)<1)
+for(const [x,z] of hallRoof)assert(hallFrame.local(x/100,z/100)[1]<.01)
 // A new source order or a clipped frontage must not displace the model.
 for(const {id,frame} of facades){
   const points=outline(Object.values(blocks.cells).flat().find(row=>row[2]===id))

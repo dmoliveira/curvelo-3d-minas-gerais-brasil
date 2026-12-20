@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {outline} from './footprints'
-import {facades} from './placement'
+import {facades,hallFrame,hallRoof} from './placement'
 import type {Blocks} from './places'
 
 const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
@@ -250,25 +250,121 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
     sign(modern,letter,-9.25,3.97-j*.45,.62,.6,.46,0,'#2d2320','#ffb74d')
 }
 
+// Avenida Dom Pedro II, 487. The municipal photo shows three levels, a
+// broad blank pier on the left and two continuous bands of office windows.
+function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
+  const render=0xe8edee,frame=0xf9f6ee,aluminium=0xb5b5af
+  b.box(render,0,6.5,.01,21.61,13.45,.21)
+  b.box(frame,0,13.21,.038,21.72,.18,.32)
+  b.box(0x947e70,5.36,.97,.15,10.74,2.14,.16)
+  b.box(0x776358,-8.1,.37,.15,5.42,.98,.14)
+  const ribbon=(x:number,y:number,width:number,height:number,count:number)=>{
+    const span=width/count
+    b.box(0x526467,x,y,.14,width,height,.14)
+    for(let i=0;i<count;i++){
+      const dx=x-width/2+(i+.5)*span
+      b.add('glass',0x758c93,dx,y,.23,span-.036,height-.024,.096)
+      if((i*3+count)%7<3){
+        // Venetian blinds at varying depths behind the exterior grille.
+        const h=height*(i%3===0?.41:.83)
+        b.box(i%2?0xd6cec1:0xcac4b4,dx,y+(height-h)/2,.29,span-.074,h,.046)
+        for(let j=1;j<10;j++)b.box(aluminium,dx,y+height/2-h*j/10,.32,span-.076,.018,.025)
+      }
+      b.box(frame,dx-span/2,y,.33,.058,height,.1)
+    }
+    b.box(frame,x,y+height*.29,.33,width,.076,.109)
+    for(const k of sides){
+      b.box(frame,x+k*width/2,y,.33,.17,height+.42,.5)
+      b.box(frame,x,y+k*height/2,.33,width+.14,.18,.56)
+    }
+  }
+  ribbon(5.41,2.13,10.28,1.26,10)
+  ribbon(2.59,5.33,15.97,3.13,18)
+  ribbon(2.59,9.91,15.97,2.71,18)
+  for(let j=0;j<112;j++)b.box(aluminium,-5.29+j*.142,5.33,.5,.026,3.09,.055)
+  for(const y of [4.18,6.47])b.box(aluminium,2.59,y,.508,15.95,.042,.072)
+  // The four air conditioners are only present in Hoje.
+  for(const [x,y] of [[-3,8.76],[2.37,8.76],[7.72,8.76],[1.49,6.54]]){
+    services.box(0xd8d4c7,x,y,.76,.83,.56,.72)
+    services.add('post',0x626462,x,y,1.13,.44,.043,.44,0,0,pi/2)
+    for(let k=-3;k<=3;k++)services.box(aluminium,x+k*.06,y,1.17,.018,.44,.043)
+    services.box(0x7e7a74,x,y-.34,.72,1.02,.089,.96)
+  }
+  // Recessed entrance below the flags.
+  b.box(0x233337,-2.55,1.58,.196,5.44,3.24,.13)
+  for(const k of sides){
+    b.box(frame,-2.55+k*2.72,1.57,.45,.21,3.39,.71)
+    b.box(aluminium,-2.55+k*1.05,1.54,.32,.042,3.04,.058)
+    b.box(0xdacfaf,-2.55+k*.11,1.19,.39,.038,.6,.081)
+  }
+  for(let j=0;j<4;j++){
+    const x=-2.55+(j-1.5)*1.29
+    b.add('glass',0x405c64,x,1.52,.279,1.25,2.99,.038)
+    b.box(0x428164,x,1.39,.318,1.26,.15,.022)
+  }
+  b.box(frame,-2.55,3.42,.4,5.72,.45,.94)
+  b.box(0xa7a49b,-2.55,.021,.76,5.54,.15,1.54)
+  sign(root,'P R E F E I T U R A',-8.07,4.93,.139,3.85,.81,0,'#465356',null)
+  sign(root,'M U N I C I P A L',-8.07,4.12,.139,3.85,.81,0,'#465356',null)
+  sign(root,'4 8 7',-2.55,3.44,.89,1.15,.63,0,'#464a49',null)
+  for(const k of [-1,0,1]){
+    const pole=b.at(-2.55+k*.79,3.69,.76)
+    pole.add('post',aluminium,0,1.59,.31,.052,3.31,.052,0,0,.19)
+    pole.add('ball',0xd4af56,0,3.26,.63,.113,.113,.113)
+    const base=k===-1?white:0x24784e
+    for(let i=0;i<6;i++){
+      const flap=pole.at(-.09-i*.071,2.12,.68+.062*Math.sin(1.7*i),Math.cos(i*1.7)*.59)
+      flap.box(k===1&&i===3?white:base,0,0,0,.131,1.99-i*.084,.061,0,-.13)
+    }
+    if(k===0){
+      pole.box(0xf1bd30,-.29,2.14,.81,.34,.36,.043,0,pi/4)
+      pole.add('disk',0x304b84,-.29,2.14,.844,.25,.25,1)
+    }else pole.add('gable',0xbd4331,-.28,2.11,.81,.29,.35,.042)
+  }
+  // The planted beds flank a clear approach from the avenue.
+  for(const [x,w] of [[-8.11,5.21],[5.45,10.53]]){
+    b.box(0x998778,x,.16,.84,w,.44,1.61)
+    b.box(0x526434,x,.39,.84,w-.13,.11,1.46)
+    block(x,.84,w,1.61)
+    for(let j=0;j<Math.floor(w/1.16);j++){
+      const shrub=b.at(x-w/2+.66+j*1.16,.35,1)
+      const high=x<0?1.1:.75+.26*Math.sin(j*1.21)
+      for(let n=0;n<3;n++)shrub.add('leaf',0x99b07c,0,.11+high/2,0,1.83,high*1.56,1,n*pi/3+j)
+      if(x<0&&j%2===1){
+        for(let n=0;n<10;n++){
+          const branch=shrub.at(0,.68,0,n*2.39)
+          branch.add('blade',n%2?0x455d34:0x668057,.36,.58,0,.22,1.57,.19,0,-.51-n*.064)
+        }
+      }else if(j===1||j===4){
+        shrub.add('trunk',wood,0,1,0,.16,2.03,.16)
+        for(let n=0;n<4;n++)shrub.add('leaf',j===1?0x90a678:0xc2c99d,0,1.77,0,2.01,2.34,1,n*pi/4)
+      }
+    }
+  }
+}
+
 export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:Materials,walls:Walls,blocks:Blocks){
   const modern=new T.Group()
   const records=Object.values(blocks.cells).flat()
-  for(const {frame,id} of facades){
+  const offices=new T.Group()
+  const parapets:Record<number,number>={14884:13.26,8272:5.75,2329:7.26,2408:8.57,13816:4.92}
+  for(const {frame,id} of [...facades,{frame:hallFrame,id:14884}]){
     const root=site(frame.east,frame.south,frame.yaw),b=new Batch()
     const block:Block=(x,z,w,d,yaw=0)=>walls.add(...frame.world(x,z),w,d,frame.yaw+yaw)
-    const points=outline(records.find(row=>row[2]===id)!)
+    const points=id===14884?hallRoof.map(([x,z])=>new T.Vector2(x/100,z/100))
+      :outline(records.find(row=>row[2]===id)!)
     const ring=points.map(p=>{
       const [x,z]=frame.local(p.x,p.y)
       return new T.Vector2(x,-z)
     })
     const base=id===2408?4.22:-1.3
-    const top=id===8272?5.75:id===2329?7.26:id===2408?8.57:4.92
+    const top=parapets[id]
     const shell=new T.ExtrudeGeometry(new T.Shape(ring),{depth:top-base,bevelEnabled:false})
     const plaster=m.types.wall[1].clone()
     // Scale the shell UVs once so colour, normal and roughness stay aligned.
     const uv=shell.getAttribute('uv')
     for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.54,uv.getY(i)*.54)
-    plaster.color.set(id===2408?0xffedc7:0xfff7e4)
+    plaster.color.set(id===2408?0xffedc7:id===14884?0xe8edee:0xfff7e4)
     const body=new T.Mesh(shell.rotateX(-pi/2).translate(0,base,0),plaster)
     body.castShadow=body.receiveShadow=true
     root.add(body)
@@ -276,11 +372,17 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
       const a=points[i],p=points[(i+1)%points.length]
       walls.add((a.x+p.x)/2,(a.y+p.y)/2,a.distanceTo(p),.21,Math.atan2(a.y-p.y,p.x-a.x))
     }
+    if(id===14884){
+      const services=new Batch()
+      cityHall(b,block,root,services)
+      offices.add(services.build(m))
+      root.add(offices)
+    }
     if(id===13816)club(b,block)
     if(id===2329)liceu(b,block)
     if(id===8272)school(b,block)
     if(id===2408)hotel(b,block,root,modern)
     root.add(b.build(m))
   }
-  return [modern]
+  return [modern,offices]
 }

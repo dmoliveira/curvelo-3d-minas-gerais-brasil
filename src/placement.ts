@@ -14,6 +14,14 @@ function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
 }
 export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
 export const matrizFrame=frontage([163.77,-266.14],[182.51,-267.16],21) // w261098605
+// OSM w550312351 includes the open southern end of the plot. Microsoft
+// roof 14884 (projected centimetres) locates the six corners of the offices.
+export const hallRoof:Pair[]=[
+  [11970,-26262],[12109,-28230],[13646,-28123],[13659,-28309],[14346,-28261],[14194,-26107]
+]
+const corner=(i:number):Pair=>[hallRoof[i][0]/100,hallRoof[i][1]/100]
+export const hallFrame=frontage(corner(5),corner(4),0)
+export const hallEntrance=hallFrame.world(-2.55,.98)
 export const cinemaFrame=frontage([113.54,-22.74],[110.69,7.53],0) // w558565161
 // Fit the supplied 26.4 m study between the two mapped frontage corners.
 export const cinemaScale=Math.hypot(113.54-110.69,7.53+22.74)/26.4

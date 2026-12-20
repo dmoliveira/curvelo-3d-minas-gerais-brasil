@@ -206,70 +206,59 @@ function station(b:Batch) {
   for(const z of [-4,0,4])b.add('light',0xffeab2,0,4.78,z,.72,.11,.72)
 }
 
-function civic(b:Batch,church:boolean) {
-  const w=church?18:29
-  const trim=church?0xe8bc75:0x755842
-  b.add('wall',0xfcf3da,0,5,0,w,10,church?42:24)
-  const face=b.at(0,0,church?21:12)
-  if(church) {
-    gable(b,0,10,0,w+.32,2.36,42.6,0x99492f)
-    face.box(0xfffaef,0,5,.03,11,10,.05)
-    b.box(cream,0,10.06,21.26,12,2.56,.51)
-    b.add('disk',cream,0,11.1,21.57,6.1,5.37,1)
-    b.add('arch',trim,0,11.1,21.64,6.1,5.37,.9)
-    cross(b,0,14.34,21.47)
-    for(const s of sides) {
-      b.box(0xfffaef,s*7,7.8,19,3.9,15.6,5.24)
-      for(let j=0;j<6;j++)b.box(0xe6c594,s*7,j*.3+.15,21.71,4.21-j*.05,.276,.48-j*.046)
-      for(const y of [1,9.9,11,15.6])b.box(trim,s*7,y,19,4.32,.4,5.63)
-      portal(b,s*7,11.71,21.63,1.44,2.28,trim)
-      gable(b,s*7,14.52,21.81,2.18,.47,.35,trim)
-      if(s===1)for(let j=0;j<12;j++)b.box(0xf8ead4,s*7,11.77+.178*j,21.82,1.4,.16,.14,0,0,.21)
-      for(const k of sides) {
-        b.box(trim,s*7+k*1.75,7.9,21.65,.32,15.6,.31)
-        b.add('spire',cream,s*7+k*1.75,16.41,21.65,.58,1.45,.58)
-        b.add('ball',gold,s*7+k*1.75,16.99,21.65,.29,.42,.29)
-      }
-      for(const [x,z] of [[s*7,21.65],[s*3.59,21.1]]){
-        portal(b,x,5.26,z,1.14,1.78,trim)
-        gable(b,x,7.63,z+.2,1.85,.39,.32,trim)
-        b.box(trim,x,5.18,z+.22,1.68,.16,.44)
-        b.box(0xfff7df,x,5.49,z+.15,1.12,.61,.14)
-        b.add('blade',trim,x,4.85,z+.19,.41,.54,.25)
-      }
-      b.add('spire',white,s*7,17.82,19,5.24,4.6,5.24,pi/8)
-      for(const k of sides){
-        b.box(trim,s*7+k*.96,17.45,20.34,.11,4.06,.12,0,k*.42,-.38)
-        b.add('ball',trim,s*7+k*.94,17.63,20.31,.22,.37,.24)
-      }
-      b.add('ball',gold,s*7,20,19,.74,.83,.74)
-      b.add('ring',gold,s*7,20.95,19,1.03,1.03,.68)
-      cross(b,s*7,20.72,19)
-      b.add('roof',0xffdfbd,s*4.5,11.27,0,9.47,.22,42,0,-s*.26)
-      face.add('ring',trim,s*1.56,11.46,.74,1.11,1.27,1.2)
-      face.add('ring',trim,s*2.21,10.67,.72,.79,.92,1.1)
-      for(let j=0;j<6;j++)face.add('ball',trim,s*(1.06+j*.25),10.38-.37*Math.sin(j*pi/5),.74,.29,.29,.25)
-      face.add('arch',trim,s*3.72,8.85,.57,4.75,3.31,1)
-      face.box(trim,s*3.06,8.76,.4,5.05,.15,.48)
-      face.add('blade',trim,s*1.25,10.88,.69,1.57,1,.2,0,-s*.44)
-      face.add('post',cream,s*1.71,2.28,.39,.41,4.45,.41)
-      for(const y of [.29,3.98,4.35])face.add('post',trim,s*1.71,y,.39,.63,.29,.63)
-      for(let i=0;i<7;i++) portal(b.at(9*s,0,i*5.55-18,s*pi/2),0,3,0,1.9,3.25,trim)
+function matriz(b:Batch) {
+  const w=18,trim=0xe8bc75
+  b.add('wall',0xfcf3da,0,5,0,w,10,42)
+  const face=b.at(0,0,21)
+  gable(b,0,10,0,w+.32,2.36,42.6,0x99492f)
+  face.box(0xfffaef,0,5,.03,11,10,.05)
+  b.box(cream,0,10.06,21.26,12,2.56,.51)
+  b.add('disk',cream,0,11.1,21.57,6.1,5.37,1)
+  b.add('arch',trim,0,11.1,21.64,6.1,5.37,.9)
+  cross(b,0,14.34,21.47)
+  for(const s of sides) {
+    b.box(0xfffaef,s*7,7.8,19,3.9,15.6,5.24)
+    for(let j=0;j<6;j++)b.box(0xe6c594,s*7,j*.3+.15,21.71,4.21-j*.05,.276,.48-j*.046)
+    for(const y of [1,9.9,11,15.6])b.box(trim,s*7,y,19,4.32,.4,5.63)
+    portal(b,s*7,11.71,21.63,1.44,2.28,trim)
+    gable(b,s*7,14.52,21.81,2.18,.47,.35,trim)
+    if(s===1)for(let j=0;j<12;j++)b.box(0xf8ead4,s*7,11.77+.178*j,21.82,1.4,.16,.14,0,0,.21)
+    for(const k of sides) {
+      b.box(trim,s*7+k*1.75,7.9,21.65,.32,15.6,.31)
+      b.add('spire',cream,s*7+k*1.75,16.41,21.65,.58,1.45,.58)
+      b.add('ball',gold,s*7+k*1.75,16.99,21.65,.29,.42,.29)
     }
-    face.add('disk',white,0,11.48,.82,2.15,2.15,1)
-    face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
-    gable(face,0,4.46,.5,4.43,1.25,1,trim)
-    rose(face,6.14,1.06,1.01,trim)
-    portal(face,0,0,.11,2.73,3.06,trim,true)
-  } else {
-    for(let i=-4;i<=4;i++) {
-      portal(face,i*3,6,0,1.48,2.33,trim)
-      portal(face,i*3,i?1:0,0,1.76,i?2:3,trim,!i)
+    for(const [x,z] of [[s*7,21.65],[s*3.59,21.1]]){
+      portal(b,x,5.26,z,1.14,1.78,trim)
+      gable(b,x,7.63,z+.2,1.85,.39,.32,trim)
+      b.box(trim,x,5.18,z+.22,1.68,.16,.44)
+      b.box(0xfff7df,x,5.49,z+.15,1.12,.61,.14)
+      b.add('blade',trim,x,4.85,z+.19,.41,.54,.25)
     }
-    for(const y of [4.3,5,10])b.box(trim,0,y,0,30,.23,24.68)
-    for(const x of [-6,-3,3,6])face.add('post',white,x,2.11,2,.48,4.22,.48)
-    face.box(white,0,4.22,1.2,15,.31,3.1)
+    b.add('spire',white,s*7,17.82,19,5.24,4.6,5.24,pi/8)
+    for(const k of sides){
+      b.box(trim,s*7+k*.96,17.45,20.34,.11,4.06,.12,0,k*.42,-.38)
+      b.add('ball',trim,s*7+k*.94,17.63,20.31,.22,.37,.24)
+    }
+    b.add('ball',gold,s*7,20,19,.74,.83,.74)
+    b.add('ring',gold,s*7,20.95,19,1.03,1.03,.68)
+    cross(b,s*7,20.72,19)
+    b.add('roof',0xffdfbd,s*4.5,11.27,0,9.47,.22,42,0,-s*.26)
+    face.add('ring',trim,s*1.56,11.46,.74,1.11,1.27,1.2)
+    face.add('ring',trim,s*2.21,10.67,.72,.79,.92,1.1)
+    for(let j=0;j<6;j++)face.add('ball',trim,s*(1.06+j*.25),10.38-.37*Math.sin(j*pi/5),.74,.29,.29,.25)
+    face.add('arch',trim,s*3.72,8.85,.57,4.75,3.31,1)
+    face.box(trim,s*3.06,8.76,.4,5.05,.15,.48)
+    face.add('blade',trim,s*1.25,10.88,.69,1.57,1,.2,0,-s*.44)
+    face.add('post',cream,s*1.71,2.28,.39,.41,4.45,.41)
+    for(const y of [.29,3.98,4.35])face.add('post',trim,s*1.71,y,.39,.63,.29,.63)
+    for(let i=0;i<7;i++) portal(b.at(9*s,0,i*5.55-18,s*pi/2),0,3,0,1.9,3.25,trim)
   }
+  face.add('disk',white,0,11.48,.82,2.15,2.15,1)
+  face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
+  gable(face,0,4.46,.5,4.43,1.25,1,trim)
+  rose(face,6.14,1.06,1.01,trim)
+  portal(face,0,0,.11,2.73,3.06,trim,true)
 }
 
 // 2025 inventory CP 05: a cantilever of folded concrete rising from a
@@ -618,14 +607,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     const inner=Math.sign(end)*1.4
     walls.add(...stationFrame.world((end+inner)/2,0),Math.abs(end-inner),14.8,stationFrame.yaw)
   }
-  const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>civic(b,true))
+  const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,matriz)
   walls.add(matrizFrame.east,matrizFrame.south,18,43,matrizFrame.yaw)
   const updateClock=towerClock(parish,m)
   sign(parish,'IHS',0,11.48,21.92,1.22,.68,0,'#b18042','#fff6dc')
-  // Occupy the rectangular northern portion of the triangular lot; the south
-  // edge follows the diagonal alignment of R. Prefeito Irineu Moreira Gonzaga.
-  const hall=build(132,-273,pi/2,b=>civic(b,false));walls.add(132,-273,29,24,pi/2)
-  sign(hall,'PREFEITURA MUNICIPAL',0,4.37,14.81,10,.82)
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,lot))
   streetSigns.push(...historicFronts(site,m,walls,blocks))
   streetSigns.push(archive(site(...archiveCentre,0),m,walls))
@@ -640,7 +625,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     [-5,393,1.03,'PRAÇA CENTRAL DO BRASIL'],
     [10,333,.1,'R. VISCONDE DE OURO PRETO'],
     [105.4,-23.7,-1.02,'PRAÇA BENEDITO VALADARES'],
-    [158,-267,.5,'PRAÇA TIRADENTES'],
+    [158,-257,.5,'PRAÇA TIRADENTES'],
     [75,409,-1.2,'AV. ANTÔNIO OLINTO'],
     [269,676,.25,'PRAÇA TANCREDO NEVES'],
     [63,648,-1.32,'PRAÇA DE ESPORTES'],

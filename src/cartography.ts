@@ -1,5 +1,5 @@
 import {outline} from './footprints'
-import {modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
+import {hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
 // The main map and the HUD share these paths. Map coordinates are local
@@ -56,10 +56,11 @@ export class Cartography {
     for(const line of atlas.waterways)this.streams.addPath(path(line))
     for(const line of atlas.tracks)this.rail.addPath(path(line))
     for(const [id,,ring] of atlas.sites){
-      // These two boundaries include courts, swimming pools or gardens.
-      const site=id==='w550314548'||id==='w550184607'?this.grounds:this.sites
+      // Some boundaries include gardens, courts or the rest of a civic lot.
+      const site=id==='w550314548'||id==='w550184607'||id==='w550312351'?this.grounds:this.sites
       site.addPath(path(ring))
     }
+    this.sites.addPath(path(hallRoof))
     this.sites.moveTo(coretoCentre[0]+3.3,coretoCentre[1])
     this.sites.arc(...coretoCentre,3.3,0,2*Math.PI)
     for(const [width,line,name,,,direction] of atlas.roads){
