@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.9.0 · Da praça para a avenida
+
+- Escolha **Praça Voluntários da Pátria** no mapa para começar de costas para a basílica. Passe pelo abrigo verde e pelas palmeiras, atravesse a Rua João Camilo de Oliveira e siga pela Avenida Dom Pedro II. A nova rosácea de São Geraldo pode ser vista de dentro e de fora da igreja.
+- Toque no mapa ou pesquise uma rua e escolha **Começar aqui**. O jogo procura um ponto livre perto do local escolhido.
+- Use a estrela para guardar até dez lugares no navegador. **Favoritos → Salvar onde estou** também guarda a direção do olhar. Toque no nome para voltar.
+- O mapa ganhou 51 contornos de telhado e 576 paredes receberam janelas, grades ou cobogós. As [fontes e limitações](SOURCES.md#how-the-buildings-were-placed) explicam como estimamos a posição das construções e os detalhes das fachadas.
+
 ## 0.8.0 · Cinco passeios por Curvelo
 
 - Play in [Português (Brasil)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/). Switch in settings without leaving the street. The map accepts searches such as “city market” and “estación de tren”.

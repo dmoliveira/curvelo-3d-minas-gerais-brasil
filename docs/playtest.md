@@ -1,5 +1,12 @@
 # Curvelo browser and route checks
 
+## 0.9.0 · 20 December 2026
+
+- Compared the rebuilt atlas with the previous 19,013 source records. All previous outlines and height values were retained. The new 51 have independent height and census support. Inspected street views of example additions on Rua Bom Despacho, Rua Vênus Galupo, Rua Coronel José Brígido and Rua Senhor dos Passos. Rebuilding with the exposed wall table preserved all other atlas fields.
+- Checked 19,064 outlines, 1,035 retail openings, 576 secondary walls, 168,445 roof triangles, 8,664 tree candidates and 22,757 traffic poses. Rust formatting and Clippy passed. These checks measure internal consistency. See the [source notes](../SOURCES.md#são-geraldo-to-avenida-dom-pedro-ii) for the extent of the visual comparison.
+- In each era, checked 2,999 samples on the 1,483.394 m Centro route, with no blocked steps. Checked 37 destinations in Hoje and 33 in 1963. Tested the São Geraldo square approach, access to the shelter, the island trunks and both routes across the reopened forecourt. The 21 interiors passed entrance and exit checks in both eras at all three speeds.
+- In Chromium with mouse and emulated touch, tested the square starting position and heading, a free pin, an avenue search and a tap over Lago Sanitária. Checked the ten-place limit, duplicate prevention, deletion, renaming, reload after a language switch and returning to the saved position. Physical phones and a field survey remain untested.
+
 ## 0.8.0 · 20 December 2026
 
 - Checked each end of the market, school and multiuse hall façades against its selected roof, and the chimney centre against the mapped monument. Checked 19,013 outlines, 167,565 roof triangles, 8,667 canopy candidates and 22,757 traffic poses. These checks measure agreement with the atlas. [Source notes](../SOURCES.md#architecture) identify the inferred matches.

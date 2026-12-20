@@ -11,6 +11,24 @@
 
 **[Visita Curvelo en español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/)** · Recorre el centro histórico, entra en la antigua estación de tren y descubre las iglesias de Minas Gerais.
 
+## Da Basílica de São Geraldo à Avenida Dom Pedro II
+
+No menu, abra o **Mapa da cidade**. Toque numa rua ou pesquise o nome dela e escolha **Começar aqui**. Para acompanhar as fotos, procure **Praça Voluntários da Pátria**. Você começa de costas para a basílica. Passe pelo canteiro das palmeiras e olhe para trás ao chegar ao ponto de ônibus. Depois, siga pela Avenida Dom Pedro II.
+
+| Ao sair da praça | Na subida da avenida |
+| --- | --- |
+| ![Canteiro de palmeiras e abrigo de ônibus](docs/images/avenida.jpg) | ![Copas podadas e faixa dupla da avenida](docs/images/arvores.jpg) |
+| **De volta à praça** | **Rosácea de São Geraldo** |
+| ![A basílica vista do ponto de ônibus](docs/images/voluntarios.jpg) | ![Detalhe da rosácea em pedra e vidro](docs/images/rosacea.jpg) |
+
+[Veja também a esquina com a Rua João Camilo de Oliveira](docs/images/esquina.jpg) e [como comparamos esse trecho com a avenida](SOURCES.md#são-geraldo-to-avenida-dom-pedro-ii).
+
+## Guarde até dez lugares
+
+Abra o mapa com **M** ou toque no minimapa. Marque a estrela de um ponto ou escolha **Favoritos → Salvar onde estou** para guardar também a direção do olhar. Toque no nome de um favorito para voltar, no lápis para mudar o nome ou na lixeira para liberar espaço. Os favoritos ficam neste navegador e são compartilhados entre os três idiomas. Pontos a menos de dois metros um do outro contam como o mesmo lugar.
+
+![Mapa com três favoritos em Curvelo](docs/images/favoritos.jpg)
+
 ## Cinco lugares para conhecer em Curvelo
 
 Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **Visitar**. As fotos abaixo mostram a cidade no jogo. As [fontes e estimativas](SOURCES.md#architecture) explicam como reconstruímos cada local.
@@ -29,9 +47,11 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 2. Open **Mapa da cidade** with **M**. Select **Antiga Estação Ferroviária** to travel there, or use the arrow beside a place to point your compass towards its entrance.
 3. Walk through the central arch of the **Centro Cultural**. Look at the pictures on the walls, continue to the far side, then press **T** to bring back the railway platform.
 
+**Choose where you start.** On the title screen open the map, tap a position or search a street and choose **Start here**. A rooftop or water selection moves to a nearby street. Use the star to keep up to ten distinct places on this browser. To save a view, turn to face the scene, open **M → Favorites** and choose **Save my current view**. Tap any saved name to travel there. The pencil and trash buttons let you rename or remove it.
+
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 30 extra destinations in **Hoje** and 26 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 31 extra destinations in **Hoje** and 27 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
@@ -167,18 +187,19 @@ node scripts/traffic.mjs
 node scripts/capture.mjs
 node scripts/play.mjs
 node scripts/languages.mjs
+node scripts/favorites.mjs
 ```
 
-With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (36 in **Hoje**, 32 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (37 in **Hoje**, 33 in **1963**), including the new district stops, lakeshore, five historic façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
 - **Map:** the 1,483.4 m Centro route links the station, Leque e Palco, Cine Teatro Virgínia, Prefeitura, Matriz de Santo Antônio and Basílica de São Geraldo. The modern atlas has 489 distinct street and square names, with two spellings of Rua Benjamin Constant merged. The compass gives a direct bearing and straight-line distance.
 - **Water** follows three lake outlines and six waterway lines. The ground levels off at the banks, then blends back into the terrain. The [reference notes](SOURCES.md#spatial-data) explain the assumed water levels and planting.
 - **Traffic:** zoom in to see arrows on 84 one-way street sections and four roundabouts checked against OpenStreetMap. Cars follow eight continuous circuits through Centro and along Avenida Integração. Other local traffic is simulated.
-- **Buildings:** Microsoft and Google outlines give 19,013 roof polygons. In **Hoje**, 16,765 have satellite height estimates and 8,514 have an approximate use from the 2022 IBGE census. We matched 1,030 likely openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
-- The roof generator calculates ridges and valleys for 5,214 irregular footprints. Of these, 4,601 meet the initial type and floor criteria for tiled roofs in Hoje. Ground clearance determines which of those can be pitched. A further 24 irregular outlines stay flat after failing the geometry checks.
-- The [Meta and WRI canopy map](https://registry.opendata.aws/dataforgood-fb-forestsv2/) supplied estimated heights for 8,667 possible crowns. The renderer leaves space around entrances and applies the same modern vegetation estimates to 1963.
+- **Buildings:** Microsoft and Google outlines give 19,064 roof polygons. In **Hoje**, 16,816 have satellite height estimates and 8,550 have an approximate use from the 2022 IBGE census. We matched 1,035 likely openings to walls on the same named street. Of those, 173 display a broad category from the 2022 survey. Current tenants may differ. Roof shapes, floor counts and façades remain interpretations. [Rebuild the atlas with Rust and Python](SOURCES.md#how-the-buildings-were-placed).
+- The roof generator calculates ridges and valleys for 5,264 irregular footprints. Of these, 4,645 meet the initial type and floor criteria for tiled roofs in Hoje. Ground clearance determines which of those can be pitched. A further 25 irregular outlines stay flat after failing the geometry checks.
+- The [Meta and WRI canopy map](https://registry.opendata.aws/dataforgood-fb-forestsv2/) supplied estimated heights for 8,664 possible crowns. The renderer leaves space around entrances and applies the same modern vegetation estimates to 1963.
 - **Three.js:** the browser builds nearby streets, buildings and foliage, and simulates walking at 60 fixed steps per second. Detailed buildings extend to 245 m from the centre of the loaded area. A single mesh carries simplified walls and roof outlines out to 640 m on the elevation grid. Sun shadows, environment reflections and normal maps use WebGL 2. The illustrated menu is separate from the real-time 3D scene.
 - **Sound:** [Volta à praça](public/audio/praca.mp3) is an original 80-second loop for nylon guitar, flute, bass and percussion. [Score](scripts/seresta.py) · [MIDI](scripts/seresta.mid). Street sounds are synthesized in the browser.
 - **Hosting:** pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). The deployed site is static; there is no application server to maintain.

@@ -43,6 +43,15 @@ try {
     }
     await photo(file)
   }
+  await page.keyboard.press('m')
+  await page.locator('#sights:enabled').waitFor()
+  await page.locator('#sights').selectOption('Praça Voluntários da Pátria')
+  await page.locator('#save-point').click()
+  await page.locator('#overview').click()
+  for(const id of [4,0])await page.locator('.stop-star').nth(id).click()
+  await page.locator('#saved-tab').click()
+  await page.locator('#pin-feedback').waitFor({state:'hidden'})
+  await photo('favoritos')
 } finally {
   await browser.close()
 }
