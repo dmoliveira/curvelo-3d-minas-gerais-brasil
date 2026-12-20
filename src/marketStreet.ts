@@ -74,7 +74,7 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
   const west=-4.134,east=5.031,silver=0xbac0ba
   for(const [z,offset,color] of [
     [-520.769,west,0x42454b],[-515.488,west,0xf2b21b],[-506.713,west,silver],
-    [-485.612,west,0xf0eee6],[-473.592,west,0xe7e6dd],
+    [-485.612,west,0xf0eee6],[-475.149,west,0xe7e6dd],
     [-530.527,east,0x283540],[-523.273,east,0x414743],[-514.394,east,silver],
     [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033]
   ]){

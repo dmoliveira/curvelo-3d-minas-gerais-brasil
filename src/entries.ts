@@ -1,18 +1,10 @@
+import {shopfront} from './hortifruti'
 import {packingCounter} from './embala'
 import {checkout,coffeeCounter} from './superminas'
-import {avenueRoofs} from './avenuePlan'
-import {outline} from './footprints'
-import {frontage} from './placement'
+import {frontage,sharedShops,streetFrame} from './placement'
+export {streetFrame} from './placement'
 import type {Batch,Walls} from './kit'
 import type {Ground} from './landmarks'
-
-// Only the shallow part visible through an open shopfront is represented.
-// Use the same street edge for the jambs, the camera and the way out.
-export function streetFrame(id:number,edge:number){
-  const row=avenueRoofs.find(r=>r[2]===id)!
-  const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
-  return {width:a.distanceTo(b),frame:frontage(a.toArray(),b.toArray(),0)}
-}
 
 // A doorway may occupy only part of a roof edge. The counter, room,
 // return point and map checks all use its own local coordinates.
@@ -21,10 +13,13 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
   const [offset,width]=bay??[0,span]
   const frame=frontage(base.world(offset-width/2,0),base.world(offset+width/2,0),0)
   const counter=-depth+(id===-6325?.477:1.081)
-  return {id,edge,depth,level,clearance,counter,width,frame,offset,span}
+  return {id,edge,depth,level,clearance,counter,width,frame,offset,span,origin:0,name:''}
 }
 type Entry=ReturnType<typeof entry>
-export const openShops=new Map([
+export const openShops:Entry[]=[
+  ...sharedShops.map(({roof:id,edge,width,frame,origin,name})=>({
+    id,edge,frame,origin,name,width,span:width,offset:0,depth:4.078,counter:-2.997,level:.096,clearance:3.02
+  })),
   entry(-22175,0,4.933,.117,3.529,[-1.757,7.122]),
   entry(-8342,0,5.224,.135,3.17,[-.79,9.18]),
   entry(11169,3,4.47,.146,3.02,[.824,3.604]),
@@ -32,7 +27,12 @@ export const openShops=new Map([
   entry(-19907,0,4.111,.111,3.023),
   entry(-13142,0,3.713,.099,3.082),
   entry(-6325,0,2.641,.237,2.867)
-].map(shop=>[shop.id,shop]))
+]
+export const shopsByRoof=new Map<number,Entry[]>()
+for(const shop of openShops){
+  if(!shopsByRoof.has(shop.id))shopsByRoof.set(shop.id,[])
+  shopsByRoof.get(shop.id)!.push(shop)
+}
 
 export function insideEntry(x:number,z:number){
   for(const shop of openShops.values()){
@@ -53,7 +53,7 @@ const white=0xfaf0dc,grey=0x706f69
 export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:number,ground:Ground){
   const {frame,depth:d,width:w,level:y,clearance:top,id,offset,span}=shop
   const rise=ground(frame.east,frame.south)-wall.transform.elements[13]
-  const b=wall.at(offset,rise,0)
+  const b=wall.at(offset+shop.origin,rise,0)
   h-=rise
   const barrier=(x:number,z:number,width:number,depth:number)=>walls.add(...frame.world(x,z),width,depth,frame.yaw)
   const grocery=id===-19907,party=id===-6325,office=id===11169,cafe=id===-27771
@@ -75,7 +75,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   for(const s of [-1,1]){
     b.add('wall',0xd9cbb5,s*(w/2-.114),top/2-.19,-d/2,.192,top+.439,d+.247)
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
-    const jamb=office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
+    const jamb=shop.name?.205:office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)
     b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
@@ -83,7 +83,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     if(id===-22175&&s>0)barrier(2.602,1.393,2.831,.788)
     if(cafe&&s>0)barrier(2.178,-1.118,1.491,.831)
   }
-  if(!party&&!office&&!cafe){
+  if(!party&&!office&&!cafe&&!shop.name){
     const post=grocery?.239:.863
     b.add('wall',color,0,top/2,.088,post,top,.412)
     barrier(0,.088,post,.412)
@@ -93,6 +93,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
   barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  if(shop.name)return shopfront(b,table,shop.name,w,h,color)
   if(office){
     b.add('wood',0x604438,0,1.974,-d+.14,2.83,1.225,.108)
     b.letters('OAB',0xf5eddf,0,2.001,-d+.211,1.364,.687)

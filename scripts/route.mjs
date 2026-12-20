@@ -124,6 +124,7 @@ try{
           for(let v=1.62;v>counter+.76;v-=.073){
             const p=frame.world(u,v),shop=insideEntry(...p)
             if(blocked(...p))obstacles.push(['shop entrance',id,u,v])
+            if(v<0&&shop?.frame!==frame)obstacles.push(['wrong counter',id,u,v])
             const floor=shop?entryFloor(shop,...p,g.city.ground):g.city.ground(...p)
             if(previous!==undefined&&Math.abs(previous-floor)>.05)obstacles.push(['shop floor',id,v])
             previous=floor
@@ -226,8 +227,8 @@ try{
       return {era:g.era,metres,samples,maxStep,viewpoints:views.length,obstacles}
     }
     const modern=scan()
-    for(const {frame,id} of openShops.values()){
-      if(!avenueStops.some(s=>s.roof===id))throw new Error('Shop missing from the map '+id)
+    for(const {frame,id,name} of openShops.values()){
+      if(!avenueStops.some(s=>s.roof===id&&(!name||name===s.name)))throw new Error('Shop missing from the map '+id)
       const spawn=frame.world(id===-6325?0:.73,-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
@@ -253,7 +254,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?59:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?64:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

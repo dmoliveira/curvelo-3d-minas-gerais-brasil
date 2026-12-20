@@ -1,3 +1,4 @@
+import {alleySide,supermarketReturn} from './hortifruti'
 import {agata,rochaFront,workshop} from './rocha'
 import {dentalCentre,embala,grisInfantil,number742,roseShops,verandaHouse,westTower} from './embala'
 import {supermarket} from './superminas'
@@ -13,6 +14,7 @@ import type {Ground} from './landmarks'
 // from the pavement, with positive Z towards the viewer.
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
+  [-7344]:0xffecd1,[-1441]:0xc15d44,[-29379]:0xd79e5c,
   12278:0xfefdf6,12858:0xd5b597,[-9285]:0xfff7ee,10220:0xfff5eb,
   13928:0xfff8e3,13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
@@ -387,6 +389,9 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     dentalOffice(b,w,h,ground)
   }else if(id===-8342){
     if(edge===0)supermarket(b,w,h,close)
+    if(edge===5)supermarketReturn(b,w,h)
+  }else if(id===-1441||id===-7344||id===-29379){
+    if(edge===3&&id!==-7344)alleySide(b,w,h,id===-1441)
   }else if(id===15894&&edge===0){
     roseShops(b,w,h,close,ground)
   }else if(id===-22175&&edge===0){

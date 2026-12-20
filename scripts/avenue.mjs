@@ -32,7 +32,8 @@ try{
   }
   const shops=[['fazendo-a-festa','Fazendo a Festa'],['bar-do-zalem','Bar do Zalem'],['sacolao-santo-antonio','Sacolão Santo Antônio'],
     ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas'],
-    ['embalabem','EmbalaBEM']]
+    ['embalabem','EmbalaBEM'],['bom-paladar','Bom Paladar'],['hortifruti-central','Hortifruti Central'],
+    ['mais-celular','Mais Celular'],['casa-de-carnes-rocha','Casa de Carnes Rocha'],['ponto-do-acai','Ponto do Açaí']]
   for(const [slug,name] of shops){
     await visit(slug)
     assert.equal(await p.locator('#sights').inputValue(),name)
@@ -44,6 +45,9 @@ try{
     await p.locator('#mini').click()
     await p.locator('#sights:enabled').waitFor()
     await p.locator('#saved-tab').click()
+    // Keep the production limit. Make room when testing more than ten stops.
+    if(await p.locator('#saved-count').textContent()==='10/10')
+      await p.locator('#saved-list button[title="Remover dos favoritos"]').first().click()
     await p.locator('#save-here').click()
     await p.locator('#tour-tab').click()
     await p.locator('.place').last().click()

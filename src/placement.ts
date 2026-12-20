@@ -1,4 +1,6 @@
 import {visits} from './venues.ts'
+import {avenueRoofs} from './avenuePlan.ts'
+import {outline} from './footprints.ts'
 import type {Pair,Streets,Viewpoint} from './places'
 
 // Ground control in local metres from the supplied ways.geojson. Two points
@@ -249,9 +251,36 @@ export const stationRooms=[
   {name:'Museu da Cidade',x:-8.25}
 ]
 export const squareName='Praça Voluntários da Pátria'
+export function streetFrame(id:number,edge:number){
+  const row=avenueRoofs.find(r=>r[2]===id)!
+  const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
+  return {width:a.distanceTo(b),frame:frontage(a.toArray(),b.toArray(),0)}
+}
+
+// Keep one polygon for each roof, even where several shops share it.
+// Offsets run from the left corner as seen from the street. Reuse them
+// for the walls, labels, independent counters and map arrivals.
+function shopRow(roof:number,edge:number,bays:[string,number,string?][]){
+  const {width,frame}=streetFrame(roof,edge)
+  let left=-width/2
+  return bays.map(([name,span,number],i)=>{
+    const right=i===bays.length-1?width/2:left+span
+    const unit={roof,edge,name,square:'Avenida Dom Pedro II'+(number?', '+number:''),
+      origin:(left+right)/2,width:right-left,frame:frontage(frame.world(left,0),frame.world(right,0),0)}
+    left=right
+    return unit
+  })
+}
+export const sharedShops=[
+  ...shopRow(-7344,0,[['Hortifruti Central',5.068],['Bom Paladar',0,'689']]),
+  ...shopRow(-1441,0,[['Ponto do Açaí',3.842],['Casa de Carnes Rocha',4.87,'675'],['Mais Celular',0]])
+]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.
 export const avenueStops=[
+  ...sharedShops.map(({frame,name,square,roof})=>({
+    roof,name,square,at:frame.world(0,-.053),entry:frame.world(0,.531),spawn:frame.world(0,8.62),pitch:.101
+  })),
   {roof:-6325,name:'Fazendo a Festa',square:'Avenida Dom Pedro II, 794',at:[160.05,-564.03],
     entry:[159.52,-564.13],spawn:[149.5,-572.73],pitch:.177},
   {roof:-13142,name:'Bar do Zalem',square:'Avenida Dom Pedro II',at:[159.58,-548.53],

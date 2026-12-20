@@ -447,7 +447,7 @@ export class Game {
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)
     if(shop&&shop.frame.local(x,z)[1]<0){
-      el('street').textContent=avenueStops.find(stop=>stop.roof===shop.id)!.name
+      el('street').textContent=shop.name||avenueStops.find(stop=>stop.roof===shop.id)!.name
       el('region').textContent=t('Interior imaginado · Saia pela entrada')
       return
     }

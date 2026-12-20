@@ -73,6 +73,12 @@ export const avenueRoofs=[
   roof(-17528,10,'b',[0],[[162.96,-505.75],[163.48,-498.63],[183.28,-499.67],
     [183.44,-497.63],[187.74,-498.06],[186.88,-507.2]]),
   roof(-4215,10,'b',[0],[[163.49,-498.53],[164.86,-480.61],[184.99,-481.01],[183.17,-499.56]]),
+  // Two low strips between 699 and Beco Manuel Rocha. The rear of
+  // -29379 meets 10127 and gives the shops a shared service wing.
+  // Each shared roof retains one footprint and several separate doors.
+  roof(-7344,9,'b',[0],[[146.89,-464.97],[146.17,-474.36],[128.06,-473.28],[128.37,-463.61]]),
+  roof(-1441,9,'b',[0],[[147.91,-452.06],[146.90,-464.88],[141.86,-464.5],[142.77,-451.78]]),
+  roof(-29379,8,'h',[],[[142.68,-451.78],[141.89,-462.24],[127.96,-461.43],[128.26,-450.98]]),
   // Ágata at 261. The white façade extends across the dark wings to
   // the garage of 225, opposite the lane. Compare -23055 and -13992.
   roof(12278,39,'a',[0],[[82.69,-445.87],[76.03,-462.33],[73.61,-462.03],
