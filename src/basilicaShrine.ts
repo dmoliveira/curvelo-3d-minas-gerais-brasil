@@ -1,6 +1,6 @@
 import {Matrix4} from 'three'
 import {pi,type Batch} from './kit'
-import {base,bay,westEnd} from './basilicaPlan'
+import {apseZ,base,bay,westEnd} from './basilicaPlan'
 import {sides,wood} from './geraldoDetails'
 
 const ivory=0xfff5df,light=0xfff8ef,gold=0xdca754,red=0xb56e55,cloud=0xd2deec
@@ -148,7 +148,7 @@ function canopy(b:Batch){
 }
 
 export function basilicaChancel(nave:Batch){
-  const b=nave.at(0,base+.76,-15.35)
+  const b=nave.at(0,base+.76,apseZ)
   canopy(b)
   shrine(b.at(0,0,-3.368))
   for(const s of sides){

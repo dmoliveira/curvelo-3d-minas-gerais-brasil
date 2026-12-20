@@ -176,6 +176,7 @@ export async function materials() {
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
     parapet:[piercedGable(),flat],
     balcony:[cube,new T.MeshStandardMaterial({roughness:.26,metalness:.13,transparent:true,opacity:.47,depthWrite:false})],
+    apseTiles:[new T.ConeGeometry(.5,1,32,1,false,pi/2,pi),tile],
     vault:[vault,flat],gable:[gable,flat],plane:[quad,flat],ball:[new T.SphereGeometry(.5,12,9),flat],
     tapered:[new T.CylinderGeometry(.413,Math.SQRT1_2,1,4,1,false,pi/4),flat],
     octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],

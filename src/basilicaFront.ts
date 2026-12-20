@@ -1,5 +1,5 @@
 import {pi,type Batch} from './kit'
-import {base,entranceSteps,front,halfNave,portals,roseHeight,towerX,turret} from './basilicaPlan'
+import {apseZ,base,entranceSteps,front,halfNave,portals,roseHeight,towerX,turret} from './basilicaPlan'
 import {cream,trim,shadow,pale,iron,wood,sides,cornice,fanlight,leaves,shutter} from './geraldoDetails'
 import {roseTrim} from './rose'
 
@@ -174,7 +174,7 @@ function porch(b:Batch,main:boolean){
 function centre(b:Batch){
   roseTrim(b)
   const face=b.at(0,0,21.138)
-  b.add('gable',cream,0,15.785,0,11.223,3.57,42.225)
+  b.add('gable',cream,0,15.785,(21.113+apseZ)/2,11.223,3.57,21.113-apseZ)
   face.add('wall',cream,0,10.554,-.086,10.363,7.146,.138)
   for(let j=-9;j<=9;j++){
     const y=17.487-Math.abs(j)*.338
@@ -182,7 +182,7 @@ function centre(b:Batch){
   }
   for(const k of sides){
     // Keep the terracotta roof behind the stepped parapet.
-    b.add('roof',0xe8a674,k*2.808,15.781,-.152,6.719,.162,41.943,0,-k*.567)
+    b.add('roof',0xe8a674,k*2.808,15.781,(20.82+apseZ)/2,6.719,.162,20.828-apseZ,0,-k*.567)
     face.box(trim,k*2.766,15.816,-.056,6.692,.196,.479,0,-k*.567)
     face.box(lip,k*2.766,15.936,-.041,6.732,.057,.504,0,-k*.567)
     face.box(shadow,k*3.456,roseHeight+.036,.125,1.682,.153,.244)

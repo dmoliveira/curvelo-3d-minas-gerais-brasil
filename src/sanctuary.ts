@@ -1,5 +1,6 @@
 import {Batch,pi,Walls} from './kit'
 import {barrier} from './rooms'
+import {chancelWest,roundChancel} from './roundedApse'
 import {finial} from './basilicaFront'
 import {cream,shadow,wood,iron,shutter as louvre} from './geraldoDetails'
 import {basilicaFrame,bellTower,conventWings} from './placement'
@@ -7,10 +8,11 @@ import {basilicaFrame,bellTower,conventWings} from './placement'
 const ivory=0xfff3d2,trim=0x6b875e,clay=0xf6b589
 const signs=[-1,1]
 
-// The square campanile occupies the projection on the east aisle. The rear
-// gable belongs to the nave and must remain visible behind the two pinnacles.
+// The square campanile occupies the projection on the east aisle.
+// The sanctuary curves away from the nave under a half-conical roof.
 export function sanctuary(b:Batch,walls:Walls){
   const block=barrier(walls,basilicaFrame)
+  roundChancel(b);chancelWest(b)
   const [cx,cz]=bellTower
   const tower=b.at(cx,0,cz)
   tower.add('wall',cream,.62,4.06,0,4.25,8.12,5.57)
@@ -79,9 +81,13 @@ export function sanctuary(b:Batch,walls:Walls){
   for(const [x,z,w,d,h,angle] of conventWings){
     const wing=b.at(x,0,z,angle)
     const rear=x<4
-    const paint=rear?ivory:0xfff3e0,band=rear?trim:0xe5c5a4
+    const paint=rear?cream:0xfff3e0,band=0xe5c5a4
     wing.add('wall',paint,0,h/2-.27,0,w,h+.54,d)
     block(x,z,w,d,angle)
+    if(rear){
+      wing.add('roof',clay,3.84,h-.007,0,w-7.405,.112,d)
+      continue
+    }
     const roof=w<d?wing:wing.at(0,0,0,pi/2)
     const wide=Math.min(w,d),long=Math.max(w,d),rise=wide*.226
     roof.add('gable',paint,0,h+rise/2,0,wide,rise,long)

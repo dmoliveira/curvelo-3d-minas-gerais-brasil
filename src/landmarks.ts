@@ -6,7 +6,7 @@ import {matrizSteps} from './matrizSteps'
 import {roseWindow} from './rose'
 import {basilica} from './basilicaFront'
 import {basilicaChancel} from './basilicaShrine'
-import {towerX,westEnd} from './basilicaPlan'
+import {apseZ,towerX,westEnd} from './basilicaPlan'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
 import {meetingHall} from './chapel'
@@ -638,7 +638,9 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     if(!central){
       b.box(cream,0,4.54,(21+westEnd)/2,23,9.08,21-westEnd)
       b.box(cream,1.5,4.42,(westEnd-21)/2,17.9,8.84,21+westEnd)
-      b.box(cream,0,11.4,0,11,5.2,42)
+      b.box(cream,0,11.4,(21+apseZ)/2,11,5.2,21-apseZ)
+      b.add('post',cream,0,11.4,apseZ,11.155,5.2,11.155)
+      b.add('apseTiles',0xe6a16e,0,15.773,apseZ,11.562,3.671,11.562)
       b.box(cream,12.781,3.95,19.81,2.99,7.9,2.99)
       b.add('spire',cream,12.781,9.56,19.81,3,3.32,3,pi/8)
       const tower=b.at(bellTower[0],0,bellTower[1])
@@ -650,11 +652,16 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       for(const [x,z,w,d,h,yaw] of conventWings){
         const wing=b.at(x,0,z,yaw)
         wing.box(cream,0,h/2,0,w,h,d)
+        if(x<4){
+          wing.add('gable',0xb7714a,-5.439,h+.503,-1.697,4.41,1.01,7.223,pi/2)
+          continue
+        }
         const rise=Math.min(w,d)*.226
         wing.add('gable',0xa9664b,0,h+rise/2,0,Math.min(w,d),rise,Math.max(w,d),w<d?0:pi/2)
       }
     }
-    b.add('gable',0xa9664b,0,central?11.18:15.7,0,central?18:11,central?2.36:3.4,42)
+    if(central)b.add('gable',0xa9664b,0,11.18,0,18,2.36,42)
+    else b.add('gable',0xa9664b,0,15.7,(21+apseZ)/2,11,3.4,21-apseZ)
     if(central)b.add('fronton',white,0,0,21.08,1,1,.697)
     for(const s of sides){
       const x=s*(central?7.09:towerX),z=central?19:20.1

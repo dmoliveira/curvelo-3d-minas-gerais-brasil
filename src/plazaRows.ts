@@ -69,6 +69,8 @@ export const courtWall:[number,number,number,number,number][]=[
   [17.156,-5.466,1.362,.287,0],[15.638,-11.103,5.073,.261,0],
   [17.566,-8.26,.217,5.674,0],[23.716,-3.318,.254,.254,0],
   [5.977,-3.301,.134,.134,0],
+  [33.881,-7.357,20.721,4.154,0],
+  [25.233,-10.422,3.63,2.587,0],
   ...courtBenches.map((x):[number,number,number,number,number]=>[x,-4.837,1.681,.545,0]),
   ...courtBins.map((x):[number,number,number,number,number]=>[x,-4.886,.926,.399,0])
 ]

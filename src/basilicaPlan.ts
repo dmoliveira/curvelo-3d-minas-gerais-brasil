@@ -10,6 +10,8 @@ export const stair={half:1.021,tread:.321,sill:.265,steps:7,offset:.603}
 export const reach=stair.sill+stair.tread*stair.steps
 export const rampName='Basílica · Rampa da Rua Uberaba'
 export const stairName='Basílica · Escada da Rua Uberaba'
+// The curved sanctuary starts where the straight barrel vault ends.
+export const apseZ=-15.35
 export const rearWest=-7.488,roseHeight=11.958,towerX=5.153
 export const turret={x:12.852,z:19.847,size:2.948}
 export const entranceSteps={count:7,run:2.65,returnX:10.492}

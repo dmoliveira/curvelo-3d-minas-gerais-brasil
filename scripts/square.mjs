@@ -140,6 +140,21 @@ try{
         move('KeyW',Math.hypot(dx,dz))
         check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'Missed sidewalk on Rua Uberaba '+q)
       }
+      // The parked car leaves a straight path to the two western doors
+      // and room to approach the half-open gate on the other side.
+      for(const u of [-1.509,1.509]){
+        const spawn=shop.world(u,9.239)
+        g.travel({...linked,custom:true,spawn,entry:shop.world(u,0)})
+        g.yaw=shop.yaw;g.pace=pace
+        move('KeyW',11.12,true)
+        const [a,c]=shop.local(...g.position)
+        check(Math.abs(a-u)<.024&&c< -1.847,'Blocked bay '+[a,c])
+      }
+      g.travel({...linked,custom:true,spawn:portal.world(5.422,-3.924)})
+      g.pace=pace;g.yaw=portal.yaw-Math.PI/2
+      move('KeyW',40.138)
+      const [end,side]=portal.local(...g.position)
+      check(end>45.549&&Math.abs(side+3.924)<.012,'Walk past the chancel garden '+[end,side])
       g.travel(patio)
       g.pace=pace
       move('KeyW',8.819)

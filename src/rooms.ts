@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
-import {base,bay,basilicaApproach,entranceSteps,front,halfNave,portals,rearWest,towerX,westEnd} from './basilicaPlan'
+import {apseZ,base,bay,basilicaApproach,entranceSteps,front,halfNave,portals,rearWest,towerX,westEnd} from './basilicaPlan'
 import {basilicaSides} from './basilicaSides'
 import {parishAisles} from './matrizNave'
 import {churchFloor} from './matrizPlan'
@@ -205,7 +205,7 @@ export function nave(batch:Batch,walls:Walls,room:Room){
     block(0,-20.86,hw*2,.36)
   }
   if(large){
-    for(const z of [-20.85,20.85])b.add('wall',wall,0,10,z,11,6.13,.31)
+    b.add('wall',wall,0,10,20.85,11,6.13,.31)
     for(const {x,width,gap,lintel} of portals){
       opening(batch,x,20.91,width,8.123,gap,lintel,wall)
       for(const k of sides){
@@ -270,7 +270,7 @@ export function nave(batch:Batch,walls:Walls,room:Room){
 function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
   const jade=0x7fb89d,wheat=0xffc591
   for(const s of sides){
-    b.add('wall',0xf4f1db,s*5.34,9.806,0,.31,6.468,42)
+    b.add('wall',0xf4f1db,s*5.34,9.806,(21+apseZ)/2,.31,6.468,21-apseZ)
     block(s*towerX,20,2.412,2.875)
     // Each bay meets its own pair of lights. The marble pilasters
     // above the statues catch the ends of the ribs across the nave.

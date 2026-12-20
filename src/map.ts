@@ -99,6 +99,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Casa dos Idosos':['Praça São Geraldo, 39','SSVP','Senior home mural','Mural del hogar de ancianos'],
     'Núcleo de Medicina':['Clissof','Medical centre','Centro de medicina'],
     'RC Agro Pet Center':['Rua Uberaba, 1','Rua Juvenal Gonzaga, 132','Agro Pet','Veterinário','Vet shop','Tienda veterinaria'],
+    'Jardim da Basílica':['Basilica garden','Jardín de la basílica','Jardim dos ciprestes'],
     'Pátio da Secretaria':['Arco da Secretaria','Parish office courtyard','Patio de la secretaría'],
     'Pergolado da praça':['Pérgola','Pergola','Pergolado','Jardim da praça'],
     'Árvore de raízes aéreas':['Raízes','Aerial roots','Raíces aéreas','Juvenal Gonzaga'],

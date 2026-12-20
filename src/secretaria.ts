@@ -34,14 +34,15 @@ export function stairGable(b:Batch,w:number,h:number,length:number,close:boolean
   round.add('ring',trim,0,0,.368,w*.149,w*.149,1.451)
   round.add('ring',shadow,0,0,.365,w*.121,w*.121,.63)
   if(!close)return
-  b.box(0x9ca775,0,h+.266,.415,w*.176,.134,.363)
+  const scale=w/8.658
+  b.box(0x9ca775,0,h+.266*scale,.415,w*.176,.134*scale,.363)
   for(const i of [-1,0,1]){
-    const x=i*.468,y=h+.322,l=i?.503:.619,d=i?.242:.374
+    const x=i*.468*scale,y=h+.322*scale,l=(i?.503:.619)*scale,d=(i?.242:.374)*scale
     const color=i?ochre:iron
     b.box(color,x,y+l*.5,.333,d,l,.033)
     b.add('fanlight',color,x,y+l,.359,d,d,1)
     b.add('arch',ochre,x,y+l,.378,d+.045,d+.065,.43)
-    if(!i)for(let j=0;j<=6;j++)b.box(0x7e6a50,0,y+.059+j*.098,.374,d,.039,.07)
+    if(!i)for(let j=0;j<=6;j++)b.box(0x7e6a50,0,y+(.059+j*.098)*scale,.374,d,.039*scale,.07)
   }
 }
 

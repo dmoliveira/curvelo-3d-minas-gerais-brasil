@@ -1,5 +1,6 @@
 import {pi,type Batch,type Walls} from './kit'
 import {cream,trim,wood,iron,sides} from './geraldoDetails'
+import {chancelGarden} from './chancelGarden'
 import {courtBenches,courtBins,courtWall,portal} from './plazaRows'
 import type {Ground} from './landmarks'
 
@@ -76,10 +77,11 @@ function noRight(b:Batch){
   b.box(0xbb342c,0,2.617,.068,.062,.607,.014,0,.788)
 }
 
-export function secretariaCourt(batch:Batch,walls:Walls,ground:Ground){
+export function secretariaCourt(batch:Batch,walls:Walls,ground:Ground,close:boolean){
   const [x,z]=portal.world(15.194,-5.466)
   const b=batch.at(x,ground(x,z),z,portal.yaw)
   arch(b)
+  chancelGarden(b.at(-15.194,0,0),close)
   for(const [u,v,w,d,yaw] of courtWall)walls.add(...portal.world(u,v),w,d,portal.yaw+yaw)
   b.add('wall',cream,.444,2.551,-5.637,5.073,5.712,.246)
   b.add('wall',trim,.444,.411,-5.467,5.073,1.071,.141)

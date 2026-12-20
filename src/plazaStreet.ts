@@ -97,7 +97,7 @@ function parking(b:Batch,walls:Walls,ground:Ground){
   // The public side entrance and the foot of its ramp stay free.
   const cars:[Edge,number,number,number,number,('pickup'|'crew'|'classic'|'wagon')?][]=[
     [portal,67.672,-1.926,1,0xf5e3bb,'classic'],[portal,62.457,-1.89,1,charcoal,'wagon'],
-    [portal,50.254,-1.936,1,silver],[portal,43.244,-1.931,1,0x792233],
+    [portal,50.254,-1.936,1,silver],[portal,13.13,-1.931,1,0xa32d2b],
     [portal,64.76,2.933,-1,0x484445,'crew'],[portal,59.55,2.946,-1,charcoal,'wagon'],
     [portal,50.16,2.96,-1,0x38484c],[portal,42.752,2.912,-1,silver,'wagon'],
     [portal,36.913,2.985,-1,mist],[portal,30.817,2.933,-1,0x852421],
@@ -152,7 +152,7 @@ export function squareStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,walk
   walk.grid(...diagonal.world(37.765,7.693),66.572,4.813,diagonal.yaw,-.026,ground,1.515)
   walk.grid(...diagonal.world(32.282,-6.883),73.382,3.176,diagonal.yaw,-.026,ground,1.626)
   northFootway(b,walls,ground,walk,close)
-  secretariaCourt(b,walls,ground)
+  secretariaCourt(b,walls,ground,close)
   streetFurniture(b,walls,ground,lights,tree,close)
   parking(b,walls,ground)
   for(const deck of squareTables)crossing(b,ground,deck)
