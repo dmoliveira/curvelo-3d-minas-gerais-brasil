@@ -153,7 +153,7 @@ function basilica(b:Batch) {
 
 function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
   const block=barrier(walls,stationFrame)
-  const red=0x953f2f
+  const red=0xd88053
   for(const end of stationEnds){
     const k=Math.sign(end),length=Math.abs(end)-3
     const wing=b.at(k*(3+length/2),0,0)
@@ -164,7 +164,7 @@ function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
     const plaques=new T.Group()
     plaques.position.set(door,0,7.4);root.add(plaques)
     lobby(b.at(door,0,7.4),plaques,walls,rooms,{
-      kind:k<0?'museum':'library',name,frame,width,depth:11.9,height:4.57,gap:2.13,paint:0xf2a157
+      kind:k<0?'museum':'library',name,frame,width,depth:11.9,height:4.57,gap:2.13,paint:0xe38158
     })
     // Keep the original wing around a three-bay public room.
     const [lo,hi]=[k*3,end].sort((a,b)=>a-b)
@@ -173,12 +173,12 @@ function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
     ]){
       if(right-left<.01)continue
       const x=(left+right)/2,z=(back+front)/2
-      b.add('wall',0xf2a157,x,2.58,z,right-left,5.16,front-back)
+      b.add('wall',0xe38158,x,2.58,z,right-left,5.16,front-back)
       b.add('brick',0xc56c58,x,.45,z,right-left,.9,front-back+.07)
       block(x,z,right-left,front-back)
     }
     block(k*2.2,0,1.6,14.8)
-    b.add('wall',0xf2a157,door,4.92,1.45,width,.51,11.9)
+    b.add('wall',0xe38158,door,4.92,1.45,width,.51,11.9)
     for(const s of sides)b.add('brick',0xc56c58,door+s*(width+2.13)/4,.45,7.4,(width-2.13)/2,.9,.11)
     wing.box(cream,0,4.81,0,length+.3,.24,15)
     for(const s of sides){
@@ -204,14 +204,27 @@ function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
       }
     }
     const g=b.at(end,0,0,k*pi/2)
-    g.box(0xb84f32,0,2.58,.05,14.78,5.18,.18)
-    gable(g,0,5.06,.11,17.49,2.17,.23,white)
-    g.box(0xdf9450,0,4.95,.19,15.16,.21,.33)
-    portal(g,0,.04,.21,2.24,3.12,0xf2bb63,true)
+    // The end wall in the Circuito aerial has two barred arched
+    // windows. Access is from the long elevation and centre passage.
+    const ochre=0xf4b763,salmon=0xd56b50
+    g.add('wall',salmon,0,2.58,.05,14.78,5.18,.18)
+    g.add('gable',salmon,0,6.09,.085,17.47,2.24,.29)
+    g.box(0xac4731,0,.43,.214,14.85,.83,.18)
     for(const s of sides){
-      g.box(0xf3bc67,s*6.94,2.7,.18,.95,5.28,.22)
-      g.box(cream,s*3.26,3.43,.18,1.26,.46,.13)
+      g.box(ochre,s*6.94,2.57,.18,.95,5.18,.34)
+      g.box(cream,s*4.73,3.71,.18,1.58,.53,.15)
+      for(let j=-3;j<=3;j++)g.box(brown,s*4.73+j*.202,3.71,.27,.083,.27,.04)
+      const x=s*1.96
+      portal(g,x,1.18,.214,2.58,1.98,ochre)
+      g.box(white,x,2.17,.31,2.53,1.91,.077)
+      for(let j=-2;j<=2;j++)g.box(brown,x+j*.45,2.17,.37,.038,1.96,.05)
+      for(let j=-1;j<=1;j++)g.box(brown,x,2.17+j*.48,.38,2.58,.033,.047)
+      g.box(ochre,x,1.11,.27,3.19,.21,.63)
+      g.box(white,s*4.84,6.04,.59,10.07,.158,.18,0,-s*.245)
+      for(let j=0;j<24;j++)g.add('blade',white,s*(j+.5)*.408,7.05-j*.102,.59,.47,.49,.136)
+      g.box(cream,s*8.52,4.37,.314,.16,2.91,.184,0,-s*.92)
     }
+    g.add('spire',white,0,7.53,.48,.186,.77,.186)
     b.add('wall',0xffcc87,k*2.26,2.6,0,1.68,5.2,14.8)
     b.box(red,k*1.56,2.08,7.43,.28,4.15,.32)
     b.box(red,k*2.79,2.54,8.34,.38,5.07,.38)
@@ -621,7 +634,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   })
   const depot=build(stationFrame.east,stationFrame.south,stationFrame.yaw,(b,root)=>station(b,root,walls,rooms))
   sign(depot,'CURVELO',0,5.96,10.17,2.78,.61,0,'#fff8db','#342921')
-  for(const end of stationEnds)sign(depot,'CURVELO',end+Math.sign(end)*.31,5.64,0,3.28,.71,Math.sign(end)*pi/2,'#fff8db','#342921')
+  for(const end of stationEnds)sign(depot,'CURVELLO',end+Math.sign(end)*.35,5.73,0,4.59,.79,Math.sign(end)*pi/2,'#fff8db','#342921')
   const today=new T.Group(),old=new T.Group()
   depot.add(today,old)
   sign(old,'1905',0,4.42,7.75,1.2,.47)

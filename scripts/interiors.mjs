@@ -37,6 +37,12 @@ try{
         if(!view)throw Error('Missing destination '+name)
         // Some markers are at the outer gate, several metres before the door.
         const [x,z]=frame.world(door,front)
+        if(name==='Museu da Cidade'){
+          const z=back*.53
+          test(g.walls.blocked(...frame.world(0,z)),'bell pedestal collision')
+          for(const s of [-1,1])for(let at=-2;at>=back+1;at-=.2)
+            test(!g.walls.blocked(...frame.world(1.1*s,at)),'aisle around bell')
+        }
         if(room.stairs){
           const height=approach(g.sites.rooms,...frame.world(door,front+.01))
           test(Math.abs(height-room.floor)<.02,'level threshold')
@@ -76,7 +82,8 @@ try{
     for(const [file,name,pose,time='Tarde',weather='Sol'] of [
       ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
       ['paroquia','Matriz de Santo Antônio',[0,12,0,-14,.107]],
-      ['museu','Museu da Cidade',[.75,-1.33,-1.1,-10,.02]],
+      ['museu','Museu da Cidade',[0,-1.4,0,-10,0]],
+      ['curvello','Museu da Cidade',[72,-7,48,-7,.113]],
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
       ['noite','Basílica de São Geraldo',null,'Noite'],
       ['chuva','Prefeitura Municipal',null,'Noite','Chuva']

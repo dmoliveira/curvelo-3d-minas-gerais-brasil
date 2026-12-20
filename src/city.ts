@@ -2,7 +2,7 @@ import {building,Roofs} from './buildings'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {basilicaFrame,matrizFrame,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -91,6 +91,15 @@ function lamp(b:Batch) {
   b.add('spire',iron,0,4.75,0,.92,.46,.92)
   b.add('ball',iron,0,5.01,0,.11,.18,.11)
 }
+function hedge(b:Batch,length:number,height:number,seed:number){
+  const rng=random(seed)
+  b.box(0x57623c,0,height*.41,0,length,height*.65,.38)
+  for(let j=0;j<length*4;j++){
+    const x=(j+.5)*.25-length/2
+    for(const s of sides)b.add('leaf',rng()<.5?0x8aaa53:0x658942,x,height*.54,s*.21,.83,height*(.92+rng()*.29),1,rng()-.5,rng()-.5,-s*.43)
+  }
+}
+
 function bench(b:Batch) {
   b.add('shade',0x453b30,0,.011,0,3.44,1,1.4)
   for(const s of sides){
@@ -442,6 +451,23 @@ export class City {
       walk.grid(29,-8,25,4,0,-.035,ground)
     }
     if(Math.hypot(x+24,z-399)<200){
+      for(const end of stationEnds){
+        const k=Math.sign(end),x=end+3.07*k
+        // Leave the southern bend in the mapped service lane open.
+        const [u,v]=stationFrame.world(x,k<0?-1.31:0)
+        const length=k<0?14.48:17.1
+        const border=b.at(u,ground(u,v),v,stationFrame.yaw+k*pi/2)
+        hedge(border,length,.72,1925)
+        walls.add(u,v,length,.52,stationFrame.yaw+k*pi/2)
+        for(const side of sides){
+          if(k<0&&side>0)continue
+          const [a,c]=stationFrame.world(end+1.51*k,8.36*side)
+          hedge(b.at(a,ground(a,c),c,stationFrame.yaw),3.13,.72,1905)
+          walls.add(a,c,3.13,.52,stationFrame.yaw)
+        }
+      }
+      walk.grid(...stationFrame.world(-7.5,9.1),97,2.59,stationFrame.yaw,-.022,ground)
+      walk.grid(...stationFrame.world(-7.5,-8.49),97,2.13,stationFrame.yaw,-.022,ground)
       walk.grid(-5,397.4,25,5.8,.013,-.032,ground)
       walk.grid(-24,397.4,23,3.1,.013,-.028,ground)
       walk.grid(-8,463,3,42,.02,-.03,ground)
@@ -574,6 +600,12 @@ export class City {
       [-5,454,8,0],[6,461,7,0],[-6,495,9,1],[6,495,7,0],[245,661,7,0],[262,660,6,1],[270,672,8,0],
       [35,-57,8,0],[55,-56,9,0],[78,-53,8,0],[30,19,9,0],[53,18,8,0],[81,18,9,0]
     ])addTree(u,v,h,!!fl)
+    for(const x of [-51,-39,-26,-12,9,22,34,44]){
+      const [u,v]=stationFrame.world(x,-15.88)
+      if(!near(u,v,107)||walls.blocked(u,v)||onStreet(u,v,1))continue
+      palm(b.at(u,ground(u,v),v),7.47+Math.sin(x)*.47)
+      walls.add(u,v,.38,.38)
+    }
     for(const [u,v,h] of [[-6,370,7],[-6,386,6.5],[-6,412,7.6],[-6,425,7.3],[158,-285,10],[73,-42,6.8],[90,-36,6.7],[245,674,6.5],[264,674,7],[76,644,6.4],[84,644,6.3],[92,644,6.7]]) {
       if(!near(u,v,95)||nearNave(u,v))continue
       palm(b.at(u,ground(u,v),v),h);walls.add(u,v,.36,.36)

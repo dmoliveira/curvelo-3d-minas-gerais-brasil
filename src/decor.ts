@@ -107,3 +107,13 @@ export function decor(){
     gilding:[new T.SphereGeometry(.5,10,8),new T.MeshStandardMaterial({metalness:.52,roughness:.27})]
   } as const
 }
+
+// A profile revolved around the clapper, with a rolled lip and a hollow bore.
+export function bellGeometry(){
+  const profile=[
+    [.01,.43],[.087,.43],[.098,.4],[.146,.38],[.163,.34],[.16,.326],
+    [.168,.26],[.192,.16],[.23,.092],[.286,.042],[.29,.014],[.31,.01],
+    [.31,0],[.26,0],[.215,.061],[.151,.215],[.13,.31],[.09,.36],[.01,.36]
+  ]
+  return new T.LatheGeometry(profile.reverse().map(([x,y])=>new T.Vector2(x,y)),40)
+}

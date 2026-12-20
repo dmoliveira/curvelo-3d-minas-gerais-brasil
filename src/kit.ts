@@ -1,6 +1,6 @@
 import {trades,type Trade} from './footprints'
 import {asphalt,glazing} from './surfaces'
-import {decor} from './decor'
+import {bellGeometry,decor} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -91,6 +91,7 @@ export async function materials() {
   ])) as Record<`trade${Trade}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const types={
     ...names,
+    bell:[bellGeometry(),metal],
     ...decor(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),

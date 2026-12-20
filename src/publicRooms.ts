@@ -1,3 +1,4 @@
+import {exhibition} from './exhibition'
 import * as T from 'three'
 import {Batch,pi,random,sign,Walls} from './kit'
 import {barrier,opening,type Room} from './rooms'
@@ -77,18 +78,26 @@ export function lobby(batch:Batch,labels:T.Object3D,walls:Walls,rooms:Room[],pla
   const {kind,name,frame,width:w,depth:d,height:h,paint,gap,floor=.12,door=0,stairs}=plan
   rooms.push({name,frame,width:w,front:0,back:-d,door,floor,stairs,lightHeight:h-.82})
   const b=batch.at(0,floor,0),block=barrier(walls,frame)
-  const c=trim[kind],museum=kind==='museum'||kind==='archive'
+  const c=trim[kind],archive=kind==='archive'
   const study=kind==='classroom'||kind==='liceu'
-  const tiled=museum||kind==='library'||kind==='club'
+  const tiled=archive||kind==='library'||kind==='club'
   const lintel=Math.min(2.93,h-.24)
   opening(batch,0,-.115,w,h+floor,gap,lintel+floor,paint,.23,door)
-  b.add(study?'wood':tiled?'terracotta':'marble',study?0xd6ac83:0xfff7ea,0,-.11,-d/2,w,.22,d)
-  b.box(0xfff5e8,0,h-.065,-d/2,w,.13,d)
-  b.add('wall',0xffeed3,0,h/2,-d+.08,w,h,.18)
   block(0,-d+.08,w,.18)
   for(const s of sides){
     block(door*.5+s*(w+gap)/4,-.115,(w-gap)/2-s*door,.23)
     block(s*(w/2-.08),-d/2,.19,d)
+  }
+  if(kind==='museum'){
+    exhibition(b,labels,block,w,d,h,floor)
+    display(b.at(-2.95,0,-3.23,pi/2),true)
+    block(-2.95,-3.23,1.09,2.7)
+    return
+  }
+  b.add(study?'wood':tiled?'terracotta':'marble',study?0xd6ac83:0xfff7ea,0,-.11,-d/2,w,.22,d)
+  b.box(0xfff5e8,0,h-.065,-d/2,w,.13,d)
+  b.add('wall',0xffeed3,0,h/2,-d+.08,w,h,.18)
+  for(const s of sides){
     b.add('wall',paint,s*(w/2-.08),h/2,-d/2,.19,h,d)
     b.add('wood',c,s*(w/2-.184),.56,-d/2,.091,1.12,d)
     b.box(cream,s*(w/2-.21),1.17,-d/2,.16,.09,d)
@@ -165,10 +174,10 @@ export function lobby(batch:Batch,labels:T.Object3D,walls:Walls,rooms:Room[],pla
     block(0,-d+1.6,4.14,.96)
     return
   }
-  if(museum){
+  if(archive){
     for(const s of sides){
       const x=s*(w/2-1.41)
-      display(b.at(x,0,-d*.45,-s*pi/2),kind==='museum')
+      display(b.at(x,0,-d*.45,-s*pi/2),false)
       block(x,-d*.45,1.08,2.68)
     }
     display(b.at(0,0,-d+1.39),false)
