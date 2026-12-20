@@ -9,6 +9,7 @@ export type Edge=typeof diagonal
 // pruned ones follow the two curbs, with a gap at the two crossings.
 type Tree=[Edge,number,number,number,number]
 export const squareTrees:Tree[]=[
+  [uberaba,3.591,-4.853,7.441,8.69],
   [diagonal,-10.164,-6.249,6.82,7.43],[uberaba,21.82,9.29,6.245,7.67],
   [diagonal,.272,-6.24,5.63,6.23],[diagonal,9.26,-6.16,6.35,6.46],
   [diagonal,19.46,-6.228,6.868,7.72],[diagonal,29.12,-6.17,7.138,7.74],
@@ -37,4 +38,13 @@ export function inSquare(x:number,z:number){
   if(x<25||x>108||z< -798||z> -711)return false
   const [a,b]=diagonal.local(x,z)
   return a<81.16&&b<7.77&&portal.local(x,z)[1]>-3.411&&uberaba.local(x,z)[1]>-1.219
+}
+
+// The poles stand immediately behind the continuous north curb, even
+// where the street centreline is split at the T facing the sanctuary.
+export const northPoles:Pair[]=[[5.168,-3.331],[34.427,-3.432],[69.612,-3.369]]
+export function northWalk(x:number,z:number){
+  if(x<25||x>109||z< -806||z> -789)return false
+  const [u,v]=uberaba.local(x,z)
+  return u>3&&u<84&&v>-6.26&&v< -2.61
 }

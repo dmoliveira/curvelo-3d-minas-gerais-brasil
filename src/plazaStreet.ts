@@ -6,10 +6,10 @@ import type {Surface} from './city'
 import {busSign} from './busStop'
 import {crossing,raisedSign} from './travessia'
 import {squareTables} from './raised'
-import {markings} from './pedroStreet'
+import {markings,powerLine} from './pedroStreet'
 import {car,motorcycle,pickup} from './motor'
 import {sides} from './plazaPlan'
-import {diagonal,portal,uberaba,seats,squareTrees,seedlings,imageSeat,type Edge} from './plazaRows'
+import {diagonal,portal,uberaba,northPoles,seats,squareTrees,seedlings,imageSeat,type Edge} from './plazaRows'
 
 const stone=0xede7d9,iron=0x353b3e,steel=0x878982,paint=0xf5edda,amber=0xe6ad42
 const charcoal=0x29333b,mist=0xe8e5de,silver=0xa4a19d
@@ -150,6 +150,7 @@ export function squareStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,walk
   road.grid(...uberaba.world(32.94,3.334),54.82,.943,uberaba.yaw,.014,ground,1.131)
   walk.grid(...diagonal.world(37.765,7.693),66.572,4.813,diagonal.yaw,-.026,ground,1.515)
   walk.grid(...diagonal.world(32.282,-6.883),73.382,3.176,diagonal.yaw,-.026,ground,1.626)
+  northFootway(b,walls,ground,walk,close)
   streetFurniture(b,walls,ground,lights,tree,close)
   parking(b,walls,ground)
   for(const deck of squareTables)crossing(b,ground,deck)
@@ -199,4 +200,53 @@ export function squareStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,walk
   paintLine(uberaba.world(47.493,20.144),portal.world(75.94,7.243))
   mark(...diagonal.world(65.179,-4.82),...diagonal.world(69.807,-4.82),.119,paint)
   mark(...diagonal.world(65.147,4.823),...diagonal.world(74.434,4.823),.123,paint)
+}
+
+function northFootway(b:Batch,walls:Walls,ground:Ground,walk:Surface,close:boolean){
+  // No intersection on this side of the T. Keep a continuous edge
+  // in front of the co-op, with a drop at the clinic and at the garage.
+  walk.grid(...uberaba.world(43.103,-4.514),78.824,2.886,uberaba.yaw,-.016,ground,1.313)
+  edging(b,ground,uberaba,3.45,4.039,-3.964,-3.254)
+  edging(b,ground,uberaba,4.039,4.615,-3.254,-3.079)
+  for(const [a,c] of [[4.615,13.34],[16.748,25.021],[26.987,57.719],[61.84,83.34]])
+    edging(b,ground,uberaba,a,c,-3.079,-3.079)
+  powerLine(b,walls,ground,northPoles.map(p=>[...uberaba.world(...p),uberaba.yaw+pi/2]),[[0,1],[1,2]])
+  const [corner,middle,last]=northPoles.map(p=>{
+    const [x,z]=uberaba.world(...p)
+    return b.at(x,ground(x,z),z,uberaba.yaw)
+  })
+  const sign=corner.at(0,0,0,pi/2-.118),red=0xb93e33
+  sign.add('octagon',stone,0,2.964,.18,.791,.056,.791,0,0,pi/2)
+  sign.add('octagon',red,0,2.964,.215,.737,.026,.737,0,0,pi/2)
+  sign.letters('PARE',stone,0,2.965,.234,.571,.254)
+  for(const h of [2.342,1.804]){
+    sign.add('disk',red,0,h,.194,.573,.573,.03)
+    sign.add('disk',stone,0,h,.202,.462,.462,.03)
+  }
+  sign.box(iron,-.086,2.326,.224,.053,.284,.032)
+  sign.box(iron,-.008,2.441,.224,.192,.058,.032)
+  sign.add('gable',iron,.109,2.446,.228,.187,.117,.036,0,-pi/2)
+  sign.letters('E',iron,0,1.804,.223,.189,.348)
+  sign.box(red,0,1.804,.242,.536,.058,.03,0,-.759)
+  sign.box(stone,0,1.529,.202,.533,.122,.051)
+  sign.letters('TÉRMINO',iron,0,1.529,.236,.471,.102)
+  const mark=markings(b,ground)
+  mark(...uberaba.world(5.532,-2.984),...uberaba.world(5.532,2.75),.239,0xc6bdb1,.028)
+  mark(...uberaba.world(5.54,-2.687),...uberaba.world(15.31,-2.687),.096,0xc39657,.031)
+  middle.add('post',0x848682,0,7.391,.477,.643,.981,.643)
+  for(const h of [6.994,7.762,7.922])middle.add('post',steel,0,h,.477,.673,.051,.673)
+  middle.add('post',iron,0,7.616,1.497,.071,3.147,.071,0,0,1.228)
+  middle.add('body',iron,0,8.145,3.184,.268,.144,.676)
+  middle.add('light',0xffefce,0,8.084,3.246,.227,.072,.491)
+  const noParking=middle.at(0,0,0,1.042)
+  noParking.box(stone,0,2.208,.189,.632,.723,.046)
+  noParking.letters('E',iron,0,2.207,.227,.231,.364)
+  noParking.add('ring',red,0,2.207,.236,.533,.533,.386)
+  noParking.box(red,0,2.207,.274,.511,.046,.023,0,-.769)
+  if(!close)return
+  for(let i=0;i<4;i++){
+    last.add('ring',iron,-.102+Math.sin(i)*.041,4.406+i*.287,.203,.614,1.011,.615)
+    last.box(0x454340,-.157+i*.027,3.665,.103,.024,4.356,.042)
+  }
+  last.box(iron,-.117,4.282,.244,.302,.751,.163)
 }
