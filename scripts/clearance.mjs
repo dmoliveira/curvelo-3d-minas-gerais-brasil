@@ -50,8 +50,8 @@ try{
     const report=await probe()
     console.log(report)
     assert.equal(report.era,era)
-    assert(report.circuits>=9)
-    assert(report.poses>=28342)
+    assert(report.circuits>=11)
+    assert(report.poses>=31500)
     assert.deepEqual(report.issues,[])
   }
 }finally{await browser.close()}

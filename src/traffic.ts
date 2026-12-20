@@ -38,9 +38,20 @@ export function centroTraffic(atlas:Streets){
   // side, circle the Matriz, then return past the east sidewalk. Use the
   // real roundabout exits instead of reversing at the end of each block.
   const avenue=circuit(6.1,10,.024,[261080651],[261098016],[123296203],
-    [123296198,1],[261098019],[261080651,5,0],[123296194],[261080654,4,18],[509884213])
+    [123296198,1],[261098019],[261080651,5,0],[123296194,0,1,1.329],[261080654,4,18],[509884213])
+  // A car entering from the diagonal can follow the one-way pair by
+  // the basilica or take the next exit and pass the bus stop. The little
+  // loop on Juvenal Gonzaga connects the two carriageways to the north.
+  const returnToSquare:Leg[]=[[509884206,0,2],[558564717],[901864754],[261081388,3],
+    [509884210],[261081386,1,0,1.443],[261080652],[261080654,17],[261080654,0,11]]
+  const church=circuit(4.6,3,0,[261080653,0,1],[261080668,0,1,-.437],[901878811,0,1,.418],...returnToSquare)
+  const diagonal=circuit(4.2,2,14/75,[261080653],[261081386,0,1,1.487],[261081387],...returnToSquare)
+  // Space out the two streams on the shared leg. Without a common
+  // period the faster car eventually goes through the slower one.
+  const period=avenue.length/(avenue.speed*2)
+  for(const loop of [church,diagonal])loop.speed=loop.length/period
   const routes=[
-    avenue,
+    avenue,church,diagonal,
     circuit(5,1,.19,[261591173]), // Praça Central do Brasil
     circuit(5.8,3,.03,[509922107],[509922109],[261425408],[123296162,6,5]), // Leque and cinema
     circuit(5.5,4,.08,[261591176],[261409558,2,1],[509939667],[261592759,3],

@@ -5,11 +5,19 @@ import {felicioParking,wedgeNorth,wedgeSouth} from '../src/felicioPlan.ts'
 import {taxiBikes,irineuBays} from '../src/dinizPlan.ts'
 import {island} from '../src/centenaryPlan.ts'
 import {centroTraffic} from '../src/traffic.ts'
-import atlas from '../public/city/streets.json' with {type:'json'}
+import {avenueRoads} from '../src/avenueRoads.ts'
+import source from '../public/city/streets.json' with {type:'json'}
+
+const atlas=avenueRoads(source)
 
 // Check the interpolated paths against the atlas, including the corners of
 // the larger van on turns. The test uses the game's estimated street widths.
 const {routes,managed}=centroTraffic(atlas)
+const islands=atlas.plots.filter(([id])=>['w558563774','w558564710','w558564711'].includes(id))
+  .map(([id,,ring])=>ring.map(([x,z])=>id==='w558563774'
+    ?[127.3+(x/100-127.3)*1.23,-689.56+(z/100+689.56)*1.23]
+    :[x/100,z/100]))
+assert.equal(islands.length,3)
 const segments=[]
 for(const road of atlas.roads){
   const [,line,,id]=road,{w:width,direction}=roadProfile(road)
@@ -69,6 +77,8 @@ for(const {curve,length} of routes){
     assert(aligned,`Wrong direction or off the road at ${at.x}, ${at.z}`)
     for(const u of [-2.3,2.3])for(const v of [-.94,.94]){
       const x=at.x+u*dir.x+v*dir.z,z=at.z+u*dir.z-v*dir.x
+      if(z> -715&&z< -680&&x>90&&x<135)for(const ring of islands)
+        assert(!insideIsland(x,z,ring),`Van reaches the São Geraldo island at ${x}, ${z}`)
       if(z> -254&&z< -203)assert(!insideIsland(x,z),`Over the garden curb at ${x}, ${z}`)
       if(z> -198&&z< -187)for(const ring of [wedgeNorth,wedgeSouth])
         assert(!insideIsland(x,z,ring),`Van reaches the island by Monfarma at ${x}, ${z}`)
