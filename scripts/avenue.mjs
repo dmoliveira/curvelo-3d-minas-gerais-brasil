@@ -74,6 +74,8 @@ try{
     ['abrigo-da-praca-voluntarios','Abrigo da Praça Voluntários'],
     ['varandas-da-jk','Varandas da JK'],
     ['jardim-da-sete-de-setembro','Jardim da Sete de Setembro'],
+    ['casa-das-grades-da-jk','Casa das grades da JK'],
+    ['sacadas-do-123','Sacadas do 123'],
     ['travessia-da-avenida-jk','Travessia da Avenida JK'],
     ['ponto-de-onibus-da-basilica','Ponto de ônibus da Basílica'],
     ['jardim-da-basilica','Jardim da Basílica'],

@@ -106,6 +106,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Abrigo da Praça Voluntários':['Praça Voluntários bus shelter','Parada de la Praça Voluntários','Ponto da Praça Voluntários'],
     'Varandas da JK':['Avenida JK verandas','Porches de la Avenida JK','Avenida Juscelino Kubitschek, 42','Av. JK, 42','JK 42'],
     'Jardim da Sete de Setembro':['Sete de Setembro garden','Jardín de Sete de Setembro','Jardim da JK'],
+    'Casa das grades da JK':['Avenida JK grilles','Rejas de la Avenida JK','Av. JK, 89','Avenida Juscelino Kubitschek, 89','JK 89'],
+    'Sacadas do 123':['Balconies at 123','Balcones del 123','Av. JK, 123','Avenida Juscelino Kubitschek, 123','JK 123','Av. JK, 117','Avenida Juscelino Kubitschek, 117'],
     'Travessia da Avenida JK':['Avenida JK crossing','Cruce de la Avenida JK','Faixa da JK','BR-259'],
     'Ponto de ônibus da Basílica':['Basilica bus stop','Parada de autobús de la basílica','Abrigo de ônibus','Ponto da JK'],
     'Jardim da Basílica':['Basilica garden','Jardín de la basílica','Jardim dos ciprestes'],

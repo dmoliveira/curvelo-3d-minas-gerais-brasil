@@ -80,7 +80,9 @@ try{
     assert((await position()).ok)
     await press('#mini')
     await ready()
-    for(const [name,actual] of [
+    for(const [name,actual,street=false] of [
+      ['Av. JK, 89','Casa das grades da JK'],['Av. JK, 117','Sacadas do 123'],
+      ['Av. JK, 123','Sacadas do 123'],['Balcones del 123','Sacadas do 123'],['Balconies at 123','Sacadas do 123'],
       ['Av. JK, 97','Sucos & Salgados São Geraldo'],['Av. JK, 107','Churrasquinho JK'],
       ['Avenida Juscelino Kubitschek, 107','Churrasquinho JK'],['Avenida Juscelino Kubitschek, 97','Sucos & Salgados São Geraldo'],
       ['Av. JK, 42','Varandas da JK'],['Avenida Juscelino Kubitschek, 42','Varandas da JK'],
@@ -88,17 +90,17 @@ try{
       ['Rua Uberaba, 1','RC Agro Pet Center'],['Rua Juvenal Gonzaga, 132','RC Agro Pet Center'],
       ['Rua Uberaba, 21','Núcleo de Medicina'],['Rua Uberaba, 39','Casa dos Idosos'],
       ['Rua Uberaba, 49','Protege JP'],['Rua Uberaba, 65','Cooperativa Dedo de Gente'],
-      ['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga'],
-      ['R. Des. Barata','Rua Desembargador Barata'],
-      ['R. Raim Marq.','Rua Raimunda Souza Marques'],['Rua Levindo Augusto Pereira','Rua Coronel Levindo Augusto Pereira'],
-      ['Beco Manuel Rocha','Beco Manuel Rocha'],['Beco Manoel Rocha','Beco Manuel Rocha']]){
+      ['Silveira Lobo','Rua Doutor Viriato Mascarenhas Gonzaga',true],
+      ['R. Des. Barata','Rua Desembargador Barata',true],
+      ['R. Raim Marq.','Rua Raimunda Souza Marques',true],['Rua Levindo Augusto Pereira','Rua Coronel Levindo Augusto Pereira',true],
+      ['Beco Manuel Rocha','Beco Manuel Rocha',true],['Beco Manoel Rocha','Beco Manuel Rocha',true]]){
       await p.locator('#search').fill(name)
       await p.locator('#search').press('Enter')
       await press('#visit')
       assert.equal(await p.evaluate(()=>window.walk.destination.name),actual)
-      // Numbered addresses lead to the modelled door, street-only
+      // Named sights and numbered addresses lead to the modelled door, street-only
       // queries to a free custom pin near the centre of that street.
-      assert((await position(name.includes(', '))).ok,name)
+      assert((await position(!street)).ok,name)
       await press('#mini')
       await ready()
     }

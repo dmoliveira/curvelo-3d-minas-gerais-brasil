@@ -55,6 +55,8 @@ try{
       ['JK grill','Parrilla JK','Churrasquinho JK'],
       ['Avenida JK verandas','Porches de la Avenida JK','Varandas da JK'],
       ['Sete de Setembro garden','Jardín de Sete de Setembro','Jardim da Sete de Setembro'],
+      ['Avenida JK grilles','Rejas de la Avenida JK','Casa das grades da JK'],
+      ['Balconies at 123','Balcones del 123','Sacadas do 123'],
       ['Avenida JK crossing','Cruce de la Avenida JK','Travessia da Avenida JK'],
       ['Tree with aerial roots','Árbol de raíces aéreas','Árvore de raízes aéreas'],
       ['Outdoor altar','Cruz de la plaza','Cruzeiro da Praça São Geraldo'],
