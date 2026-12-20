@@ -92,3 +92,35 @@ for(const {curve,length} of routes){
 }
 assert(samples>0)
 console.log(`${routes.length} circuits · ${samples} poses · minimum corner clearance ${clearance.toFixed(3)} m`)
+
+// Free-running traffic around São Geraldo. A shared period keeps cars
+// entering from JK clear of the longer avenue and Rua Uberaba circuits.
+// Use both axes of both vans, so opposite lanes can pass side by side.
+const plaza=routes.slice(0,5),period=plaza[1].length/plaza[1].speed
+for(const id of ['w144977701:8','w509884218:1','w261080655:3','w261097129:8','w261080669:1'])
+  assert(managed.has(id),'Local U-turn left on '+id)
+for(const {length,speed,cars} of plaza){
+  const laps=period*speed*cars/length
+  assert(Math.abs(laps-Math.round(laps))<1e-6,'Traffic drift at São Geraldo')
+}
+let gap=Infinity
+for(let i=0;i<2400;i++){
+  const vehicles=plaza.flatMap(({curve,length,phase,speed,cars},route)=>
+    Array.from({length:cars},(_,j)=>{
+      const t=(phase+j/cars+period*(i/2400)*speed/length)%1
+      return {p:curve.getPointAt(t),d:curve.getTangentAt(t),route}
+    }))
+  for(const [j,{p,d,route}] of vehicles.entries()){
+    if(route<3)continue
+    for(let k=0;k<j;k++){
+      const {p:q,d:e}=vehicles[k],x=p.x-q.x,z=p.z-q.z
+      if(Math.abs(x)>9||Math.abs(z)>9)continue
+      const c=Math.abs(d.dot(e)),s=Math.abs(d.x*e.z-d.z*e.x)
+      const axis=(v)=>Math.max(Math.abs(x*v.x+z*v.z)-2.3*(1+c)-.94*s,
+        Math.abs(x*v.z-z*v.x)-.94*(1+c)-2.3*s)
+      gap=Math.min(gap,Math.max(axis(d),axis(e)))
+    }
+  }
+}
+assert(gap>.25,'JK vehicles overlap or pass too close with '+gap.toFixed(3)+' m')
+console.log('JK traffic · one full cycle · minimum van gap '+gap.toFixed(3)+' m')

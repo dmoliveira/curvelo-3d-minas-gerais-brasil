@@ -119,7 +119,7 @@ try{
     for(const era of ['Hoje','1963']){
       if(era!==g.era)g.switchEra()
       let walks=0
-      for(const p of [[116,-720],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256],[131,-216]]){
+      for(const p of [[116,-720],[168,-729],[203,-760],[142,-602],[155,-471],[173,-350],[211,-323],[159,-283],[167,-256],[131,-216]]){
         g.city.update(...p)
         g.life.populate(p)
         for(const actor of g.life.actors){

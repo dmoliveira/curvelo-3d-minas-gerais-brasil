@@ -50,8 +50,17 @@ export function centroTraffic(atlas:Streets){
   // period the faster car eventually goes through the slower one.
   const period=avenue.length/(avenue.speed*2)
   for(const loop of [church,diagonal])loop.speed=loop.length/period
+  // Leave the roundabout past the church steps, then turn north at
+  // Santo Antônio da Estrada. Return on Uberaba, which runs west only.
+  const outbound=circuit(5,1,.624,[261080655],[144977701,8,7],[261097129,8,7,.914],[261080669,0,1,-.245],
+    [901878811],...returnToSquare.slice(0,-1),[261080654,0,5])
+  // The reverse flow arrives from Sete de Setembro. Continue over
+  // the zebra into the roundabout, never reverse across the crossing.
+  const inbound=circuit(5,2,.313,[144977701,6,8,1.13],[509884218],[261080654,10,18],[509884213],
+    [261080651,0,4],[403563623,1,0,1.081],[509884205,2,3,.953],[261098011])
+  for(const loop of [outbound,inbound])loop.speed=loop.length/period
   const routes=[
-    avenue,church,diagonal,
+    avenue,church,diagonal,outbound,inbound,
     circuit(5,1,.19,[261591173]), // Praça Central do Brasil
     circuit(5.8,3,.03,[509922107],[509922109],[261425408],[123296162,6,5]), // Leque and cinema
     circuit(5.5,4,.08,[261591176],[261409558,2,1],[509939667],[261592759,3],
