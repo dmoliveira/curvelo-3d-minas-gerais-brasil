@@ -26,7 +26,7 @@ async function desktop() {
   assert.equal(await p.locator('#pace').innerText().then(s=>s.toLowerCase()),'correndo')
   await p.locator('#run-key').click()
   const guide=p.locator('#guide')
-  assert.match(await guide.innerText(),/São Geraldo · 36 m/)
+  assert.match(await guide.innerText(),/São Geraldo · 31 m/)
   const key=k=>p.keyboard.press(k)
   // Verify the civil clock independently of the machine running the browser.
   await p.clock.setFixedTime(new Date('2026-06-21T11:16:00Z'))
@@ -89,8 +89,8 @@ async function desktop() {
   await p.locator('#matches button').filter({hasText:'Avenida Dom Pedro II'}).click()
   assert(await p.locator('#visit').isVisible())
   await p.locator('#set-guide').click()
-  // The near end of the avenue is 31.95 m from the basilica viewpoint.
-  assert.match(await guide.innerText(),/Avenida Dom Pedro II · 32 m/)
+  // The near end of the avenue is 30.75 m from the basilica viewpoint.
+  assert.match(await guide.innerText(),/Avenida Dom Pedro II · 31 m/)
   await key('m')
   await p.locator('#ruler:not(:empty)').waitFor()
   assert.equal(await p.locator('#search').inputValue(),'Avenida Dom Pedro II')
@@ -105,7 +105,7 @@ async function desktop() {
   const startMap=await radar()
   await key('t')
   assert.match(await p.locator('#era').innerText(),/1963/)
-  assert.match(await guide.innerText(),/36 m/)
+  assert.match(await guide.innerText(),/31 m/)
   await key('e')
   await p.getByText(/1906,/).waitFor()
   await p.locator('#next-stop').click()

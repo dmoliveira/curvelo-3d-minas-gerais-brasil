@@ -36,6 +36,27 @@ try{
     }
     const floor=g.city.ground(matrizFrame.east,matrizFrame.south)
     const rays=[]
+    const {places}=await import('/src/places.ts')
+    const {portals,towerX,front}=await import('/src/basilicaPlan.ts')
+    const [sx,sz]=places[5].spawn
+    g.sites.updateRange(sx,sz)
+    g.city.update(sx,sz)
+    g.scene.updateMatrixWorld()
+    const start=new T.Vector3(sx,g.city.streetLevel(sx,sz)+1.62,sz)
+    const obstructions=[]
+    g.city.scenery.traverse(o=>{
+      if(o.isMesh)obstructions.push(o)
+    })
+    if(!obstructions.length)throw Error('Missing scenery at São Geraldo')
+    // Follow the camera from the default pavement start towards both
+    // shoulders and all three portals. Ignore the last metre of trim.
+    for(const u of [-towerX,towerX,...portals.map(p=>p.x)]){
+      const [a,b]=basilicaFrame.world(u,front)
+      const aim=new T.Vector3(a,g.city.ground(basilicaFrame.east,basilicaFrame.south)+2.35,b)
+      const ray=new T.Raycaster(start,aim.clone().sub(start).normalize(),0,start.distanceTo(aim)-1)
+      const hit=ray.intersectObjects(obstructions,false)[0]
+      if(hit)rays.push([sx,sz,u,hit.object.name,hit.point.toArray()])
+    }
     for(const [x,z] of [[151,-522],[155,-465],[156,-451],[157,-441]]){
       g.sites.updateRange(x,z)
       g.city.update(x,z)
@@ -65,5 +86,5 @@ try{
     assert(Math.abs(near-far)<.85,name+' transition')
   }
   assert.deepEqual(report.rays,[])
-  console.log('Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
+  console.log('Three portals visible at São Geraldo. Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
 }finally{await browser.close()}

@@ -102,7 +102,7 @@ export const places: Place[] = [
     more:'https://igrguimaraesrosa.org.br/atrativocultural/matriz-de-santo-antonio-curvelo',
   },
   {
-    name:'Basílica de São Geraldo',square:'Praça Voluntários da Pátria',spawn:basilicaFrame.world(20,52.25),entry:basilicaFrame.world(0,22.3),look:basilicaFrame.world(0,21.04),pitch:.276,
+    name:'Basílica de São Geraldo',square:'Praça Voluntários da Pátria',spawn:basilicaFrame.world(12.435,50.752),entry:basilicaFrame.world(0,22.3),look:basilicaFrame.world(0,21.04),pitch:.314,
     pt:'Procure a rosácea acima da porta central e a torre maior ao lado da nave. A Oitava de São Geraldo, uma das celebrações que trazem romeiros a Curvelo, também faz parte do patrimônio da cidade.',
     es:'Busca el rosetón sobre la entrada central y la torre más alta junto a la nave. La Oitava de São Geraldo atrae peregrinos a Curvelo y forma parte del patrimonio de la ciudad.',
     todayEs:'En 1906, una pequeña imagen de São Geraldo recorrió la ciudad en procesión. La construcción del santuario comenzó en marzo de 1912 y terminó seis años más tarde.',
