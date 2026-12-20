@@ -27,7 +27,10 @@ try{
     // reachable from the preceding row, allowing sidesteps along it.
     // The foot radius in Walls also keeps the camera clear of trunks.
     function sidewalk(lane,sign,start,end,limit,across=false){
-      const point=(u,z)=>across?[z,u]:[u,z]
+      const point=(u,z)=>{
+        const xy=across?[z,u]:[u,z]
+        return lane.world?lane.world(...xy):xy
+      }
       const curb=sign>0?lane.east:lane.west
       const count=Math.floor((limit-curb-.33)*8)+1
       const failures=[]
@@ -79,6 +82,11 @@ try{
     sidewalk(eastPark,1,-369,-242.5,5.82)
     const sica={west:4.255,x:u=>-237.82+(u-170.94)*28/88.57}
     sidewalk(sica,-1,178.31,233.85,5.672,true)
+    const {sica:turn}=await import('/src/sicaStreet.ts')
+    // Use the facade axes here. The curb is recessed for the truck
+    // and the two traffic lanes converge towards the south.
+    sidewalk({east:4.025,x:()=>0,world:turn.world},1,6.771,44.66,6.361,true)
+    sidewalk({east:3.205,x:()=>0,world:turn.world},1,7.394,48.066,6.483)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)

@@ -11,7 +11,7 @@ import {loadingPole,retailLane as lane} from './squareLane'
 import {crossing} from './travessia'
 
 const pi=Math.PI,iron=0x353134,silver=0xb0b5b5,red=0xb32b35,white=0xfcffee
-const sica=frontage([170.94,-237.82],[259.51,-209.82],0,0)
+export const sica=frontage([170.94,-237.82],[259.51,-209.82],0,0)
 type Street=typeof lane
 export const clinicTree=lane.world(29.488,-4.269)
 
