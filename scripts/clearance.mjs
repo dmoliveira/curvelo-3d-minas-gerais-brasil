@@ -18,7 +18,7 @@ try{
   const probe=()=>page.evaluate(()=>{
     const g=window.testGame
     g.pause()
-    const {curve,length}=g.city.traffic.avenue
+    const {routes}=g.city.traffic
     const issues=new Map()
     let margin=Infinity,poses=0
     // Remove the 32 cm reserved for the player from each collider.
@@ -36,21 +36,22 @@ try{
         margin=Math.min(margin,gap)
       }
     }
-    for(let dist=0;dist<length;dist+=.25){
+    for(const {curve,length} of routes)for(let dist=0;dist<length;dist+=.25){
       const p=curve.getPointAt(dist/length),t=curve.getTangentAt(dist/length)
       g.city.update(p.x,p.z)
       check(g.city.walls.items,p,t)
       check(g.walls.items,p,t)
       poses++
     }
-    return {era:g.era,poses,margin,issues:Array.from(issues.values())}
+    return {era:g.era,circuits:routes.length,poses,margin,issues:Array.from(issues.values())}
   })
   for(const era of ['Hoje','1963']){
     if(era==='1963')await page.evaluate(()=>window.testGame.switchEra())
     const report=await probe()
     console.log(report)
     assert.equal(report.era,era)
-    assert(report.poses>4400)
+    assert(report.circuits>=9)
+    assert(report.poses>=28342)
     assert.deepEqual(report.issues,[])
   }
 }finally{await browser.close()}

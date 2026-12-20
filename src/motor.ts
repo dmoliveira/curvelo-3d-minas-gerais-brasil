@@ -39,6 +39,11 @@ export function coachwork() {
     ]),enamel],
     canopy:[shell([[.975,.841,-1.875,1.12,.315],[1.075,.814,-1.794,.952,.31],[1.389,.69,-1.45,.393,.32],[1.454,.67,-1.38,.29,.34]]),windows],
     top:[shell([[1.402,.693,-1.46,.378,.29],[1.459,.674,-1.395,.308,.34],[1.51,.6,-1.22,.166,.37],[1.538,.32,-1.02,-.022,.5]]),enamel],
+    // A taller rear quarter and a more vertical hatch on the crossover.
+    wagonGlass:[shell([[.96,.842,-1.876,1.121,.231],[1.12,.816,-1.789,.92,.269],
+      [1.443,.711,-1.652,.393,.247],[1.507,.695,-1.61,.334,.268]]),windows],
+    wagonTop:[shell([[1.449,.731,-1.689,.418,.253],[1.529,.699,-1.655,.346,.271],
+      [1.586,.61,-1.521,.113,.318],[1.597,.52,-1.347,.051,.382]]),enamel],
     // Compact single-cab pickups are common in the delivery bays.
     utility:[shell([
       [.278,.766,-2.063,2.079,.294],[.421,.864,-2.208,2.174,.216],
@@ -98,10 +103,15 @@ export function coach(b:Batch,period:boolean,color:number){
   b.box(cream,0,.63,5.49,.51,.15,.018)
 }
 
-export function car(b:Batch,paint:number,period:boolean) {
+export function car(b:Batch,paint:number,period:boolean,wagon=false) {
+  if(wagon){
+    // Keep this vehicle inside the van envelope used by the traffic check.
+    b=b.at(0,0,0)
+    b.transform.multiply(new T.Matrix4().makeScale(1.019,1.066,1.038))
+  }
   b.add(period?'classic':'hatch',paint,0,0,0,1,1,1)
-  b.add(period?'bubble':'canopy',0x375362,0,0,0,1,1,1)
-  b.add(period?'dome':'top',paint,0,0,0,1,1,1)
+  b.add(period?'bubble':wagon?'wagonGlass':'canopy',0x375362,0,0,0,1,1,1)
+  b.add(period?'dome':wagon?'wagonTop':'top',paint,0,0,0,1,1,1)
   b.box(dark,0,.296,0,1.48,.16,3.33)
   for(const s of [-1,1]){
     const r=period?.726:.84
@@ -138,7 +148,19 @@ export function car(b:Batch,paint:number,period:boolean) {
   if(!period){
     b.add('body',dark,0,.666,1.991,.821,.164,.052)
     b.add('brass',silver,0,.712,2.029,.797,.028,.021)
-    b.add('body',paint,0,1.448,-1.425,1.24,.06,.27)
+    if(wagon){
+      b.add('body',paint,0,1.508,-1.693,1.365,.073,.197)
+      b.add('body',0xa52323,0,1.501,-1.793,.439,.032,.019)
+      for(const s of [-1,1]){
+        b.box(paint,s*.771,1.217,-1.667,.123,.592,.181,0,s*.263,.363)
+        b.add('body',dark,s*.564,1.612,-.706,.058,.079,1.528)
+        b.add('brass',silver,s*.561,1.649,-.706,.049,.023,1.439)
+        b.add('body',dark,s*.884,.398,0,.065,.19,1.908)
+        b.add('brass',silver,s*.908,.384,0,.026,.041,1.86)
+        for(const z of [-1.26,1.26])b.add('arch',dark,s*.876,.349,z,.786,.769,.704,s*Math.PI/2)
+        b.add('body',0xac2528,s*.69,.883,-1.884,.209,.239,.081)
+      }
+    }else b.add('body',paint,0,1.448,-1.425,1.24,.06,.27)
   }else b.add('paint',paint,0,.671,1.497,.984,.692,1.12)
 }
 
@@ -173,32 +195,47 @@ export function motorcycle(b:Batch,color:number){
 // A low bonnet in front of the short cab, with a separate bed liner,
 // tailgate, step bumper and wheel arches. The bed corners sit above
 // the rear wheels. This fits inside the same swept volume as the van.
-export function pickup(b:Batch,paint:number){
+export function pickup(b:Batch,paint:number,crew=false){
+  // Extend the roof and side glass back to the second row. Keep the
+  // windscreen over the front axle and shorten the load bed accordingly.
+  if(crew){
+    b=b.at(0,0,0)
+    b.transform.multiply(new T.Matrix4().makeScale(1.078,1.084,1.14))
+  }
+  const cab=crew?.845:0,rear=-.374-cab
   const rail=0x252931,aluminium=0x98a1a6
   b.add('utility',paint,0,0,0,1,1,1)
-  b.add('utilityGlass',0x354859,0,0,0,1,1,1)
-  b.add('utilityTop',paint,0,0,0,1,1,1)
+  b.add('utilityGlass',0x354859,0,0,-1.311*cab/1.707,1,1,1+cab/1.707)
+  b.add('utilityTop',paint,0,0,-.652*cab/1.046,1,1,1+cab/1.046)
   b.box(dark,0,.322,0,1.571,.155,3.461)
-  b.add('body',0x554d49,0,1.068,-1.251,1.609,.051,1.694)
+  b.add('body',crew?rail:0x554d49,0,1.068,-1.251-cab/2,1.609,.051,1.694-cab)
   b.add('body',dark,0,1.081,-2.106,1.651,.074,.091)
-  b.add('body',paint,0,1.329,-.374,1.581,.466,.145)
-  b.add('glass',0x3b4951,0,1.313,-.454,1.249,.337,.029)
-  b.add('body',0xb3261f,0,1.546,-.448,.379,.069,.044)
-  for(let j=-5;j<=5;j++)b.box(rail,j*.132,1.101,-1.296,.049,.03,1.506)
+  b.add('body',paint,0,1.329,rear,1.581,.466,.145)
+  b.add('glass',0x3b4951,0,1.313,rear-.08,1.249,.337,.029)
+  b.add('body',0xb3261f,0,1.546,rear-.074,.379,.069,.044)
+  if(!crew)for(let j=-5;j<=5;j++)b.box(rail,j*.132,1.101,-1.296,.049,.03,1.506)
   b.add('body',rail,0,.311,-2.171,1.77,.179,.183)
   b.add('body',dark,0,.843,-2.209,.302,.08,.069)
   b.add('body',dark,0,.652,2.151,.893,.364,.055)
   for(let i=-1;i<=1;i++)b.add('brass',aluminium,0,.683+i*.076,2.186,.844,.019,.018)
-  b.add('brass',silver,0,1.595,-.536,1.379,.073,.079)
+  b.add('brass',silver,0,1.595,rear-.162,1.379,.073,.079)
   for(const s of [-1,1]){
     b.box(0xe8e5db,0,.46,s*2.206,.431,.143,.037)
     for(let j=-3;j<=3;j++)b.box(rail,j*.051,.451,s*2.229,.022,.076,.012)
-    b.add('body',rail,s*.817,1.09,-1.26,.1,.086,1.793)
-    b.add('brass',silver,s*.676,1.295,-.541,.065,.594,.067,0,s*.151)
-    b.add('brass',silver,s*.727,1.326,-.762,.062,.658,.066,0,s*.151,.891)
-    b.box(paint,s*.774,1.304,-.318,.118,.547,.195,0,s*.287)
+    b.add('body',rail,s*.817,1.09,-1.26-cab/2,.1,.086,1.793-cab)
+    b.add('brass',silver,s*.676,1.295,rear-.167,.065,.594,.067,0,s*.151)
+    b.add('brass',silver,s*.727,1.326,rear-.388,.062,.658,.066,0,s*.151,.891)
+    b.box(paint,s*.774,1.304,rear+.056,.118,.547,.195,0,s*.287)
     b.box(paint,s*.744,1.305,.833,.082,.773,.089,0,s*.237,-.972)
-    b.box(rail,s*.84,1.054,.396,.051,.074,1.568)
+    b.box(rail,s*.84,1.054,.396-cab/2,.051,.074,1.568+cab)
+    if(crew){
+      b.box(rail,s*.783,1.304,-.292,.109,.536,.109,0,s*.286)
+      b.box(rail,s*.884,.729,-.292,.018,.618,.014)
+      b.add('brass',silver,s*.891,.904,-.911,.05,.049,.172)
+      b.add('body',rail,s*.897,.328,0,.121,.069,1.961)
+      b.add('brass',silver,s*.946,.348,0,.044,.046,1.918)
+      b.add('body',rail,s*.549,1.639,-.299,.069,.063,1.317)
+    }
     b.add('paint',rail,s*.93,1.134,1.033,.263,.147,.159)
     b.add('brass',silver,s*.891,.904,-.129,.05,.049,.172)
     b.add('paint',0xba2923,s*.683,.829,-2.181,.332,.347,.127)

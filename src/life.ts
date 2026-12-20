@@ -131,6 +131,7 @@ function vehicle(id:number,period:boolean) {
   const b=new Batch(),color=(period?vehicles:modern)[id%6]
   if(id%6===1)van(b,color,period)
   else if(!period&&id%6===5)pickup(b,color)
+  else if(!period&&id%6===4)car(b,color,false,true)
   else car(b,color,period)
   return {b,limbs:[]}
 }
