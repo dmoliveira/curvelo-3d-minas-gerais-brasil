@@ -11,6 +11,16 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // Across JK, MS 17689 merged the white corner house, the blue wall
+  // and the office which actually opens onto Sete de Setembro. Keep the
+  // narrow side gate, gap to 132 and inset garden at 138 open on the plan.
+  roof(17689,11,'h',[0,1],[[255.868,-737.505],[245.997,-735.431],[247.432,-728.387],[257.384,-730.308]]),
+  roof(-17062,8,'h',[0],[[261.249,-738.79],[255.868,-737.505],[257.384,-730.308],[261.887,-731.179]]),
+  roof(-19419,8,'b',[0],[[247.685,-726.262],[248.497,-720.44],[262.246,-722.307],[260.855,-730.848],
+    [251.335,-729.007],[251.739,-726.947]]),
+  roof(2134,11,'h',[0],[[274.946,-741.634],[265.423,-739.717],[267.359,-725.917],[276.936,-727.199]]),
+  roof(15555,10,'h',[0],[[283.34,-740.663],[276.714,-739.607],[278.984,-725.703],[281.672,-717.257],
+    [288.168,-718.516]]),
   // The two low shutters at 117 occupy the missing west strip of MS 495
   // and OB 472. The three-storey block stops at a steel fence, leaving the
   // small tile roof behind it set back from the pavement.

@@ -4,7 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {azulejo,fieldstone,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
-import {jkBoard,steppedCoping} from './jkArt'
+import {ballMural,jkBoard,steppedCoping,tileEnd,weatheredBase} from './jkArt'
 import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
@@ -164,6 +164,7 @@ export async function materials() {
     tent:[fabric(),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.854})],
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
+    mural:[quad,ballMural()],damp:[quad,weatheredBase()],tileEnd:[tileEnd(),flat],
     jkCrown:[steppedCoping(),plaster],
     snackBoard:[quad,jkBoard()],grillBoard:[quad,jkBoard(true)],
     paintedHome:[quad,paintWall()],flowers:[quad,paintFlowerbed()],
@@ -249,7 +250,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
+      mesh.castShadow=!['disk','plane','damp','mural','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

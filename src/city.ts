@@ -120,7 +120,7 @@ export function elevation(grid:number[][]):Ground {
   const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
     let h=grade(x,z)
-    if(x>124&&x<323&&z> -852&&z< -682)
+    if(x>124&&x<323&&z> -852&&z< -639)
       h=jkFall(...basilicaFrame.local(x,z),h,sanctuaryBase)
     // The blend south of the Matriz used to put one door of Passo
     // Certo 40 cm below the other. Keep a small fall toward the corner

@@ -35,6 +35,15 @@ export function jkFall(x:number,z:number,h:number,base:number){
     const edge=Math.max((x-165)/32,(17-z)/14,(z-37)/23)
     h=mix(base-(x-15)*.0573+Math.max(0,x-113)*.014,edge)
   }
+  // To the south the pavement climbs gently past the two barred windows.
+  // A short blend into the 20 m grid had put opposite ends of number
+  // 346 three quarters of a metre apart. Carry the grade past the door.
+  if(x>92&&x<152&&z>37){
+    const edge=Math.max((110-x)/18,(x-135)/17,(z-55)/33)
+    const cross=Math.min(1,(z-37)/12)
+    const run=(x-15)*.0573-Math.max(0,x-113)*.014-(x-119)*.027*cross
+    h=mix(base-run+(z-37)*.026,edge)
+  }
   // The side street falls again on its way to Uberaba, alongside
   // the retaining wall. Leave the house and the nave level.
   const across=x-.226*z
@@ -84,7 +93,8 @@ export const jkSign:Pair=[64.544,33.881]
 export const jkBin:Pair=[65.178,33.925]
 export const workshopTree=[76.586,33.972,8.627,7.703] as const
 export const jobSite=(x:number,z:number)=>Math.abs(x-workshop.x)<workshop.width/2+.32&&z>workshop.z-workshop.apron-.32&&z<workshop.z+workshop.depth+.32
-export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48||x>91&&x<168&&z>18&&z<28
+export const jkFrontage=(x:number,z:number)=>x>17&&x<116&&z>24&&z<48||x>91&&x<168&&z>18&&z<28||
+  x>119&&z>31&&(x<166&&z<40||x<127&&z<62.46)
 
 // The raised verandas terminate just before Rua Sete de Setembro.
 // Use the same public side of the wall for map pins and era transitions.
@@ -123,3 +133,29 @@ export const northFurniture:[Pair,number,number][]=[
 ]
 export const northPath=(x:number)=>x<112.32?22.912+(x-95)*.007:23.039+(x-112.32)*.057
 export const inCourtyard=(x:number,z:number)=>z>13.443&&x>92.83+(z-13.443)*.284&&x<104.17&&z<Math.min(22.325,20.921+(x-94.787)*.716)
+
+// East side of Rua Sete de Setembro, wrapping the south-east corner.
+// Preserve the recessed doors at 346, the elbow in the concrete walk
+// and the slight change of direction between the house and office.
+export const seteCurb=(z:number)=>122.977-(z-36.261)*.048
+export const lowerCurb=(x:number)=>34.408+Math.max(0,x-124.38)*.0318
+export const seteStop:Pair=[123.467,36.562]
+export const setePole:Pair=[123.197,40.237]
+export const cornerSign:Pair=[127.455,34.696]
+export const southHump:Pair=[138.422,35.152]
+export const seteTrees=[
+  [122.949,46.336,7.894,5.742],[122.336,60.292,6.935,4.711],[162.154,36.126,5.867,4.111]
+] as const
+export const seteObjects:[Pair,number,number][]=[
+  [seteStop,.083,.083],[cornerSign,.074,.074],[southHump,.092,.092],
+  ...seteTrees.map(([x,z]):[Pair,number,number]=>[[x,z],.618,.63])
+]
+export const seteWalls:Pair[][]=[
+  [[124.678,44.172],[124.481,46.347]],
+  [[124.049,52.154],[123.813,55.184],[123.507,58.93],[123.245,62.371],[128.867,62.49]],
+  [[140.377,36.918],[144.653,36.89]],
+  [[154.366,37.019],[155.717,37.143],[161.97,37.326],[162.368,39.735]]
+]
+export const seteBikes=[47.234,48.542,51.723,53.137].map((z,i)=>({
+  x:seteCurb(z)-1.224,z,yaw:-1.094+.047*Math.sin(i*9),width:.73,depth:1.927
+}))

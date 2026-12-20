@@ -53,6 +53,7 @@ export const reviewedHeights=new Map([
   [9211,4.69],[10853,4.98],[14387,10.81], // veranda, tiled frontage and two balcony levels
   [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house
   [2239,4.42],[4309,9.44],[1397,4.78], // terrace, stepped parapet and low stone base
+  [17689,5.694],[-17062,3.682],[-19419,3.625],[2134,5.179],[15555,5.063], // south JK and Rua Sete de Setembro
   [-472,4.416],[495,11.893],[3091,4.136], // 117, 123 and the low roof behind the steel fence
   [10379,3.147],[16927,5.214],[11256,3.466],[4731,3.914], // Number 89, the snack bar and Churrasquinho JK
   [6722,6.66],[14987,6.207],[9570,5.113], // the verandas and terrace on JK

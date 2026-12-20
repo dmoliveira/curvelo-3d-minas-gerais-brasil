@@ -1,4 +1,4 @@
-import {inCourtyard,northCurb,northPath,shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
+import {seteCurb,lowerCurb,inCourtyard,northCurb,northPath,shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
@@ -29,6 +29,9 @@ export function outsideGate(x:number,z:number){
   if(u>=-.48&&u<=frontPath+.48&&v<.52&&v>=-6.258)
     return gardenWall.world(Math.max(.2,Math.min(frontPath-.4,u)),3.145)
   const [a,c]=basilicaFrame.local(x,z)
+  if(c>=44.11&&c<46.482&&a>=124.418&&a<129.01)return basilicaFrame.world(123.721,c)
+  if(c>=52.182&&c<62.71&&a>124.01-(c-52.18)*.088&&a<131.495)return basilicaFrame.world(123.36-(c-52.18)*.081,c)
+  if(c>36.713&&c<51.837&&a>=139.299&&a<162.457)return basilicaFrame.world(a,36.38)
   if(inCourtyard(a,c))return basilicaFrame.world(Math.max(95.7,a),northPath(a))
   if(inVerandas(a,c))return a>107&&c>40?basilicaFrame.world(113.887,c):basilicaFrame.world(a,35.584)
   if(jobSite(a,c)||a>lotCorner[0]&&a<jkGarage+.48&&c>lotCorner[1]-.48&&c<48.75)
@@ -39,6 +42,8 @@ export function eastPavement(x:number,z:number){
   // Include the rounded landing at the turn between the two paths.
   if(u>=-.51&&u<=frontPath+.12&&v>=.52&&v<gateCurb)return true
   const [a,c]=basilicaFrame.local(x,z)
+  if(a>123.556&&a<164.2&&c>lowerCurb(a)&&c<36.716)return true
+  if(c>36.27&&c<62.47&&a>seteCurb(c)&&a<124.462-(c-38)*.056)return true
   if(a>94.93&&a<166.8&&c>22.424+Math.max(0,(a-112)*.041)&&c<northCurb(a))return true
   if(a>113.59&&a<114.27&&c>=36.8&&c<55)return true
   if(a>=74.34&&a<113.59&&c>=jkSouth(a)&&c<=36.262)return true

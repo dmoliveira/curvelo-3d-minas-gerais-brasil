@@ -1,3 +1,4 @@
+import {seteHouse,southJK} from './seteHouses'
 import {jkBlock} from './jkBlock'
 import {jkHome} from './jkCourtyard'
 import {verandaHouse} from './jkVerandas'
@@ -275,12 +276,13 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
-  if(modern&&(id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
+  if(modern&&(southJK.has(id)||id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
     for(let i=0;i<points.length;i++){
       const a=points[i],b=points[(i+1)%points.length]
       barriers.add((a.x+b.x)/2,(a.y+b.y)/2,a.distanceTo(b),.21,Math.atan2(a.y-b.y,b.x-a.x))
     }
-    if(id===-472||id===495)jkBlock(batch,ground,id,distance<86)
+    if(southJK.has(id))seteHouse(batch,ground,id,distance<91)
+    else if(id===-472||id===495)jkBlock(batch,ground,id,distance<86)
     else if(id===10379||id===16927)jkHome(batch,ground,id,distance<91)
     else verandaHouse(batch,ground,id,distance<91)
     return

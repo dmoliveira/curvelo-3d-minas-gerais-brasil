@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {seteBikes} from '../src/jkPlan.ts'
+import {basilicaFrame} from '../src/placement.ts'
 import {roadProfile} from '../src/roads.ts'
 import {cristinaBays} from '../src/idealPlan.ts'
 import {felicioParking,wedgeNorth,wedgeSouth} from '../src/felicioPlan.ts'
@@ -45,11 +47,17 @@ function insideIsland(x,z,ring=island){
 }
 // Test the van body against all parked vehicles. Looking at
 // the centre of the moving car misses the tail when it swings out.
-const parked=[...taxiBikes,...irineuBays,...felicioParking,...cristinaBays].map(({x,z,yaw,width,depth})=>({
+const corner=seteBikes.map(bike=>{
+  const [x,z]=basilicaFrame.world(bike.x,bike.z)
+  return {...bike,x,z,yaw:basilicaFrame.yaw+bike.yaw}
+})
+const parked=[...corner,...taxiBikes,...irineuBays,...felicioParking,...cristinaBays].map(({x,z,yaw,width,depth})=>({
   x,z,c:Math.cos(yaw),s:Math.sin(yaw),a:width/2,b:depth/2
 }))
 function clearOfParking(at,dir){
-  if(at.z< -246||at.z> -123||at.x<70||at.x>163)return
+  if(at.z< -246||at.z> -123||at.x<70||at.x>163){
+    if(at.z< -736||at.z> -705||at.x<228||at.x>258)return
+  }
   for(const {x,z,c,s,a,b} of parked){
     const dx=x-at.x,dz=z-at.z
     if(Math.abs(dx)>6||Math.abs(dz)>6)continue
