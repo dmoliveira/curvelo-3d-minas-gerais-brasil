@@ -1,5 +1,15 @@
 # Curvelo browser and route checks
 
+## 0.11.0 · 20 December 2026
+
+- Rechecked all 19,064 roof records and 168,445 roof triangles. Checked the partition of the Água Boa block, the street sides for all nine exterior visits and all four corners of the three new halls. Reviewed renders from [all 25 areas](grid.md#entrances-and-building-heights-in-v0110). The street check reached all 222 probes with zero shifts over 10 cm. The OSM comparison reproduced the previous table.
+- Tested 2,999 samples over 1,483.394 m in Centro per era, both lanes at four stations and 52 current and 36 historical arrivals. The 24 rooms passed entry and exit at 2.8, 8.2 and 16.5 m/s in both eras. Named map stops for the three new halls appear in Hoje only.
+- The production build passed the desktop and emulated touch playthroughs on Chromium with Apple Metal. Checked each new destination, ten favourites, saved progress, map starts, English and Spanish search aliases and Portuguese fallback. Also checked foliage exclusions, flock behaviour and 22,757 traffic poses. No physical phone or on-site survey was used.
+
+## 0.10.1 · 20 December 2026
+
+- Checked the experimental notice in three languages at 24 viewport sizes. Verified the deployed version, author credit and repository link, then opened the map and travelled to the station.
+
 ## 0.10.0 · 20 December 2026
 
 - Checked the north-facing Matriz entrance, west-facing Coreto approach and GPS-derived centre against the park polygon. Walked 2,999 samples in each direction along the Centro route, all 40 modern and 36 historical arrivals and the main cemetery path. All 42 room and era combinations passed entry and exit at three speeds.

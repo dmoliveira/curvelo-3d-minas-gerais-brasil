@@ -152,6 +152,14 @@ async function desktop() {
       ['mercado municipal','Mercado Municipal'],['matadouro','Antigo Matadouro · Espaço Multiuso'],
       ['maria amalia','Escola Municipal Maria Amália'],['chamine','Chaminé da Antiga Fábrica de Óleo'],
       ['lago sanitaria','Lago Sanitária'],
+      ['hospital santo','Hospital Santo Antônio'],['hospital imaculada','Hospital Imaculada Conceição'],
+      ['pronto atendimento','Pronto Atendimento Municipal'],['ubs rubens','UBS Rubens Lucena'],
+      ['supermercados bh','Supermercados BH · Centro'],['supermercados bh','Supermercados BH · JK'],
+      ['bolivar de freitas','Escola Estadual Bolivar de Freitas'],
+      ['padre celso de carvalho','Escola Municipal Padre Celso de Carvalho'],
+      ['sao vicente de paulo','Escola Estadual São Vicente de Paulo'],
+      ['pentecostal casa','Igreja Pentecostal Casa de Deus'],['igreja el shadday','Igreja El Shadday'],
+      ['assembleia de deus','Assembleia de Deus'],
       ['capela do isa','Capela do ISA'],['imaculada','Igreja Imaculada Conceição'],
       ['sagrada familia','Matriz Sagrada Família'],['rosario','Capela Nossa Senhora do Rosário'],
       ['don raton','Don Ratón'],['mega lanches','Mega Lanches'],['sacolao abc','Sacolão ABC'],['specially','Specially Pizzaria'],
@@ -202,7 +210,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),34)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),46)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

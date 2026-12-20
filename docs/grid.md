@@ -2,6 +2,8 @@
 
 Open the map and select the grid counter. North is up. Columns run west to east, rows north to south. The 25 rectangles measure 720 × 760 m each and cover the 3.6 × 3.8 km playable area. **C2** includes the São Geraldo approach. **C3** includes the Matriz and both ends of Praça Tiradentes. The game credits a visit when the player enters the area, including by map travel.
 
+See the [residential views and building review](#entrances-and-building-heights-in-v0110) for the latest pass.
+
 ## Street views
 
 Select a picture for the full view. Each was taken at one of the tested street positions in that area. North is at the top of this index. Cameras follow the streets, so their headings vary.
@@ -13,6 +15,60 @@ Select a picture for the full view. Each was taken at one of the tested street p
 | **A3**<br>[![Curvelo](grid/A3.jpg)](grid/A3.jpg) | **B3**<br>[![Rua Luiz Eusébio](grid/B3.jpg)](grid/B3.jpg) | **C3**<br>[![Avenida Dom Pedro II](grid/C3.jpg)](grid/C3.jpg) | **D3**<br>[![Rua Major Felicíssimo Viana](grid/D3.jpg)](grid/D3.jpg) | **E3**<br>[![Rua Angico](grid/E3.jpg)](grid/E3.jpg) |
 | **A4**<br>[![Curvelo](grid/A4.jpg)](grid/A4.jpg) | **B4**<br>[![Avenida Othon Bezerra de Mello](grid/B4.jpg)](grid/B4.jpg) | **C4**<br>[![Rua Cândido de Oliveira](grid/C4.jpg)](grid/C4.jpg) | **D4**<br>[![Rua São Romão](grid/D4.jpg)](grid/D4.jpg) | **E4**<br>[![Rua Geraldo Mascarenhas](grid/E4.jpg)](grid/E4.jpg) |
 | **A5**<br>[![Rua Santos Dumont](grid/A5.jpg)](grid/A5.jpg) | **B5**<br>[![Rua Chile](grid/B5.jpg)](grid/B5.jpg) | **C5**<br>[![Praça Antônio Gabriel Diniz Júnior](grid/C5.jpg)](grid/C5.jpg) | **D5**<br>[![Rua Nova Canaã](grid/D5.jpg)](grid/D5.jpg) | **E5**<br>[![Rua Forquilha](grid/E5.jpg)](grid/E5.jpg) |
+
+## Entrances and building heights in v0.11.0
+
+These are in-game screenshots. Each square shows one matched residential façade, in the same A1–E5 order as the street index. A street match narrows down which wall faces a recorded address. The doors, grilles, paint, garage gates and window positions are interpretations.
+
+[![One residential view per area, west to east and north to south](images/frentes.jpg)](images/frentes.jpg)
+
+The [residential pass](../SOURCES.md#residential-frontages) matched 2,421 possible entrances on 2,230 roofs inside the walking limits. “Multiple” counts roofs with more than one inferred entrance. “Changed side” means none of the matching walls was the generator’s first choice. Counts measure evidence available to the generator before individual model overrides. A roof can cover several buildings. A house may have more than one roof.
+
+| Area | Matched roofs | Entrances | Multiple | Changed side | Other work in this pass |
+|---|---:|---:|---:|---:|---|
+| A1 | 7 | 8 | 1 | 1 | — |
+| B1 | 81 | 87 | 4 | 5 | — |
+| C1 | 129 | 139 | 10 | 12 | — |
+| D1 | 26 | 28 | 2 | 0 | — |
+| E1 | 8 | 8 | 0 | 0 | — |
+| A2 | 43 | 46 | 3 | 7 | — |
+| B2 | 47 | 49 | 2 | 3 | Hospital Santo Antônio |
+| C2 | 94 | 104 | 8 | 5 | — |
+| D2 | 96 | 103 | 6 | 13 | Casa de Deus and Supermercados BH on JK |
+| E2 | 73 | 79 | 5 | 7 | — |
+| A3 | 56 | 68 | 11 | 7 | — |
+| B3 | 141 | 164 | 17 | 13 | Afonso Pena pumps and Pacífico Mascarenhas shops |
+| C3 | 56 | 59 | 3 | 6 | Two forecourts, the Centro supermarket and Joaquim Felício shops |
+| D3 | 201 | 216 | 14 | 26 | — |
+| E3 | 84 | 88 | 4 | 9 | Bias Fortes pumps and school grounds |
+| A4 | 50 | 53 | 2 | 6 | — |
+| B4 | 159 | 174 | 13 | 21 | Água Boa façades and workshop sheds |
+| C4 | 63 | 64 | 1 | 13 | Bolivar de Freitas and El Shadday |
+| D4 | 165 | 180 | 14 | 15 | Imaculada hospital, Pronto Atendimento and Chamone Nacif |
+| E4 | 18 | 19 | 1 | 2 | — |
+| A5 | 255 | 281 | 22 | 16 | — |
+| B5 | 218 | 235 | 16 | 30 | UBS Rubens Lucena and school wings |
+| C5 | 65 | 68 | 3 | 7 | Padre Celso and Assembleia de Deus |
+| D5 | 92 | 98 | 6 | 11 | São Vicente de Paulo |
+| E5 | 3 | 3 | 0 | 0 | — |
+
+### What changed at street level
+
+* [Three churches](../SOURCES.md#neighbourhood-churches) with accessible interiors. The columns show Casa de Deus in D2, El Shadday in C4 and Assembleia de Deus in C5. The interiors are imagined.
+
+[![Entrances above their respective interiors](images/templos.jpg)](images/templos.jpg)
+
+* [Nine exterior visits](../SOURCES.md#schools-health-services-and-shops) in **Hoje**. The top row shows Santo Antônio, Imaculada Conceição and Pronto Atendimento. The second row shows UBS Rubens Lucena and the JK and Centro supermarkets. The third shows Bolivar de Freitas, Padre Celso and São Vicente de Paulo.
+
+[![Nine neighbourhood destinations](images/bairros.jpg)](images/bairros.jpg)
+
+* [Height checks](../SOURCES.md#height-review-along-four-streets). In the top row, compare the two apartment blocks under one source outline on Rua Água Boa with the smaller house opposite. The lower row shows Pacífico Mascarenhas, Chamone Nacif and Joaquim Felício.
+
+[![Street views of the reviewed elevations](images/andares.jpg)](images/andares.jpg)
+
+* [Open service stations](../SOURCES.md#open-service-stations) on Rua Afonso Pena, Praça Tiradentes, Rua João Pinheiro and Avenida Bias Fortes. The game previously treated each canopy as a solid building.
+
+[![Four open forecourts](images/postos.jpg)](images/postos.jpg)
 
 ## Street and building checks · 20 December 2026
 
@@ -52,9 +108,11 @@ Roof counts assign each source record by its centre. A further 404 lie beyond th
 
 All 25 cells received a rendered street check. Additional photo checks cover the avenue medians in A5 and B3, the São Geraldo approach in C2, the Matriz and Coreto in C3, the historic tower and cemetery in C4 and the tanks and cashews in C5. See [reference notes](../SOURCES.md) for each model. An area can pass every check above while individual houses, doors, walls, signs or trees still need correction. The map check marks record play history only.
 
-Run the development server, substitute its port and use a recent Node with TypeScript support. The first script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. To refresh the screenshots in this document, copy the 25 two-character JPEG files into `docs/grid/` after inspection. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. A later extract may show edits since this review.
+Run the development server, substitute its port and use a recent Node with TypeScript support. The grid script writes the per-cell screenshots and the positions it actually reached to the ignored `artifacts/grid/` directory. To refresh the screenshots in this document, copy the 25 two-character JPEG files into `docs/grid/` after inspection. The comparison expects a complete OSM API 0.6 JSON map response with way nodes. A later extract may show edits since this review.
 
 ```sh
+node scripts/homes.mjs
+node scripts/frontages.mjs http://127.0.0.1:5173/
 node scripts/grid.mjs http://127.0.0.1:5173/
 curl --compressed -fL 'https://api.openstreetmap.org/api/0.6/map.json?bbox=-44.445553,-18.769815,-44.411411,-18.735485' -o artifacts/grid/osm.json
 node scripts/compare-grid.mjs artifacts/grid/osm.json

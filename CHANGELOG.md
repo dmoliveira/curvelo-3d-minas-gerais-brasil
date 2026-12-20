@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.11.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.11.0) · Portas abertas nos bairros
+
+- Em **Hoje**, abra o mapa com **M** e procure **Casa de Deus**, **El Shadday** ou **Assembleia de Deus**. Entre pela porta da frente. As [três fachadas](docs/images/templos.jpg) seguem referências da rua. Os interiores são imaginados e o jogo avisa ao entrar.
+- O mapa ganhou [nove visitas externas](docs/images/bairros.jpg). Veja os hospitais Santo Antônio e Imaculada Conceição, o Pronto Atendimento Municipal, a UBS Rubens Lucena, dois supermercados BH e as escolas Bolivar de Freitas, Padre Celso e São Vicente de Paulo.
+- Cruzamos os dados de ruas e endereços nas [25 áreas](docs/grid.md#entrances-and-building-heights-in-v0110). Encontramos 2.421 entradas prováveis em 2.230 telhados. Em 235 casos, a entrada passou para outra parede. A posição exata dos portões e as cores das casas ainda são estimativas.
+- Na [Rua Água Boa](docs/images/andares.jpg), dois prédios que apareciam como um só ganharam alturas e fachadas diferentes. Revimos também o número de andares em trechos da Chamone Nacif, da Pacífico Mascarenhas e da Joaquim Felício.
+- Agora é possível passar sob as [coberturas de quatro postos](docs/images/postos.jpg) na Rua Afonso Pena, na Praça Tiradentes, na Rua João Pinheiro e na Avenida Bias Fortes.
+- O passeio continua experimental. As [fontes](SOURCES.md#residential-frontages) indicam o que conseguimos conferir e onde ainda há dúvidas.
+
 ## [0.10.1](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.10.1) · Uma cidade em construção
 
 - O menu agora explica que a recriação de Curvelo é experimental, conta com ajuda de IA e ainda tem prédios diferentes dos reais. O aviso acompanha o idioma escolhido em português, inglês e espanhol.
