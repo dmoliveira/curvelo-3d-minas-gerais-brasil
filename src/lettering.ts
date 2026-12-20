@@ -34,7 +34,8 @@ const lines=[
   'LOJAS AMERICANAS','484','TIM','Telefonia','CHIP','N','I','27',
   'SANTO ANTÔNIO','CLÍNICA SANTO ANTÔNIO','Vantagens','CURVELO','Vamos Sorrir',
   'D E N T I S T A S','Centro Odontológico','RECEPÇÃO','Clínica Santo Antônio','CARGA E','DESCARGA',
-  '41','53','CENTRAL IMAGEM','RADIOGRAFIA DIGITAL','TOMOGRAFIA','ODONTOLÓGICA'
+  '446','CASAS','BAHIA','HOSPITAL','DO DENTE','HOSPITAL DO DENTE',
+  'OFERTAS','EM OFERTA','TV','41','53','CENTRAL IMAGEM','RADIOGRAFIA DIGITAL','TOMOGRAFIA','ODONTOLÓGICA'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

@@ -98,6 +98,8 @@ try{
     ['vamos-sorrir','Vamos Sorrir'],
     ['clinica-santo-antonio','Clínica Santo Antônio'],
     ['central-imagem','Central Imagem'],
+    ['casas-bahia','Casas Bahia'],
+    ['hospital-do-dente','Hospital do Dente'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

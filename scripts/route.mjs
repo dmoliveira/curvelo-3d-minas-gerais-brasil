@@ -25,6 +25,7 @@ try{
     const {places}=await import('/src/places.ts')
     const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
+    const {sideDoors,stairsRise}=await import('/src/showroom.ts')
     const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
     const {streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
@@ -169,8 +170,33 @@ try{
                 obstacles.push(['dining room',...p])
               previous=h
             }
+          }else if(name==='Casas Bahia'){
+            const lane=streetFrame(id,0).frame
+            for(let v=-.58;v>counter;v-=.107){
+              if(!blocked(...frame.world(width/2-.1,v)))obstacles.push(['clinic partition',v])
+              const x=lane.local(...frame.world(0,v))[0]
+              if(v<-1.5&&sideDoors.every(q=>Math.abs(q-v)>1.28)&&!blocked(...lane.world(x,0)))
+                obstacles.push(['appliance shop side',v])
+            }
+            // A single showroom connects the plaza to both side openings.
+            for(const q of sideDoors){
+              const path=[[0,1.363],[0,-1.871],[-3.076,-1.871],[-3.076,q],[-5.637,q]]
+              let last
+              for(let j=1;j<path.length;j++)for(let k=0;k<=143;k++){
+                const p=frame.world(...path[j-1].map((n,i)=>n+(path[j][i]-n)*k/143))
+                const shop=insideEntry(...p),h=shop?entryFloor(shop,...p,g.city.ground):g.city.ground(...p)
+                if(blocked(...p)||(j===2||j===3)&&shop?.name!==name||last!==undefined&&Math.abs(h-last)>.038)
+                  obstacles.push(['showroom passage',q,j,k,...p])
+                last=h
+              }
+            }
           }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
             if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
+          if(name==='Hospital do Dente'){
+            const up=entryFloor(insideEntry(...frame.world(0,-6.13)),...frame.world(0,-6.13),g.city.ground)
+            const down=entryFloor(insideEntry(...frame.world(0,-.13)),...frame.world(0,-.13),g.city.ground)
+            if(Math.abs(up-down-stairsRise)>.001)obstacles.push(['dental stairs',up,down])
+          }
           if(id===10381){
             for(const s of [-1,1]){
               for(let v=-1.248;v<=5.51;v+=.14){
@@ -423,7 +449,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?104:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?106:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

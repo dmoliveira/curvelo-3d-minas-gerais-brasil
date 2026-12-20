@@ -98,6 +98,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Lojas Americanas':['Avenida Dom Pedro II, 484','Americanas','Department store','Tienda por departamentos'],
     'TIM':['Avenida Dom Pedro II, 478','Loja TIM','Telefonia móvel'],
     'Vamos Sorrir':['Avenida Dom Pedro II, 470','Rua Sica Pio Fernandes, 17','Vamos Sorrir Odontologia','Dentist','Dentista'],
+    'Casas Bahia':['Praça Tiradentes, 446','Loja de eletrodomésticos','Appliance store','Electrodomésticos'],
+    'Hospital do Dente':['Praça Tiradentes, 446','Consultório odontológico','Dental office','Consultorio dental'],
     'Central Imagem':['Rua Sicapio Fernandes, 53','Radiografia','Tomografia','Dental imaging','Radiología dental'],
     'Clínica Santo Antônio':['Santo Antônio + Vantagens','Rua Sicapio Fernandes, 27','Clínica médica','Medical clinic'],
     'Doce & Cia':['Avenida Dom Pedro II, 540','Sorveteria','Ice cream','Heladería'],

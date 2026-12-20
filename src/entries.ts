@@ -1,3 +1,4 @@
+import {showroomPoint,showroomFloor,dentalSteps,dentalStairs,stairsRise} from './showroom'
 import {imagingRoom} from './sicaTiles'
 import {clinicRoom} from './sicaPio'
 import {retailRoom} from './americanas'
@@ -56,7 +57,11 @@ for(const shop of openShops){
 export function insideEntry(x:number,z:number){
   for(const shop of openShops){
     const {frame,width,counter}=shop
-    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>(shop.id===16932?18:12))continue
+    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>(shop.id===16932||shop.id===-11100?21:12))continue
+    if(shop.id===-11100&&shop.edge===2){
+      if(showroomPoint(x,z))return shop
+      continue
+    }
     if(shop.id===16932&&shop.edge===1){
       if(diningThreshold(x,z)<.846)return shop
       continue
@@ -67,10 +72,14 @@ export function insideEntry(x:number,z:number){
   }
 }
 
-export function entryFloor({id,name,level,frame}:Entry,x:number,z:number,ground:Ground){
+export function entryFloor({id,edge,name,level,frame}:Entry,x:number,z:number,ground:Ground){
   const [u,v]=frame.local(x,z)
   if(name==='Habitar Imóveis'&&v>=0)
     return officeFloor(u,v,ground(frame.east,frame.south)+level,ground(x,z))
+  if(id===-11100){
+    if(edge===2)return showroomFloor(x,z,ground)
+    if(v<=0)return ground(frame.east,frame.south)+level+dentalSteps(v)
+  }
   const t=id===16932&&name==='Restaurante Tradição'
     ?Math.max(0,Math.min(1,diningThreshold(x,z)/.846))
     :Math.max(0,Math.min(1,v/(id===-6325?1.214:.397)))
@@ -136,7 +145,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
     barrier(0,end,w,.228)
     return galleryRoom(b,shop.edge,w,end,y,barrier)
   }
-  const table=b.at(0,y,shop.counter)
+  const table=b.at(0,y+(id===-11100?stairsRise:0),shop.counter)
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
   // Fill exactly from the back wall to the lip of the counter. Symmetric
@@ -144,6 +153,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
   if(id===10381)return receptionHall(b,table)
+  if(id===-11100)return dentalStairs(b,table,y)
   if(id===944)return imagingRoom(b,table)
   if(id===-6634)return clinicRoom(b,table,barrier,y,shop.edge)
   if(id===17403)return retailRoom(b,table,barrier,y,shop.edge)
