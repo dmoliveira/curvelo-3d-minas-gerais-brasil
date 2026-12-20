@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.15.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.15.0) · Do pátio do Liceu às torres da Matriz
+
+- Em C3, entre pelo portão branco do [Antigo Liceu Mineiro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=antigo-liceu-mineiro), no 651. Corrigimos a orientação da varanda. As seis aberturas dão para a avenida e as três janelas de cima, para o pátio. A sala de aula é uma interpretação.
+- Olhe para a Praça Tiradentes a caminho da [Matriz de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). As torres aparecem acima das árvores. O campanário de São Geraldo também continua visível de longe na volta.
+- Na igreja, procure o relógio à esquerda, os arcos, as venezianas e a janela oval. Entre pela porta entre os dois vasos. O novo retábulo tem três nichos e a imagem de Santo Antônio ao centro.
+- [Veja o pátio, o portão e o altar](docs/images/patio.jpg). [Compare com as vistas da rua e as fotos da paróquia](docs/avenida.md#c3--liceu-and-matriz). A reconstrução com auxílio de IA é experimental. As alturas, o mobiliário e parte dos ornamentos são estimativas.
+- Novos testes acompanham as torres em quatro pontos da avenida e verificam a passagem da calçada até a sala do Liceu.
+
 ## [0.14.1](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.14.1) · Abertura da cidade em conexões instáveis
 
 - Se um arquivo da cidade falhar ao abrir o mapa ou iniciar a caminhada, o jogo faz mais uma tentativa de buscar só aquele arquivo.

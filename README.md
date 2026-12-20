@@ -38,6 +38,10 @@ Depois da Fleury, entre na [lanchonete do toldo verde](https://dmoliveira.github
 
 [![Toldo verde, jardim da OAB, arcos da EmbalaBEM e caixas do Super Minas](docs/images/conselho.jpg)](docs/avenida.md#c3--oab-and-super-minas)
 
+No [Antigo Liceu Mineiro](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=antigo-liceu-mineiro), entre pelo portão branco do número 651 e vire à direita. A varanda dá para o pátio. Ao sair, siga até a [Matriz de Santo Antônio](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-de-santo-antonio). O relógio fica na torre à esquerda de quem olha do jardim. Passe entre os vasos para ver o retábulo.
+
+[![Janelas do Liceu, portão do pátio, entrada da Matriz e altar](docs/images/patio.jpg)](docs/avenida.md#c3--liceu-and-matriz)
+
 | Ao sair da praça | Na subida da avenida |
 | --- | --- |
 | ![Canteiro de palmeiras e abrigo de ônibus](docs/images/avenida.jpg) | ![Copas podadas e faixa dupla da avenida](docs/images/arvores.jpg) |
@@ -86,7 +90,7 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 31 extra destinations in **Hoje** and 27 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 53 extra destinations in **Hoje** and 30 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Walk around the bell on its timber pedestal between the orange exhibition panels, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
@@ -140,7 +144,7 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 |---|---|
 | ![Intersecting ridges over irregular footprints](docs/images/telhados.jpg) | ![Ceramic screen and iron grille at street level](docs/images/cobogo.jpg) |
 
-**Along Avenida Dom Pedro II.** Choose **M → Prefeitura Municipal** and look for 487 under the flags. Compare the view with the [municipal photograph](https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg). Further along the avenue, look for the hotel’s blue columns at 615 and the Liceu veranda at 651.
+**Along Avenida Dom Pedro II.** Choose **M → Prefeitura Municipal** and look for 487 under the flags. Compare the view with the [municipal photograph](https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg). Further along the avenue, look for the hotel’s blue columns at 615 and the iron gate at 651. Look into the courtyard to find the [Liceu veranda](docs/avenida.md#c3--liceu-and-matriz).
 
 | Prefeitura Municipal · 487 | Hotel Bandeirante · 615 |
 |---|---|
@@ -237,7 +241,7 @@ node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (59 in **Hoje**, 36 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check both sidewalks on the reviewed blocks of Dom Pedro II. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (59 in **Hoje**, 36 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check both sidewalks on the reviewed blocks of Dom Pedro II. Use `node scripts/sightline.mjs http://127.0.0.1:5173/` to check the towers from four points along the walk and the transition between the two levels of detail. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 

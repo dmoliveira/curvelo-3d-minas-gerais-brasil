@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The Liceu and the church towers in v0.15.0
+
+At number 651 enter the white gate and turn right. The [veranda faces into the schoolyard](avenida.md#c3--liceu-and-matriz). Further south, compare the towers over the trees with the clock and central cross seen up close in the garden. The approach check tests whether the spires stay visible and the Liceu gate leads to the classroom. The dimensions are visual estimates.
+
+![School windows and gate, church doors and altarpiece](images/patio.jpg)
+
 ### C3 · The OAB gardens in v0.14.0
 
 Walking south, the [green awning](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=lanchonete-do-toldo-verde) comes before the [OAB](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=oab-curvelo). [Super Minas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=super-minas) is on the same side, past a fenced forecourt. The [yellow storefront](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=embalabem) is across the avenue. See the [street comparison](avenida.md#c3--oab-and-super-minas). The three shops and reception have imagined interiors.

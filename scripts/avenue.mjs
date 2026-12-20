@@ -14,6 +14,22 @@ try{
     await p.locator('#sights:enabled').waitFor()
   }
   const indoors=()=>p.waitForFunction(()=>document.querySelector('#region')?.textContent.includes('Interior imaginado'))
+  for(const [slug,name] of [
+    ['antigo-liceu-mineiro','Antigo Liceu Mineiro'],
+    ['matriz-de-santo-antonio','Matriz de Santo Antônio'],
+    ['coreto-da-praca-tiradentes','Coreto da Praça Tiradentes']
+  ]){
+    await visit(slug)
+    await p.locator('#visit').click()
+    await p.locator('#world').waitFor()
+    await p.keyboard.press('Shift')
+    await p.keyboard.down('w')
+    try{
+      await p.waitForFunction(name=>document.querySelector('#street')?.textContent===name&&
+        /Saia pela entrada|Saída pela escada/.test(document.querySelector('#region')?.textContent),name)
+    }finally{await p.keyboard.up('w')}
+    console.log(name,'linked walk inside OK')
+  }
   const shops=[['fazendo-a-festa','Fazendo a Festa'],['bar-do-zalem','Bar do Zalem'],['sacolao-santo-antonio','Sacolão Santo Antônio'],
     ['lanchonete-do-toldo-verde','Lanchonete do toldo verde'],['oab-curvelo','OAB Curvelo'],['super-minas','Super Minas'],
     ['embalabem','EmbalaBEM']]
