@@ -11,7 +11,7 @@ const wallPaint=[0xbc3857,0x352c31,orange,0xe6dac4,0xb23452,0x1e1c19,0,blue,blue
   0x212c56,0xe59e62,0xe5dfcd,0x2259ba]
 const bottom=[2.799,2.769,2.504,3.043,2.734,2.722,3.363,2.735,3.148,2.568,2.628,3.022,2.623]
 
-function shoe(b:Batch,hue:number,heel=false){
+export function shoe(b:Batch,hue:number,heel=false){
   if(heel){
     b.add('ball',hue,-.061,.046,0,.151,.081,.09)
     b.box(hue,.048,.075,0,.128,.041,.074,0,.481)

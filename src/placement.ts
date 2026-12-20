@@ -312,6 +312,20 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:14683,edge:0,name:'Monfarma',square:'Avenida Dom Pedro II, 405',
+    offset:0,width:9.12,depth:6.457,clearance:3.045,floor:0.094,setback:8.047,pitch:0.128,door:[-1.69,2.719]},
+  {roof:14683,edge:3,name:'Mega Beef Frigorífico',square:'Rua Joaquim Felício, 13',
+    offset:0,width:18.624,depth:7.722,clearance:3.311,floor:0.122,setback:10.263,pitch:0.229,aisles:[2.317,-2.317]},
+  {roof:10040,edge:0,name:'Hotel Chalé Centro',square:'Rua Joaquim Felício, 35',
+    offset:0,width:2.766,depth:8.194,clearance:2.863,floor:0.141,setback:8.329,pitch:0.358},
+  {roof:10040,edge:1,name:'Cabocla Modas',square:'Rua Joaquim Felício, 35 A',
+    offset:0,width:8.731,depth:7.33,clearance:2.746,floor:0.091,setback:11.603,pitch:0.181},
+  {roof:-10189,edge:1,name:'Passo Certo Calçados',square:'Avenida Dom Pedro II, 399',
+    offset:0,width:8.48,depth:4.737,clearance:2.824,floor:0.129,setback:8.81,pitch:0.139,aisles:[2.566,-2.566]},
+  {roof:14017,edge:1,name:'H Fashion',square:'Rua Joaquim Felício, 35',
+    offset:0,width:4.717,depth:6.998,clearance:2.913,floor:0.109,setback:8.883,pitch:0.14,door:[0,1.533]},
+  {roof:-12339,edge:0,name:'BSW Calçados',square:'Rua Joaquim Felício, 55',
+    offset:0,width:5.212,depth:6.034,clearance:3.047,floor:0.107,setback:8.597,pitch:0.235,door:[-1.228,1.917]},
   {roof:-28042,edge:0,name:'Triska',square:'Rua Joaquim Felício, 18',
     offset:0,width:4.266,depth:5.196,clearance:2.811,floor:0.106,setback:6.841,pitch:0.214,door:[0.83,1.713]},
   {roof:-28042,edge:1,name:'Kase',square:'Rua Joaquim Felício, 18',

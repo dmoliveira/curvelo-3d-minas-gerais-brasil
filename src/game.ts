@@ -1,3 +1,4 @@
+import {inDiniz} from './dinizPassage'
 import {insideEntry,entryFloor} from './entries'
 import {salesRise} from './department'
 import {porchHeight} from './quintais'
@@ -465,7 +466,9 @@ export class Game {
     }
     if(shop&&shop.frame.local(x,z)[1]<0){
       el('street').textContent=shop.name||avenueStops.find(stop=>stop.roof===shop.id)!.name
-      el('region').textContent=t('Interior imaginado · Saia pela entrada')
+      const twoExits=inDiniz(shop.id,shop.edge)||shop.name==='Restaurante Tradição'
+      el('region').textContent=t(twoExits?'Interior imaginado · 2 saídas':
+        shop.name==='Casas Bahia'?'Interior imaginado · 3 saídas':'Interior imaginado · Saia pela entrada')
       return
     }
     // A sheltered entrance can be more than 34 m from its viewpoint.

@@ -37,6 +37,9 @@ const lines=[
   'PERNAMBUCANAS','LIQUIDA','436','Santander','424','PRECIOSA','420','416','16',
   'CALDEIRA','CONTABILIDADE','TÉRMINO','POLÍCIA',
   '446','CASAS','BAHIA','HOSPITAL','DO DENTE','HOSPITAL DO DENTE',
+  'Monfarma','M','405','FARMÁCIA','DE MANIPULAÇÃO','PRODUTOS NATURAIS','REGIÃO',
+  'MEGA BEEF','FRIGORÍFICO','13','25','HOTEL','CHALÉ CENTRO','35','Cabocla','Modas',
+  'Passo Certo','BSW','CALÇADOS & ACESSÓRIOS','H fashion','HERING','OFERTA',
   'Triska','Moda Íntima','K','ASE','KASE','ACESSÓRIOS E ASSISTÊNCIA TÉCNICA','help!','BMG',
   'ED. GERALDO DINIZ','18','ELLEN','MODINHA','CORLAITE','Rabello','Calçados','429',
   'TECNO LOJA','outlet','ELETRÔNICOS E ACESSÓRIOS','VITRINE','DO JEANS','agibank','MOTOS','Estácio',
@@ -57,6 +60,9 @@ export function letteringSheet(){
   ctx.fillStyle='white'
   cells.forEach(([column,row],text)=>{
     ctx.save()
+    if(text==='MEGA BEEF'||text==='Monfarma')ctx.font='bold 56px serif'
+    if(text==='Cabocla'||text==='Modas'||text==='BSW'||text==='H fashion')ctx.font='italic bold 56px serif'
+    if(text==='HOTEL')ctx.font='italic bold 56px sans-serif'
     ctx.translate(width*(column+.5),height*(row+.525))
     ctx.scale((width-36)/ctx.measureText(text).width,1)
     ctx.fillText(text,0,0)

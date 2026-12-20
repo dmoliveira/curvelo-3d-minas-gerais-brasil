@@ -93,6 +93,12 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Monfarma':['Farmácia de manipulação','Farmácia 405','Compounding pharmacy','Farmacia magistral'],
+    'Mega Beef Frigorífico':['Mega Beff','Açougue','Butcher','Carnicería'],
+    'Hotel Chalé Centro':['Hotel Chalé da Prata','Chalé Hotel'],
+    'Cabocla Modas':['Brinquedos','Toy store','Juguetería'],
+    'BSW Calçados':['BSW Calçados e Acessórios'],
+    'H Fashion':['Hering'],
     'Rabello Calçados':['Rabelo Calçados','Praça Tiradentes 429','Shoe shop','Zapatería'],
     'Triska':['Triska Moda Íntima','Loja 09'],
     'Kase':['Acessórios e assistência técnica','Phone accessories','Accesorios para móviles'],

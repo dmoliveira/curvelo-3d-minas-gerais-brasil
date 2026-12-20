@@ -1,3 +1,5 @@
+import {felicioFront,smallShutter} from './felicioCorner'
+import {hotelFront} from './felicioStores'
 import {dinizFront} from './dinizShops'
 import {accountingFront} from './caldeira'
 import {bankBlock,pernambucanas} from './domPedroStores'
@@ -41,6 +43,7 @@ import type {Ground} from './landmarks'
 const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
   13400:0xe5c096,[-3684]:0xe0ac9e,
+  14683:0xede3ca,10040:0xc5675b,14017:0xe3d9bf,[-5249]:0xe3ddc7,[-10189]:0xf0e6d2,[-12339]:0xebdfc8,
   [-28042]:0xe6b787,[-22658]:0xdc9e3c,[-22504]:0xc7b8a5,[-11100]:0x645e58,17403:0xe6e0d2,[-6634]:0xc7bfb3,[-24407]:0xe1ded1,944:0xcfc6b6,
   10381:0xd6d1be,9388:0xf2efe6,9390:0xf2e6d6,[-28431]:0xf5f3eb,[-28526]:0xdedbd4,
   [-26621]:0xc17766,15262:0xf7f2e9,17789:0x565858,[-15806]:0xf7f1e7,[-4475]:0xf6f0e1,[-19102]:0xf8f4e8,16932:0xebe2cd,3636:0xf7f4e8,10212:0xf3f2e7,[-12769]:0x454951,8358:0xf3c93a,845:0xdb755a,7353:0x4382bd,13406:0xfffcf3,16928:0xf8eddd,11921:0xf5f5ed,2802:0xe4ab60,1209:0xefc0a3,[-7344]:0xffecd1,[-1441]:0xc15d44,[-29379]:0xd79e5c,
@@ -321,7 +324,13 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 }
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
-  if(id===-28042){
+  if(id===14683){
+    felicioFront(b,edge,w,h,close,ground)
+  }else if(id===-5249){
+    if(edge===0)smallShutter(b,w,close)
+  }else if(id===10040||id===14017||id===-10189||id===-12339){
+    return hotelFront(b,id,edge,w,close)
+  }else if(id===-28042){
     dinizFront(b,edge,w,close)
   }else if(id===13400||id===-3684){
     accountingFront(b,id,edge,w,h,close)

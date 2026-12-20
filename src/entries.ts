@@ -1,4 +1,5 @@
 import {inDiniz,onPassage,passageHeight,passage} from './dinizPassage'
+import {felicioRoom} from './felicioRooms'
 import {dinizShop} from './dinizShops'
 import {accountingRoom} from './caldeira'
 import {branchRoom,departmentRoom} from './domPedroStores'
@@ -165,6 +166,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===14683||id===10040||id===-10189||id===-12339||id===14017)
+    return felicioRoom(b,table,id,shop.edge,w,y,barrier)
   if(id===-28042)return dinizShop(b,table,shop.edge,w,y,shop.counter,barrier)
   if(id===10381)return receptionHall(b,table)
   if(id===-3684)return accountingRoom(table)

@@ -262,6 +262,17 @@ try{
             if(!blocked(...frame.world(center+sign*u,.04)))obstacles.push(['missing display pane',name,sign,u])
         }
         if(aisles&&g.era==='Hoje'){
+          if(name==='Mega Beef Frigorífico')for(const sign of [-1,1]){
+            for(let k=4.634;k<=9.251;k+=.12)
+              if(!blocked(...frame.world(k*sign,.09)))obstacles.push(['open market display',sign,k])
+          }
+          if(name==='Passo Certo Calçados'){
+            const bases=aisles.map(u=>g.city.ground(...frame.world(u,0)))
+            if(Math.abs(bases[1]-bases[0])>.082)obstacles.push(['door grade',id,bases])
+          }
+          if(name==='Passo Certo Calçados')for(const sign of [-1,1]){
+            if(!blocked(...frame.world(1.181*sign,.273)))obstacles.push(['balloon arches',sign])
+          }
           const island=name==='Preciosa'
           if(!blocked(...frame.world(0,island?-2.465:0)))obstacles.push(['missing aisle divider',name])
           if(island&&blocked(...frame.world(0,0)))obstacles.push(['blocked centre of boutique',name])
@@ -521,7 +532,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?123:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?130:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

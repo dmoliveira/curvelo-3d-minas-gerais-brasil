@@ -92,9 +92,17 @@ export function elevation(grid:number[][]):Ground {
   }
   // A neighbouring building's blend reaches into the garden. Keep the
   // step foundations and deck level without flattening the whole park.
+  const felicio=grade(140,-189)
   const deck=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
     let h=grade(x,z)
+    // The blend south of the Matriz used to put one door of Passo
+    // Certo 40 cm below the other. Keep a small fall toward the corner
+    // through both shops. Ease back to the surveyed grid beyond the row.
+    if(x>107&&x<188&&z> -204&&z< -126){
+      const end=Math.max((126-x)/19,(x-163)/25,(-192-z)/12,(z+171)/45)
+      return T.MathUtils.lerp(felicio+(z+189)*.011-(x-140)*.006,h,T.MathUtils.smoothstep(end,0,1))
+    }
     if(x<161||x>205||z< -370||z> -319)return h
     const [u,v]=coretoFrame.local(x,z)
     const stairs=Math.max(Math.abs(v-21.2)-.89,Math.abs(u+.629)-2.485)

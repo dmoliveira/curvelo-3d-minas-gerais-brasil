@@ -121,6 +121,13 @@ try{
     ['vitrine-do-jeans','Vitrine do Jeans'],
     ['ed-geraldo-diniz-irineu','Ed. Geraldo Diniz · Irineu'],
     ['agibank','Agibank'],
+    ['monfarma','Monfarma'],
+    ['mega-beef-frigorifico','Mega Beef Frigorífico'],
+    ['hotel-chale-centro','Hotel Chalé Centro'],
+    ['cabocla-modas','Cabocla Modas'],
+    ['passo-certo-calcados','Passo Certo Calçados'],
+    ['h-fashion','H Fashion'],
+    ['bsw-calcados','BSW Calçados'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
@@ -130,6 +137,9 @@ try{
     await p.keyboard.down('w')
     try{await indoors()}finally{await p.keyboard.up('w')}
     assert.equal(await p.locator('#street').innerText(),name)
+    if(name==='Casas Bahia')assert.match(await p.locator('#region').innerText(),/3 saídas/)
+    if(/Geraldo Diniz|Restaurante Tradição/.test(name))
+      assert.match(await p.locator('#region').innerText(),/2 saídas/)
     await p.locator('#mini').click()
     await p.locator('#sights:enabled').waitFor()
     await p.locator('#saved-tab').click()
