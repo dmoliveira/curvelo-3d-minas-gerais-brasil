@@ -75,7 +75,7 @@ try{
     const eastPark={west:4.253,east:4.255,
       x:t=>t< -353.92?226.82-(t+378.15)*8.63/24.23:
            t< -316.14?218.19-(t+353.92)*13.46/37.78:204.73-(t+316.14)*14.3/38.12}
-    sidewalk(eastPark,1,-369,-310.625,5.82)
+    sidewalk(eastPark,1,-369,-270.5,5.82)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)

@@ -24,7 +24,7 @@ import {travessaCrossing} from './travessa'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
-import {squareLane} from './squareLane'
+import {squareLane,storefrontTrees} from './squareLane'
 import {streetTree} from './streetTree'
 import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
 import {parishRank} from './matrizRank'
@@ -115,24 +115,26 @@ function palm(b:Batch,h:number){
 }
 // Height is the top of the crown. Keep trunks, forks and the layered
 // foliage on the same axes at both levels of detail.
-function tree(b:Batch,h:number,flower:boolean,seed:number,d=h*1.03,near=true){
+function tree(b:Batch,h:number,flower:boolean,seed:number,d=h*1.03,near=true,clearance=0){
   const rng=random(seed)
   const bark=0x59402e
   const hue=new T.Color(flower?0xffc565:[0x779555,0x90aa64,0x88aa51,0xa4ad59,0x659863,0x649057][Math.abs(seed)%6])
-  const width=clamp(d*.055,.18,.67),base=h*(.23+.1*rng())
+  const width=clamp(d*.055,.18,.67),base=Math.max(h*(.23+.1*rng()),clearance*.782)
+  // Short, pruned street trees leave a light gap above parked cars.
+  const lift=clearance?Math.max(0,(clearance-h*.25)/.75):0,crown=h-lift
   b.add('trunk',bark,0,h*.289,0,width,h*.62,width)
   if(near)b.add('shade',0x302d1f,0,.018,0,d*.67,1,d*.66)
   for(let i=0;i<(near?8:4);i++){
     const fork=b.at(0,0,0,i*2.4+seed%5)
     const r=i===0?0:d*(.16+.135*rng())
-    const y=i===0?h*.77:h*(.52+.21*rng())
+    const y=lift+crown*(i===0?.77:.52+.21*rng())
     if(near&&i){
-      const dy=y-base-h*.102
+      const dy=y-base-crown*.102
       fork.add('trunk',bark,r*.5,base+dy*.5,0,width*.47,Math.hypot(dy,r)+.04,width*.47,0,-Math.atan2(r,dy))
     }
     const color=hue.clone().multiplyScalar(i===0?1.19:.62+.45*rng())
     const w=near?d*(.54+rng()*.16):d*.91
-    const height=near?h*(i===0?.51:.43+.16*rng()):h*.67
+    const height=crown*(near?(i===0?.51:.43+.16*rng()):.67)
     const cluster=fork.at(r,y,0)
     for(let j=0;j<(near?3:2);j++)
       cluster.add(flower?'ipe':'leaf',color,0,0,0,w,height,1,j*pi/3+.47*rng(),rng()*.5-.32,rng()-.5)
@@ -916,6 +918,10 @@ export class City {
       westPark(b,walls,ground,walk,this.lights)
       civicGarden(b,walls,walk,lawn,ground)
       fazendaCourt(b,walls,ground,walk,lawn)
+      for(const [u,v,h,d] of storefrontTrees){
+        tree(b.at(u,ground(u,v),v),h,false,Math.abs(Math.round(v*45)),d,near(u,v,85),2.69)
+        walls.add(u,v,d*.055,d*.055)
+      }
       for(const [x,z,h,d] of [[136.53,-251.741,11.791,12.41],[131.041,-254.413,6.44,5.974]]){
         tree(b.at(x,ground(x,z),z),h,false,6103,d,near(x,z,126))
         walls.add(x,z,h*.054,h*.054)

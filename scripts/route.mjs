@@ -170,6 +170,16 @@ try{
             }
           }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
             if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
+          if(id===10381){
+            for(const s of [-1,1]){
+              for(let v=-1.248;v<=5.51;v+=.14){
+                if(blocked(...frame.world(s*.321,v)))obstacles.push(['Fazenda gate',s,v])
+              }
+              for(let u=.878;u<6.584;u+=.109){
+                if(!blocked(...frame.world(s*u,4.236)))obstacles.push(['missing state fence',s*u])
+              }
+            }
+          }
           if(name==='Habitar Imóveis'){
             for(let u=4.67;u>3.414;u-=.067)if(blocked(...frame.world(u,.602)))obstacles.push(['office ramp approach',u])
             let previous

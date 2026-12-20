@@ -11,6 +11,7 @@ import {frontage,streetFrame} from './placement'
 const pi=Math.PI,steel=0x9ea39e,chalk=0xfffbec,dark=0x26292e
 const bus:Pair=[214.416,-384.32],corner:Pair=[233.86,-381.965]
 const transformer:Pair=[227.571,-364.093]
+const frontPole=frontage([218.19,-353.92],[204.73,-316.14],0,0).world(24.508,-4.294)
 const side=(z:number)=>z< -353.92?226.82-(z+378.15)*8.63/24.23:218.19-(z+353.92)*13.46/37.78
 const curb=(x:number)=>-387.805+(x-179.38)*.11679
 
@@ -121,8 +122,7 @@ function easternFront(b:Batch,walls:Walls,ground:Ground,walk:Surface){
   // eight metres. Measure the remaining width to each outer wall.
   walk.patch([[4.48,-4.02],[44.074,-4.02],[44.044,-5.21],[24.201,-5.79],[4.48,-6.618]]
     .map(([u,v]):Pair=>{const [x,z]=f.world(u,v);return [x*100,z*100]}),ground,.013,1.47)
-  const pole=f.world(24.508,-4.294)
-  powerLine(b,walls,ground,[[...transformer,-.343],[...pole,south]],[[0,1]],1)
+  powerLine(b,walls,ground,[[...transformer,-.343],[...frontPole,south]],[[0,1]],1)
   const box=surface(24.508,-4.294,south)
   box.add('body',0x7c8382,-.457,7.596,0,.772,.898,.933)
   for(let i=-4;i<=4;i++)box.box(0x4b5354,-.443+i*.066,7.598,.469,.036,.696,.168)
@@ -161,8 +161,50 @@ function easternFront(b:Batch,walls:Walls,ground:Ground,walk:Surface){
   walls.add(...f.world(31.869,-4.044),.455,1.76,south-.07)
 }
 
+// Continue along w123296198, from the Travessa to the next bend.
+const lane=frontage([204.73,-316.14],[190.43,-278.02],0,0)
+export const storefrontTrees=[
+  [9.627,5.016,4.377],[20.131,5.407,4.095],[26.155,5.923,5.173],
+  [41.621,7.753,6.522],[48.062,6.264,5.516]
+].map(([u,h,d])=>[...lane.world(u,-4.136),h,d])
+
+function schoolKerb(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
+  const north=lane.yaw-pi/2,south=lane.yaw+pi/2
+  const high=lane.world(17.107,-4.201),low=lane.world(49.656,-4.105)
+  powerLine(b,walls,ground,[[...frontPole,-.342],[...high,south],[...low,south]],[[0,1],[1,2]],1)
+  for(const [x,z] of [high,low]){
+    const p=b.at(x,ground(x,z),z,lane.yaw)
+    p.box(steel,0,7.193,.803,.083,1.982,.085,0,0,.962)
+    p.box(steel,0,7.877,1.987,.087,1.421,.088,0,0,1.341)
+    p.add('body',steel,0,8.062,2.79,.436,.197,.679)
+    p.add('light',0xffedc9,0,7.993,2.826,.361,.141,.583)
+    lights.push([x+Math.sin(lane.yaw)*2.747,z+Math.cos(lane.yaw)*2.747])
+  }
+  const [x,z]=lane.world(14.737,-4.137)
+  const sign=b.at(x,ground(x,z),z,south+.122)
+  sign.add('post',steel,0,1.361,0,.061,2.786,.061)
+  sign.box(chalk,0,2.359,0,.522,.843,.063)
+  sign.add('ring',0xb23133,0,2.49,.059,.381,.381,.156)
+  sign.letters('E',dark,0,2.493,.077,.151,.236)
+  sign.letters('ROTATIVO',dark,0,2.193,.064,.394,.106)
+  walls.add(x,z,.069,.069)
+  const [bx,bz]=lane.world(14.499,-4.071)
+  bicycle(b.at(bx,ground(bx,bz),bz,south+.057),dark)
+  walls.add(bx,bz,.473,1.794,south+.057)
+  // Leave a break in each row at the map approaches and the drive.
+  for(const [u,tone] of [[9.622,0xf6f4ea],[14.903,0x783541],[27.698,0xf1f2eb],
+    [34.144,0xf3f0e4],[40.686,0x24272d],[45.794,0xfdf9f1]]){
+    const [cx,cz]=lane.world(u,-2.966)
+    const body=b.at(cx,ground(cx,cz)+.019,cz,north)
+    car(body,tone,false)
+    body.add('shade',dark,0,.019,0,2.34,1,4.793)
+    walls.add(cx,cz,1.827,4.113,north)
+  }
+}
+
 export function squareLane(b:Batch,walls:Walls,ground:Ground,lights:Pair[],walk:Surface){
   easternFront(b,walls,ground,walk)
+  schoolKerb(b,walls,ground,lights)
   services(b,walls,ground,lights)
   cycleRack(b,walls,ground)
   const mark=markings(b,ground)
