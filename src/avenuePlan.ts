@@ -90,7 +90,12 @@ export const avenueRoofs=[
   roof(10220,9,'h',[0],[[102.77,-449.09],[118.12,-450.23],[116.72,-462.36],[101.97,-460.21]]),
   // No shops on the veranda opposite Bom Paladar.
   roof(5889,12,'h',[0],[[168.39,-479.69],[169.57,-464.51],[183.17,-464.75],[182.95,-473.47],
-    [188.6,-473.61],[188.47,-478.67]])
+    [188.6,-473.61],[188.47,-478.67]]),
+  // Open Buildings -562 and -19926 place the façades behind the east
+  // sidewalk. The south half of the first yard is walled, not a shop.
+  roof(2802,10,'h',[0],[[173.76,-463.07],[174.92,-447.45],[183.56,-448.12],[183.78,-464.01]]),
+  roof(1209,11,'h',[0],[[174.87,-444.61],[175.57,-434.58],[182.48,-434.83],
+    [198.29,-435.07],[198.08,-445.19],[189.19,-444.96],[189.12,-445.69]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

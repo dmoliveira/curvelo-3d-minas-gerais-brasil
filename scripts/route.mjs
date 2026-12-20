@@ -23,7 +23,8 @@ try{
     const {places}=await import('/src/places.ts')
     const {openShops,insideEntry,entryFloor}=await import('/src/entries.ts')
     const {terraceHeight}=await import('/src/terrace.ts')
-    const {avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {porchHeight}=await import('/src/quintais.ts')
+    const {streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -142,6 +143,24 @@ try{
         g.city.update(x,z)
         if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['alley',x,z])
         if(i>55&&i<500&&g.city.street(x,z)!==link[2])obstacles.push(['alley name',x,z])
+      }
+      // Across from the Liceu, leave a walk up the five steps and
+      // stop at the front door. Keep both adjoining garage gates shut.
+      if(g.era==='Hoje'){
+        const {frame}=streetFrame(1209,0)
+        g.city.update(frame.east,frame.south)
+        let last
+        for(let i=0;i<=65;i++){
+          const v=7-i*.1,pt=frame.world(-.708,v)
+          const y=g.city.ground(...pt)+porchHeight(...pt,g.city.ground)
+          if(blocked(...pt)||map.obstructed(pt)||last!==undefined&&Math.abs(y-last)>.087)
+            obstacles.push(['garden steps',pt,y,last])
+          last=y
+        }
+        if(!blocked(...frame.world(-.708,.04))||porchHeight(...frame.world(-.708,1.01),g.city.ground)<.7)
+          obstacles.push('porch threshold')
+        for(const u of [1.43,3.76])if(!blocked(...frame.world(u,5.17)))obstacles.push(['garage gate',u])
+        if(!blocked(...streetFrame(2802,0).frame.world(0,6.63)))obstacles.push('ochre fence')
       }
       // The thin return on roof 13715 once sealed this parking apron.
       g.city.update(136,-650)

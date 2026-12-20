@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [2802,5.6],[1209,5.78], // One floor behind each garden opposite the Liceu
   [-7344,4.79],[-1441,4.54],[-29379,4.15],
   [12278,19.62],[12858,4.82],[-9285,4.53],[10220,4.35], // Ágata, workshop and Beco Manuel Rocha
   [13928,3.91], // single-storey gatehouse south of the Liceu courtyard

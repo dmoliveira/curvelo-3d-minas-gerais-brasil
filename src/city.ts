@@ -12,6 +12,7 @@ import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
+import {houseGardens} from './quintais'
 import {marketLane,marketStreet} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
@@ -879,6 +880,7 @@ export class City {
       const {frame}=streetFrame(5889,0)
       for(const [offset,width] of porchWalls)walls.add(...frame.world(offset,3.206),width,.193,frame.yaw)
       walls.add(...frame.world(1.16,1.328),1.489,1.021,frame.yaw)
+      houseGardens(b,walls,walk,lawn,ground,near(170,-451,107))
       marketStreet(b,walls,ground,this.lights)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
@@ -1047,6 +1049,16 @@ export class City {
         walls.add(u,v,.44,.44)
       }
     }
+    if(this.era==='Hoje'&&near(164,-445,172)){
+      // Clipped crowns along the two gardens. The aerial centres
+      // fall over the private lots, but the trunks stand at the curb.
+      for(const [z,h,d] of [[-462.207,5.86,6.393],[-455.383,6.611,7.012],[-446.664,6.232,6.744],
+        [-440.135,5.484,6.202],[-434.119,6.241,6.564]]){
+        const x=marketLane.x(z)+6.864
+        tree(b.at(x,ground(x,z),z),h,false,Math.round(-z*7),d,near(x,z,105))
+        walls.add(x,z,.476,.476)
+      }
+    }
     // The crown map misses the pruned canopies in front of the Liceu.
     // Leave the entrance at 651 between the last two trunks.
     if(this.era==='Hoje'&&near(150,-438,180)){
@@ -1147,6 +1159,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
+        if(this.era==='Hoje'&&a===169&&c===-440)continue
         if(dist>234||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue

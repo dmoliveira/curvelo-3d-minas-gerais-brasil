@@ -110,7 +110,9 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
     [-485.612,west,0xf0eee6],[-475.149,west,0xe7e6dd],
     [-446.551,west,silver],[-441.296,west,0xf2ede2],[-436.221,west,0x64666a],
     [-530.527,east,0x283540],[-523.273,east,0x414743],[-514.394,east,silver],
-    [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033]
+    [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033],
+    [-467.699,east,0x445152],[-461.556,east,0x2f3337],[-455.381,east,0xcfc2ad],
+    [-449.276,east,0xf2eeea],[-443.483,east,0xbac0b7],[-438.087,east,0xe1ded6]
   ]){
     parked(b,walls,ground,z,offset,color,z===-485.612)
     for(const end of [-2.335,2.335]){
@@ -186,7 +188,7 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   const poles:Pair[]=[[143.97,-534.117],[156.61,-537.02],
     [lane.x(-513.174)-5.627,-513.174],[lane.x(-511.523)+6.754,-511.523],
     [lane.x(-476.498)-5.653,-476.498],[lane.x(-482.467)+6.741,-482.467],
-    [lane.x(-452.581)-5.678,-452.581],[lane.x(-449.038)+6.848,-449.038],
+    [lane.x(-452.581)-5.678,-452.581],[lane.x(-451.608)+6.848,-451.608],
     [lane.x(-424.539)-5.654,-424.539]]
   powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[
     [0,2],[1,3],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],
