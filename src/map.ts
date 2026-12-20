@@ -3,7 +3,7 @@ import {inCity,nearestStreet,pin} from './arrivals'
 import {t} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
-import {lakeName,chimneyName,localSights,sportsName} from './placement'
+import {lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
 
 export const mapPanel=`
   <div class="map-frame">
@@ -64,6 +64,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   const visitorTerms:Record<string,string[]>={
+    [squareName]:['Praça de São Geraldo','Saint Gerard square','Plaza de San Gerardo'],
     [lakeName]:['Sanitária lake','Laguna Sanitária'],
     [chimneyName]:['Oil factory chimney','Chimenea de la fábrica de aceite'],
     'Escola Municipal Maria Amália':['Maria Amália school','Escuela Maria Amália'],

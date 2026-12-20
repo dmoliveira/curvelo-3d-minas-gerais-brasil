@@ -191,6 +191,7 @@ export const stationRooms=[
   {name:'Biblioteca Pública Infantil',x:3+7.5*37.5/11},
   {name:'Museu da Cidade',x:-8.25}
 ]
+export const squareName='Praça Voluntários da Pátria'
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,12.7),pitch:.129},
@@ -218,12 +219,14 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
     })),
     {name:chimneyName,square:'Avenida Antônio Olinto, 1060',at:chimneyCentre,look:chimneyCentre,entry:[-23.88,1256.2],spawn:[-11.25,1234.7],pitch:.511},
     {name:lakeName,square:'Avenida Sanitária',at:[511.28,-112.68],entry:[519.86,-92.1],spawn:[522.27,-92.1],look:[514,-118],pitch:-.104},
+    // A reverse view from the roundabout, looking down the avenue.
+    {name:squareName,square:'Avenida Dom Pedro II',at:[131,-700],spawn:[131,-700],entry:[138,-670],pitch:.031},
     ...(modern?stores:[])
   ]
 }
 
-// Along the east curb of Avenida Dom Pedro II. Leave the opening opposite
-// the cinema's doors clear. The same axes also place the collision boxes.
+// The forecourt and the cinema parking bays share their visual and
+// collision axes. Keep the pedestrian approaches clear at both sites.
 export const parkingSpots=[
   ...[-659.62,-650.3,-647.41,-644.51].map((z,i)=>({
     at:[i===0?133.98:135.98,z] as Pair,yaw:i===0?1.37:1.51,id:[0,4,5,0][i]

@@ -24,6 +24,20 @@ try{
       if(touch)await p.touchscreen.tap(a,b)
       else await p.mouse.click(a,b)
     }
+    await p.locator('#search').fill('Voluntários')
+    await p.locator('#search').press('Enter')
+    assert.equal(await p.locator('#sights').inputValue(),'Praça Voluntários da Pátria')
+    await press('#visit')
+    await p.locator('#world').waitFor()
+    const view=await p.evaluate(()=>{
+      const g=window.walk
+      return [...g.position, -Math.sin(g.yaw), -Math.cos(g.yaw)]
+    })
+    assert.deepEqual(view.slice(0,2),[131,-700])
+    assert(view[2]>.2&&view[3]>.95)
+    await p.reload()
+    await press('#home [data-open=map]')
+    await ready()
     await pick(-72,36)
     assert(await p.locator('#visit').isVisible())
     assert.match(await p.locator('#visit').textContent(),/Começar aqui/)
@@ -53,7 +67,7 @@ try{
     const shore=await position()
     assert(shore.ok&&shore.x>470&&shore.z<0)
     assert.deepEqual(errors,[])
-    console.log(touch?'Touch':'Mouse','map start, avenue and nearest street on dry ground OK')
+    console.log(touch?'Touch':'Mouse','square view, map start, avenue and nearest street on dry ground OK')
     await p.close()
   }
 }finally{await browser.close()}

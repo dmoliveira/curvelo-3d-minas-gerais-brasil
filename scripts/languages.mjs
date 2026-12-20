@@ -34,6 +34,7 @@ try{
     await p.locator('#home [data-open=map]').click()
     await p.locator('#sights:enabled').waitFor()
     for(const [en,es,place] of [
+      ['Saint Gerard square','Plaza de San Gerardo','Praça Voluntários da Pátria'],
       ['municipal market','mercado municipal','Mercado Municipal'],
       ['former slaughterhouse','antiguo matadero','Antigo Matadouro · Espaço Multiuso'],
       ['maria amalia school','escuela maria amalia','Escola Municipal Maria Amália'],
