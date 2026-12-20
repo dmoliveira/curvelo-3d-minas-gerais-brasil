@@ -20,7 +20,7 @@ try{
   const results=await page.evaluate(async()=>{
     const g=window.testGame
     g.pause()
-    const {marketLane}=await import('/src/marketStreet.ts')
+    const {marketLane,parkCurb}=await import('/src/marketStreet.ts')
     const {galleryLane}=await import('/src/pedroStreet.ts')
     const rows=[]
     // Sweep a grid at 12.5 cm intervals. A clear position must be
@@ -62,6 +62,7 @@ try{
       sidewalk(galleryLane,s,-638,-563,s<0?7.81:10.98)
       sidewalk(marketLane,s,-551,-424,s<0?7.74:10.69)
     }
+    sidewalk({east:0,x:z=>z<marketLane.finish?marketLane.x(z)+marketLane.east:parkCurb.x(z)},1,-428,-403,2.718)
     return rows
   })
   for(const {side,start,end,failures} of results)

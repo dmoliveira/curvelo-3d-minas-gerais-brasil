@@ -99,7 +99,11 @@ export const avenueRoofs=[
   // The upper storeys over 662 and 650 project beyond the two shops.
   // Join the front end of 11921 to its long wing (compare -23295).
   roof(11921,24,'b',[0],[[169.32,-434.13],[170.146,-423.627],[172.76,-423.81],[172.96,-420.261],
-    [197.47,-421.812],[206.15,-423.139],[205.67,-431.291],[182.91,-432.15],[182.69,-434.628]])
+    [197.47,-421.812],[206.15,-423.139],[205.67,-431.291],[182.91,-432.15],[182.69,-434.628]]),
+  // -831 includes the north half of the chalet which the smaller
+  // outline omits. The ridgeline runs back from the avenue.
+  roof(16928,21,'h',[0],[[179.37,-418.19],[180.45,-403.98],[189.28,-404.28],
+    [199.73,-404.91],[199.26,-418.81],[195.43,-418.74]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
@@ -123,6 +127,6 @@ export function avenuePlan(source:Blocks):Blocks{
   const canopy={...source.canopy}
   canopy['1:-5']=canopy['1:-5'].filter(([x,z])=>!(x===157&&z===-569||x===158&&z===-536))
   // The newer street positions place these trunks along the curb.
-  canopy['1:-4']=canopy['1:-4'].filter(([x,z])=>!(x===160&&z===-507||x===164&&z===-468||x===169&&z===-440))
+  canopy['1:-4']=canopy['1:-4'].filter(([x,z])=>!(x===160&&z===-507||x===164&&z===-468||x===169&&z===-440||x===170&&z===-414||x===166&&z===-422))
   return {...source,cells,hips,fronts,homes,exposed,canopy}
 }

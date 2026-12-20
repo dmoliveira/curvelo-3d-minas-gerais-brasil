@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [16928,6.38], // The 3.9 m ridge above the eaves is built separately
   [11921,11.863], // Shops, mezzanine and two floors with balconies
   [2802,5.6],[1209,5.78], // One floor behind each garden opposite the Liceu
   [-7344,4.79],[-1441,4.54],[-29379,4.15],

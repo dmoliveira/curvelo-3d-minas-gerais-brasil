@@ -12,8 +12,9 @@ import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
+import {chaletGrounds} from './chale'
 import {houseGardens} from './quintais'
-import {marketLane,marketStreet} from './marketStreet'
+import {marketLane,marketStreet,parkCurb} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
 import {forecourtGate,galleryLane,galleryParking,galleryPassage,northStreets} from './pedroStreet'
@@ -166,6 +167,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
+    if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
@@ -875,12 +877,20 @@ export class City {
       road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,yaw,.013,ground,1.91)
       walk.grid(axis(mid)+8.778,mid,7.791,finish-start,yaw,-.026,ground,1.84)
       walk.grid(axis(mid)-6.331,mid,4.631,finish-start,yaw,-.026,ground,1.85)
+      road.patch([[16000,-41944],[16519,-41848],[16809,-40249],[16196,-40277],[15788,-41005]],ground,.014)
+      walk.patch([[16458,-41910],[17056,-41911],[17206,-40107],[16602,-40137]],ground,-.024)
+      for(let i=0;i<7;i++){
+        const z=finish+1.114+2.228*i,u=parkCurb.x(z)
+        const slope=Math.atan2(ground(parkCurb.x(z-1.114),z-1.114)-ground(parkCurb.x(z+1.114),z+1.114),2.268)
+        b.box(0xbbb59f,u,ground(u,z),z,.184,.171,2.252,parkCurb.yaw,0,slope)
+      }
       officeGardens(b,walls,walk,lawn,ground)
       // Low wall and stair gap of the house opposite Bom Paladar.
       const {frame}=streetFrame(5889,0)
       for(const [offset,width] of porchWalls)walls.add(...frame.world(offset,3.206),width,.193,frame.yaw)
       walls.add(...frame.world(1.16,1.328),1.489,1.021,frame.yaw)
       houseGardens(b,walls,walk,lawn,ground,near(170,-451,107))
+      chaletGrounds(b,walls,walk,lawn,ground,near(174,-411,91))
       marketStreet(b,walls,ground,this.lights)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
@@ -1053,8 +1063,9 @@ export class City {
       // Clipped crowns along the two gardens. The aerial centres
       // fall over the private lots, but the trunks stand at the curb.
       for(const [z,h,d] of [[-462.207,5.86,6.393],[-455.383,6.611,7.012],[-446.664,6.232,6.744],
-        [-440.135,5.484,6.202],[-434.119,6.241,6.564]]){
-        const x=marketLane.x(z)+6.864
+        [-440.135,5.484,6.202],[-434.119,6.241,6.564],[-421.631,5.616,5.811],[-415.095,5.473,6.148],
+        [-409.636,6.521,5.848],[-403.851,5.194,5.166]]){
+        const x=z>marketLane.finish?parkCurb.x(z)+.557:marketLane.x(z)+6.864
         tree(b.at(x,ground(x,z),z),h,false,Math.round(-z*7),d,near(x,z,105))
         walls.add(x,z,.476,.476)
       }

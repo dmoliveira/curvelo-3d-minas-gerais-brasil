@@ -14,6 +14,13 @@ export const marketLane={
   yaw:Math.atan2(11.36,146.09)
 }
 
+// Outside edge of the east fork, from the last motorcycle bay to
+// the white fence. Cars turn with the curb as it leaves the avenue.
+export const parkCurb={
+  x:(z:number)=>marketLane.x(marketLane.finish)+marketLane.east+(z-marketLane.finish)*.1932,
+  yaw:Math.atan(.1932)
+}
+
 function table(b:Batch,top:number,paint=top){
   b.box(top,0,.739,0,.694,.061,.694)
   for(const s of [-1,1])for(const k of [-1,1])b.box(paint,.27*s,.368,.27*k,.064,.743,.064,0,s*.042,k*.04)
@@ -90,9 +97,11 @@ function alleyTables(b:Batch,walls:Walls,ground:Ground){
 }
 
 function parked(b:Batch,walls:Walls,ground:Ground,z:number,side:number,color:number,delivery=false){
-  const x=lane.x(z)+side,yaw=lane.yaw+(side>0?Math.PI:0)
+  const bend=z>lane.finish&&side>0
+  const path=(t:number)=>bend?parkCurb.x(t)-1.19:lane.x(t)+side
+  const x=path(z),yaw=(bend?parkCurb.yaw:lane.yaw)+(side>0?Math.PI:0)
   const p=b.at(x,ground(x,z)+.017,z,yaw)
-  const slope=(ground(lane.x(z+1)+side,z+1)-ground(lane.x(z-1)+side,z-1))*.5
+  const slope=(ground(path(z+1),z+1)-ground(path(z-1),z-1))*.5
   p.transform.multiply(new Matrix4().makeRotationX(Math.atan(side<0?-slope:slope)))
   if(delivery)van(p,color,false)
   else car(p,color,false)
@@ -112,11 +121,12 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
     [-530.527,east,0x283540],[-523.273,east,0x414743],[-514.394,east,silver],
     [-508.882,east,0x262829],[-503.477,east,0xe9e8dd],[-492.342,east,0xca4033],
     [-467.699,east,0x445152],[-461.556,east,0x2f3337],[-455.381,east,0xcfc2ad],
-    [-449.276,east,0xf2eeea],[-443.483,east,0xbac0b7],[-438.087,east,0xe1ded6]
+    [-449.276,east,0xf2eeea],[-443.483,east,0xbac0b7],[-438.087,east,0xe1ded6],
+    [-414.537,east,0xa2a6a4],[-409.319,east,0xf0ebe3],[-403.849,east,0x626778]
   ]){
     parked(b,walls,ground,z,offset,color,z===-485.612)
     for(const end of [-2.335,2.335]){
-      const side=offset<0?-1:1,u=lane.x(z+end)+(offset<0?-3.188:3.797)
+      const side=offset<0?-1:1,u=z>lane.finish?parkCurb.x(z+end)-2.391:lane.x(z+end)+(offset<0?-3.188:3.797)
       stripe(u,z+end,u+side*.588,z+end,.096)
     }
   }
@@ -124,7 +134,8 @@ function curbside(b:Batch,walls:Walls,ground:Ground){
   const paints=[0x312e30,0x212827,0xc52b21,0xe0e3da,0x393c3e,0x494754]
   for(const [start,side,count] of [[-533.19,west,2],[-528.256,west,5],[-499.362,west,2],
     [-482.311,west,1],[-460.774,west,1],[-456.461,west,1],[-452.701,west,1],
-    [-517.411,east,1],[-499.519,east,1],[-488.929,east,15]]){
+    [-517.411,east,1],[-499.519,east,1],[-488.929,east,15],
+    [-434.838,east,3],[-429.463,east,2],[-424.277,east,4]]){
     const sign=Math.sign(side)
     for(let j=0;j<count;j++){
       const z=start+j*1.193,x=lane.x(z)+side
@@ -171,17 +182,23 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   parked(b,walls,ground,-536.926,-4.134,0x353737)
   parked(b,walls,ground,-541.514,5.031,0xa5a6a7)
   parked(b,walls,ground,-535.934,5.031,0x383d43)
+  for(const z of [-427.331,-426.666]){
+    const x=lane.x(z)+4.064
+    trafficCone(b.at(x,ground(x,z)+.018,z))
+    walls.add(x,z,.212,.212)
+  }
   const cone=lane.x(-543.419)-4.017
   trafficCone(b.at(cone,ground(cone,-543.419)+.017,-543.419))
   walls.add(cone,-543.419,.214,.214)
   for(const [x,z] of [[143.347,-549.318],[143.913,-536.021],[155.699,-542.022],[157.11,-524.66],[147.081,-487.827],[lane.x(-466.66)-5.632,-466.66],
-    [lane.x(-448.545)-5.632,-448.545],[lane.x(-439.751)-5.632,-439.751]]){
+    [lane.x(-448.545)-5.632,-448.545],[lane.x(-439.751)-5.632,-439.751],
+    [lane.x(-428.713)+6.686,-428.713],[lane.x(-420.171)+6.682,-420.171]]){
     const plate=b.at(x,ground(x,z),z,x<lane.x(z)?2.802:-.421)
     plate.add('post',0x393736,0,1.328,0,.066,2.958,.066)
     plate.box(0xfff5e3,0,2.499,0,.56,.896,.074)
     plate.add('ring',0xc23530,0,2.649,.052,.426,.426,.341)
     plate.letters('E',0x242326,0,2.647,.069,.23,.371)
-    if(z> -450)plate.letters('TÁXI',0x262623,0,2.263,.072,.442,.176)
+    if(z> -450&&x<lane.x(z))plate.letters('TÁXI',0x262623,0,2.263,.072,.442,.176)
     else plate.letters('ROTATIVO',0x214a36,0,2.282,.072,.509,.149)
     walls.add(x,z,.091,.091)
   }
@@ -189,10 +206,10 @@ export function marketStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
     [lane.x(-513.174)-5.627,-513.174],[lane.x(-511.523)+6.754,-511.523],
     [lane.x(-476.498)-5.653,-476.498],[lane.x(-482.467)+6.741,-482.467],
     [lane.x(-452.581)-5.678,-452.581],[lane.x(-451.608)+6.848,-451.608],
-    [lane.x(-424.539)-5.654,-424.539]]
+    [lane.x(-424.539)-5.654,-424.539],[lane.x(-427.986)+6.743,-427.986]]
   powerLine(b,walls,ground,[[142.14,-565.91],[154.7,-567.02],...poles],[
     [0,2],[1,3],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],
-    [6,8],[7,9],[8,9,true],[8,10]
+    [6,8],[7,9],[8,9,true],[8,10],[9,11],[10,11,true]
   ],2)
   for(const [x,z] of poles){
     const side=x<lane.x(z)?1:-1
