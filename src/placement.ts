@@ -289,7 +289,9 @@ export const squareShops=[
   {roof:845,edge:0,name:'Habitar Imóveis',square:'Praça Tiradentes, 614',
     offset:-1.13,width:2.532,depth:4.256,clearance:2.731,floor:.361,setback:8.69,pitch:.073},
   {roof:845,edge:1,name:'Nelliu’s Lanches',square:'Rua Sete de Setembro, 5',
-    offset:-2.431,width:6.178,depth:2.957,clearance:2.79,floor:.142,setback:8.61,pitch:.058}
+    offset:-2.431,width:6.178,depth:2.957,clearance:2.79,floor:.142,setback:8.61,pitch:.058},
+  {roof:8358,edge:1,name:'Auto Escola do Povo',square:'Rua Sete de Setembro, 4',
+    offset:0,width:2.419,depth:4.942,clearance:2.509,floor:.099,setback:9.78,pitch:.201}
 ]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.

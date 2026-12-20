@@ -210,7 +210,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),63)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),64)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

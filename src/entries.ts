@@ -1,3 +1,4 @@
+import {drivingDesk} from './autoescola'
 import {officeFloor,officeSteps,propertyDesk,lunchBar} from './sete'
 import {departmentStore} from './department'
 import {clothing,petShop} from './bras'
@@ -106,6 +107,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===8358)return drivingDesk(b,table)
   if(shop.name==='Habitar Imóveis')return propertyDesk(b,table,barrier,y,ground)
   if(shop.name==='Nelliu’s Lanches')return lunchBar(b,table,barrier,ground)
   if(id===7353)return departmentStore(b,table,barrier,w)

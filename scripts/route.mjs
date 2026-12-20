@@ -291,9 +291,9 @@ try{
       return {era:g.era,metres,samples,maxStep,viewpoints:views.length,obstacles}
     }
     const modern=scan()
-    for(const {frame,id,name} of openShops.values()){
+    for(const {frame,id,name,width} of openShops.values()){
       if(!avenueStops.some(s=>s.roof===id&&(!name||name===s.name)))throw new Error('Shop missing from the map '+id)
-      const spawn=frame.world(id===-6325?0:.73,-1.065)
+      const spawn=frame.world(id===-6325?0:Math.min(.73,width/2-.53),-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
         throw new Error('Lost custom camera in '+id+' '+name+' at '+spawn+' (moved to '+g.position+')')
@@ -318,7 +318,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?69:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?70:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

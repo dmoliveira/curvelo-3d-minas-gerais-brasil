@@ -116,7 +116,11 @@ export const avenueRoofs=[
   // The corner on Sete de Setembro has two separate shopfronts under
   // one roof. The shorter edge at the south end opens onto the square.
   roof(845,9,'b',[0,1],[[215.058,-387.759],[221.224,-387.263],[222.362,-400.53],
-    [216.034,-400.948],[215.45,-396.25]])
+    [216.034,-400.948],[215.45,-396.25]]),
+  // -13261 and 8358 both square off the yellow building. Cut back
+  // that one corner for the main door between the two blue piers.
+  roof(8358,16,'b',[0,1,2],[[234.645,-398.13],[233.91,-386.668],[236.722,-383.688],
+    [248.859,-383.256],[249.15,-391.112],[255.084,-390.891],[255.33,-397.343]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

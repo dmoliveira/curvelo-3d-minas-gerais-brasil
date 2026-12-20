@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [8358,8.264], // two floors, lower grille and balcony on the corner
   [845,4.47], // shared low roof around the corner to Rua Sete de Setembro
   [7353,13.917], // upper glazing, deep fascia and two wing walls
   [13406,8.384], // two floors behind the tiled veranda beside the hotel
