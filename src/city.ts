@@ -1,3 +1,6 @@
+import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
+import {altarFrame} from './placement'
+import {openAltar} from './openAltar'
 import {cornerGate} from './voluntarios'
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
@@ -96,8 +99,9 @@ export function elevation(grid:number[][]):Ground {
   }
   // A neighbouring building's blend reaches into the garden. Keep the
   // step foundations and deck level without flattening the whole park.
+  const altar=grade(...altarFrame.world(0,deck.start))
   const felicio=grade(140,-189)
-  const deck=grade(...coretoCentre),gate=grade(165.827,-340.682)
+  const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
     let h=grade(x,z)
     // The blend south of the Matriz used to put one door of Passo
@@ -107,12 +111,19 @@ export function elevation(grid:number[][]):Ground {
       const end=Math.max((126-x)/19,(x-163)/25,(-192-z)/12,(z+171)/45)
       return T.MathUtils.lerp(felicio+(z+189)*.011-(x-140)*.006,h,T.MathUtils.smoothstep(end,0,1))
     }
+    // Keep the two ramps level across their width. The paving slopes
+    // down to Rua Uberaba behind the platform.
+    if(x>41&&x<91&&z> -801&&z< -760){
+      const [a,c]=altarFrame.local(x,z)
+      const outside=Math.max(Math.abs(a)-deck.outer-.22,c-deck.start-.22,deck.back-c-.22)
+      return T.MathUtils.lerp(altar+stageFall(c),h,T.MathUtils.smoothstep(outside,0,8.12))
+    }
     if(x<161||x>205||z< -370||z> -319)return h
     const [u,v]=coretoFrame.local(x,z)
     const stairs=Math.max(Math.abs(v-21.2)-.89,Math.abs(u+.629)-2.485)
     h=T.MathUtils.lerp(gate,h,T.MathUtils.smoothstep(stairs,0,2.28))
     const platform=Math.max(-v-3,v-6.28,Math.abs(u)-3)
-    h=T.MathUtils.lerp(deck,h,T.MathUtils.smoothstep(platform,0,4.12))
+    h=T.MathUtils.lerp(bandstand,h,T.MathUtils.smoothstep(platform,0,4.12))
     return h+parkRise(x,z)
   }
 }
@@ -606,6 +617,10 @@ export class City {
     }
   }
   streetLevel(x:number,z:number){
+    if(this.era==='Hoje'&&x>52&&x<80&&z> -789&&z< -772){
+      const [a,c]=altarFrame.local(x,z),height=altarRise(a,c)
+      if(height>0)return this.ground(x,z)-stageFall(c)+height
+    }
     if(this.era==='Hoje'&&inBooth(x,z))return this.ground(x,z)+.117
     return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0))
   }
@@ -792,7 +807,11 @@ export class City {
       if(!ring.some(([u,v])=>Math.hypot(x-u/100,z-v/100)<305))continue
       // A park outline includes paved forecourts, especially around the depot.
       if(ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
-      if(isTiradentes(ring)){
+      if(altarPark(ring)&&this.era==='Hoje'){
+        plaza.patch(ring,ground,-.023,1.589)
+        if(near(altarFrame.east,altarFrame.south,225))
+          openAltar(b,walls,ground,near(altarFrame.east,altarFrame.south,115))
+      }else if(isTiradentes(ring)){
         plaza.patch(ring,ground,-.022,1.69)
         for(const bed of parkBeds){
           lawn.patch(bed,ground,.041,1.695)
@@ -1138,6 +1157,10 @@ export class City {
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
+      if(this.era==='Hoje'&&u>38&&u<85&&v< -758&&v> -793){
+        const [a,c]=altarFrame.local(u,v)
+        if(Math.abs(a)<deck.outer+4.3&&c>=deck.back-6&&c<deck.start+12)return true
+      }
       const [px,pz]=palmsFrame.local(u,v)
       if(Math.abs(px)<55&&pz> -163&&pz<5)return true
       for(const frame of [basilicaFrame,matrizFrame]){
@@ -1252,6 +1275,7 @@ export class City {
     }
     for(const [u,v] of [[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31]]) {
       if(!near(u,v))continue
+      if(u===90&&v===-726&&this.era==='Hoje')continue
       const planter=b.at(u,ground(u,v),v)
       planter.add('post',0xa8896a,0,.22,0,2.96,.58,2.96)
       planter.add('post',0xeacda1,0,.56,0,3.12,.16,3.12)

@@ -1,0 +1,87 @@
+// Use the real controller in the streamed square, including the thinner
+// inner rails. An avatar should be able to ascend, turn, cross and descend.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+  const page=await browser.newPage({viewport:{width:960,height:600}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.route('**/src/game.ts*',async route=>{
+    const response=await route.fetch()
+    await route.fulfill({response,body:await response.text()+`
+      const travel=Game.prototype.travel
+      Game.prototype.travel=function(i){window.testGame=this;travel.call(this,i)}`})
+  })
+  await page.goto(process.argv[2]||'http://127.0.0.1:5173/')
+  await page.locator('#play').click()
+  await page.locator('#world').waitFor()
+  const result=await page.evaluate(async()=>{
+    const g=window.testGame
+    g.pause()
+    const {cartography}=await import('/src/cartography.ts')
+    const {altarFrame:f,plazaViews}=await import('/src/placement.ts')
+    const {deck,lane,stageBarriers}=await import('/src/plazaPlan.ts')
+    const map=cartography(g.city.atlas,g.city.blocks)
+    const local=()=>f.local(...g.position)
+    const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!map.obstructed(p)
+    const level=p=>g.city.streetLevel(...p)-g.city.ground(...f.world(0,deck.start))
+    const check=(test,msg)=>{if(!test)throw Error(msg+' at '+local().join(', '))}
+    const linked=g.sights.find(p=>p.name===plazaViews[1].name)
+    check(linked,'Ramp missing from map')
+    g.travel(linked)
+    for(const [x,z] of stageBarriers){
+      const p=f.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Missing barrier '+[x,z])
+    }
+    for(const s of [-1,1]){
+      let last=level(f.world(s*lane,deck.start))
+      for(let i=0;i<=112;i++){
+        const p=f.world(s*lane,deck.start-i*.1),h=level(p)
+        check(clear(p)&&map.openSpace(p)&&h>=last-1e-6&&h-last<.02,'Ramp '+s+' at '+p)
+        last=h
+      }
+      check(Math.abs(last-deck.rise)<.001,'Landing height')
+    }
+    let trips=0
+    for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
+      const move=(key,metres)=>{
+        g.keys.add(key)
+        const t=metres/speed
+        for(let j=0;j<Math.ceil(t*fps);j++)g.step(Math.min(t-j/fps,1/fps))
+        g.keys.delete(key)
+        check(clear(g.position),key+' at '+fps+' fps')
+      }
+      g.travel(linked)
+      g.pace=pace
+      move('KeyW',18)
+      check(local()[1]<deck.join-.445&&local()[1]>deck.back,'Missed landing')
+      move('KeyA',lane-4)
+      move('KeyS',-local()[1])
+      move('KeyA',8)
+      check(Math.abs(level(g.position)-deck.rise)<.001,'Deck height')
+      move('KeyW',6.1)
+      move('KeyA',lane-4)
+      move('KeyS',8-local()[1])
+      check(Math.abs(local()[0]+lane)<.15&&local()[1]>7.9,'Missed ramp exit')
+      g.travel({...linked,entry:f.world(0,0),spawn:f.world(0,9)})
+      g.pace=pace
+      move('KeyW',8)
+      check(local()[1]>deck.lip&&Math.abs(level(g.position)-.348)<.001,'Lower terrace')
+      trips++
+    }
+    const point=f.world(.557,1.486)
+    g.travel({...linked,custom:true,spawn:point})
+    check(Math.hypot(...g.position.map((v,i)=>v-point[i]))<.01,'Custom pin under the canopy')
+    g.switchEra()
+    check(clear(g.position)&&!g.sights.some(p=>plazaViews.some(v=>v.name===p.name)),'1963 square')
+    check(Math.abs(g.city.streetLevel(...point)-g.city.ground(...point))<.001,'Floating in 1963')
+    g.switchEra()
+    check(clear(g.position)&&Math.abs(level(g.position)-deck.rise)<.001,'Back to Hoje')
+    return {trips}
+  })
+  assert.deepEqual(errors,[])
+  assert.equal(result.trips,9)
+  console.log('Both ramps and lower terrace at three speeds and frame rates, pin and era changes OK')
+}finally{await browser.close()}

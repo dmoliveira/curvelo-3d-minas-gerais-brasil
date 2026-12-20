@@ -22,7 +22,7 @@ import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
-import {outsideGate,basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {plazaViews,outsideGate,basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -281,6 +281,10 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
+    if(place.name===plazaViews[1].name){
+      this.hint(mobile?'Suba a rampa e vire à esquerda na grade do fundo.':'Suba com W e vire à esquerda com A no fim da rampa.',5500)
+      return
+    }
     if(place.name===basilicaEntries[0].name){
       this.hint(mobile?'Suba a rampa e vire à direita para entrar.':'Suba a rampa com W e entre pela direita com D.',5500)
       return

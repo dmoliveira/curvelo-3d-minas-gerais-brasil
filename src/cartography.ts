@@ -1,3 +1,5 @@
+import {altarPark,deck,stageBarriers} from './plazaPlan'
+import {altarFrame} from './placement'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
@@ -28,6 +30,8 @@ export class Cartography {
   plaza=new Path2D()
   lawns=new Path2D()
   memorials=new Path2D()
+  openAltar=new Path2D()
+  pavedSquare=new Path2D()
   median=new Path2D()
   grass=new Path2D()
   footpaths=new Path2D()
@@ -47,6 +51,16 @@ export class Cartography {
     for(const [wet,ring] of atlas.parks){
       ;(wet?this.water:this.parks).addPath(path(ring))
       if(!wet&&isTiradentes(ring))this.plaza.addPath(path(ring))
+      if(!wet&&altarPark(ring))this.pavedSquare.addPath(path(ring))
+    }
+    const stage=new DOMMatrix().translate(altarFrame.east,altarFrame.south).rotate(-altarFrame.yaw*180/Math.PI)
+    const paving=new Path2D()
+    paving.rect(-deck.outer,deck.back,deck.outer*2,deck.start-deck.back)
+    this.openAltar.addPath(paving,stage)
+    for(const [x,z,w,d] of stageBarriers){
+      const obstacle=new Path2D()
+      obstacle.rect(x-w/2,z-d/2,w,d)
+      this.memorials.addPath(obstacle,stage)
     }
     for(const bed of parkBeds)this.lawns.addPath(path(bed))
     for(const site of [centenary,santo]){
@@ -239,6 +253,7 @@ export class Cartography {
     }
     ctx.fillStyle='#305d45';ctx.fill(this.parks)
     ctx.fillStyle='#827c66';ctx.fill(this.plaza)
+    if(prefs.era==='Hoje')ctx.fill(this.pavedSquare)
     stroke(this.streams,'#427e90',Math.max(3,1.5/scale))
     ctx.fillStyle=mini?'#566c5d':'#40554b'
     const a=w/(2*scale)+96,b=h/(2*scale)+96
@@ -279,6 +294,7 @@ export class Cartography {
       ctx.beginPath()
       ctx.arc(...centenary.at,centenary.radius,0,2*Math.PI)
       ctx.fillStyle='#bb8961';ctx.fill()
+      ctx.fillStyle='#c5ad81';ctx.fill(this.openAltar)
       ctx.fillStyle='#fff0cf';ctx.fill(this.memorials)
       ctx.fillStyle='#305f3c';ctx.fill(this.palms)
     }

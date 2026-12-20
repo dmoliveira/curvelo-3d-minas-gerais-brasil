@@ -70,6 +70,8 @@ try{
   console.log('Taxi booth entry and exit OK')
   for(const [slug,name] of [
     ['casa-luciano','Casa Luciano'],
+    ['cruzeiro-da-praca-sao-geraldo','Cruzeiro da Praça São Geraldo'],
+    ['rampa-da-praca-sao-geraldo','Rampa da Praça São Geraldo'],
     ['imagem-de-santo-antonio','Imagem de Santo Antônio'],
     ['marco-do-centenario','Marco do Centenário']
   ]){

@@ -29,7 +29,7 @@ try{
     const {sideDoors,stairsRise}=await import('/src/showroom.ts')
     const {salesRise}=await import('/src/department.ts')
     const {porchHeight}=await import('/src/quintais.ts')
-    const {gardenWall,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
+    const {altarFrame,plazaViews,gardenWall,streetFrame,avenueStops,stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,chapelViews,stores}=await import('/src/placement.ts')
     const {visits}=await import('/src/venues.ts')
     const {forecourts}=await import('/src/forecourts.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -453,7 +453,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,taxiView,...gardenViews,...matrizEntries,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,taxiView,...plazaViews,...gardenViews,...matrizEntries,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -563,7 +563,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?134:42)
+    assert.equal(result.viewpoints,result.era==='Hoje'?136:42)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

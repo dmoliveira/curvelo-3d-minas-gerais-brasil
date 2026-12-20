@@ -1,4 +1,5 @@
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
+import {deck,lane,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
 import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
@@ -52,6 +53,16 @@ export const basilicaEntries=[
   {name:stairName,translateLabel:true,square:'Rua Uberaba · Praça do Santuário',
     at:basilicaFrame.world(-12.886,stairDoor),entry:basilicaFrame.world(-11.6,flightZ),
     spawn:basilicaFrame.world(-17.934,flightZ),pitch:.143}
+]
+// The open roof in IBGE sector 187 sits in front of Rua Uberaba.
+export const altarFrame=frontage([56.738,-773.383],[77.027,-775.777],6.021)
+export const plazaViews=[
+  {name:platformName,square:'Praça São Geraldo',translateLabel:true,
+    at:altarFrame.world(0,-4.533),entry:altarFrame.world(0,deck.lip+.857),
+    spawn:altarFrame.world(-2.105,24.557),look:altarFrame.world(0,-3.74),pitch:.177},
+  {name:plazaRamp,square:'Praça São Geraldo',translateLabel:true,
+    at:altarFrame.world(lane,deck.start),entry:altarFrame.world(lane,-4.246),
+    spawn:altarFrame.world(lane,deck.start+3.523),pitch:.079}
 ]
 // Projecting square of OSM w550186474, checked against roof 8076.
 // Each wing is [centre x, centre z, width, depth, eaves, yaw] in church
@@ -484,7 +495,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,...basilicaEntries,
-    ...(modern?[taxiView,...gardenViews]:[]),
+    ...(modern?[taxiView,...gardenViews,...plazaViews]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({
