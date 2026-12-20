@@ -56,6 +56,29 @@ try{
             test(!g.walls.blocked(...frame.world(.66*s,22.17)),'entrance between the palms')
           }
         }
+        if(room.octagonal){
+          const {coretoDeck,coretoFrame}=await import('/src/placement.ts')
+          const {cartography}=await import('/src/cartography.ts')
+          const map=cartography(g.city.atlas,g.city.blocks)
+          const {apothem,run,rise}=coretoDeck
+          const clear=p=>!(g.walls.blocked(...p)||g.city.walls.blocked(...p))
+          g.city.update(...view.spawn)
+          for(let i=0;i<8;i++){
+            const a=i*Math.PI/4
+            const at=r=>coretoFrame.world(r*Math.sin(a),r*Math.cos(a))
+            test(!clear(at(2.341))===(i!==0),'only the stair is open')
+            test(map.obstructed(at(apothem-.06))&&!map.obstructed(at(apothem+.06)),'octagonal footprint')
+            test(clear(at(1.717))&&inside(g.sites.rooms,...at(1.717))===room,'continuous gallery')
+          }
+          for(let i=0;i<=40;i++){
+            const t=i/40
+            for(const s of [-1,1]){
+              const p=frame.world(.129*s,Math.max(.0001,run*t))
+              test(clear(p)&&Math.abs(approach(g.sites.rooms,...p)-rise*(1-t))<.002,'stair grade')
+              test(!clear(frame.world(s*(.607+.28*t*t*t),run*t)),'curved cheek')
+            }
+          }
+        }
         if(name==='Hotel Bandeirante'){
           const {hotelFrame,hotelDepth,hotelAisle}=await import('/src/placement.ts')
           const {cartography}=await import('/src/cartography.ts')

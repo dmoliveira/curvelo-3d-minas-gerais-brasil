@@ -3,7 +3,7 @@ import {roadProfile} from './roads'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
-import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
+import {hotelFrame,hotelDepth,chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoDeck,coretoFrame,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
 // The main map and the HUD share these paths. Map coordinates are local
@@ -106,8 +106,15 @@ export class Cartography {
     this.sites.rect(pumpHouse[0]-3.21,pumpHouse[1]-2.375,6.42,4.75)
     this.sites.moveTo(chimneyCentre[0]+1.62,chimneyCentre[1])
     this.sites.arc(...chimneyCentre,1.62,0,2*Math.PI)
-    this.sites.moveTo(coretoCentre[0]+3.3,coretoCentre[1])
-    this.sites.arc(...coretoCentre,3.3,0,2*Math.PI)
+    // The staircase is outside the raised octagonal floor.
+    const radius=coretoDeck.apothem/Math.cos(Math.PI/8)
+    for(let i=0;i<8;i++){
+      const a=(i+.5)*Math.PI/4
+      const p=coretoFrame.world(radius*Math.sin(a),radius*Math.cos(a))
+      if(i===0)this.sites.moveTo(...p)
+      else this.sites.lineTo(...p)
+    }
+    this.sites.closePath()
     for(const road of atlas.roads){
       const [,line,name]=road
       const {w:width,direction,works}=roadProfile(road)

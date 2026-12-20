@@ -62,6 +62,9 @@ export const coretoCentre:Pair=[186.97,-339.06]
 export const coretoName='Coreto da Praça Tiradentes'
 const [cx,cz]=coretoCentre
 export const coretoFrame=frontage([cx+.05,cz-1],[cx-.05,cz+1],0)
+// Clear deck to its moulded edge. Dimensions are visual estimates,
+// independent of the larger cantilever visible in plan.
+export const coretoDeck={apothem:2.45,rise:2.04,run:3.48,steps:12}
 export const waterTower:Pair=[85.23,564.045] // w758752202
 export const tibiraTank:Pair=[164.505,1200.97] // w758756091
 export const tibiraTower:Pair=[166.32,1183.54]
