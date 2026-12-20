@@ -10,20 +10,58 @@ const sides=[-1,1]
 type Block=(x:number,z:number,w:number,d:number)=>void
 
 // One block, from the left display window to the right garage jamb.
-// The two top storeys step back from the glass terrace on three sides.
+// The apartments step back from the glass terrace. The upper south
+// return continues above the low units toward the next cross wall.
 const roof=avenueRoofs.find(r=>r[2]===-28526)!
 const points=outline(roof)
 const street=frontage(points[0].toArray(),points[4].toArray(),0)
 const span=points[0].distanceTo(points[4])
 
 function officeWindows(b:Batch,columns:number){
-  for(let level=0;level<2;level++)for(const s of sides){
+  for(let level=0;level<3;level++)for(const s of sides){
     const p=b.at(s*1.674,level*3.038+1.571,0)
     p.box(0x545b5a,0,0,.047,2.22,1.251,.164)
     p.add('window',0x627684,0,-.012,.143,2.09,1.137,.067)
     p.box(ivory,0,-.636,.139,2.295,.063,.293)
     for(let j=1;j<columns;j++)p.box(silver,(j/columns-.5)*2.13,0,.199,.059,1.177,.071)
   }
+}
+
+// The return seen when walking north from 510. Two ribbed faces
+// meet at right angles around the taller white window bay. Follow the
+// steps of -28526 and 9388 above the café, clear of its public room.
+function southWing(b:Batch,distance:number){
+  const side=Math.PI/2
+  b.add('wall',0x959396,8.653,4.719,-6.296,6.862,9.511,7.286)
+  b.add('wall',0xd7d1c5,10.667,-4.384,-6.417,2.76,8.908,7.452)
+  b.add('wall',0xf5f3ec,8.502,1.612,-11.321,6.863,21.114,3.342)
+  b.add('wall',0x8b8b8f,11.309,1.861,-14.709,8.773,21.683,3.961)
+  b.add('wall',0xefece5,11.995,1.982,-16.821,7.648,21.99,3.324)
+  b.add('wall',ivory,15.685,2.378,-19.236,3.236,22.777,5.174)
+  b.add('wall',0xd5d3d1,8.452,-3.191,-22.343,8.496,11.606,11.777)
+  if(distance>184)return
+  const ribs=b.at(12.081,0,-6.296,side)
+  const stair=b.at(11.935,0,-11.321,side)
+  const rear=b.at(14.066,0,-12.729)
+  const window=(bay:Batch,x:number,y:number,w:number,h:number,n:number)=>{
+    bay.box(steel,x,y,.061,w+.106,h+.088,.164)
+    bay.add('window',0x45596c,x,y,.174,w,h,.079)
+    bay.box(stone,x,y-.5*h,.198,w+.182,.054,.177)
+    if(distance<108)for(let j=1;j<n;j++)
+      bay.box(silver,x+w*(j/n-.5),y,.229,.036,h,.04)
+  }
+  for(let j=-1;j<3;j++){
+    const y=1.571+3.038*j
+    window(stair,.378,y,1.525,1.154,4)
+    window(stair,-.917,y+.139,.385,.512,2)
+    window(rear,-.069,y,1.41,1.237,3)
+    if(j<0)continue
+    window(ribs,2.157,y,1.538,1.209,4)
+    if(j<2)window(ribs,.266,y+.252,.464,.51,1)
+  }
+  if(distance>106)return
+  for(let j=-14;j<=14;j++)ribs.box(0x938f8d,j*.25,4.731,.012,.022,9.437,.036)
+  for(let j=-6;j<=6;j++)rear.box(0x838383,j*.234,1.897,.014,.025,21.555,.042)
 }
 
 // Independent of the street-detail threshold so the upper wing
@@ -33,20 +71,18 @@ export function santoRoof(b:Batch,ground:Ground,distance:number){
     ...points.map(p=>ground(p.x,p.y)+3.4))
   const roofline=b.at(street.east,top,street.south,street.yaw)
   roofline.add('wall',stone,-3.452,2.786,-9.542,9.921,5.761,11.364)
-  roofline.add('wall',0xbdbab8,2.024,3.192,-8.433,7.942,6.488,12.896)
-  roofline.add('wall',0x929598,6.747,2.874,-9.746,4.181,5.926,7.886)
-  roofline.add('wall',0xe1ddd7,7.668,3.434,-14.414,3.792,7.101,4.594)
+  roofline.add('wall',0xbdbab8,2.024,4.685,-8.433,7.942,9.484,12.896)
+  southWing(roofline,distance)
   if(distance>184)return
-  roofline.box(0x9f9a98,2.027,6.445,-8.436,8.05,.083,13.024)
+  roofline.box(0x9f9a98,2.027,9.427,-8.436,8.05,.083,13.024)
   officeWindows(roofline.at(2.015,0,-1.985),4)
-  officeWindows(roofline.at(8.831,-.362,-9.835,Math.PI/2),3)
   for(let i=0;i<2;i++)for(let j=-1;j<=1;j++){
     const x=-4.835+j*2.168
     roofline.add('window',0x516373,x,1.378+i*2.618,-3.815,1.873,1.347,.154)
     roofline.box(ivory,x,.639+i*2.618,-3.717,2.08,.122,.33)
   }
   if(distance>84)return
-  for(let j=-12;j<=12;j++)roofline.box(0xaea9a5,2.024+j*.312,3.156,-1.976,.011,6.346,.027)
+  for(let j=-12;j<=12;j++)roofline.box(0xaea9a5,2.024+j*.312,4.687,-1.976,.011,9.393,.027)
 }
 
 function balcony(b:Batch,y:number,level:number,close:boolean){

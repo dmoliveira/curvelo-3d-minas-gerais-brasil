@@ -164,7 +164,7 @@ function easternFront(b:Batch,walls:Walls,ground:Ground,walk:Surface){
 // Continue along w123296198, from the Travessa to the next bend.
 const lane=frontage([204.73,-316.14],[190.43,-278.02],0,0)
 export const storefrontTrees=[
-  [9.627,5.016,4.377],[20.131,5.407,4.095],[26.155,5.923,5.173],
+  [9.627,5.016,4.377],[20.131,5.407,4.095],[26.155,5.394,4.253],
   [41.621,7.753,6.522],[48.062,6.264,5.516]
 ].map(([u,h,d])=>[...lane.world(u,-4.136),h,d])
 
