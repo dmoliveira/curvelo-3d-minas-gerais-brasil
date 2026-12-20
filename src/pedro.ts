@@ -317,9 +317,9 @@ function greyHouse(b:Batch,w:number,h:number,close:boolean){
 
 export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean,ground:Ground){
   if(id===-24407){
-    formerSchool(b,w,h,close)
+    if(edge===0)formerSchool(b,w,h,close)
   }else if(id===944){
-    imaging(b,w,h,close)
+    if(edge===0)imaging(b,w,h,close)
   }else if(id===-6634){
     clinicFront(b,edge,w,h,close,ground)
   }else if(id===17403){

@@ -167,6 +167,17 @@ assert(Math.abs(officeCorner.width-3.19)<.01)
 assert(officeCorner.frame.yaw<-.92&&officeCorner.frame.yaw>-1.05)
 for(const [i,n] of [12.516,3.731].entries())assert(Math.abs(streetFrame(17403,i).width-n)<.015)
 assert(Math.abs(streetFrame(-6634,2).frame.yaw-streetFrame(-6634,3).frame.yaw)<.005)
+// Seven roofs span 13400's two street walls and courtyard.
+// The corner has two nearly perpendicular faces and
+// a third, much narrower face for the diagonal TV display.
+const retailTurn=[-11100,13400,-3684,-19931,-22658,-22504,-19436].map(id=>current.find(r=>r[2]===id))
+assert.deepEqual(retailTurn.map(r=>profile(r,true).floors),[3,3,3,4,1,2,2])
+const [bahia,service,office,boutique,clothing,bank,clothes]=retailTurn.map(outline)
+for(const [a,b] of [[bahia[0],service[1]],[service[0],office[2]],[office[0],boutique[3]],
+  [bahia[4],clothing[0]],[clothing[1],bank[0]],[bank[3],clothes[0]]])assert(a.equals(b))
+const [returnWall,display,showroom,stairs]=[0,1,2,3].map(i=>streetFrame(-11100,i))
+assert(Math.abs(Math.cos(returnWall.frame.yaw-showroom.frame.yaw))<.002)
+assert(display.width>1.9&&display.width<2&&stairs.width>1.6&&stairs.width<1.8)
 // Follow the clipped concrete slab and the tiled lean-to to their
 // shared edge. The clipped surface must not fill in the raised corner.
 const shops522=outline(eastBlock[3]),slab522=garageSlab(shops522)
