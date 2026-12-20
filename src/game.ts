@@ -1,3 +1,4 @@
+import {Optics} from './optics'
 import {inside,roomFloor,furnishLights,type Room} from './rooms'
 import * as T from 'three'
 import {City, elevation} from './city'
@@ -25,6 +26,7 @@ export class Game {
   scene=new T.Scene()
   camera=new T.PerspectiveCamera(65,1,.06,390)
   renderer:T.WebGLRenderer
+  optics?:Optics
   sun=new T.DirectionalLight()
   sky=new T.HemisphereLight(0xfffaff,0xffd9af)
   lamps=Array.from({length:3},()=>new T.PointLight(0xffbe7b,0,28))
@@ -92,7 +94,7 @@ export class Game {
     const shadow=this.sun.shadow
     Object.assign(shadow.camera,{near:2,far:221,left:-55,right:55,top:55,bottom:-55})
     shadow.camera.updateProjectionMatrix()
-    shadow.normalBias=.033;shadow.bias=-.00019;shadow.radius=2.35
+    shadow.normalBias=.033;shadow.bias=-.00019;shadow.radius=3.05
     this.city=new City(this.scene,m,blocks,atlas,elevation(blocks.terrain))
     this.sights=localSights(atlas,prefs.era==='Hoje')
     this.mini=new Minimap(this.city)
@@ -178,10 +180,10 @@ export class Game {
     u.high.value=high;u.rain.value=Number(wet);u.litMoon.value=moonlight
     this.lightDirection.copy(key)
     this.scene.environmentRotation.y=Math.atan2(-sun.x,-sun.z)
-    this.scene.environmentIntensity=.095+day*(wet?.56:.48)
-    this.sky.intensity=.39+day*(wet?1.02:.66)
+    this.scene.environmentIntensity=.128+day*(wet?.53:.37)
+    this.sky.intensity=.435+day*(wet?.95:.49)
     this.sky.color.set(0x8ba6f8).lerp(new T.Color(0xe5efff),day)
-    this.sun.intensity=(.46+moonlight*.52)*night+day*(wet?.9:3.24+high*1.21)
+    this.sun.intensity=(.56+moonlight*.52)*night+day*(wet?.84:3.42+high*1.05)
     this.sun.color.copy(sunColor)
     this.m.types.lancet[1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
@@ -208,8 +210,16 @@ export class Game {
     this.camera.aspect=innerWidth/innerHeight
     this.camera.fov=this.camera.aspect<1?77:63
     this.camera.updateProjectionMatrix()
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5))
+    // Bound the extra colour, depth and antialiasing buffers on Retina screens.
+    const budget=Math.sqrt(3_200_000/Math.max(1,innerWidth*innerHeight))
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5,budget))
     this.renderer.setSize(innerWidth,innerHeight,false)
+    if(prefs.quality==='Alta'&&this.renderer.extensions.has('EXT_color_buffer_float')){
+      this.optics??=new Optics(this.renderer)
+    }else if(this.optics){
+      this.optics.dispose()
+      this.optics=undefined
+    }
   }
   travel(index:number|Viewpoint) {
     const place=typeof index==='number'?places[index]:index
@@ -430,7 +440,7 @@ export class Game {
       this.lamps.forEach((lamp,i)=>{
         const p=nearest[i]
         lamp.color.set(0xffbe7b);lamp.distance=28
-        lamp.intensity=p?125*this.night:0
+        lamp.intensity=p?175*this.night:0
         if(p)lamp.position.set(p[0],this.city.ground(...p)+4.1,p[1])
       })
     }
@@ -459,7 +469,8 @@ export class Game {
     this.compass()
     this.mini.draw(this.position,this.yaw,this.destination)
     if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
-    this.renderer.render(this.scene,this.camera)
+    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible)
+    else this.renderer.render(this.scene,this.camera)
     this.frame=requestAnimationFrame(this.draw)
   }
 }

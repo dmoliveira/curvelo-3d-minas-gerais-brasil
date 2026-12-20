@@ -63,7 +63,7 @@ export function asphalt(material:T.MeshStandardMaterial){
       #include <map_fragment>
       vec2 uvRoad=mat2(.175,.081,-.081,.175)*vMapUv;
       float wear=texture2D(map,uvRoad).r;
-      float puddle=rain*smoothstep(.09,.22,wear);
+      float puddle=rain*(.14+.86*smoothstep(.134,.246,.68*wear+.32*texture2D(map,vMapUv*.475).r));
       diffuseColor.rgb*=mix(.79,1.19,smoothstep(.06,.25,wear))*(1.-.46*puddle);
     `).replace('#include <roughnessmap_fragment>',`
       #include <roughnessmap_fragment>
@@ -71,6 +71,10 @@ export function asphalt(material:T.MeshStandardMaterial){
     `).replace('#include <normal_fragment_maps>',`
       #include <normal_fragment_maps>
       normal=normalize(mix(normal,nonPerturbedNormal,.94*puddle));
+    `).replace('#include <opaque_fragment>',`
+      #include <opaque_fragment>
+      // The opaque canvas ignores alpha. The HDR pass reads this puddle mask.
+      gl_FragColor.a=1.-.89*puddle;
     `)
   }
   return rain
