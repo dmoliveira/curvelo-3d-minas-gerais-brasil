@@ -104,10 +104,10 @@ function parking(b:Batch,walls:Walls,ground:Ground){
     [diagonal,33.358,-4.071,-1,mist],[diagonal,27.876,-4.068,-1,0x373739],
     [diagonal,22.336,-4.074,-1,silver],[diagonal,16.154,-4.035,-1,charcoal],
     [diagonal,9.755,-4.131,-1,mist,'wagon'],[diagonal,4.082,-4.083,-1,0x171f2a],
-    [diagonal,55.177,4.098,1,charcoal,'wagon'],[diagonal,48.59,4.135,1,silver],
+    [diagonal,55.177,4.098,1,charcoal,'wagon'],[diagonal,49.78,4.135,1,silver],
     [diagonal,39.92,4.134,1,0x24313e],[diagonal,34.575,4.096,1,0x35383a],
-    [diagonal,26.838,4.045,1,mist,'crew'],[diagonal,20.666,4.134,1,0x434040,'pickup'],
-    [diagonal,14.243,4.023,1,mist],[diagonal,8.642,4.012,1,0x565451],
+    [diagonal,21.367,4.045,1,0xc6c4c1,'crew'],[diagonal,15.436,4.134,1,0x434040,'pickup'],
+    [diagonal,9.043,4.023,1,charcoal],
     [uberaba,33.318,2.337,-1,0x343331]
   ]
   function parked(f:Edge,a:number,c:number,yaw:number,w:number,d:number){

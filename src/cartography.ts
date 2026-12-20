@@ -1,6 +1,6 @@
-import {altarPark,deck,stageBarriers} from './plazaPlan'
+import {altarPark,deck,stageBarriers,parkObstacles,court,walks,grove} from './plazaPlan'
 import {altarFrame} from './placement'
-import {inSquare,squareTrees,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
+import {inGrove,diagonal,inSquare,squareTrees,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
@@ -70,6 +70,20 @@ export class Cartography {
       p.rect(-w/2,-d/2,w,d)
       this.furniture.addPath(p,new DOMMatrix().translate(x,z).rotate(-yaw*180/Math.PI))
     }
+    for(const [a,c,w,d] of parkObstacles)solid(...diagonal.world(a,c),diagonal.yaw,w,d)
+    const courtPath=new Path2D()
+    for(const [a,c] of court)courtPath.lineTo(...diagonal.world(a,c))
+    courtPath.closePath()
+    this.pavedSquare.addPath(courtPath)
+    for(const line of walks){
+      this.footpaths.moveTo(...diagonal.world(...line[0]))
+      for(const p of line.slice(1))this.footpaths.lineTo(...diagonal.world(...p))
+    }
+    for(const [a,c,,d] of grove){
+      const [x,z]=diagonal.world(a,c)
+      this.squareCrowns.moveTo(x+d/2,z)
+      this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
+    }
     for(const [f,u,v,,d] of squareTrees){
       const [x,z]=f.world(u,v)
       solid(x,z,f.yaw,.5,.5)
@@ -89,7 +103,8 @@ export class Cartography {
     for(const p of border)this.grass.lineTo(...p)
     this.median.closePath()
     this.grass.closePath()
-    for(const p of crossPath)this.footpaths.lineTo(...p)
+    this.footpaths.moveTo(...crossPath[0])
+    for(const p of crossPath.slice(1))this.footpaths.lineTo(...p)
     for(const p of centreExits){
       this.footpaths.moveTo(...p)
       this.footpaths.lineTo(...centenary.at)
@@ -110,7 +125,7 @@ export class Cartography {
     for(const [cell,crowns] of Object.entries(blocks.canopy)){
       const tile=new Path2D()
       for(const [x,z,,d] of crowns){
-        if(inSquare(x+.5,z+.5))continue
+        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5))continue
         tile.moveTo(x+.5+d/20,z+.5)
         tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
       }

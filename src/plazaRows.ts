@@ -28,6 +28,11 @@ export const seats:[Edge,number,number][]=[
 ]
 export const imageSeat:Pair=[71.386,7.406]
 
+export function inGrove(x:number,z:number){
+  if(x<6||x>87||z< -771||z> -682)return false
+  const [a,c]=diagonal.local(x,z)
+  return a> -12.86&&a<73.17&&c>=7.768&&c<43.262
+}
 export function inSquare(x:number,z:number){
   if(x<25||x>108||z< -798||z> -711)return false
   const [a,b]=diagonal.local(x,z)

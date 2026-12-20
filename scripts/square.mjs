@@ -24,7 +24,7 @@ try{
     const {altarFrame:f,plazaViews}=await import('/src/placement.ts')
     const {diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees}=await import('/src/plazaRows.ts')
     const {rise,squareTables}=await import('/src/raised.ts')
-    const {deck,lane,stageBarriers}=await import('/src/plazaPlan.ts')
+    const {arcade,deck,lane,parkObstacles,stageBarriers}=await import('/src/plazaPlan.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const local=()=>f.local(...g.position)
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!map.obstructed(p)
@@ -49,6 +49,10 @@ try{
     for(const [f,x,z] of [...seats,...squareTrees,[portal,...imageSeat],...seedlings.map(p=>[uberaba,...p])]){
       const p=f.world(x,z)
       check(g.city.walls.blocked(...p)&&map.obstructed(p),'Furniture '+p)
+    }
+    for(const [x,z] of parkObstacles){
+      const p=diagonal.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Park obstacle '+p)
     }
     for(const {x,z,u,v} of squareTables)for(let i=0;i<=100;i++){
       const p=[x+(u-x)*i/100,z+(v-z)*i/100]
@@ -83,9 +87,12 @@ try{
       // the slab bench and cross again at the church. Follow the paved
       // centre back to the east ramp of the outdoor altar.
       const fork=diagonal.world(62.185,-9.74),corner=portal.world(74.02,9.279)
-      g.travel({...linked,custom:true,spawn:diagonal.world(62.185,8.56)})
+      g.travel(plazaViews[3])
       g.pace=pace
-      for(const p of [fork,corner,portal.world(74.02,-3.89),corner,fork,diagonal.world(53,-10.561),linked.spawn]){
+      const path=[[37.47,15.44],[42.345,16.49],[44.631,18.05],[arcade.x,17.103],
+        [arcade.x,22.08],[64.424,22.08],[65.756,14.911],[62.185,8.56]]
+      for(const p of [...path.map(q=>diagonal.world(...q)),fork,corner,portal.world(74.02,-3.89),
+        corner,fork,diagonal.world(53,-10.561),linked.spawn]){
         const dx=p[0]-g.position[0],dz=p[1]-g.position[1]
         g.yaw=Math.atan2(-dx,-dz)
         move('KeyW',Math.hypot(dx,dz))
@@ -105,5 +112,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('Park, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
+  console.log('Old tree, pergola, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

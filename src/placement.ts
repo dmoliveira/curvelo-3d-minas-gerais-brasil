@@ -1,5 +1,5 @@
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
-import {deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
+import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
 import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
@@ -68,7 +68,13 @@ export const plazaViews=[
     spawn:altarFrame.world(-2.105,24.557),look:altarFrame.world(0,-3.74),pitch:.177},
   {name:plazaRamp,square:'Praça São Geraldo',translateLabel:true,
     at:altarFrame.world(lane,deck.start),entry:altarFrame.world(lane,-4.246),
-    spawn:altarFrame.world(lane,deck.start+3.523),pitch:.079}
+    spawn:altarFrame.world(lane,deck.start+3.523),pitch:.079},
+  {name:'Pergolado da praça',square:'Praça Voluntários da Pátria',translateLabel:true,
+    at:squareEdges.park.world(arcade.x,arcade.front),entry:squareEdges.park.world(arcade.x,arcade.front+1.59),
+    spawn:squareEdges.park.world(arcade.x,10.113),pitch:.067},
+  {name:'Árvore de raízes aéreas',square:'Praça Voluntários da Pátria',translateLabel:true,
+    at:squareEdges.park.world(oldTree.x,oldTree.z),look:squareEdges.park.world(oldTree.x,oldTree.z),
+    entry:squareEdges.park.world(oldTree.x+2.72,oldTree.z),spawn:squareEdges.park.world(35.386,11.36),pitch:.248}
 ]
 // Projecting square of OSM w550186474, checked against roof 8076.
 // Each wing is [centre x, centre z, width, depth, eaves, yaw] in church

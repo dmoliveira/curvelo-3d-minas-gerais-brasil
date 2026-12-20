@@ -72,6 +72,8 @@ try{
     ['casa-luciano','Casa Luciano'],
     ['cruzeiro-da-praca-sao-geraldo','Cruzeiro da Praça São Geraldo'],
     ['rampa-da-praca-sao-geraldo','Rampa da Praça São Geraldo'],
+    ['pergolado-da-praca','Pergolado da praça'],
+    ['arvore-de-raizes-aereas','Árvore de raízes aéreas'],
     ['imagem-de-santo-antonio','Imagem de Santo Antônio'],
     ['marco-do-centenario','Marco do Centenário']
   ]){

@@ -93,6 +93,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'Pergolado da praça':['Pérgola','Pergola','Pergolado','Jardim da praça'],
+    'Árvore de raízes aéreas':['Raízes','Aerial roots','Raíces aéreas','Juvenal Gonzaga'],
     'Cruzeiro da Praça São Geraldo':['Altar da praça','Cruz da praça','Outdoor altar','Cruz de la plaza','Palco da praça'],
     'Rampa da Praça São Geraldo':['Rampa do palco','Plaza ramp','Rampa de la plaza'],
     'Basílica · Rampa da Rua Uberaba':['Rampa da Basílica','Basilica ramp','Rampa de la basílica'],

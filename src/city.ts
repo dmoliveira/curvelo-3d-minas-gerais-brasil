@@ -2,7 +2,8 @@ import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
 import {altarFrame} from './placement'
 import {openAltar} from './openAltar'
 import {squareStreet} from './plazaStreet'
-import {inSquare} from './plazaRows'
+import {inGrove,inSquare} from './plazaRows'
+import {volunteerPark} from './volunteerPark'
 import {cornerGate} from './voluntarios'
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
@@ -1114,6 +1115,8 @@ export class City {
       saoGeraldo(b,road,ground,this.era==='Hoje')
       if(this.era==='Hoje'&&near(71,-750,205))
         squareStreet(b,walls,ground,road,walk,plaza,this.lights,tree,near(71,-750,118))
+      if(this.era==='Hoje'&&near(54,-731,208))
+        volunteerPark(b,walls,ground,walk,sidewalk,plaza,this.lights,tree,near(54,-731,121))
       // Tree-covered part of the lot inside the Uberaba and Santo
       // Antônio da Estrada edges, clear of the rear roof detections.
       const garden:Pair[]=[[32,-32],[61,-31],[68,-24],[77,18],[32,18],[32,-32]]
@@ -1158,13 +1161,13 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!inSquare(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
-      if(this.era==='Hoje'&&inSquare(u,v))return true
+      if(this.era==='Hoje'&&(inSquare(u,v)||inGrove(u,v)))return true
       const [px,pz]=palmsFrame.local(u,v)
       if(Math.abs(px)<55&&pz> -163&&pz<5)return true
       for(const frame of [basilicaFrame,matrizFrame]){
@@ -1308,7 +1311,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(inSquare(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(inSquare(px,pz)||inGrove(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue
