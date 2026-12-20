@@ -76,7 +76,8 @@ def public_space(atlas):
 
 def candidates(roofs):
     ids, shapes = zip(*[(i, polygon(r)) for i, r in roofs])
-    yield from zip(ids, shapes)
+    for i, poly in zip(ids, shapes):
+        yield i, poly, False
     # At 0.844 the provider estimates 90% precision across S2 tile 00b.
     # Allow lower scores only with independent census AND temporal support.
     tree = geo.STRtree(shapes)
@@ -89,9 +90,21 @@ def candidates(roofs):
             poly = geo.transform(geo.from_wkt(row["geometry"]), local)
             if not poly.is_valid or poly.interiors or poly.length > 400:
                 continue
-            if tree.query(poly, predicate="intersects").size:
+            neighbours = tree.query(poly, predicate="intersects")
+            if not neighbours.size:
+                yield -line, poly, False
                 continue
-            yield -line, poly
+            # Adjacent eaves often overlap by centimetres across datasets.
+            # Keep only high-confidence, substantially independent outlines.
+            if score < .844 or line == 9251:
+                continue
+            initial = poly.area
+            for index in sorted(neighbours):
+                poly = poly.difference(shapes[index].buffer(.22, join_style="mitre"))
+                if poly.area < .85*initial:
+                    break
+            if poly.geom_type == "Polygon" and not poly.interiors and poly.area >= .85*initial:
+                yield -line, poly, True
 
 
 def clean(poly, mask):
@@ -319,45 +332,62 @@ def main():
     mask = public_space(atlas)
     roads = geo.STRtree([geo.LineString(np.asarray(line)/100) for w, line, *_ in atlas["roads"] if w >= 4])
     ids, polys = [], []
-    for i, poly in candidates(source["roofs"]):
+    adjacent = set()
+    for i, poly, touching in candidates(source["roofs"]):
         shape = geo.orient_polygons(poly, exterior_cw=True) if i in MODEL_ROOFS else clean(poly, mask)
         if shape is not None:
+            if touching:
+                adjacent.add(len(ids))
             ids.append(i)
             polys.append(shape)
     height = heights(polys)
-    uses, shops = census_use(polys)
+    uses, _ = census_use(polys)
     with (RAW/"curvelo.csv").open() as file:
         scores = {-(i+1): float(row["confidence"]) for i, row in enumerate(csv.DictReader(file))}
-    chosen = [j for j, i in enumerate(ids) if i >= 0 or scores[i] >= .844 or (uses[j] and height[j])]
+    chosen = [j for j, i in enumerate(ids)
+              if j not in adjacent and (i >= 0 or scores[i] >= .844 or (uses[j] and height[j]))]
+    # Existing detections have priority. Require independent height and
+    # census support for all newly clipped candidates regardless of score.
+    chosen.extend(j for j in sorted(adjacent) if uses[j] and height[j])
     # Deduplicate large overlaps within each source as well, favouring
     # existing roofs and then the higher-confidence supplemental detection.
     all_shapes = geo.STRtree(polys)
     keep = set()
     for j in chosen:
         poly = polys[j]
+        if j in adjacent and any(k in keep for k in all_shapes.query(poly, predicate="intersects")):
+            continue
         if any(k in keep and poly.intersection(polys[k]).area > .15 * min(poly.area, polys[k].area)
                for k in all_shapes.query(poly)):
             continue
         keep.add(j)
     chosen = sorted(keep)
-    buildings = geo.STRtree([polys[j] for j in chosen])
+    selected = [polys[j] for j in chosen]
+    buildings = geo.STRtree(selected)
+    # A candidate removed during de-duplication cannot own a final point.
+    uses, shops = census_use(selected)
+    for idx, j in enumerate(chosen):
+        if j in adjacent:
+            if not uses[idx] or not height[j] or len(buildings.query(polys[j], predicate="intersects")) != 1:
+                raise ValueError(f"Unverified adjacent outline {ids[j]}")
+    print(f"{len(keep & adjacent)} adjacent outlines")
     names = [upper(n) for w, _, n, *_ in atlas["roads"] if w >= 4]
     fronts = {}
     cells = defaultdict(list)
-    for j in chosen:
+    for idx, j in enumerate(chosen):
         poly, i = polys[j], ids[j]
         x, z = np.rint(np.array(poly.centroid.coords[0])*100).astype(int).tolist()
         offsets = (np.rint(geo.get_coordinates(poly.exterior)[:-1]*100).astype(int)-[x, z]).ravel().tolist()
         faces = frontage(poly, roads, buildings)
         # Hand-modelled signs have separate OSM and CNEFE checks.
-        if j in shops and i not in MODEL_ROOFS | {13715, 13606, 18199, 14485}:
-            signs = storefronts(poly, faces, names, shops[j])
+        if idx in shops and i not in MODEL_ROOFS | {13715, 13606, 18199, 14485}:
+            signs = storefronts(poly, faces, names, shops[idx])
             if signs:
                 fronts[i] = signs
-        cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[j], list(faces), *offsets])
+        cells[f"{x//12800}:{z//12800}"].append([x, z, i, height[j], uses[idx], list(faces), *offsets])
     print(f"{len(chosen)} roofs, {sum(ids[j]<0 for j in chosen)} additions, "
           f"{sum(height[j]>0 for j in chosen)} heights, {sum(bool(r[5]) for a in cells.values() for r in a)} street fronts")
-    print(Counter(uses[j] for j in chosen))
+    print(Counter(uses))
     # Recheck the final rounded geometry, including edges whose endpoints
     # are clear but which span a curve or intersection.
     lanes = [geo.LineString(np.asarray(line)/100).buffer(w/2+.5)

@@ -69,6 +69,10 @@ assert(bellTower[0]>11.5)
 assert(conventWings.every(([x,z])=>x>11.5||z< -21))
 assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))
+for(const id of [-23449,-26621]){
+  const row=records.find(r=>r[2]===id)
+  assert(row&&row[3]&&row[4]&&row[5].length,'lost the supported adjoining roof '+id)
+}
 // The civic lot includes a garden. Check the door against the public
 // office address point at number 487 and the projected office frontage.
 assert(Math.hypot(hallEntrance[0]-144.2,hallEntrance[1]+268.9)<1)
