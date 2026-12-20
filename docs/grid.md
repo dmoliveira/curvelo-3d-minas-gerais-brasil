@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · Between the Matriz and City Hall in v0.22.0
+
+Walk past the two doors at 541. [Galeria Grão Mogol](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=galeria-grao-mogol) has an oval sign between two red ones. Head south to [Casa Luciano](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=casa-luciano) and look up at the balcony. The [January 2026 views](avenida.md#c3--from-541-to-casa-luciano) show the shop order, the temporary screen and the gap to City Hall. This section adds six short interior visits and one exterior viewpoint.
+
+![Number 541, Grão Mogol and Casa Luciano on the west sidewalk](images/luciano.jpg)
+
 ### C3 · Inside Praça Tiradentes in v0.21.0
 
 [Face the bandstand](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=coreto-da-praca-tiradentes) from the west. Look back for the three steps from the avenue. Go up to the stage, then walk down and turn left toward the Matriz. The [street views](avenida.md#c3--coreto-and-the-church-crossing) show the lower door on the southeast diagonal and the two different crossings along the Travessa. The longer of the two leads to the church.

@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.22.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.22.0) · Do número 541 à sacada da Casa Luciano
+
+- Na área C3, busque `Tiradentes 541`. As duas portas do prédio cinza levam a lugares diferentes. A entrada do [Itaú](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=itau) fica sob a faixa laranja. A da [Gerência de Recursos Humanos](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=gerencia-de-recursos-humanos) fica ao lado da [Creditiva](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=creditiva).
+- Entre na [Galeria Grão Mogol](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=galeria-grao-mogol) pela porta com a placa oval. A [Pastelaria Oriental](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=pastelaria-oriental) tem mesas e cadeiras vermelhas. Na [Loja Yan](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=loja-yan), as mochilas ficam penduradas sobre a entrada. Os seis interiores são imaginados.
+- Em frente à [Casa Luciano](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-luciano), no número 507, procure os cinco vãos do andar superior, as venezianas e os arabescos da sacada. A visita é externa. Os tapumes retratam a obra em janeiro de 2026.
+- A calçada segue do Coreto à passagem lateral da Prefeitura. Dá para passar pelas bicicletas, pelo poste e pela árvore atrás do tapume. [Veja os pontos de comparação](docs/avenida.md#c3--from-541-to-casa-luciano). As dimensões e os números 525 e 533 são aproximados.
+
+![Do Itaú e da galeria à Casa Luciano](docs/images/luciano.jpg)
+
 ## [0.21.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.21.0) · Dos três degraus da praça à porta da Matriz
 
 - Na área C3, entre na praça pela Avenida Dom Pedro II. Suba os três degraus do jardim e siga até os doze espelhos de ladrilho do [Coreto](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=coreto-da-praca-tiradentes). A escada se alarga na base e os oito pilares redondos sustentam a cobertura. A portinha de baixo fica na diagonal sudeste.
