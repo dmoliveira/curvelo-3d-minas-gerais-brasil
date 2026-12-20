@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {belfry} from './basilicaPlan.ts'
 
 function canvas(width:number,height:number){
   const sheet=document.createElement('canvas')
@@ -124,7 +125,7 @@ function belfryRoof(){
   for(let j=0;j<4;j++){
     const c=Math.cos(j*Math.PI/2),s=Math.sin(j*Math.PI/2)
     const edge=(x:number)=>[x*c+s*.5,0,.5*c-x*s]
-    const peak=[s*.5,.373,.5*c]
+    const peak=[s*.5,3.053/belfry.rise,.5*c]
     vertices.push(...edge(-.5),...peak,0,1,0,...peak,...edge(.5),0,1,0)
   }
   const roof=new T.BufferGeometry()

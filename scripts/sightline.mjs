@@ -37,7 +37,7 @@ try{
     const floor=g.city.ground(matrizFrame.east,matrizFrame.south)
     const rays=[]
     const {places}=await import('/src/places.ts')
-    const {portals,towerX,front}=await import('/src/basilicaPlan.ts')
+    const {portals,towerX,front,belfry}=await import('/src/basilicaPlan.ts')
     const [sx,sz]=places[5].spawn
     g.sites.updateRange(sx,sz)
     g.city.update(sx,sz)
@@ -56,6 +56,20 @@ try{
       const ray=new T.Raycaster(start,aim.clone().sub(start).normalize(),0,start.distanceTo(aim)-1)
       const hit=ray.intersectObjects(obstructions,false)[0]
       if(hit)rays.push([sx,sz,u,hit.object.name,hit.point.toArray()])
+    }
+    // From Rua Uberaba the old outlying tower disappeared behind the
+    // apse. Check the actual roof mesh from both sides and the square.
+    const basil=g.sites.models.find(o=>o.position.x===basilicaFrame.east&&o.position.z===basilicaFrame.south)
+    const bell=basil.getObjectByName('bell')
+    if(bell?.count!==4)throw Error('Expected the four shared bells of São Geraldo')
+    const [tx,tz]=basilicaFrame.world(belfry.x,belfry.z)
+    const tip=new T.Vector3(tx,basil.position.y+belfry.eaves+belfry.rise-.95,tz)
+    for(const [u,v] of [[-16.05,-13.24],[7.96,47.61],[22.36,26.21],[42.39,27.28]]){
+      const [x,z]=basilicaFrame.world(u,v)
+      const eye=new T.Vector3(x,g.city.streetLevel(x,z)+1.62,z)
+      const ray=new T.Raycaster(eye,tip.clone().sub(eye).normalize(),0,eye.distanceTo(tip))
+      const hit=ray.intersectObject(basil,true)[0]
+      if(hit?.object.name!=='belfry')rays.push([u,v,'campanile hidden by '+hit?.object.name])
     }
     for(const [x,z] of [[151,-522],[155,-465],[156,-451],[157,-441]]){
       g.sites.updateRange(x,z)
@@ -81,10 +95,10 @@ try{
   })
   console.log('Church heights near and far in metres',report.notes)
   for(const [name,near,far] of report.notes){
-    const expected=name==='Matriz'?27.1:33.67
+    const expected=name==='Matriz'?27.1:37.96
     assert(Math.abs(near-expected)<.15,name+' silhouette')
     assert(Math.abs(near-far)<.85,name+' transition')
   }
   assert.deepEqual(report.rays,[])
-  console.log('Three portals visible at São Geraldo. Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
+  console.log('Three portals and four approaches to the bell tower at São Geraldo. Both Matriz spires visible at four approach points. Church silhouettes switch without gaps.')
 }finally{await browser.close()}

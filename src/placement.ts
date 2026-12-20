@@ -85,10 +85,10 @@ export const plazaViews=[
     at:squareEdges.rear.world(39.27,-6.382),entry:squareEdges.rear.world(39.27,-3.47),
     spawn:squareEdges.rear.world(39.27,1.147),look:squareEdges.rear.world(40.177,-6.382),pitch:.238}
 ]
-// Projecting square of OSM w550186474, checked against roof 8076.
 // Each wing is [centre x, centre z, width, depth, eaves, yaw] in church
 // coordinates. The attached eastern house follows Open Buildings row 9251.
-export const bellTower:Pair=[12.94,-12.23]
+// Outer projection of OSM w550186474, retained at ground level.
+export const eastBay:Pair=[12.94,-12.23]
 export const conventWings=[
   [1.5,-24.71,17.86,7.36,8.86,.019],
   [14.62,-25.08,9.46,7.62,7.82,-.052],

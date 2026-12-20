@@ -6,7 +6,7 @@ import {matrizSteps} from './matrizSteps'
 import {roseWindow} from './rose'
 import {basilica} from './basilicaFront'
 import {basilicaChancel} from './basilicaShrine'
-import {apseZ,towerX,westEnd} from './basilicaPlan'
+import {apseZ,belfry,towerX,westEnd} from './basilicaPlan'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
 import {meetingHall} from './chapel'
@@ -22,7 +22,7 @@ import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {chapels,chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
-import {waterTower,tibiraTank,bellTower,conventWings} from './placement'
+import {waterTower,tibiraTank,eastBay,conventWings} from './placement'
 import {historicTower,tibira} from './reservoirs'
 import type {Blocks,Streets} from './places'
 
@@ -463,7 +463,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   const icons=furnishings.build(m)
   basil.add(icons)
   // Warm nave and pale front lighting in the local tourism night photographs.
-  const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0],[15.88,19,-7.93,0xffbe5d]].map(([x,y,z,c])=>{
+  const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0],[belfry.x,22.4,belfry.z,0xffbe5d]].map(([x,y,z,c])=>{
     const light=new T.PointLight(c,0,24)
     light.position.set(x,y,z)
     basil.add(light)
@@ -643,12 +643,13 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       b.add('apseTiles',0xe6a16e,0,15.773,apseZ,11.562,3.671,11.562)
       b.box(cream,12.781,3.95,19.81,2.99,7.9,2.99)
       b.add('spire',cream,12.781,9.56,19.81,3,3.32,3,pi/8)
-      const tower=b.at(bellTower[0],0,bellTower[1])
-      tower.box(cream,0,12.14,0,5.57,24.28,5.55)
-      tower.box(green,0,24.12,0,6.01,.31,6.01)
-      tower.add('belfry',white,0,24.14,0,5.97,8.07,5.97)
-      for(let j=0;j<4;j++)tower.at(0,0,0,j*pi/2).add('gable',cream,0,25.64,2.773,5.64,3.05,.369)
-      tower.box(iron,0,32.96,0,.185,1.41,.185)
+      b.box(cream,eastBay[0]+.62,4.06,eastBay[1],4.25,8.12,5.57)
+      const tower=b.at(belfry.x,belfry.eaves,belfry.z)
+      tower.box(cream,0,-belfry.eaves/2,0,5.57,belfry.eaves,5.55)
+      tower.box(green,0,0,0,6.01,.31,6.01)
+      tower.add('belfry',white,0,0,0,5.97,belfry.rise,5.97)
+      for(let j=0;j<4;j++)tower.at(0,0,0,j*pi/2).add('gable',cream,0,1.51,2.773,5.64,3.05,.369)
+      tower.box(iron,0,belfry.rise+belfry.tip/2,0,.185,belfry.tip,.185)
       for(const [x,z,w,d,h,yaw] of conventWings){
         const wing=b.at(x,0,z,yaw)
         wing.box(cream,0,h/2,0,w,h,d)

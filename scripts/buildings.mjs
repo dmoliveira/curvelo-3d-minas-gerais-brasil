@@ -1,3 +1,4 @@
+import {belfry,halfNave,westEnd} from '../src/basilicaPlan.ts'
 import {piercedGable} from '../src/decor.ts'
 import {avenueStops,sharedShops,squareShops,streetFrame} from '../src/placement.ts'
 import {Mesh,Raycaster,Vector3} from 'three'
@@ -7,7 +8,7 @@ import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
 import {Box2,ShapeUtils} from 'three'
 import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
-import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hotelAisle,hotelDepth,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,eastBay,basilicaFrame,conventWings,parishes,chapels,modelRoofs,stores,facades,hotelAisle,hotelDepth,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {reviewedHeights,aguaBoa,garageSlab,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
@@ -303,14 +304,17 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
   if(use)known++
   if(today.floors>=4)tall++
 }
-// Keep the bell tower in the projecting eastern bay, not on the ridge.
+// OSM fixes the low projection. The aerial and roundabout views put
+// the square tower over the end of the sloping eastern aisle roof.
 const basilica=streets.sites.find(([id])=>id==='w550186474')[2]
 const towerEdge=basilica.slice(4,8).map(([x,z])=>basilicaFrame.local(x/100,z/100))
 for(const i of [0,1]){
   const mid=towerEdge.reduce((n,p)=>n+p[i]/4,0)
-  assert(Math.abs(bellTower[i]-mid)<.65)
+  assert(Math.abs(eastBay[i]-mid)<.65)
 }
-assert(bellTower[0]>11.5)
+assert(eastBay[0]>halfNave)
+assert(belfry.x-2.77>5.51&&belfry.x+2.77<halfNave)
+assert(Math.abs(belfry.z+2.78-westEnd)<.1)
 assert(conventWings.every(([x,z])=>x>11.5||z< -21))
 assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))

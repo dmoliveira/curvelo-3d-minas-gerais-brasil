@@ -1,5 +1,5 @@
 import {pi,type Batch} from './kit'
-import {base,bay,gap,halfNave,rearWest,sideCentre,westEnd,westStart} from './basilicaPlan'
+import {aisleX,base,bay,gap,halfNave,rearWest,sideCentre,westEnd,westStart} from './basilicaPlan'
 import {cream,trim,shadow,iron,wood,sides,cornice,fanlight,leaves} from './geraldoDetails'
 import {uberabaSteps} from './uberabaSteps'
 
@@ -147,9 +147,9 @@ function highWall(b:Batch,s:number){
   // The parapet and front towers hide the eaves at the square.
   // Return the roof behind the gable instead of slicing through its face.
   const end=westStart-1.088
-  const roof=b.at(s*8.472,9.144,(westEnd+end)/2)
+  const roof=b.at(s*aisleX,9.144,(westEnd+end)/2)
   roof.add('roof',0xe9a472,0,0,0,6.262,.147,end-westEnd+.014,0,-s*.321)
-  for(const z of [westEnd,end])b.add('ramp',cream,s*8.472,9.131,z,5.933,2.047,.174,s<0?0:pi)
+  for(const z of [westEnd,end])b.add('ramp',cream,s*aisleX,9.131,z,5.933,2.047,.174,s<0?0:pi)
   b.add('ramp',cream,s*8.464,8.493,19.551,3.171,.848,5.9,pi/2)
   b.box(trim,s*8.464,8.556,19.549,5.942,.122,3.326,0,0,.262)
   b.box(cream,s*8.459,base+6.862,mid,6.129,.206,length-.128)
