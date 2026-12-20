@@ -11,6 +11,7 @@ export const reach=stair.sill+stair.tread*stair.steps
 export const rampName='Basílica · Rampa da Rua Uberaba'
 export const stairName='Basílica · Escada da Rua Uberaba'
 export const rearWest=-7.488,roseHeight=11.958,towerX=5.153
+export const turret={x:12.852,z:19.847,size:2.948}
 export const entranceSteps={count:7,run:2.65,returnX:10.492}
 export const portals=[-8.886,0,8.886].map(x=>({
   x,width:x?5.23:12.317,gap:x?2.211:2.703,lintel:x?4.422:4.718

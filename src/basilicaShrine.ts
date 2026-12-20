@@ -1,6 +1,6 @@
 import {Matrix4} from 'three'
 import {pi,type Batch} from './kit'
-import {base} from './basilicaPlan'
+import {base,bay,westEnd} from './basilicaPlan'
 import {sides,wood} from './geraldoDetails'
 
 const ivory=0xfff5df,light=0xfff8ef,gold=0xdca754,red=0xb56e55,cloud=0xd2deec
@@ -144,11 +144,71 @@ function canopy(b:Batch){
     figure(panel.at(0,1.894,.269),1.652,s<0?0x7d2636:0x3e6e9b)
   }
   for(const [y,w,h,c] of [[7.42,11.347,9.759,teal],[7.42,11.143,9.592,gold],[7.42,10.877,9.358,ochre]])
-    b.add('arch',c,0,y,.167,w,h,2.74)
+    b.add('arch',c,0,y,c===teal?.109:c===gold?.165:.213,w,h,2.581)
 }
 
 export function basilicaChancel(nave:Batch){
   const b=nave.at(0,base+.76,-15.35)
   canopy(b)
   shrine(b.at(0,0,-3.368))
+  for(const s of sides){
+    // The smaller pieces back onto the inside of the front towers,
+    // leaving the middle of the side aisles open to both doors.
+    chapel(nave.at(s*8.814,base+.263,-10.608),s,false)
+    chapel(nave.at(s*6.736,base,18.472,pi),s,true)
+    for(let j=1;j<7;j++){
+      const z=westEnd+j*bay
+      const shelf=nave.at(s*5.33,base+3.221,z,-s*pi/2)
+      shelf.add('wood',wood,0,0,.651,.677,.164,.633)
+      shelf.add('wood',0x703d29,0,-.116,.647,.546,.088,.514)
+      shelf.add('blade',wood,0,-.258,.574,.392,.443,.523)
+      const robe=[0x234f66,0xffefc5,0x6d3744,0x312534,0x507054,0x97673d][s<0?j-1:6-j]
+      figure(shelf.at(0,.079,.744,.265*s),1.321,robe)
+    }
+  }
+}
+
+function chapel(b:Batch,s:number,near:boolean){
+  const t=near?.526:1
+  b.transform.multiply(new Matrix4().makeScale(t,near?.716:1,near?.757:1))
+  b.add('wood',wood,0,1.886,-.129,3.481,3.776,.39)
+  b.add('wood',0xaa6b40,0,.583,.096,3.481,1.138,.474)
+  for(const [y,w,h,d] of [[.116,3.773,.234,.771],[1.182,3.802,.165,.773],[3.614,3.857,.189,.754],[3.743,3.701,.117,.697]]){
+    b.add('wood',wood,0,y,0,w,h,d)
+    b.box(gold,0,y-.045,d/2,w-.078,.024,.02)
+  }
+  b.add('gable',wood,0,4.347,-.097,3.534,1.279,.409)
+  for(const k of sides){
+    b.box(ochre,k*.867,4.364,.136,2.209,.128,.193,0,-k*.636)
+    for(const x of [1.143,1.502]){
+      const col=b.at(k*x,0,.198)
+      col.add('post',0xac693d,0,2.326,0,.238,2.217,.232)
+      for(const y of [1.317,1.522,3.279,3.461])col.add('post',gold,0,y,0,.319,.131,.314)
+      col.add('spire',wood,0,4.124,0,.32,.746,.314)
+    }
+    b.add('brass',gold,k*1.451,1.398,.35,.085,.299,.081)
+    b.add('post',ivory,k*1.451,1.689,.35,.068,.276,.068)
+    b.add('flame',0xffc660,k*1.451,1.895,.35,.072,.125,.073)
+    b.add('wood',wood,k*.821,.613,.362,1.262,.626,.065)
+    b.add('ring',gold,k*.821,.613,.407,.524,.521,.798)
+    for(let j=0;j<4;j++)b.add('blade',gold,k*.821,.613,.444,.105,.359,.048,0,j*pi/4)
+  }
+  b.box(0x384953,0,2.127,.116,1.794,1.678,.109)
+  b.add('fanlight',0x384953,0,2.965,.171,1.799,1.801,1)
+  b.add('arch',gold,0,2.965,.214,2.051,2.066,1.34)
+  if(s===1&&!near){
+    for(let i=0;i<22;i++){
+      const a=pi*i/11
+      b.add('blade',gold,.621*Math.sin(a),2.97+.609*Math.cos(a),.221,.091,.418,.054,0,-a)
+    }
+  }
+  if(s===-1&&near){
+    b.add('wood',ochre,0,2.471,.248,.156,2.14,.152)
+    b.add('wood',ochre,0,2.891,.248,1.275,.152,.155)
+  }else{
+    figure(b.at(0,1.286,.274),1.876,s<0?0x8c5335:near?0xc3978d:0x36748b)
+    b.add('ring',gold,0,2.965,.243,.521,.521,.603)
+  }
+  b.add('brass',gold,0,5.034,.104,.061,.534,.063)
+  b.add('brass',gold,0,5.116,.104,.381,.062,.062)
 }

@@ -3,7 +3,8 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
-  const photos=process.argv.includes('--photos')
+  const selected=process.argv.find(s=>s.startsWith('--photos='))?.slice(9).split(',')
+  const photos=selected||process.argv.includes('--photos')
   const p=await browser.newPage({viewport:photos?{width:1440,height:810}:{width:960,height:600}})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
@@ -75,6 +76,11 @@ try{
               +g.city.streetLevel(...p)-g.city.ground(frame.east,frame.south)
           }
           g.city.update(frame.east,frame.south)
+          for(const s of [-1,1]){
+            test(Number.isNaN(at(s*4.832,-13.932)),'chancel wall')
+            test(Number.isNaN(at(s*6.706,18.462)),'altar at entrance')
+            test(Number.isNaN(at(s*8.852,-10.561)),'altar at rear')
+          }
           const axis=-halfNave-incline.width/2
           test(Number.isNaN(at(-halfNave-incline.width,rampDoor)),'ramp outside rail')
           test(Number.isNaN(at(axis,incline.stop)),'ramp end rail')
@@ -318,6 +324,7 @@ try{
       ['noite','Basílica de São Geraldo',null,'Noite'],
       ['chuva','Prefeitura Municipal',null,'Noite','Chuva']
     ]){
+      if(selected&&!selected.includes(file))continue
       await p.evaluate(async({name,pose,time,weather,style})=>{
         const g=window.testGame
         g.pause();g.pace=0

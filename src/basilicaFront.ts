@@ -1,5 +1,5 @@
 import {pi,type Batch} from './kit'
-import {base,entranceSteps,front,halfNave,portals,roseHeight,towerX} from './basilicaPlan'
+import {base,entranceSteps,front,halfNave,portals,roseHeight,towerX,turret} from './basilicaPlan'
 import {cream,trim,shadow,pale,iron,wood,sides,cornice,fanlight,leaves,shutter} from './geraldoDetails'
 import {roseTrim} from './rose'
 
@@ -48,7 +48,7 @@ function pinnacles(b:Batch){
 }
 
 function tower(b:Batch,small=false){
-  const w=small?2.948:towerWidth,h=small?7.963:12.193
+  const w=small?turret.size:towerWidth,h=small?7.963:12.193
   b.add('wall',cream,0,h/2-.074,0,w,h+.148,w)
   for(const [y,d,height,c] of [[.559,.131,1.197,trim],[1.137,.198,.145,lip],
     [shoulder-.097,.194,.162,shadow],[shoulder,.338,.124,trim],[shoulder+.076,.356,.049,lip]])
@@ -244,7 +244,7 @@ export function basilica(b:Batch,block:Block){
     entrance(face,gap,lintel,main)
     porch(face,main)
   }
-  tower(b.at(12.852,0,19.847),true)
-  block(12.852,19.847,2.994,3.009)
+  tower(b.at(turret.x,0,turret.z),true)
+  block(turret.x,turret.z,turret.size+.046,turret.size+.061)
   steps(b,block)
 }

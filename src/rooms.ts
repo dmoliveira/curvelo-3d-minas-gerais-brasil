@@ -119,10 +119,19 @@ function altar(b:Batch,large:boolean){
   if(!large)retabulo(rear)
   const altar=b.at(0,.76,-14.37)
   if(large){
-    altar.add('marble',cream,0,.62,0,3.64,1.25,1.36)
-    altar.box(0x789985,0,.88,.75,1.11,.94,.13)
-    altar.add('brass',gold,0,.9,.83,.06,.63,.05)
-    altar.add('brass',gold,0,1.02,.83,.36,.064,.05)
+    altar.add('wood',0x78412e,0,.631,0,3.639,1.262,1.36)
+    altar.add('marble',cream,0,.181,0,3.861,.115,1.435)
+    for(let j=-3;j<=3;j++){
+      const tile=altar.at(j*.483,.624,.686)
+      tile.box(gold,0,0,0,.432,.672,.081)
+      tile.add('wood',oak,0,0,.053,.366,.597,.044)
+      tile.add('ring',gold,0,0,.102,.29,.351,.33)
+      tile.add('blade',gold,0,0,.112,.146,.163,.054)
+    }
+    altar.box(0xfffef4,0,1.151,.766,4.026,.334,.043)
+    for(let i=-13;i<=13;i++)
+      altar.add('ring',cream,i*.148,.977,.772,.164,.168,.572)
+    altar.box(0xfffef4,0,1.402,0,4.053,.046,1.581)
   }else{
     altar.add('marble',0xfffaf5,0,.6,0,2.34,1.13,1.044)
     for(const [w,h,y,z,c] of [[3.97,.113,.077,.011,cream],[2.26,.946,.642,.521,gold],[2.17,.873,.642,.553,cream],[4.01,.076,1.16,0,gold]])
@@ -245,8 +254,12 @@ export function nave(batch:Batch,walls:Walls,room:Room){
   for(const s of sides){
     block(s*3.1,-15.17,1.48,.37)
     if(large){
-      block(s*8.841,-10.533,4.556,1.062)
-      b.add('marble',cream,s*8.841,.58,-10.533,4.556,1.16,1.062)
+      block(s*8.39,-10.533,5.458,1.062)
+      block(s*4.84,-14.07,.872,6.138)
+      block(s*6.121,-11.196,2.176,.453)
+      block(s*6.736,18.459,1.998,.788)
+      b.add('marble',cream,s*8.841,.132,-10.533,4.556,.264,1.062)
+      b.add('wall',0xeecca1,s*8.364,3.33,-11.023,5.848,6.662,.172)
       continue
     }
     block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
@@ -257,7 +270,7 @@ export function nave(batch:Batch,walls:Walls,room:Room){
 function basilicaAisles(b:Batch,block:ReturnType<typeof barrier>,column:number){
   const jade=0x7fb89d,wheat=0xffc591
   for(const s of sides){
-    b.add('wall',0xf4f1db,s*5.34,9.7,0,.31,6.68,42)
+    b.add('wall',0xf4f1db,s*5.34,9.806,0,.31,6.468,42)
     block(s*towerX,20,2.412,2.875)
     // Each bay meets its own pair of lights. The marble pilasters
     // above the statues catch the ends of the ribs across the nave.

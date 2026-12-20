@@ -1,5 +1,6 @@
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
+import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
 import {palmsRow,palmsFrame,palmsGate,palmsRoofs,cashews,waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
@@ -108,6 +109,15 @@ export class Cartography {
       site.addPath(path(ring))
     }
     this.sites.addPath(path(hallRoof))
+    const church=new DOMMatrix().translate(basilicaFrame.east,basilicaFrame.south).rotate(-basilicaFrame.yaw*180/Math.PI)
+    const corner=new Path2D(),steps=new Path2D()
+    corner.rect(turret.x-turret.size/2,turret.z-turret.size/2,turret.size,turret.size)
+    this.sites.addPath(corner,church)
+    steps.rect(-halfNave,front,halfNave+entranceSteps.returnX+entranceSteps.run,entranceSteps.run)
+    steps.rect(-halfNave-incline.width,incline.stop,incline.width,incline.from-incline.stop)
+    const stairRadius=stair.half+stair.tread*stair.steps
+    steps.rect(-halfNave-reach,stairDoor-stairRadius,reach,2*stairRadius)
+    this.plaza.addPath(steps,church)
     for(const [x,z,w,d,,angle] of conventWings){
       const wing=new Path2D()
       wing.rect(-w/2,-d/2,w,d)

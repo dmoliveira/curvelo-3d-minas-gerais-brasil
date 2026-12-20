@@ -46,7 +46,7 @@ function flight(west:Batch,block:Block){
   }
   for(const x of [0,-half-steps*tread+.15]){
     const first=x?reach-.952:sill,end=reach-.146
-    const y=x?.456:base
+    const y=x?rise:base
     handrail(origin.at(x,0,0,-pi/2),first,y,end,rise,x?5:13,true)
     block(-halfNave-(first+end)/2,stairDoor+x,end-first+.05,.079)
   }
