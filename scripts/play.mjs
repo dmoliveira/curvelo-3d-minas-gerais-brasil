@@ -64,6 +64,7 @@ async function desktop() {
   assert.deepEqual(neighbours.sort(),['Gerência de Recursos HumanosPraça Tiradentes, 541','ItaúPraça Tiradentes, 541'])
   for(const [q,name] of [['Departamento de Pessoal','Gerência de Recursos Humanos'],['Banco Itau','Itaú'],
       ['dom pedro ii 615','Hotel Bandeirante'],['praca tiradentes, 615','Magazine Luiza'],
+      ['Sica Pio Fernandes 53','Central Imagem'],['Dental imaging','Central Imagem'],
       ['Sicapio Fernandes 27','Clínica Santo Antônio'],['Sica Pio Fernandes 17','Vamos Sorrir'],
       ['Tiradentes 470','Vamos Sorrir'],['Dom Pedro II 478','TIM'],['Tiradentes 484','Lojas Americanas'],
       ['Dom Pedro II 510','Secretaria de Estado de Fazenda'],['Administracao Fazendaria','Secretaria de Estado de Fazenda'],

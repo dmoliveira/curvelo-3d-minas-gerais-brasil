@@ -156,7 +156,7 @@ const [retail,clinic,tileFront]=[17403,-6634,-24407].map(id=>current.find(r=>r[2
 assert.deepEqual([retail,clinic,tileFront].map(r=>profile(r,true).floors),[1,4,4])
 const bevel=outline(clinic)
 assert(outline(retail)[2].equals(bevel[0])&&bevel[4].equals(outline(tileFront)[0]))
-assert(bevel[5].equals(outline(tileFront)[4])&&bevel[6].equals(outline(retail)[3]))
+assert(bevel[5].equals(outline(tileFront)[4])&&bevel[6].equals(outline(retail)[4])&&bevel[7].equals(outline(retail)[3]))
 const imageFront=outline(current.find(r=>r[2]===944))
 assert(imageFront[0].equals(outline(tileFront)[1])&&imageFront[4].equals(outline(tileFront)[2]))
 for(const [roof,i,w] of [[-6634,2,33.26],[-6634,3,5.125],[-24407,0,5.305],[944,0,11.49]]){
@@ -177,6 +177,27 @@ for(const ring of [leanTo,slab522]){
 }
 assert(Math.abs(ShapeUtils.area(leanTo)+ShapeUtils.area(slab522)-area(eastBlock[3]))<.0001)
 assert(Math.abs(ShapeUtils.area(leanTo)+19.93)<.25)
+// Check the whole shop, including where customers turn to look at the
+// display. The centre line alone missed a diagonal through the TIM counter.
+for(const {roof,edge,name,offset,width,depth} of squareShops){
+  const {frame}=streetFrame(roof,edge)
+  const corners=outline(current.find(r=>r[2]===roof)).map(({x,y})=>frame.local(x,y))
+  for(let i=0;i<corners.length;i++){
+    const [a,b]=corners[i],[c,d]=corners[(i+1)%corners.length]
+    // Clip each roof edge against the interior rectangle in local metres.
+    let min=0,max=1
+    for(const [p,v,lo,hi] of [[a,c-a,offset-width/2+.087,offset+width/2-.087],[b,d-b,-depth+.087,-.087]]){
+      if(Math.abs(v)<1e-6){
+        if(p<lo||p>hi)max=-1
+      }else{
+        const t=(lo-p)/v,u=(hi-p)/v
+        min=Math.max(min,Math.min(t,u))
+        max=Math.min(max,Math.max(t,u))
+      }
+    }
+    assert(min>=max,`${name} meets edge ${i}`)
+  }
+}
 for(const {roof,edge,name,offset,width,door} of squareShops){
   if(!door)continue
   const [centre,open]=door,{frame,width:span}=streetFrame(roof,edge)

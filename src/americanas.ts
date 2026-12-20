@@ -44,13 +44,10 @@ export function retailFront(b:Batch,edge:number,w:number,h:number,close:boolean)
   b.box(red,0,3.417,.195,w,.872,.47)
   b.box(wine,0,2.991,.421,w,.042,.099)
   b.letters('484',0xcabeb3,1.243,3.148,.444,.453,.22)
-  const lo=.727,hi=w/2
-  for(let j=0;j<3;j++){
-    const x=(lo+hi)/2
-    b.add('wall',j===0?stone:sand,x,.498+j*.988,.118,hi-lo,.971,.247)
-    b.box(0x978d7c,x,j*.988,.209,hi-lo,.019,.048)
-  }
-  b.box(0x9e9381,(lo+hi)/2,.04,.233,hi-lo,.132,.052)
+  const lo=.727,hi=w/2,mid=(lo+hi)/2
+  b.add('wall',sand,mid,1.478,.118,hi-lo,3.013,.247)
+  for(const y of [.988,1.978])b.box(0xbeb29e,mid,y,.241,hi-lo,.024,.018)
+  b.box(0x9e9381,mid,.04,.233,hi-lo,.132,.052)
   for(const x of [-5.644,-2.731,-2.34,.602]){
     b.box(wine,x,1.473,.188,.091,3.018,.18)
     b.box(red,x,1.459,.287,.032,2.997,.09)
@@ -134,6 +131,27 @@ function mobileRoom(b:Batch,desk:Batch,block:Block,y:number){
     }
   }
   block(-.665,-1.104,1.124,1.167)
+  // Angled phones and SIM cards are visible beyond the rail, even
+  // when looking across the shop from the glass display case.
+  const panel=b.at(1.397,1.586,-2.524,-pi/2)
+  panel.box(white,0,0,0,3.375,1.881,.079)
+  panel.box(blue,0,.686,.069,3.235,.377,.059)
+  panel.letters('Celulares',white,-.693,.695,.11,1.318,.248)
+  panel.letters('CHIP',white,1.034,.695,.11,.657,.248)
+  for(const k of [-1,0,1]){
+    const x=-.745+.539*k
+    panel.box(silver,x,-.368,.114,.518,.051,.204)
+    panel.add('body',night,x,-.074,.11,.281,.576,.079,0,0,-.162)
+    panel.box(k===0?0x2c6fa5:0x454779,x,-.069,.154,.228,.49,.018,0,0,-.162)
+    panel.add('disk',k===0?0xefda75:0x74b9b8,x,.014,.181,.179,.179,1)
+    panel.box(steel,x,-.546,.064,.342,.079,.051)
+    for(let row=0;row<2;row++){
+      const pack=panel.at(.947+k*.272,.177-.396*row,.059)
+      pack.box(row?blue:red,0,0,0,.251,.349,.054)
+      pack.letters('TIM',white,0,.064,.038,.194,.087)
+      pack.box(0xe4b263,0,-.067,.046,.099,.097,.023)
+    }
+  }
   const rail=b.at(1.219,y,-2.355)
   rail.add('post',silver,0,.957,0,.067,3.997,.067,0,0,pi/2)
   for(let j=-1;j<=1;j++)rail.add('post',silver,0,.513,j*1.956,.049,1.017,.049)
@@ -160,12 +178,12 @@ export function retailRoom(b:Batch,desk:Batch,block:Block,y:number,edge:number){
     block(x,-2.507,.168,.489)
     shelf(shop,s*3.043,-4.768,4.925,s+522)
     block(s*2.872,-4.768,.607,4.921)
-    shop.box(ink,s*.474,2.66,-2.285,.025,.509,.024)
+    shop.box(ink,1.61+s*.474,2.66,-2.285,.025,.509,.024)
     for(let i=0;i<6;i++)shop.add('light',white,1.473*s,2.772,-.773-1.385*i,1.286,.044,.103)
   }
-  shop.box(ink,0,2.338,-2.285,1.544,.657,.113)
-  shop.add('glass',night,0,2.35,-2.221,1.413,.546,.039)
-  shop.letters('PROMOÇÃO',white,0,2.348,-2.196,1.064,.235)
+  shop.box(ink,1.61,2.338,-2.285,1.544,.657,.113)
+  shop.add('glass',night,1.61,2.35,-2.221,1.413,.546,.039)
+  shop.letters('PROMOÇÃO',white,1.61,2.348,-2.196,1.064,.235)
   for(let j=0;j<3;j++){
     const rack=shop.at(0,0,-3.378-j*1.36)
     rack.box(white,0,.147,0,1.069,.244,1.275)

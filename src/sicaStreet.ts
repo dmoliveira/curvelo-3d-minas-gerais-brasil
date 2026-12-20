@@ -71,16 +71,17 @@ function fixtures(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   walls.add(...point,.087,.087)
 }
 
-function banner(b:Batch){
+function banner(b:Batch,clinic=false){
+  const tone=clinic?0xe5e8ef:0xeec551
   b.add('post',iron,0,.045,0,.475,.093,.473)
   b.add('post',iron,-.233,1.143,0,.038,2.301,.038)
-  b.box(0xeec551,0,1.256,0,.476,1.843,.04)
-  b.add('fanlight',0xeec551,0,2.167,0,.477,.48,1)
-  b.box(0xd2953c,0,.543,.026,.399,.048,.022)
+  b.box(tone,0,1.256,0,.476,1.843,.04)
+  b.add('fanlight',tone,0,2.167,0,.477,.48,1)
+  b.box(clinic?0x486189:0xd2953c,0,.543,.026,.399,.048,.022)
   for(const k of [-1,1]){
     const text=b.at(0,1.374,0,k===1?0:pi)
     text.transform.multiply(new Matrix4().makeRotationZ(pi/2))
-    text.letters('Vamos Sorrir',red,0,0,.036,1.453,.217)
+    text.letters(clinic?'Clínica Santo Antônio':'Vamos Sorrir',clinic?0x355eaa:red,0,0,.036,1.453,.217)
   }
 }
 
@@ -117,9 +118,9 @@ export function sicaStreet(b:Batch,walls:Walls,ground:Ground,walk:Surface,lights
     const u=37.694+.472*j
     paint(...lane.world(u,-3.906),...lane.world(u+.537,-2.447),.183)
   }
-  for(const [road,u,v] of [[lane,34.823,-4.33],[sica,11.455,-4.471]] as const){
+  for(const [road,u,v] of [[lane,34.823,-4.33],[sica,11.455,-4.471],[sica,45.557,-4.595]] as const){
     const [x,z]=road.world(u,v)
-    banner(b.at(x,ground(x,z)+.038,z,road.yaw+pi*.417))
+    banner(b.at(x,ground(x,z)+.038,z,road.yaw+pi*.417),u>40)
     walls.add(x,z,.471,.471)
   }
 }

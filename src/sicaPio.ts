@@ -60,7 +60,7 @@ function upper(b:Batch,w:number,plaza:boolean,close:boolean){
 // poster with a setting sun, a swallow and the two bell towers.
 function poster(b:Batch,w:number,close:boolean){
   const panel=b.at(0,-4.274,.238)
-  panel.box(iron,0,0,.072,w+.225,7.177,.467)
+  panel.box(iron,0,-.196,.072,w+.225,7.58,.467)
   panel.box(0x1b304a,0,0,.302,w+.095,7.017,.042)
   panel.add('disk',0xf5ac61,0,.283,.334,w*.83,w*.83,1)
   panel.add('disk',0xffde8b,0,.355,.341,w*.674,w*.674,1)
@@ -130,8 +130,8 @@ function sideFront(b:Batch,w:number,h:number,close:boolean,ground:Ground){
   }
   sign(b.at(-w/2+step*.412,split-1.906,.117),step*.855,close)
   const rim=-w/2+step*.855
-  b.box(red,rim,split-1.927,.541,.462,3.751,.452)
-  teeth(b.at(rim,split-1.831,.759))
+  b.box(red,rim,split-1.927,.571,.462,3.751,.468)
+  teeth(b.at(rim,split-1.831,.813))
 }
 
 function clinicLobby(b:Batch,w:number,h:number,close:boolean){
@@ -141,10 +141,10 @@ function clinicLobby(b:Batch,w:number,h:number,close:boolean){
   for(let j=-2;j<=2;j++)b.box(steel,j*width/4,(h+2.692)/2,.381,.076,h-2.682,.079)
   for(let j=0;j<7;j++)b.box(steel,0,4.451+j*(h-4.584)/6,.377,width,.064,.078)
   b.box(0xebe7de,0,3.473,.278,width,1.818,.214)
-  b.letters('SANTO ANTÔNIO',blue,0,3.924,.398,width*.911,.567)
+  b.letters('SANTO ANTÔNIO',blue,0,3.924,.431,width*.911,.567)
   cross(b.at(-2.059,3.08,.435),marine)
-  b.letters('Vantagens',marine,.432,3.053,.407,width*.681,.709)
-  const art=b.at(.963,1.219,.139)
+  b.letters('Vantagens',marine,.432,3.053,.429,width*.681,.709)
+  const art=b.at(.914,1.219,.139)
   art.add('glass',0x8597a6,0,0,0,3.437,2.634,.155)
   for(let j=-1;j<=1;j++)art.box(silver,j*1.019,0,.111,.062,2.593,.075)
   if(close){
@@ -223,4 +223,16 @@ export function clinicRoom(b:Batch,desk:Batch,block:Block,y:number,edge:number){
   desk.box(steel,.352,1.185,-.14,.113,.268,.058)
   desk.box(iron,.352,1.372,-.14,.529,.351,.051)
   desk.box(white,-.388,1.101,.097,.228,.079,.344,.232)
+  desk.box(ink,-.405,1.147,.094,.015,.018,.184,.683)
+  const widthLabel=corner?.933:.753
+  for(const s of sides){
+    const side=b.at(s*widthLabel,1.603,-.946,-s*pi/2)
+    side.add('wood',silver,0,0,0,.676,.907,.064)
+    side.box(white,0,0,.046,.623,.874,.038)
+    side.box(paint,0,.323,.078,.624,.224,.045)
+    side.letters('RECEPÇÃO',white,0,.323,.112,.543,.123)
+    side.add('disk',corner?gold:aqua,0,-.077,.091,.47,.47,1)
+    if(corner)side.add('arch',white,0,-.087,.108,.302,.246,.712,0,pi)
+    else for(const a of [0,pi/2])side.box(white,0,-.082,.104,.283,.083,.017,0,a)
+  }
 }
