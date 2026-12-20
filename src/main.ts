@@ -197,6 +197,7 @@ function open(name:string) {
       break
     }
     case 'controls':show('Controles',`
+      <p class="fine">Pressione uma vez para correr ou dar um sprint. Repita o comando para voltar a caminhar. No celular, toque em Correr ou Sprint.</p>
       ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
       <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. No celular, use o controle à esquerda, arraste à direita e toque nas pegadas para mudar de velocidade.</p>
       <button class="gold" data-open="close">Entendi</button>`);break
@@ -226,10 +227,11 @@ document.addEventListener('keydown',e=>{
   if(busy||e.repeat)return
   if(e.target instanceof HTMLInputElement&&e.target.type==='search')return
   if(dialog.open) {
-    if(e.code==='KeyM'&&$('#map')) close()
+    if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent==='Controles') close()
     return
   }
-  if(e.code==='KeyM') open('map')
+  if(e.code==='KeyH'&&playing&&!e.metaKey&&!e.ctrlKey)open('controls')
+  else if(e.code==='KeyM') open('map')
   else if(!playing && (e.code==='ArrowLeft'||e.code==='ArrowRight'))switchCover(e.code==='ArrowLeft'?-1:1)
   else if(!playing && e.code==='Enter' && document.activeElement===document.body)start(covers[cover])
 })

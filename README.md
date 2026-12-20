@@ -71,6 +71,7 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 | Compare today with 1963 | **T** |
 | Map, street search, fast travel and compass destination | **M** or click the minimap |
 | Live local time / afternoon | Click the clock |
+| Show or close the controls | **H** or **Controles** |
 | Pause / release mouse | **P** / **Esc** |
 
 On a phone, move with the left stick and drag the scene to look. Tap **Correr** or **Sprint** to toggle that speed, the up arrow to jump, and the gold prompt to interact. Use **Leve** graphics on slower devices. Settings and discovered landmarks are saved in this browser.

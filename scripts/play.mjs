@@ -19,6 +19,12 @@ async function pageFor(mobile){
 }
 async function desktop() {
   const p=await pageFor(false)
+  await p.keyboard.press('h')
+  assert.equal(await p.locator('#heading').textContent(),'Controles')
+  await p.keyboard.press('h')
+  await p.locator('#run-key').click()
+  assert.equal(await p.locator('#pace').innerText().then(s=>s.toLowerCase()),'correndo')
+  await p.locator('#run-key').click()
   const guide=p.locator('#guide')
   assert.match(await guide.innerText(),/São Geraldo · 36 m/)
   const key=k=>p.keyboard.press(k)

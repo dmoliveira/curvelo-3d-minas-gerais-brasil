@@ -240,11 +240,38 @@ progress {width:135px;accent-color:var(--gold);height:6px}
   #era kbd {display:none}
   #mini {width:102px;bottom:44px}
 }
-#pace {position:absolute;right:var(--edge);bottom:7%;background:#0a1716cf;border-radius:20px;color:var(--gold);padding:7px 15px;font-size:13px;font-weight:750}
+#commands {position:absolute;bottom:22px;right:var(--edge);display:flex;align-items:center;gap:3px;padding:5px;background:#081b1ce0;border:1px solid #ffeece38;border-radius:12px;backdrop-filter:blur(8px)}
+#commands>span,#commands button {display:inline-flex;align-items:center;gap:7px;padding:6px 9px;font-size:12px;font-weight:700;border-radius:7px}
+#commands kbd {padding:3px 6px;background:#ffffff14;color:#ffdfaa;font:750 12px 'Manrope Variable',sans-serif;border:1px solid #ffe2ad55;border-bottom-width:2px;border-radius:5px}
+#commands button:hover {background:#fff2}
+#commands [aria-pressed=true],.touch #run[aria-pressed=true] {color:#122523;background:#94ebcf}
+#commands #sprint-key[aria-pressed=true],.touch #sprint[aria-pressed=true] {color:#30210d;background:var(--gold)}
+#commands [aria-pressed=true] kbd {color:white;background:#10211f}
+#help svg {display:none}
+#pace {margin-top:3px;background:#94ebcf;color:#112e25;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:850;letter-spacing:.055em;box-shadow:0 2px 12px #0005;text-transform:uppercase;white-space:nowrap}
+#pace::before {content:'»';font:900 17px/10px sans-serif;margin-right:6px}
+#hud[data-pace="2"] #pace {background:var(--gold);color:#30210d}
+#hud[data-pace="2"] #pace::before {content:'›››'}
+@media(pointer:fine){
+  #hint {bottom:85px;font-size:13px;padding:7px 13px}
+  #interact {bottom:max(130px,20%)}
+}
+@media(max-width:940px) {
+  #commands>span {display:none}
+  #commands {bottom:36px}
+  #hint {bottom:102px}
+  #interact {bottom:max(145px,20%)}
+}
+@media(max-width:640px) {
+  #commands button:not(#help) {display:none}
+}
 .touch {display:none}
 @media(pointer:coarse) {
   #mini {width:clamp(96px,13vw,145px);bottom:auto;left:var(--edge);top:calc(4% + 113px)}
-  #pace {display:none}
+  #commands {bottom:12%;right:calc(7% + 62px);padding:0;border:0;background:none}
+  #commands :is(button:not(#help),kbd,span){display:none}
+  #commands #help {border:1px solid #fff6;border-radius:50%;background:#10201cb0;width:54px;height:54px;font-size:9px;padding:0;flex-direction:column;gap:1px}
+  #help svg {display:block}
   .touch {display:block}
   #stick,#jump,#run,#sprint {position:absolute;bottom:12%;touch-action:none}
   #stick {width:114px;height:114px;border-radius:50%;border:1px solid #fff8;background:#10201c6e;left:7%;display:grid;place-items:center}
@@ -252,7 +279,7 @@ progress {width:135px;accent-color:var(--gold);height:6px}
   #jump,#run,#sprint {width:54px;height:54px;right:7%;background:#10201cb0}
   #run,#sprint {bottom:calc(12% + 64px);gap:0;flex-direction:column;font-size:10px;font-weight:760}
   #run {right:calc(7% + 62px)}
-  .touch [aria-pressed=true] {background:var(--gold)!important;color:#142824;box-shadow:0 0 0 3px #f8cb8640}
+  .touch [aria-pressed=true] {box-shadow:0 0 0 3px #fff4}
   .chip {bottom:6%;font-size:12px;padding:7px 12px}
   #interact {bottom:max(29%,calc(12% + 124px))}
 }
@@ -322,4 +349,13 @@ progress {width:135px;accent-color:var(--gold);height:6px}
 @media(prefers-reduced-motion:reduce) {
   #dust {display:none}
   *,*::before,*::after {transition:none!important}
+}
+
+@media(pointer:coarse) and (orientation:portrait){
+  #hint {bottom:max(39px,calc(12% - 44px));max-width:94%}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+  #interact {bottom:31%;max-width:46%}
+  #hint {bottom:13%;max-width:46%}
+  #guide {max-width:240px}
 }

@@ -49,11 +49,18 @@
       <button id="compass" data-open="map" aria-label="Bússola e destinos">
         <span id="scale"></span><span class="pointer"></span>
         <span id="guide"><i data-i="Navigation2"></i><span></span></span>
+        <span id="pace" role="status" hidden aria-live="polite"></span>
       </button>
       <div class="reticle"></div>
       <button id="interact" class="chip" hidden></button>
       <div id="hint" class="chip"></div>
-      <output id="pace" hidden></output>
+      <div id="commands" role="group" aria-label="Comandos">
+        <span><kbd>WASD</kbd> Andar</span>
+        <button id="run-key" aria-pressed="false"><kbd>Shift</kbd> Correr</button>
+        <button id="sprint-key" aria-pressed="false"><kbd>R</kbd> Sprint</button>
+        <button data-open="map"><kbd>M</kbd> Mapa</button>
+        <button id="help" data-open="controls" aria-label="Ver controles"><i data-i="Gamepad2"></i><kbd>H</kbd> Controles</button>
+      </div>
       <div class="touch">
         <div id="stick"><span></span></div>
         <button class="round" id="jump" aria-label="Pular"><i data-i="ArrowUp"></i></button>

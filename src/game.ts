@@ -56,8 +56,11 @@ export class Game {
   pace=0
   togglePace(requested:1|2){
     this.pace=this.pace===requested?0:requested
-    el('run').setAttribute('aria-pressed',String(this.pace===1))
-    el('sprint').setAttribute('aria-pressed',String(this.pace===2))
+    for(const suffix of ['','-key']){
+      el('run'+suffix).setAttribute('aria-pressed',String(this.pace===1))
+      el('sprint'+suffix).setAttribute('aria-pressed',String(this.pace===2))
+    }
+    el('hud').dataset.pace=String(this.pace)
     const pace=el('pace')
     pace.hidden=this.pace===0
     pace.textContent=this.pace===1?'Correndo':this.pace===2?'Sprint':''
@@ -213,7 +216,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.city.update(...this.position)
     this.lastHUD=0
-    this.hint(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'WASD  Caminhar　·　Shift  Correr　·　R  Sprint　·　T  Época　·　Esc  Pausar',5200)
+    this.hint(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos',3000)
   }
   hint(message:string,ms=2400) {
     const label=el('hint')
@@ -323,8 +326,8 @@ export class Game {
     stick.onpointermove=move
     stick.onlostpointercapture=()=>this.clearInput()
     el('jump').onclick=()=>this.jump()
-    el('run').onclick=()=>this.togglePace(1)
-    el('sprint').onclick=()=>this.togglePace(2)
+    el('run-key').onclick=el('run').onclick=()=>this.togglePace(1)
+    el('sprint-key').onclick=el('sprint').onclick=()=>this.togglePace(2)
   }
   jump() {
     if(this.height===0) this.vy=4.6
