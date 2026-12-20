@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {roadProfile} from '../src/roads.ts'
+import {felicioParking,wedgeNorth,wedgeSouth} from '../src/felicioPlan.ts'
 import {taxiBikes,irineuBays} from '../src/dinizPlan.ts'
 import {island} from '../src/centenaryPlan.ts'
 import {centroTraffic} from '../src/traffic.ts'
@@ -25,21 +26,21 @@ function distance2(edge,x,z){
 }
 // The street widths extend under the paving. Test the van envelope
 // against the actual curb at the narrow south end of Praça Tiradentes.
-function insideIsland(x,z){
+function insideIsland(x,z,ring=island){
   let inRing=false
-  for(let i=0;i<island.length;i++){
-    const [a,b]=island[i],[u,v]=island[(i+1)%island.length]
+  for(let i=0;i<ring.length;i++){
+    const [a,b]=ring[i],[u,v]=ring[(i+1)%ring.length]
     if((b>z)!==(v>z)&&x<a+(u-a)*(z-b)/(v-b))inRing=!inRing
   }
   return inRing
 }
-// Test the van body against both sets of parked vehicles. Looking at
+// Test the van body against all parked vehicles. Looking at
 // the centre of the moving car misses the tail when it swings out.
-const parked=[...taxiBikes,...irineuBays].map(({x,z,yaw,width,depth})=>({
+const parked=[...taxiBikes,...irineuBays,...felicioParking].map(({x,z,yaw,width,depth})=>({
   x,z,c:Math.cos(yaw),s:Math.sin(yaw),a:width/2,b:depth/2
 }))
 function clearOfParking(at,dir){
-  if(at.z< -246||at.z> -200||at.x<100||at.x>148)return
+  if(at.z< -246||at.z> -191||at.x<70||at.x>148)return
   for(const {x,z,c,s,a,b} of parked){
     const dx=x-at.x,dz=z-at.z
     if(Math.abs(dx)>6||Math.abs(dz)>6)continue
@@ -68,6 +69,8 @@ for(const {curve,length} of routes){
     for(const u of [-2.3,2.3])for(const v of [-.94,.94]){
       const x=at.x+u*dir.x+v*dir.z,z=at.z+u*dir.z-v*dir.x
       if(z> -254&&z< -203)assert(!insideIsland(x,z),`Over the garden curb at ${x}, ${z}`)
+      if(z> -198&&z< -187)for(const ring of [wedgeNorth,wedgeSouth])
+        assert(!insideIsland(x,z,ring),`Van reaches the island by Monfarma at ${x}, ${z}`)
       let margin=-Infinity
       for(const e of segments)margin=Math.max(margin,e.width/2-Math.sqrt(distance2(e,x,z)))
       assert(margin>=0,`Off the road at ${x}, ${z}`)

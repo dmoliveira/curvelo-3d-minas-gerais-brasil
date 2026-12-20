@@ -60,8 +60,8 @@ function paving(b:Batch,ground:Ground,road:Surface,walk:Surface){
     for(let j=-5;j<=5;j++)apron.box(0xdca47f,j*.135,.071,.051,.062,.016,.722)
   }
   const paint=markings(b,ground)
-  for(const sign of [-1,1])paint(104.921,-204.441+sign*.121,136.296,-204.749+sign*.121,.107,0xe6ad43)
-  paint(136.387,-204.864,136.416,-201.511,.398)
+  for(const sign of [-1,1])paint(77.325,-204.17+sign*.121,136.296,-204.749+sign*.121,.107,0xe6ad43)
+  paint(136.387,-204.864,136.442,-198.958,.398)
   paint(105.04,-206.661,134.98,-206.952,.093)
   for(const x of [110.224,133.433]){
     const z=felicioCurb(x)+.306,grate=b.at(x,ground(x,z),z,.01)

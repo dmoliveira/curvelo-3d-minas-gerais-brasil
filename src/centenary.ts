@@ -210,15 +210,15 @@ function wayfinding(mast:Batch){
 
 // A bent steel mast carrying three horizontal signal heads. Local +X
 // reaches across the carriageway, +Z faces approaching traffic.
-export function overhead(mast:Batch){
+export function overhead(mast:Batch,side=1){
   const dark=0x242a2b
   mast.add('post',steel,0,2.457,0,.146,4.945,.146)
   for(let j=0;j<7;j++){
     const a=(j+.5)*pi/14
-    mast.add('post',steel,.811*(1-Math.cos(a)),4.923+.811*Math.sin(a),0,.134,.204,.134,0,-a)
+    mast.add('post',steel,side*.811*(1-Math.cos(a)),4.923+.811*Math.sin(a),0,.134,.204,.134,0,-side*a)
   }
-  mast.add('post',steel,2.512,5.732,0,.133,3.421,.133,0,pi/2)
-  const light=mast.at(3.738,5.661,.087)
+  mast.add('post',steel,side*2.512,5.732,0,.133,3.421,.133,0,pi/2)
+  const light=mast.at(side*3.738,5.661,.087)
   light.box(dark,0,0,0,1.363,.503,.279)
   light.box(0xd7dacc,0,0,.152,1.31,.46,.026)
   light.box(dark,0,0,.172,1.274,.419,.029)

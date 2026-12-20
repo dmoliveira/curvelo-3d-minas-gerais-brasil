@@ -2,13 +2,16 @@
 // approach triangles are visible from Barata and the eastern edge of
 // the park. The two crossings beyond the corner and the one in front
 // of the restaurant look flush with the pavement.
-function shape([x,z,u,v,n]:number[]){
+function shape([x,z,u,v,n,flushEnd=0]:number[]){
   const length=Math.hypot(u-x,v-z),c=(u-x)/length,s=(v-z)/length
-  return {x,z,u,v,n,length,c,s,yaw:Math.atan2(-s,c)}
+  return {x,z,u,v,n,flushEnd,length,c,s,yaw:Math.atan2(-s,c)}
 }
 export const felicioStripes=[
   [143.929,-210.112,149.921,-209.717,7],
-  [140.07,-209.17,139.928,-201.271,10],
+  [140.07,-209.17,139.928,-196.213,15],
+  // The two inside ends meet in a flush cut between islands.
+  [142.613,-192.721,149.37,-192.143,9,1],
+  [150.535,-191.982,157.511,-190.648,9,-1],
   [141.374,-228.538,144.163,-234.384,8]
 ].map(shape)
 export const painted=[

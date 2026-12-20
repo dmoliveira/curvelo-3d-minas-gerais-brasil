@@ -7,7 +7,7 @@ import {atGrade} from './fleury'
 // pharmacy on Dom Pedro II. Both sit under the same cream upper floors.
 const pi=Math.PI,sides=[-1,1]
 const ivory=0xe7decb,white=0xfff8e8,grey=0xada99c,dark=0x373334,blue=0x20316d,red=0xc63432
-const orange=0xe46e44,green=0x2e5545,pearl=0xcac3ac,bronze=0x703e2c
+const orange=0xe46e44,green=0x2e5545,pearl=0xcac3ac,bronze=0x9f3923
 
 function shutters(wall:Batch,y:number,width:number,open:boolean,close:boolean){
   wall.box(dark,0,y,.096,width,1.476,.112)
@@ -121,9 +121,10 @@ function pharmacy(b:Batch,w:number,close:boolean){
   b.letters('M',white,3.377,3.29,.692,.421,.528)
   b.add('wall',white,-3.837,1.521,.195,1.438,3.221,.272)
   b.letters('405',dark,-3.849,2.579,.345,.761,.324)
-  b.box(green,-3.813,1.488,.351,.791,1.079,.054)
-  b.box(white,-3.813,1.488,.393,.143,.536,.027)
-  b.box(white,-3.813,1.488,.393,.536,.143,.026)
+  b.box(0xad2d29,-3.813,1.741,.351,.728,.817,.054)
+  b.box(0xf2c056,-3.813,2.018,.391,.518,.093,.016)
+  for(let j=0;j<4;j++)b.box(ivory,-3.813,1.432+j*.063,.393,.548-.034*j,.021,.016)
+  b.add('disk',white,-3.813,1.814,.39,.19,.19,1)
   b.add('wall',white,3.884,1.443,.199,1.428,3.159,.215)
   b.add('wall',white,.083,1.377,.193,.738,3.223,.206)
   b.box(0xd7d0bc,1.841,1.267,.259,2.762,2.033,.099)

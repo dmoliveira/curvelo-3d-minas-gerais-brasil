@@ -34,8 +34,9 @@ export function crossing(b:Batch,ground:Ground,deck:typeof decks[number],flat=fa
     }
   }
   for(const [a,bz,dir] of [[x,z,-1],[u,v,1]]){
+    if(dir===deck.flushEnd)continue
     const px=a+c*dir*.496,pz=bz+s*dir*.496
-    const rest=b.at(px,ground(px,pz)-(flat?.091:0),pz,yaw)
+    const rest=b.at(px,ground(px,pz)-(flat?.058:0),pz,yaw)
     rest.box(0xda9f4b,0,.086,0,1.041,.101,1.834,0,pitch,-tilt)
     for(let i=-2;i<=2;i++)rest.box(0xf9c465,i*.166,.142+pitch*i*.166,0,.059,.017,1.684,0,pitch,-tilt)
     for(const s of [-1,1])rest.box(chalk,0,.141,s*.962,1.089,.016,.086,0,pitch,-tilt)

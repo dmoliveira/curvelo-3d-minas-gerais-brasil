@@ -39,6 +39,7 @@ const lines=[
   '446','CASAS','BAHIA','HOSPITAL','DO DENTE','HOSPITAL DO DENTE',
   'Monfarma','M','405','FARMÁCIA','DE MANIPULAÇÃO','PRODUTOS NATURAIS','REGIÃO',
   'MEGA BEEF','FRIGORÍFICO','13','25','HOTEL','CHALÉ CENTRO','35','Cabocla','Modas',
+  'RECEITA FEDERAL','POLÍCIA MILITAR','CORPO DE BOMBEIROS',
   'Passo Certo','BSW','CALÇADOS & ACESSÓRIOS','H fashion','HERING','OFERTA',
   'Triska','Moda Íntima','K','ASE','KASE','ACESSÓRIOS E ASSISTÊNCIA TÉCNICA','help!','BMG',
   'ED. GERALDO DINIZ','18','ELLEN','MODINHA','CORLAITE','Rabello','Calçados','429',
