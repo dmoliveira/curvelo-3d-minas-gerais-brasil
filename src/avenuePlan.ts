@@ -11,6 +11,24 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // South sidewalk of Joaquim Felício. Retain
+  // the cream three-storey block under one roof from the butcher to 405.
+  // Keep the tiny shutter and the two-storey drop before Chalé Centro.
+  roof(14683,25,'b',[0,1,2,3,4],[[139.61,-181.97],[140.06,-191.12],[137.65,-193.47],
+    [130.21,-193.4],[111.56,-193.22],[109.89,-193.2],[109.97,-181.51],[125.82,-181.64]]),
+  roof(-5249,9,'b',[0],[[109.89,-193.2],[105.82,-193.16],[105.98,-180.94],[109.97,-181.51]]),
+  roof(10040,21,'b',[0,1],[[105.82,-193.16],[103.03,-193.13],[94.28,-193.04],
+    [94.11,-185.4],[97.07,-185.44],[97.19,-176.63],[94.71,-176.59],[94.8,-171.25],
+    [106.16,-171.42],[105.98,-180.94]]),
+  roof(-10189,11,'b',[0,1],[[135.19,-170.71],[135.69,-172.04],[138.85,-179.93],[139.61,-181.97],[125.82,-181.64],
+    [109.97,-181.51],[109.92,-176.18],[116.12,-173.7],[117.65,-177.62],[128.43,-173.42]]),
+  // Cabocla's long band continues across the first bay below the
+  // cream floor. A separate metal gate separates H Fashion and BSW.
+  roof(14017,16,'b',[0,1,2,6,10],[[94.28,-193.04],[89.95,-193],[85.19,-192.95],
+    [82.66,-192.93],[82.74,-184.31],[77.52,-184.25],[77.41,-192.88],
+    [67.55,-192.78],[67.99,-174.47],[60.92,-174.3],[61.57,-147.22],
+    [95.22,-147.57],[94.51,-177.07],[96.77,-177.13],[96.58,-185],[93.63,-184.93],[94.11,-185.4]]),
+  roof(-12339,12,'b',[0],[[82.66,-192.93],[77.41,-192.88],[77.52,-184.25],[82.74,-184.31]]),
   // One 90 m outline (2143) fused Avenida Dom Pedro II to the shops
   // on Joaquim Felício. Use the second survey's corner roof, restored
   // to the building line, and keep the neighbouring low roofs separate.
