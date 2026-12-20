@@ -2,7 +2,7 @@ import {building,Roofs} from './buildings'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {basilicaFrame,matrizFrame,facades,modelRoofs,busBays,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -402,8 +402,15 @@ export class City {
     }
     if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
+    const nearNave=(u:number,v:number)=>{
+      for(const frame of [basilicaFrame,matrizFrame]){
+        const [a,c]=frame.local(u,v)
+        if(Math.abs(a)<(frame===basilicaFrame?15:12)&&Math.abs(c)<24)return true
+      }
+      return false
+    }
     const addTree=(u:number,v:number,h:number,flower=false)=>{
-      if(!near(u,v))return
+      if(!near(u,v)||nearNave(u,v))return
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
     }
@@ -433,7 +440,7 @@ export class City {
       [35,-57,8,0],[55,-56,9,0],[78,-53,8,0],[30,19,9,0],[53,18,8,0],[81,18,9,0]
     ])addTree(u,v,h,!!fl)
     for(const [u,v,h] of [[103,-727,7.5],[101,-741,8.6],[135,-729,8.2],[-6,370,7],[-6,386,6.5],[-6,412,7.6],[-6,425,7.3],[158,-285,10],[73,-42,6.8],[90,-36,6.7],[245,674,6.5],[264,674,7],[76,644,6.4],[84,644,6.3],[92,644,6.7]]) {
-      if(!near(u,v,95))continue
+      if(!near(u,v,95)||nearNave(u,v))continue
       palm(b.at(u,ground(u,v),v),h);walls.add(u,v,.36,.36)
     }
     for(const [u,v] of [[138,-717],[98,-708],[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31],[186,-245],[159,-247]]) {

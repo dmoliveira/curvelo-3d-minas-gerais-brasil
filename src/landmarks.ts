@@ -1,3 +1,4 @@
+import {churches,nave,opening} from './rooms'
 import {historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -27,9 +28,9 @@ function rose(b:Batch,y:number,z:number,r:number,trim=green) {
   }
   b.add('disk',0xcb783e,0,y,z+.13,.41*r,.41*r,1)
 }
-function portal(b:Batch,x:number,y:number,z:number,w:number,h:number,trim:number,isDoor=false) {
+function portal(b:Batch,x:number,y:number,z:number,w:number,h:number,trim:number,isDoor:boolean|'open'=false) {
   const r=w/2
-  b.add('disk',dark,x,y+h,z+.02,w,w,1)
+  b.add('fanlight',dark,x,y+h,z+.02,w,w,1)
   b.add('arch',trim,x,y+h,z+.12,w*1.2,w*1.2,1.3)
   b.add('arch',cream,x,y+h,z+.14,w*.99,w*.99,.6)
   for(const a of [-1,-.5,0,.5,1])b.box(trim,x+Math.sin(a)*r*.44,y+h+Math.cos(a)*r*.44,z+.08,.042,.89*r,.05,0,-a)
@@ -37,7 +38,12 @@ function portal(b:Batch,x:number,y:number,z:number,w:number,h:number,trim:number
   for(const s of sides) {
     b.box(trim,x+s*r*1.1,y+h/2,z+.12,w*.1,h,.24)
     b.box(white,x+s*r*1.1,y+h-.05,z+.17,w*.16,.12,.32)
-    if(isDoor) {
+    if(isDoor==='open'){
+      const leaf=b.at(x+s*(r-.04),y,z+.02,s*pi/2)
+      leaf.add('wood',0x89543c,.62*s,h/2,0,1.28,h,.13)
+      for(let j=0;j<3;j++)leaf.add('wood',0xa16a44,.62*s,h*(j+.5)/3,.067,.94,h*.247,.09)
+      leaf.add('brass',gold,1.03*s,1.16,.17,.041,.41,.075)
+    }else if(isDoor) {
       b.box(brown,x+s*w*.25,y+h*.5,z+.036,w*.49,h,.1)
       for(let row=0;row<3;row++) {
         b.box(0x553021,x+s*w*.25,y+h*(row+.5)/3,z+.098,w*.37,h*.27,.05)
@@ -75,7 +81,6 @@ function tower(b:Batch,x:number,z:number,y:number,r:number,trim:number) {
   cross(b,x,y+9.1,z,1.12)
 }
 function basilica(b:Batch) {
-  b.add('wall',0xffffed,0,7,0,11,14,42)
   gable(b,0,14,0,11.2,3.4,42.3,green)
   cross(b,0,18.04,21)
   rose(b,11.1,21.24,2.08)
@@ -86,7 +91,6 @@ function basilica(b:Batch) {
   }
   for(const s of sides) {
     const x=s*8.48
-    b.add('wall',0xfffdeb,x,4,0,6,8,42)
     b.add('roof',0x99a49a,x,8.88,0,6.75,.25,42.35,0,-s*.3)
     const tx=s*4.55
     b.box(cream,tx,8.07,20.1,2.25,16.15,2.46)
@@ -118,15 +122,15 @@ function basilica(b:Batch) {
         for(const k of sides)porch.box(green,1.42*k,2.61,.15,.2,5.16,.41)
       }
     }
-    for(const y of [1.22,7.73,8])b.box(green,x,y,0,6.25,.18,42.29)
+    for(const y of [1.22,7.73,8])b.box(green,s*11.44,y,0,.31,.18,42.29)
     b.box(green,s*11.48,4,21,.34,8,.48)
     b.box(green,s*11.48,7.55,0,.34,.24,42)
     b.box(green,s*5.55,13.81,0,.28,.21,42)
   }
   for(const x of [-8.42,0,8.42]){
-    b.box(0x98ab92,x,4.27,21.13,5.71,6.41,.19)
+    opening(b,x,21.13,5.71,7.48,2.69,4.72,0x98ab92,.19)
     gable(b,x,6.66,21.3,5.95,2.44,.62,green)
-    portal(b,x,1.1,21.34,2.69,3.62,green,true)
+    portal(b,x,1.1,21.34,2.69,3.62,green,'open')
     for(const s of sides){
       b.box(green,x+s*2.68,3.98,21.46,.32,5.81,.41)
       b.box(green,x+s*2.05,1.34,21.46,1,.54,.49)
@@ -208,10 +212,8 @@ function station(b:Batch) {
 
 function matriz(b:Batch) {
   const w=18,trim=0xe8bc75
-  b.add('wall',0xfcf3da,0,5,0,w,10,42)
   const face=b.at(0,0,21)
   gable(b,0,10,0,w+.32,2.36,42.6,0x99492f)
-  face.box(0xfffaef,0,5,.03,11,10,.05)
   b.box(cream,0,10.06,21.26,12,2.56,.51)
   b.add('disk',cream,0,11.1,21.57,6.1,5.37,1)
   b.add('arch',trim,0,11.1,21.64,6.1,5.37,.9)
@@ -258,7 +260,7 @@ function matriz(b:Batch) {
   face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
   gable(face,0,4.46,.5,4.43,1.25,1,trim)
   rose(face,6.14,1.06,1.01,trim)
-  portal(face,0,0,.11,2.73,3.06,trim,true)
+  portal(face,0,0,.11,2.73,3.06,trim,'open')
 }
 
 // 2025 inventory CP 05: a cantilever of folded concrete rising from a
@@ -558,8 +560,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     builder(b);root.add(b.build(m))
     return root
   }
-  const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,basilica)
-  walls.add(basilicaFrame.east,basilicaFrame.south,23.2,43.5,basilicaFrame.yaw)
+  const rooms=[...churches]
+  const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,b=>{
+    basilica(b);nave(b,walls,churches[0])
+  })
   // Warm nave and pale front lighting in the local tourism night photographs.
   const lights=[[-9,11,9,0xffae30],[-9,11,-7,0xffae30],[0,8,26,0xffedc0]].map(([x,y,z,c])=>{
     const light=new T.PointLight(c,0,24)
@@ -607,8 +611,9 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     const inner=Math.sign(end)*1.4
     walls.add(...stationFrame.world((end+inner)/2,0),Math.abs(end-inner),14.8,stationFrame.yaw)
   }
-  const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,matriz)
-  walls.add(matrizFrame.east,matrizFrame.south,18,43,matrizFrame.yaw)
+  const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
+    matriz(b);nave(b,walls,churches[1])
+  })
   const updateClock=towerClock(parish,m)
   sign(parish,'IHS',0,11.48,21.92,1.22,.68,0,'#b18042','#fff6dc')
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,lot))
@@ -716,5 +721,5 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       colors.needsUpdate=true
     }
   }
-  return {models,era,coaches,setTime,spray}
+  return {models,rooms,era,coaches,setTime,spray}
 }

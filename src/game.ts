@@ -1,3 +1,4 @@
+import {inside,roomFloor,furnishLights,type Room} from './rooms'
 import * as T from 'three'
 import {City, elevation} from './city'
 import {clamp,materials,pi,random,Walls,type Materials} from './kit'
@@ -31,6 +32,7 @@ export class Game {
   mini:Minimap
   nextSky=0
   night=0
+  room?:Room
   lastLamp:Pair=[Infinity,Infinity]
   lightDirection=new T.Vector3()
   rain:T.LineSegments
@@ -181,6 +183,7 @@ export class Game {
     this.sky.color.set(0x8ba6f8).lerp(new T.Color(0xe5efff),day)
     this.sun.intensity=(.46+moonlight*.52)*night+day*(wet?.9:3.24+high*1.21)
     this.sun.color.copy(sunColor)
+    this.m.types.lancet[1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
     this.m.frontages[0].emissiveIntensity=.045*night
     this.m.frontages[1].emissiveIntensity=.36*night
@@ -374,6 +377,11 @@ export class Game {
     const name=!id&&prefs.era==='Hoje'?'Centro Cultural':places[id].name
     const action=this.target>=0?`Conhecer ${name}`:near?.kind==='dog'?this.life.follow?'Despedir-se':'Chamar cachorro':'Conversar'
     if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${action}`
+    if(this.room){
+      el('street').textContent=this.room.name
+      el('region').textContent='Interior · Saída pela entrada principal'
+      return
+    }
     const local=this.sights.find(p=>p.name===this.destination.name&&distance(this.position,p.entry)<34)
       ??(this.target<0?this.sights.find(p=>distance(p.entry,this.position)<Math.min(16,nearest)):undefined)
     el('street').textContent=local?.name??(nearest<45?name:this.city.street(...this.position))
@@ -393,8 +401,13 @@ export class Game {
     const [bx,bz]=basilicaFrame.local(x,z)
     const stairs=Math.abs(bx)<11.8&&bz>21?clamp((24.1-bz)*.46,0,1.12):0
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
-    const indoors=(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
-    this.camera.position.set(x,ground+1.62+this.height+stairs+(prefs.bob?Math.sin(this.stride)*.032:0),z)
+    const room=inside(this.sites.rooms,x,z)
+    if(room!==this.room){
+      this.lastLamp=[Infinity,Infinity];this.lastHUD=0
+      this.room=room
+    }
+    const indoors=!!room||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
+    this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):stairs)+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
     if(distance(this.position,this.lastShadow)>14){
       this.lastShadow=[x,z]
@@ -404,11 +417,14 @@ export class Game {
       this.renderer.shadowMap.needsUpdate=true
     }
     this.dome.position.copy(this.camera.position)
-    if(distance(this.position,this.lastLamp)>6){
+    if(room){
+      furnishLights(room,this.lamps,ground)
+    }else if(distance(this.position,this.lastLamp)>6){
       this.lastLamp=[x,z]
       const nearest=this.city.lights.slice().sort((a,b)=>distance(a,this.position)-distance(b,this.position))
       this.lamps.forEach((lamp,i)=>{
         const p=nearest[i]
+        lamp.color.set(0xffbe7b);lamp.distance=28
         lamp.intensity=p?125*this.night:0
         if(p)lamp.position.set(p[0],this.city.ground(...p)+4.1,p[1])
       })

@@ -1,3 +1,4 @@
+import {decor} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -27,11 +28,15 @@ export async function materials() {
     for(const texture of [map,normalMap,orm])texture?.repeat.setScalar(1/scale)
     return new T.MeshStandardMaterial({map,normalMap,aoMap:orm,roughnessMap:orm,roughness:orm?1:.87})
   }
-  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,shops,brick,soil,turf]=await Promise.all([
+  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,shops,brick,soil,turf,wood,marble,terracotta]=await Promise.all([
     surface('stone',3.6),surface('reboco',2),surface('telha',2),
     surface('piso',2),surface('asfalto',4),load('leaves'),load('ipe'),load('sky'),load('casas'),load('lojas'),
-    surface('tijolo',1.6),surface('terra',3),load('grama')
+    surface('tijolo',1.6),surface('terra',3),load('grama'),
+    surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85)
   ])
+  wood.roughness=.61
+  marble.roughness=.46
+  terracotta.roughness=.68
   turf.repeat.setScalar(.25)
   const grass=new T.MeshStandardMaterial({map:turf,roughness:1})
   const water=new T.MeshStandardMaterial({color:0x356468,roughness:.21,metalness:.34})
@@ -41,7 +46,7 @@ export async function materials() {
   tar.color.set(0xc6c7cb)
   sky.mapping=T.EquirectangularReflectionMapping
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
-  for(const mat of [plaster,tile,brick]) {
+  for(const mat of [plaster,tile,brick,wood,marble,terracotta]) {
     mat.onBeforeCompile=shader=>{
       shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
         #include <uv_vertex>
@@ -76,6 +81,8 @@ export async function materials() {
   ])) as Record<`shop${Store['node']}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const types={
     ...names,
+    ...decor(),
+    wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
     brick:[cube,brick],
     house0:panel(0),house1:panel(1),house2:panel(2),house3:panel(3),
@@ -86,7 +93,7 @@ export async function materials() {
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
-    disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
+    fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]
   } as const
@@ -128,7 +135,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=type!=='disk'&&type!=='plane'
+      mesh.castShadow=!['disk','plane','shade','mosaic','lancet','flame'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

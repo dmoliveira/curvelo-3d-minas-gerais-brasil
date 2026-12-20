@@ -1,0 +1,109 @@
+import * as T from 'three'
+
+function canvas(width:number,height:number){
+  const sheet=document.createElement('canvas')
+  sheet.width=width;sheet.height=height
+  return sheet.getContext('2d')!
+}
+
+function texture(ctx:CanvasRenderingContext2D){
+  const map=new T.CanvasTexture(ctx.canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=6
+  return map
+}
+
+// The leaded lancets share a radial crown and a field of alternating lozenges.
+// Use local coordinates so the pattern remains stable across instances.
+function lancet(){
+  const c=canvas(256,640)
+  c.beginPath();c.arc(128,128,127,Math.PI,2*Math.PI)
+  c.lineTo(255,640);c.lineTo(1,640);c.closePath();c.clip()
+  c.fillStyle='#182237';c.fillRect(0,0,256,640)
+  const palette=['#65dddc','#85cef2','#e79555','#ffe9a6','#779bdd','#9de6dc','#e7d19a']
+  c.strokeStyle='#28313e';c.lineWidth=4
+  for(let j=0;j<12;j++)for(let i=-1;i<6;i++){
+    const x=28+i*50+(j%2?25:0),y=217+j*40
+    c.beginPath();c.moveTo(x,y-40);c.lineTo(x+25,y);c.lineTo(x,y+40);c.lineTo(x-25,y);c.closePath()
+    c.fillStyle=palette[(i+5+j*3)%7];c.fill();c.stroke()
+  }
+  for(const x of [13,243]){
+    c.fillStyle='#c47a3d';c.fillRect(x-11,173,22,467)
+    for(let i=0;i<13;i++){
+      c.fillStyle=i%2?'#faf1ca':'#b4e9f7';c.fillRect(x-6,191+i*34,12,28)
+    }
+  }
+  c.translate(128,130)
+  for(const r of [124,112,94]){
+    c.beginPath();c.arc(0,0,r,0,2*Math.PI)
+    c.fillStyle=r===112?'#d99645':'#243152';c.fill();c.stroke()
+  }
+  for(let i=0;i<12;i++){
+    c.rotate(Math.PI/6)
+    c.beginPath();c.ellipse(0,59,14,36,0,0,2*Math.PI)
+    c.fillStyle=i%2?'#facb68':'#70d3fa';c.fill();c.stroke()
+    c.beginPath();c.arc(0,104,4,0,Math.PI*2);c.fillStyle='#fff6bc';c.fill()
+  }
+  c.beginPath();c.arc(0,0,25,0,Math.PI*2);c.fillStyle='#ffefd0';c.fill();c.stroke()
+  return new T.MeshBasicMaterial({map:texture(c),alphaTest:.5})
+}
+
+function encaustic(){
+  const c=canvas(384,384)
+  c.fillStyle='#264440';c.fillRect(0,0,384,384)
+  c.translate(192,192)
+  c.strokeStyle='#dfcba5';c.lineWidth=10
+  c.strokeRect(-185,-185,370,370)
+  for(let j=0;j<8;j++){
+    c.rotate(Math.PI/4)
+    c.beginPath();c.moveTo(0,24);c.bezierCurveTo(-85,92,-9,112,0,171)
+    c.bezierCurveTo(9,112,85,92,0,24);c.closePath()
+    c.fillStyle=j%2?'#bda56d':'#eee1c3';c.fill()
+    c.beginPath();c.ellipse(0,77,10,34,0,0,Math.PI*2);c.fillStyle='#79372d';c.fill()
+    if(!(j%2)){c.beginPath();c.arc(0,198,32,0,Math.PI*2);c.stroke()}
+  }
+  c.fillStyle='#b57b49';c.beginPath();c.arc(0,0,25,0,Math.PI*2);c.fill();c.stroke()
+  const map=texture(c)
+  map.wrapS=map.wrapT=T.RepeatWrapping
+  return new T.MeshStandardMaterial({map,roughness:.36})
+}
+
+// Polished, veined stone on the piers. The colour comes from each instance.
+function veins(){
+  const c=canvas(256,512),img=c.createImageData(256,512)
+  for(let i=0;i<256*512;i++){
+    const x=i%256*Math.PI/128,y=i/256*.071
+    const f=Math.sin(3*x+y+.6*Math.cos(5*x-y*.7))+.27*Math.sin(14*x+.4*y)+.11*Math.cos(33*x+y*.65)
+    const v=190+Math.round(26*f+26*Math.sin(f*4)-67*Math.exp(-Math.abs(f-.3)*21))
+    img.data.set([v,v+6,v,255],i*4)
+  }
+  c.putImageData(img,0,0)
+  return new T.MeshStandardMaterial({map:texture(c),roughness:.29})
+}
+
+function feather(){
+  const c=canvas(128,128),g=c.createRadialGradient(64,64,0,64,64,64)
+  g.addColorStop(0,'#ffffffff');g.addColorStop(.48,'#ffffff93');g.addColorStop(1,'#ffffff00')
+  c.fillStyle=g;c.fillRect(0,0,128,128)
+  return new T.MeshBasicMaterial({map:texture(c),transparent:true,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2})
+}
+
+export function decor(){
+  const quad=new T.PlaneGeometry(),horizontal=quad.clone().rotateX(-Math.PI/2)
+  const mosaic=encaustic()
+  mosaic.onBeforeCompile=s=>{
+    s.vertexShader=s.vertexShader.replace('#include <uv_vertex>',`
+      #include <uv_vertex>
+      vMapUv*=round(vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz))/.52);
+    `)
+  }
+  return {
+    lancet:[quad,lancet()],
+    marblePost:[new T.CylinderGeometry(.48,.5,1,24),veins()],
+    mosaic:[quad,mosaic],
+    shade:[horizontal,feather()],
+    flame:[new T.SphereGeometry(.5,8,6),new T.MeshBasicMaterial({color:0xffe3a1})],
+    gilding:[new T.SphereGeometry(.5,10,8),new T.MeshStandardMaterial({metalness:.52,roughness:.27})]
+  } as const
+}

@@ -9,7 +9,7 @@
 
 ## 🧭 Take your first walk
 
-1. Choose **Iniciar jornada** to start at the Basílica de São Geraldo. Look at the façade and press **E** to read about the procession that preceded its construction.
+1. Choose **Iniciar jornada** to start at the Basílica de São Geraldo. Look at the façade and press **E** to read about the procession that preceded its construction. Walk straight through the open doors with **W** to see the nave, stained glass and altar. You can also walk inside the **Matriz de Santo Antônio**.
 2. Open **Mapa da cidade** with **M**. Select **Antiga Estação Ferroviária** to travel there, or use the arrow beside a place to point your compass towards its entrance.
 3. Walk through the central arch of the **Centro Cultural**. Look at the pictures on the walls, continue to the far side, then press **T** to bring back the railway platform.
 
@@ -104,7 +104,7 @@ node scripts/capture.mjs
 node scripts/play.mjs
 ```
 
-With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (26 in **Hoje**, 22 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Substitute the actual Vite port. To refresh the README screenshots from the production preview, run `node scripts/gallery.mjs`.
+With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (26 in **Hoje**, 22 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the README screenshots from the production preview, run `node scripts/gallery.mjs`.
 
 ## 🌎 How the city works
 

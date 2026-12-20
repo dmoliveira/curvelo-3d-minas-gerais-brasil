@@ -74,7 +74,7 @@ export const places: Place[] = [
     more:'https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg',
   },
   {
-    name:'Matriz de Santo Antônio',square:'Praça Tiradentes',spawn:[166.65,-241],entry:matrizFrame.world(0,22),pitch:.28,
+    name:'Matriz de Santo Antônio',square:'Praça Tiradentes',spawn:[166.65,-241],entry:matrizFrame.world(0,22),look:matrizFrame.world(0,20.9),pitch:.28,
     pt:'A Matriz de Santo Antônio fica na Praça Tiradentes. O acervo protegido inclui a igreja e o coreto da praça, registrados separadamente no inventário municipal.',
     en:'The parish church of Santo Antônio faces Praça Tiradentes. The municipal inventory lists the church and the square’s bandstand separately.',
     source:'Inventário municipal · EAU 01 e 25',url:inventory,
@@ -83,7 +83,7 @@ export const places: Place[] = [
     more:'https://igrguimaraesrosa.org.br/atrativocultural/matriz-de-santo-antonio-curvelo',
   },
   {
-    name:'Basílica de São Geraldo',square:'Praça Voluntários da Pátria',spawn:[102,-693],entry:basilicaFrame.world(0,22.3),pitch:.25,
+    name:'Basílica de São Geraldo',square:'Praça Voluntários da Pátria',spawn:[102,-693],entry:basilicaFrame.world(0,22.3),look:basilicaFrame.world(0,21.04),pitch:.25,
     pt:'Procure a rosácea acima da porta central e a terceira torre sobre a nave. A Oitava de São Geraldo, uma das celebrações que trazem romeiros a Curvelo, também faz parte do patrimônio da cidade.',
     en:'Look for the rose window above the central door and the third tower over the nave. The Oitava de São Geraldo, which brings pilgrims to Curvelo, is also part of the city’s heritage.',
     source:'Plano Diretor · P4, p. 252',url:plan+'#page=252',

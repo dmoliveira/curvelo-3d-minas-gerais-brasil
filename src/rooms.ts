@@ -1,0 +1,264 @@
+import * as T from 'three'
+import {Batch,clamp,pi,Walls} from './kit'
+import {basilicaFrame,matrizFrame} from './placement'
+
+type Frame=typeof basilicaFrame
+export type Room={
+  name:string,frame:Frame,width:number,front:number,back:number,
+  floor:number,door:number,lightHeight:number,church?:boolean
+}
+export const churches:Room[]=[
+  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true},
+  {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:.105,door:0,lightHeight:5.5,church:true}
+]
+
+export function inside(rooms:Room[],x:number,z:number){
+  for(const room of rooms){
+    const [u,v]=room.frame.local(x,z)
+    if(Math.abs(u)<room.width/2&&v>room.back&&v<room.front)return room
+  }
+}
+export function roomFloor(room:Room,x:number,z:number){
+  const [u,v]=room.frame.local(x,z)
+  return room.floor+(room.church?clamp((-v-10.9)*.38,0,.76)*clamp(8.65-Math.abs(u),0,1):0)
+}
+export function furnishLights(room:Room,lamps:T.PointLight[],floor:number){
+  const span=room.front-room.back
+  lamps.forEach((lamp,i)=>{
+    const [x,z]=room.frame.world(0,room.back+span*[.146,.48,.817][i])
+    lamp.position.set(x,floor+room.floor+room.lightHeight,z)
+    lamp.distance=room.church?24:15
+    lamp.color.set(i===1?0xfff0db:0xffd7a0)
+    lamp.intensity=room.church?(i===0?137:97):31
+  })
+}
+export function barrier(walls:Walls,frame:Frame){
+  return (x:number,z:number,w:number,d:number,yaw=0)=>walls.add(...frame.world(x,z),w,d,frame.yaw+yaw)
+}
+
+const cream=0xfff2d6,gold=0xcb9348,oak=0x98634b,sides=[-1,1]
+// A real break in the wall keeps camera, light, and collision geometry in sync.
+export function opening(b:Batch,x:number,z:number,w:number,h:number,gap:number,lintel:number,color:number,depth=.34){
+  for(const s of sides)b.add('wall',color,x+s*(w+gap)*.25,h/2,z,(w-gap)/2,h,depth)
+  b.add('wall',color,x,(h+lintel)/2,z,gap+.01,h-lintel,depth)
+}
+
+function chandelier(b:Batch,z:number,top:number){
+  const y=top-3.84
+  b.add('brass',gold,0,(top+y)/2,z,.044,top-y,.044)
+  b.add('brass',gold,0,y+.43,z,.14,1.32,.14)
+  for(const [r,h] of [[1.56,.05],[.79,.77],[.28,1.24]]){
+    b.add('ring',gold,0,y+h,z,r,r,1,0,0,pi/2)
+    if(r<.4)continue
+    for(let i=0;i<8;i++){
+      const arm=b.at(0,y+h,z,i*pi/4)
+      arm.add('brass',gold,0,.04,.25,.049,.049,.52)
+      arm.add('post',gold,0,.07,r*.47,.1,.31,.1)
+      arm.add('flame',0xffe6be,0,.3,r*.47,.185,.29,.185)
+      arm.add('gilding',gold,0,-.14,r*.47,.08,.25,.08)
+    }
+  }
+  b.add('gilding',gold,0,y-.15,z,.33,.43,.33)
+}
+
+// A longitudinal barrel vault built in strips. Transverse ribs share its curve.
+function vault(b:Batch,r:number,y:number,rise:number,color:number){
+  const angle=pi/24
+  for(let i=0;i<24;i++){
+    const a=i*angle,c=(i+1)*angle
+    const dx=r*(Math.cos(c)-Math.cos(a)),dy=rise*(Math.sin(c)-Math.sin(a))
+    const x=r*Math.cos(a)+dx/2,h=y+rise*Math.sin(a)+dy/2
+    const roll=Math.atan2(dy,dx),w=Math.hypot(dx,dy)+.017
+    b.box(color,x,h,0,w,.16,41.89,0,roll)
+    for(let j=-3;j<=3;j++)b.box(0xe4ceac,x*.992,h-.13,j*6,w,.22,.26,0,roll)
+  }
+  for(const s of sides)for(const [off,dy] of [[.12,0],[.24,-.21],[.08,-.44]])
+    b.box(dy===-.21?gold:cream,s*(r-off),y+dy,0,.43,.2,41.9)
+}
+
+function altar(b:Batch,large:boolean){
+  const trim=large?0x789985:0xdbac6c
+  for(let j=0;j<5;j++){
+    const h=.152*(j+1),z=-11.1-j*.4
+    b.add('marble',large?0xfff5de:0x514b46,0,h/2,z,13-j*.22,h,.44)
+    b.box(0x9b2834,0,h+.012,z,2.47,.035,.439)
+  }
+  b.add('marble',cream,0,.38,-16.9,16.9,.76,8.16)
+  const rear=b.at(0,.76,-19.3)
+  rear.box(0xf6edd9,0,3.92,0,11.72,7.84,.43)
+  rear.add('disk',trim,0,5.14,.25,4.96,4.92,1)
+  rear.box(trim,0,2.57,.25,4.96,5.15,.09)
+  for(const r of [5.22,5.67,6.03]){
+    rear.add('arch',r===5.67?cream:gold,0,5.14,.39,r,r,.75)
+    for(const k of sides)rear.box(r===5.67?cream:gold,k*r*.46,2.56,.35,.15,5.13,.21)
+  }
+  for(const s of sides){
+    for(let n=0;n<3;n++){
+      const x=s*(3.23+n*.98),height=6.18-.35*n
+      rear.add('marblePost',0xfffff9,x,height/2,.61,.6,height,.6)
+      for(const end of [0,height-.14])for(let j=0;j<4;j++)
+        rear.add('post',j%2===0?gold:cream,x,end+.11*j,.61,.97-.08*j,.125,.97-.08*j)
+      for(let i=-2;i<=2;i++)rear.add('gilding',gold,x+.138*i,height+.26,.96,.116,.32,.14,0,-.14*i)
+      for(const y of [1.2,3.1,5])rear.add('gilding',gold,x,y,.935,.13,.23,.12)
+    }
+    for(let j=0;j<3;j++)rear.box(j===1?gold:cream,s*4.27,6.83+j*.19,.53,3.68,.22,1.26,0,-s*.077)
+    for(let i=0;i<2;i++){
+      rear.add('ring',gold,s*(3+i*1.53),7.49-i*.09,.72,.9,.84,1)
+      rear.add('blade',trim,s*(3+i*1.53),7.47-i*.09,.73,.35,.51,.25)
+    }
+    rear.add('arch',gold,s*3.19,7.3,.51,1.66,1.55,.7)
+  }
+  // Gilded rays behind the carved cross.
+  for(let i=0;i<48;i++){
+    const a=i*pi/24
+    rear.add('brass',i%2?0xd5a35a:0xf9d585,Math.sin(a)*1.4,4.6+Math.cos(a)*1.49,.44,
+      .052,i%2?1.55:1.18,.061,0,-a)
+  }
+  rear.add('disk',0xf7cf78,0,4.6,.49,1.78,1.78,1)
+  rear.add('ring',gold,0,4.6,.54,1.9,1.9,.92)
+  for(const [w,h,d,c] of [[.29,4.43,.65,0x623423],[.13,4.29,.79,gold]]){
+    rear.box(c,0,4.03,d,w,h,.2)
+    rear.box(c,0,4.67,d,2.51,w,.2)
+  }
+  for(let i=0;i<3;i++)rear.add('marble',cream,0,.23+i*.45,1.09,7.7-i*1.25,.47,2.2-i*.54)
+  rear.add('brass',gold,0,1.91,1.08,1.22,1.25,.88)
+  rear.add('arch',gold,0,2.49,1.4,1.3,.93,.7)
+  const altar=b.at(0,.76,-14.37)
+  altar.add('marble',cream,0,.62,0,3.64,1.25,1.36)
+  altar.box(0xfff5e2,0,1.31,0,4.03,.18,1.56)
+  altar.box(large?trim:0xa93843,0,.88,.75,1.11,.94,.13)
+  altar.add('brass',gold,0,.9,.83,.06,.63,.05)
+  altar.add('brass',gold,0,1.02,.83,.36,.064,.05)
+  for(const s of sides){
+    for(let j=0;j<4;j++){
+      const x=s*(2.55+j*.37),y=1.23+j*.13
+      altar.add('post',gold,x,y*.5,-.79,.088,y,.088)
+      altar.add('post',cream,x,y+.26,-.79,.125,.52,.125)
+      altar.add('flame',0xffab43,x,y+.61,-.79,.098,.22,.098)
+    }
+    for(let i=0;i<21;i++){
+      const v=i*2.4,r=.55*Math.sqrt(i/21)
+      rear.add('ball',[0xb16895,0xfff5ea,0xd387b9,0x58764a][i%4],s*1.94+Math.cos(v)*r,1.54+Math.sin(v)*r,1.44,.29,.26,.27)
+    }
+  }
+}
+
+function pew(b:Batch,w:number){
+  b.add('wood',oak,0,.48,0,w,.1,.48)
+  b.add('wood',oak,0,.76,.21,w,.61,.083,0,0,.114)
+  b.add('wood',0xc38552,0,1.07,.25,w+.07,.088,.153)
+  b.add('wood',oak,0,.29,.4,w-.14,.065,.19)
+  b.add('shade',0x2b1610,0,.048,.08,w*1.37,1,1.32)
+  for(const k of sides){
+    const x=k*(w*.5-.055)
+    b.add('wood',oak,x,.35,0,.112,.72,.62)
+    b.add('wood',oak,x,.72,0,.159,.095,.66)
+    b.add('wood',oak,x,.078,0,.161,.149,.75)
+    b.add('gilding',gold,x,.85,.262,.061,.059,.061)
+  }
+}
+
+export function nave(batch:Batch,walls:Walls,room:Room){
+  const large=room===churches[0],hw=room.width/2,floor=room.floor
+  const block=barrier(walls,room.frame)
+  const b=batch.at(0,floor,0)
+  const trim=large?0x72947e:0xd09851,wall=large?0xf4f1db:0xfff8ea
+  const column=large?5.33:5.25
+  const high=large?7:9.95
+  b.add('marble',0xfff6ea,0,-.1,0,hw*2,.2,42.6)
+  b.add('wall',wall,0,high/2,-20.86,hw*2,high,.34)
+  block(0,-20.86,hw*2,.36)
+  if(large){
+    for(const z of [-20.85,20.85])b.add('wall',wall,0,10,z,11,6.13,.31)
+    for(const x of [-8.42,0,8.42]){
+      opening(batch,x,20.91,x===0?11:6.12,8,2.7,4.72,wall)
+      for(const k of sides)block(x+k*((x===0?11:6.12)+2.7)/4,21.06,((x===0?11:6.12)-2.7)/2,.78)
+    }
+  }else{
+    opening(batch,0,20.91,18,10,2.74,3.12,wall)
+    opening(batch,0,21.03,11,10,2.74,3.12,0xfffaef,.048)
+    for(const k of sides)block(k*5.186,21,7.63,.52)
+  }
+  for(const s of sides){
+    b.add('wall',wall,s*(hw-.135),high/2,0,.29,high,42)
+    b.add('wood',0xaf8365,s*(hw-.31),.69,0,.16,1.38,41.5)
+    b.box(trim,s*(hw-.34),1.43,0,.21,.15,41.5)
+    block(s*(hw-.135),0,.29,42)
+    if(large){
+      b.add('wall',wall,s*5.34,9.7,0,.31,6.68,42)
+      b.box(cream,s*8.46,6.86,0,6.13,.2,41.9)
+      block(s*4.55,20,2.29,2.53)
+    }else block(s*7,19,3.98,5.22)
+    // The wall behind the first and last arch ends at the outside piers.
+    for(let j=0;j<=6;j++){
+      const z=-18+6*j
+      const x=s*column,y=large?4.45:5.12
+      const shaft=b.at(x,0,z)
+      block(x,z,.9,.9)
+      shaft.add('shade',0x27170d,0,.035,0,2.43,1,2.5)
+      shaft.add('marblePost',large?0xbad4af:0xfff4dd,0,y/2,0,.69,y,.69)
+      for(const [h,d,c] of [[.21,1.07,trim],[.48,.97,cream],[.68,.88,trim],[y-.24,.88,trim],[y,.99,cream],[y+.18,1.12,gold]]){
+        shaft.add('post',c,0,h,0,d,h===.21?.42:.17,d)
+      }
+      shaft.box(cream,0,y+.47,0,1.04,.47,1.07)
+      shaft.add('wood',oak,-s*.46,2.81,0,.12,1.44,.73)
+      shaft.add('brass',gold,-s*.539,2.79,0,.068,.89,.07)
+      shaft.add('brass',gold,-s*.54,2.96,0,.07,.061,.49)
+      if(j<6){
+        const arch=b.at(x,0,z+3,pi/2)
+        arch.add('arch',trim,0,y+.28,0,6.14,4.54,1.39)
+        arch.add('arch',cream,0,y+.28,.02,5.76,4.1,1.11)
+        if(!large)arch.box(cream,0,8.65,0,6.16,2.43,.57)
+        for(let a=0;a<12;a++){
+          const theta=(a+.5)*pi/12
+          arch.box(a%2?0xe7d4b7:cream,Math.cos(theta)*2.79,y+.34+Math.sin(theta)*2.04,0,.8,.33,.72,0,Math.atan2(-2.04*Math.cos(theta),2.79*Math.sin(theta)))
+        }
+      }
+      // Windows face inward. The black leading and lit glass are two-sided in
+      // appearance because the original street-side trim remains in place.
+      const side=b.at(s*(hw-.29),0,z,-s*pi/2)
+      for(const k of sides){
+        const x=k*.75
+        side.add('lancet',j%2?0xffdaab:0xd2faff,x,3.45,.04,1.38,3.5,1)
+        side.add('arch',trim,x,4.54,.089,1.55,1.55,.68)
+        side.box(trim,x-.712,3.13,.09,.106,2.93,.095)
+        side.box(trim,x+.712,3.13,.09,.106,2.93,.095)
+        side.box(trim,x,1.7,.11,1.55,.133,.26)
+        if(large)b.add('lancet',0xfff0be,s*5.14,9.91,z+k*.76,1.21,2.86,1,-s*pi/2)
+      }
+      if(!large){
+        side.box(0xeadabf,2.97,4.35,.19,.5,8.72,.43)
+        side.box(trim,2.97,6.43,.25,.79,.26,.55)
+      }
+    }
+    for(let j=0;j<15;j++){
+      const z=14.1-1.63*j-(j>6?1.03:0)
+      const x=3.06*s
+      pew(b.at(x,0,z),3.19);block(x,z+.08,3.21,.69)
+      if(large&&j>1&&j<14){
+        pew(b.at(s*7.44,0,z),2.46);block(s*7.44,z+.08,2.48,.69)
+      }
+    }
+    if(!large){
+      b.box(cream,s*7,8.33,0,3.9,.24,41.91)
+      b.box(gold,s*7,8,0,3.88,.16,41.92)
+    }
+  }
+  vault(b,column,large?9.92:7.87,large?2.84:1.96,large?0xc9ddd7:0xfff5e2)
+  for(const z of [-9,1,11])chandelier(b,z,large?12.52:9.65)
+  if(large){
+    b.add('mosaic',0xffffff,0,.014,5.3,2.61,32.26,1,0,0,-pi/2)
+    for(const k of sides)b.add('mosaic',0xffffff,k*5.36,.014,5.28,1.12,30.13,1,0,0,-pi/2)
+  }else{
+    b.box(0x932637,0,.005,5.25,2.36,.018,32.11)
+    for(const s of sides)b.box(0xdbaf65,s*1.11,.018,5.25,.032,.012,32.11)
+  }
+  altar(b,large)
+  block(0,-14.75,4.44,2.28)
+  block(0,-19.32,12.04,4.53)
+  for(const s of sides){
+    block(s*3.1,-15.17,1.48,.37)
+    block(s*(hw+6.5)*.5,-12.1,hw-6.5,2.31)
+    b.add('marble',cream,s*(hw+6.5)*.5,.58,-12.13,hw-6.5,1.16,2.4)
+  }
+}
