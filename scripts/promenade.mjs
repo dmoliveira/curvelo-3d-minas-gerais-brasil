@@ -79,6 +79,7 @@ try{
     const {westLane,southWalk}=await import('/src/westPark.ts')
     sidewalk(westLane,-1,-365.85,-237.95,5.496)
     sidewalk(westLane,1,-367.75,-319,6.652)
+    sidewalk(westLane,1,-311,-259,5.88)
     sidewalk({east:0,x:u=>-258.451+(u-130)*.071},1,125,146,1.723,true)
     sidewalk({west:4.596,x:u=>-260.83+(u-114.3)*26.38/23.54},-1,118,137.8,7.456,true)
     sidewalk(southWalk,1,109,148,4.897,true)

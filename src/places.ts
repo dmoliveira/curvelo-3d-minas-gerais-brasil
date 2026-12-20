@@ -79,7 +79,8 @@ export const places: Place[] = [
   },
   {
     name:'Prefeitura Municipal',square:'Avenida Dom Pedro II, 487',
-    spawn:hallFrame.world(-2.55,18.6),entry:hallEntrance,pitch:.244,
+    // Start on the pavement in front of the Matriz garden wall.
+    spawn:hallFrame.world(-2.55,13.837),entry:hallEntrance,pitch:.293,
     pt:'A sede da Prefeitura fica na Avenida Dom Pedro II, 487. Já a Câmara Municipal ocupa outro endereço, na Rua Prefeito Irineu Moreira Gonzaga.',
     es:'El Ayuntamiento está en la Avenida Dom Pedro II, 487. El Concejo Municipal se encuentra en la Rua Prefeito Irineu Moreira Gonzaga.',
     todayEs:'El número 487 está bajo las banderas. Acércate a las escenas de Curvelo en las puertas para entrar. Los dibujos y la apertura automática son una interpretación del juego.',

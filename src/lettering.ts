@@ -24,7 +24,8 @@ const lines=[
   '507','INÍCIO DAS','FIM DAS','OBRAS',
   'Pastelaria','Oriental','Pastel','Yakisoba','Salgados','Pizza','GRÃO MOGOL','Loja Yan','Presentes','Infantil e adulto',
   'Celulares','Creditiva','SOLUÇÕES EM CRÉDITO','535','529',
-  'MUSILAR','Instrumentos musicais','TECHNOS','17','Délcio','REFORMA DE CALÇADOS','ELETRÔNICA CURVELO','Consertos'
+  'MUSILAR','Instrumentos musicais','TECHNOS','17','Délcio','REFORMA DE CALÇADOS','ELETRÔNICA CURVELO','Consertos',
+  'PARÓQUIA','Santo Antônio','Praça Tiradentes'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

@@ -218,7 +218,7 @@ function flank(batch:Batch,block:Block,s:number){
     pilaster(outer.at(-s*(v-low),0,0),5.093)
     pilaster(upper.at(-s*(v-low),5.552,0),3.964)
     if(i)grille(outer.at(-s*z,2.51,0))
-    else outer.add('disk',0x477fa3,-s*z-s*1.435,2.588,.141,.439,.439,1)
+    else if(s<0)outer.add('disk',0x477fa3,-s*z-s*1.435,2.588,.141,.439,.439,1)
     fan(upper.at(-s*z,8.328,0),false)
   }
   towerSide(batch.at(s*9.09,0,19,yaw),s)

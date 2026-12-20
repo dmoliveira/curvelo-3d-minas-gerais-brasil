@@ -23,6 +23,7 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {squareLane} from './squareLane'
+import {matrizGarden,parishTrees} from './matrizGarden'
 import {civicGarden} from './civicGarden'
 import {westLane,westPark} from './westPark'
 import {salesRamp} from './department'
@@ -942,23 +943,11 @@ export class City {
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(near(175,-297,265)){
-      walk.grid(...matrizFrame.world(-6,17.7),38,11.8,matrizFrame.yaw,-.032,ground)
-      const [u,v]=matrizFrame.world(-13.35,18.41)
-      const palmBed=b.at(u,ground(u,v),v,matrizFrame.yaw)
-      palm(palmBed,10.7)
-      walls.add(u,v,.4,.4)
-      lawn.grid(u,v,5.48,6.08,matrizFrame.yaw,-.016,ground)
-      for(const s of sides){
-        hedge(palmBed.at(0,0,s*2.79),4.99,.76,190+s)
-        hedge(palmBed.at(s*2.48,0,0,pi/2),5.54,.78,166+s)
-      }
-      walls.add(u,v,5.14,5.68,matrizFrame.yaw)
-      for(const x of [-10,10]){
-        const [px,pz]=matrizFrame.world(x,21.41)
-        if(this.links.some(link=>distanceTo(link,px,pz)<link.w/2+.4))continue
-        const seat=b.at(px,ground(px,pz),pz,matrizFrame.yaw+pi/2)
-        bench(seat)
-        walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
+      const bank=matrizGarden(b,walls,ground,walk,lawn,this.lights,this.era==='Hoje')
+      for(const [u,v,h,d] of parishTrees){
+        const [x,z]=matrizFrame.world(u,v)
+        tree(b.at(x,bank(x,z),z),h,false,Math.round(x*41),d,near(x,z,126))
+        walls.add(x,z,.419,.419)
       }
       if(this.era==='Hoje')travessaCrossing(b,walls,ground,table)
       gardenSteps(b,walls,plaza,ground)
