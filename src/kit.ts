@@ -46,7 +46,9 @@ export async function materials() {
   const {material:water,time:waterTime}=ripples()
   const pool=new T.MeshStandardMaterial({color:0x249dad,roughness:.29,metalness:.13})
   const panes=glazing(),rain=asphalt(tar)
-  plaster.normalScale.setScalar(.43)
+  plaster.normalScale.setScalar(.32)
+  plaster.aoMapIntensity=.64
+  plaster.customProgramCacheKey=()=> 'limewash'
   plaster.color.setScalar(1.94)
   tar.normalScale.setScalar(.76)
   tar.color.set(0x9b9ea5)
@@ -56,7 +58,7 @@ export async function materials() {
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
   for(const mat of [plaster,tile,brick,wood,marble,terracotta]) {
     mat.onBeforeCompile=shader=>{
-      shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+      let uv=`
         #include <uv_vertex>
         vec3 size=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
         vec2 uvScale = abs(normal.y)>.5 ? size.xz : (abs(normal.x)>.5 ? size.zy : size.xy);
@@ -64,7 +66,29 @@ export async function materials() {
         vNormalMapUv *= uvScale;
         vAoMapUv *= uvScale;
         vRoughnessMapUv *= uvScale;
-      `)
+      `
+      if(mat===plaster){
+        // Offset the plaster grain per wall. Heights are in metres, so
+        // a shallow eave shadow stays narrow even on a two-storey front.
+        const varying='varying vec2 wallHeight;\n'
+        shader.vertexShader=varying+shader.vertexShader
+        uv+=`
+          vec2 phase=fract(instanceMatrix[3].xz*.317);
+          vMapUv+=phase;
+          vNormalMapUv+=phase;
+          vAoMapUv+=phase;
+          vRoughnessMapUv+=phase;
+          wallHeight=abs(normal.y)>.5?vec2(2.):size.y*vec2(uv.y,1.-uv.y);
+        `
+        shader.fragmentShader=varying+shader.fragmentShader.replace('#include <map_fragment>',`
+          vec3 grain=texture2D(map,vMapUv).rgb;
+          vec3 wash=vec3(.206,.2,.188)+.51*grain;
+          float base=1.-smoothstep(.37,1.28,wallHeight.x+grain.r*.42);
+          float eave=1.-smoothstep(0.,.49,wallHeight.y);
+          diffuseColor.rgb*=wash*mix(vec3(1.),vec3(.78,.64,.56),base)*(1.-.25*eave);
+        `)
+      }
+      shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',uv)
     }
   }
   const foliage=(map:T.Texture)=>new T.MeshLambertMaterial({map,alphaTest:.52,side:T.DoubleSide})
