@@ -197,7 +197,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     if(px>151&&px<167.54&&pz> -418.15&&pz< -378.63)continue
     if(px>146.21&&px<152.5&&pz> -378.63&&pz< -368.84)continue
     if(px>164.22&&px<176.46&&pz> -397.86&&pz< -386.6)continue
-    if(px>149.7&&px<152.7&&pz> -369.7&&pz< -332.46)continue
+    if(px>146.8&&px<152.7&&pz> -369.7&&pz< -280.79)continue
     if(px>159.3&&px<160.69&&pz> -369.1&&pz< -365.33)continue
     // Four crossings, the small station island and the wider bus bay.
     if(px>179.45&&px<239.954&&pz> -390.029&&pz< -358.877)continue

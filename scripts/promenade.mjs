@@ -77,7 +77,7 @@ try{
     sidewalk(eastPark,1,-369,-318,5.82)
     sidewalk(eastPark,-1,-368,-320,7.28)
     const {westLane,southWalk}=await import('/src/westPark.ts')
-    sidewalk(westLane,-1,-365.85,-319,5.496)
+    sidewalk(westLane,-1,-365.85,-281,5.496)
     sidewalk(westLane,1,-367.75,-319,6.652)
     sidewalk(southWalk,1,109,148,4.897,true)
     // Keep the garden's two promenades open, including the seats
