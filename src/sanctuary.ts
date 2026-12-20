@@ -1,3 +1,5 @@
+import type {Ground} from './landmarks'
+import {jkBoundary} from './jkWall'
 import {Batch,pi,Walls} from './kit'
 import {barrier} from './rooms'
 import {chancelWest,roundChancel} from './roundedApse'
@@ -9,7 +11,7 @@ const ivory=0xfff3d2,trim=0x6b875e,clay=0xf6b589
 const signs=[-1,1]
 
 // The sanctuary curves away from the nave under a half-conical roof.
-export function sanctuary(b:Batch,walls:Walls){
+export function sanctuary(b:Batch,walls:Walls,ground:Ground){
   const block=barrier(walls,basilicaFrame)
   roundChancel(b);chancelWest(b)
   campanile(b)
@@ -57,13 +59,5 @@ export function sanctuary(b:Batch,walls:Walls){
       }
     }
   }
-  // Low wall with capped piers along Av. Juscelino Kubitschek.
-  const boundary=b.at(11.57,0,20.51,.025)
-  boundary.box(0xe1daa4,16.1,1.09,0,32.2,2.29,.28)
-  boundary.box(trim,16.1,2.23,0,32.2,.135,.37)
-  for(let i=0;i<=9;i++){
-    boundary.box(trim,i*3.57,1.22,0,.43,2.59,.44)
-    boundary.box(ivory,i*3.57,2.56,0,.54,.136,.56)
-  }
-  block(27.66,20.11,32.2,.36,.025)
+  jkBoundary(b,block,ground)
 }

@@ -457,7 +457,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   build(multiuso.frame.east,multiuso.frame.south,multiuso.frame.yaw,(b,root)=>multiuseHall(b,root,walls,rooms))
   build(market.frame.east,market.frame.south,market.frame.yaw,(b,root)=>marketHall(b,root,walls,rooms))
   const basil=build(basilicaFrame.east,basilicaFrame.south,basilicaFrame.yaw,b=>{
-    basilica(b,barrier(walls,basilicaFrame));nave(b,walls,churches[0]);sanctuary(b,walls)
+    basilica(b,barrier(walls,basilicaFrame));nave(b,walls,churches[0]);sanctuary(b,walls,ground)
   })
   const furnishings=new Batch()
   basilicaChancel(furnishings)

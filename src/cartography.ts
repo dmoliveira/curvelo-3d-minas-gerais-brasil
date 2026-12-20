@@ -3,6 +3,7 @@ import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
+import {jkWall} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
@@ -174,6 +175,12 @@ export class Cartography {
       wing.rect(-w/2,-d/2,w,d)
       const pose=new DOMMatrix().translate(...basilicaFrame.world(x,z)).rotate(-(basilicaFrame.yaw+angle)*180/Math.PI)
       this.sites.addPath(wing,pose)
+    }
+    for(const {x,z,w,yaw} of jkWall){
+      const wall=new Path2D()
+      wall.rect(-w/2-.018,-.194,w+.036,.388)
+      const pose=new DOMMatrix().translate(...basilicaFrame.world(x,z)).rotate(-(basilicaFrame.yaw+yaw)*180/Math.PI)
+      this.sites.addPath(wall,pose)
     }
     const grounds=new Path2D()
     grounds.rect(-54.54,-162.6,109.08,162.6)

@@ -1,0 +1,59 @@
+import type {Pair} from './places'
+
+// Church coordinates. The north kerb follows the last leg of w144977701.
+// The garden wall turns into the west side of w261097129 at the T.
+export const jkKerb=(x:number)=>22.306+(x-21.47)*.0068
+export const wallEdge=(x:number)=>jkKerb(x)-2.276
+export const jkGate=[33.067,37.383] as const
+export const shelter={x:43.204,z:21.065,w:2.626}
+export const jkPoles:Pair[]=[18.314,46.617,71.351,92.415].map(x=>[x,jkKerb(x)-.316])
+export const jkStop:Pair=[81.125,20.232]
+export const shrineSign:Pair=[-12.187,24.37]
+export const jkTrees=[
+  [23.878,12.884,10.68,5.434],[28.807,15.282,7.881,5.379],
+  [38.426,16.102,16.931,13.763],[42.544,9.131,10.767,9.242],
+  [48.618,14.471,9.325,5.792],[56.355,12.89,15.787,13.647],
+  [59.83,17.632,7.825,5.674],[64.674,17.74,9.058,6.833],
+  [69.671,14.634,10.108,9.167],[75.668,15.848,7.287,6.398],
+  [71.903,6.284,9.667,7.65],[65.048,-3.334,8.34,7.082],
+  [61.216,-23.077,8.394,6.764],[49.187,-18.214,13.83,12.429],
+  [35.092,-33.523,7.93,6.484]
+]
+
+// The avenue falls from the foot of the steps. Give both pavements the
+// same grade and blend into the 20 m grid away from the two frontages.
+export function jkFall(x:number,z:number,h:number,base:number){
+  const mix=(level:number,edge:number)=>{
+    if(edge>=1)return h
+    const t=edge>0?edge*edge*(3-2*edge):0
+    return level*(1-t)+h*t
+  }
+  if(x>15&&z>3){
+    const edge=Math.max((x-76)/39,(17-z)/14,(z-34)/27)
+    h=mix(base-(x-15)*.0573,edge)
+  }
+  // The side street falls again on its way to Uberaba, alongside
+  // the retaining wall. Leave the house and the nave level.
+  const across=x-.226*z
+  const edge=Math.max((78-across)/33,(across-89)/26,(z-9)/12,(-51-z)/28)
+  return mix(base-3.816-(across-80)*.071+(z-21)*.048,edge)
+}
+
+type Span={x:number,z:number,w:number,yaw:number,kind:'high'|'low'|'gate'|'brick'|'curve'|'side'}
+export const jkWall:Span[]=[]
+function link(a:Pair,b:Pair,n:number,kind:Span['kind']){
+  const [x,z]=a,dx=b[0]-x,dz=b[1]-z,w=Math.hypot(dx,dz)/n,yaw=Math.atan2(-dz,dx)
+  for(let i=0;i<n;i++)jkWall.push({x:x+dx*(i+.5)/n,z:z+dz*(i+.5)/n,w,yaw,kind})
+}
+const at=(x:number):Pair=>[x,wallEdge(x)]
+link(at(14.213),at(23.641),3,'high')
+link(at(23.641),at(jkGate[0]),3,'low')
+link(at(jkGate[0]),at(jkGate[1]),1,'gate')
+link(at(jkGate[1]),at(77.718),13,'brick')
+const bend:Pair=[79.808,17.941]
+let last=at(77.718)
+for(const p of [[78.502,20.281],[79.218,19.841],[79.709,19.167],[79.866,18.523],bend] as Pair[]){
+  link(last,p,1,'curve')
+  last=p
+}
+link(bend,[67.88,-34.48],17,'side')

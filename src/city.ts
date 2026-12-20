@@ -1,3 +1,5 @@
+import {jkPavement} from './jkPavement'
+import {jkFall} from './jkPlan'
 import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
 import {altarFrame} from './placement'
 import {openAltar} from './openAltar'
@@ -103,10 +105,13 @@ export function elevation(grid:number[][]):Ground {
   // A neighbouring building's blend reaches into the garden. Keep the
   // step foundations and deck level without flattening the whole park.
   const altar=grade(...altarFrame.world(0,deck.start))
+  const sanctuaryBase=grade(basilicaFrame.east,basilicaFrame.south)
   const felicio=grade(140,-189)
   const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
     let h=grade(x,z)
+    if(x>124&&x<246&&z> -852&&z< -682)
+      h=jkFall(...basilicaFrame.local(x,z),h,sanctuaryBase)
     // The blend south of the Matriz used to put one door of Passo
     // Certo 40 cm below the other. Keep a small fall toward the corner
     // through both shops. Ease back to the surveyed grid beyond the row.
@@ -252,7 +257,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // Praça Tiradentes already has edging on the surveyed garden polygons.
     if(pz> -249&&pz< -208&&px>150&&px<157-.43*(pz+208))continue
     const [east,south]=basilicaFrame.local(px,pz)
-    if(east> -34&&east<22&&south>22&&south<48)continue
+    if(east> -34&&east<25.134&&south>22&&south<48)continue
     const height=ground(px,pz),dx=u*step/(2*l),dz=v*step/(2*l)
     const tilt=Math.atan2(ground(px-dx,pz-dz)-ground(px+dx,pz+dz),step)
     b.box(i%3?0xbab29f:0xcac1ac,px,height,pz,.18,.205,step/Math.cos(tilt)-.012,yaw,0,tilt)
@@ -346,7 +351,7 @@ function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
   road.patch(edges.map(([x,z]):Pair=>{
     const [u,v]=f.world(x,z)
     return [u*100,v*100]
-  }),ground,.017)
+  }),ground,.017,1.55)
   road.grid(...f.world(-8.3,42.5),14.2,14.2,f.yaw,.012,ground)
   if(!modern)return
   const paint=b.at(f.east,ground(f.east,f.south),f.south,f.yaw)
@@ -354,15 +359,9 @@ function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
   function stripe(ax:number,az:number,bx:number,bz:number,color=white,w=.13){
     paint.box(color,(ax+bx)/2,.032,(az+bz)/2,w,.009,Math.hypot(bx-ax,bz-az),Math.atan2(bx-ax,bz-az))
   }
-  for(const [x,z,length,yaw] of [[23,26.27,7.5,0]]){
-    const crossing=paint.at(x,0,z,yaw)
-    crossing.box(0xa13834,0,.025,0,4.33,.007,length)
-    for(let n=0;n<Math.floor(length/.81);n++)
-      crossing.box(white,0,.036,-length/2+.52+n*.81,3.63,.007,.41)
-    for(const s of sides)crossing.box(yellow,s*2.22,.034,0,.13,.009,length)
-  }
+
+  // Leave the crossing and the east approach to the sloping street.
   stripe(-11,23.56,14,23.56,yellow)
-  stripe(14,23.56,20.6,22.83,yellow)
   stripe(-11,23.56,-14,22.37,yellow)
   // Inner edge line around the mapped bed.
   for(let i=0;i<32;i++){
@@ -1101,6 +1100,7 @@ export class City {
       }
       if(!dirt&&w>=5&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
         if(link.name==='Praça São Geraldo'&&!link.oneway)continue
+        if(link.name==='Avenida Juscelino Kubitschek'&&a<211)continue
         if(link.oneway){directionArrow(b,link,ground);continue}
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
@@ -1113,6 +1113,7 @@ export class City {
     }
     if(near(116,-720,230)){
       saoGeraldo(b,road,ground,this.era==='Hoje')
+      if(this.era==='Hoje')jkPavement(b,ground,walk)
       if(this.era==='Hoje'&&near(71,-750,205))
         squareStreet(b,walls,ground,road,walk,plaza,this.lights,tree,near(71,-750,118))
       if(this.era==='Hoje'&&near(54,-731,208))
@@ -1124,7 +1125,7 @@ export class City {
         const [u,v]=basilicaFrame.world(a,c)
         return [u*100,v*100]
       })
-      lawn.patch(ring,ground,-.046)
+      lawn.patch(ring,ground,-.046,2.33)
     }
     for(const [geom,mat] of [[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
