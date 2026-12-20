@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
+import {matrizEntry} from './matriz'
 import {basilicaFrame,matrizFrame} from './placement'
 
 type Frame=typeof basilicaFrame
@@ -187,11 +188,12 @@ export function nave(batch:Batch,walls:Walls,room:Room){
       for(const k of sides)block(x+k*((x===0?11:6.12)+2.7)/4,21.06,((x===0?11:6.12)-2.7)/2,.78)
     }
   }else{
-    opening(batch,0,20.91,18,10,2.74,3.12,wall)
+    const {gap,lintel}=matrizEntry
+    opening(batch,0,20.91,18,10,gap,lintel,wall)
     // Thin whitewashed central panel between the two cream towers.
-    for(const k of sides)batch.box(0xfffaef,k*3.435,5,21.097,4.13,10,.032)
-    batch.box(0xfffaef,0,6.56,21.097,2.74,6.88,.032)
-    for(const k of sides)block(k*5.186,21,7.63,.52)
+    for(const k of sides)batch.box(0xfffaef,k*(11+gap)/4,5,21.097,(11-gap)/2,10,.032)
+    batch.box(0xfffaef,0,(10+lintel)/2,21.097,gap,10-lintel,.032)
+    for(const k of sides)block(k*(18+gap)/4,21,(18-gap)/2,.52)
   }
   for(const s of sides){
     b.add('wall',wall,s*(hw-.135),high/2,0,.29,high,42)

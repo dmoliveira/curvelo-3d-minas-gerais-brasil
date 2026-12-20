@@ -215,7 +215,7 @@ export class Game {
     const clear=new T.Color(0xffcf9d).lerp(new T.Color(0xcadcea),high)
     const haze=new T.Color(0x182843).lerp(wet?new T.Color(0xa1b0b6):clear,day)
     u.haze.value.copy(haze)
-    this.scene.fog=new T.FogExp2(haze,wet?.012:.00385+.0012*night)
+    this.scene.fog=new T.FogExp2(haze,wet?.012:.00296+.00209*night)
     this.renderer.toneMappingExposure=1.02+night*.16
     const size=prefs.quality==='Leve'?1024:2048
     if(this.sun.shadow.mapSize.x!==size) {
@@ -484,7 +484,7 @@ export class Game {
       this.lastShadow=[x,z]
       this.sun.target.position.set(x,ground,z)
       this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDirection,106)
-      for(const g of this.sites.models)g.visible=Math.hypot(x-g.position.x,z-g.position.z)<258
+      this.sites.updateRange(x,z)
       this.renderer.shadowMap.needsUpdate=true
     }
     this.dome.position.copy(this.camera.position)

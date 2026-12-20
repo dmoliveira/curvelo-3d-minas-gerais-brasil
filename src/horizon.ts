@@ -6,7 +6,7 @@ import type {Blocks} from './places'
 import {modelRoofs} from './placement'
 
 export const streetRange=245
-const skylineRange=640
+export const skylineRange=640
 
 function shell(row:Building,ground:Ground){
   const points=outline(row)

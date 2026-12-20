@@ -1,3 +1,5 @@
+import {skylineRange} from './horizon'
+import {matrizFront,towerClock} from './matriz'
 import {roseTrim,roseWindow} from './rose'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
@@ -14,7 +16,7 @@ import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {chapels,chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
-import {waterTower,tibiraTank} from './placement'
+import {waterTower,tibiraTank,bellTower,conventWings} from './placement'
 import {historicTower,tibira} from './reservoirs'
 import type {Blocks,Streets} from './places'
 
@@ -305,82 +307,14 @@ function matrizSide(side:Batch,s:number,trim:number){
 }
 
 function matriz(b:Batch) {
-  const w=18,trim=0xe8bc75
-  const face=b.at(0,0,21)
-  gable(b,0,10,0,w+.32,2.36,42.6,0x99492f)
-  b.box(cream,0,10.06,21.26,12,2.56,.51)
-  b.add('disk',cream,0,11.1,21.57,6.1,5.37,1)
-  b.add('arch',trim,0,11.1,21.64,6.1,5.37,.9)
-  cross(b,0,14.34,21.47)
-  for(const s of sides) {
-    b.box(0xfffaef,s*7,7.8,19,3.9,15.6,5.24)
-    // Horizontal cornices and the smaller returns around the belfry.
-    for(const [y,w,d] of [[9.52,4.12,5.42],[10.29,4.46,5.75],[15.29,4.21,5.51],[15.91,4.41,5.75]])
-      b.box(white,s*7,y,19,w,.124,d)
-    for(const k of sides){
-      b.box(trim,s*7+k*1.44,13.29,21.67,.17,4.22,.16)
-      b.box(cream,s*7+k*1.46,15.17,21.73,.42,.28,.29)
-    }
-    for(let j=0;j<6;j++)b.box(0xe6c594,s*7,j*.3+.15,21.71,4.21-j*.05,.276,.48-j*.046)
-    for(const y of [1,9.9,11,15.6])b.box(trim,s*7,y,19,4.32,.4,5.63)
-    portal(b,s*7,11.71,21.63,1.44,2.28,trim)
-    gable(b,s*7,14.52,21.81,2.18,.47,.35,trim)
-    if(s===1)for(let j=0;j<12;j++)b.box(0xf8ead4,s*7,11.77+.178*j,21.82,1.4,.16,.14,0,0,.21)
-    for(const k of sides) {
-      b.box(trim,s*7+k*1.75,7.9,21.65,.32,15.6,.31)
-      b.add('spire',cream,s*7+k*1.75,16.41,21.65,.58,1.45,.58)
-      b.add('ball',gold,s*7+k*1.75,16.99,21.65,.29,.42,.29)
-    }
-    for(const [x,z] of [[s*7,21.65],[s*3.59,21.1]]){
-      portal(b,x,5.26,z,1.14,1.78,trim)
-      gable(b,x,7.63,z+.2,1.85,.39,.32,trim)
-      b.box(trim,x,5.18,z+.22,1.68,.16,.44)
-      b.box(0xfff7df,x,5.49,z+.15,1.12,.61,.14)
-      b.add('blade',trim,x,4.85,z+.19,.41,.54,.25)
-    }
-    b.add('spire',white,s*7,17.82,19,5.24,4.6,5.24,pi/8)
-    for(const k of sides){
-      b.box(trim,s*7+k*.96,17.45,20.34,.11,4.06,.12,0,k*.42,-.38)
-      b.add('ball',trim,s*7+k*.94,17.63,20.31,.22,.37,.24)
-    }
-    b.add('ball',gold,s*7,20,19,.74,.83,.74)
-    b.add('ring',gold,s*7,20.95,19,1.03,1.03,.68)
-    cross(b,s*7,20.72,19)
-    b.add('roof',0xffdfbd,s*4.5,11.27,0,9.47,.22,42,0,-s*.26)
-    face.add('ring',trim,s*1.56,11.46,.74,1.11,1.27,1.2)
-    face.add('ring',trim,s*2.21,10.67,.72,.79,.92,1.1)
-    for(let j=0;j<6;j++)face.add('ball',trim,s*(1.06+j*.25),10.38-.37*Math.sin(j*pi/5),.74,.29,.29,.25)
-    face.add('arch',trim,s*3.72,8.85,.57,4.75,3.31,1)
-    face.box(trim,s*3.06,8.76,.4,5.05,.15,.48)
-    face.add('blade',trim,s*1.25,10.88,.69,1.57,1,.2,0,-s*.44)
-    face.add('post',cream,s*1.71,2.28,.39,.41,4.45,.41)
-    for(const y of [.29,3.98,4.35])face.add('post',trim,s*1.71,y,.39,.63,.29,.63)
-    matrizSide(b.at(9*s,0,-2.1,s*pi/2),s,trim)
-    portal(b.at(8.97*s,0,19,s*pi/2),0,11.71,0,1.44,2.28,trim)
-    for(const y of [1.38,5.8,9.74])b.box(cream,9*s,y,17.08,.5,.23,.69)
-  }
-  matrizRear(b.at(0,0,-21,pi),trim)
-  face.add('disk',white,0,11.48,.82,2.15,2.15,1)
-  face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
-  face.add('arch',trim,0,4.24,.67,4.41,2.58,1.53)
-  face.add('arch',cream,0,4.25,.69,4.09,2.19,.81)
-  face.add('arch',trim,0,6.66,.88,2.19,2.51,1)
+  const trim=0xe8bc75
+  gable(b,0,10,0,18.32,2.36,42.25,0x99492f)
   for(const s of sides){
-    face.add('ring',trim,s*1.63,5.27,.77,.71,.73,1)
-    face.add('ball',gold,s*1.63,5.27,.78,.18,.18,.18)
+    b.add('roof',0xffdfbd,s*4.5,11.27,0,9.47,.22,42,0,-s*.26)
+    matrizSide(b.at(9*s,0,-2.1,s*pi/2),s,trim)
   }
-  face.add('disk',0x36424a,0,6.49,.84,1.52,1.52,1)
-  face.add('ring',trim,0,6.49,.89,1.77,1.77,1.3)
-  face.add('ring',white,0,6.49,.95,1.5,1.5,.71)
-  for(const k of sides){
-    for(let j=0;j<7;j++){
-      const t=j/6
-      face.add('blade',trim,k*(.83+.64*t),6.49+.87*Math.cos(t*pi),.856,.36,.41,.21,0,-k*(t-.5)*pi)
-    }
-    face.add('spire',cream,k*2.48,12.25,.74,.64,1.63,.64)
-    face.add('ball',gold,k*2.48,13.12,.74,.28,.33,.28)
-  }
-  portal(face,0,0,.11,2.73,3.06,trim,'open')
+  matrizFront(b)
+  matrizRear(b.at(0,0,-21,pi),trim)
 }
 
 // 2025 inventory CP 05: a cantilever of folded concrete rising from a
@@ -640,30 +574,6 @@ function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,rooms:Room
   return modern
 }
 
-function towerClock(parent:T.Group,m:Materials) {
-  const dial=new T.Group()
-  dial.position.set(-7,13.54,21.92)
-  parent.add(dial)
-  const face=new Batch()
-  face.add('disk',white,0,0,0,1.46,1.46,1)
-  face.add('ring',gold,0,0,.02,1.53,1.53,1)
-  for(let j=0;j<12;j++){
-    const a=j*pi/6
-    face.box(iron,.57*Math.sin(a),.57*Math.cos(a),.045,.045,j%3?.116:.192,.017,0,-a)
-  }
-  dial.add(face.build(m))
-  const hands=[.39,.57].map(len=>{
-    const hand=new T.Mesh(new T.BoxGeometry(.063,len,.04).translate(0,len*.34,.085),new T.MeshStandardMaterial({color:iron}))
-    dial.add(hand)
-    return hand
-  })
-  return (time:string)=>{
-    const [hour,minutes]=time.split(':').map(Number)
-    hands[0].rotation.z=-(hour+minutes/60)*pi/6
-    hands[1].rotation.z=-minutes*pi/30
-  }
-}
-
 // Nine ground-floor bays and six rows of recessed glazing, from the front
 // elevation in the 2025 heritage council minutes (pp. 17 and 31).
 function cinemaFront(root:T.Group,m:Materials){
@@ -810,7 +720,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     build(east,south,yaw,(b,root)=>buildParish(b,root,walls,rooms,plan))
   }
   const updateClock=towerClock(parish,m)
-  sign(parish,'IHS',0,11.48,21.92,1.32,.86,0,'#aa7432',null)
+  sign(parish,'IHS',0,12.89,21.84,1.31,1.12,0,'#aa7432',null)
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,rooms,lot))
   for(const plan of chapels){
     const {east,south,yaw}=plan.frame
@@ -921,5 +831,50 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
       colors.needsUpdate=true
     }
   }
-  return {models,rooms,era,coaches,setTime,spray}
+  // The spires remain visible from several blocks away. Past the street
+  // detail radius use just their silhouettes, never the altars and lights.
+  const distant=new Map<T.Group,T.Group>()
+  for(const church of [parish,basil]){
+    const b=new Batch(),central=church===parish
+    b.box(cream,0,5,0,central?18:23,10,42)
+    if(!central){
+      b.box(cream,0,12,0,11,4,42)
+      const tower=b.at(bellTower[0],0,bellTower[1])
+      tower.box(cream,0,12.14,0,5.57,24.28,5.55)
+      tower.box(green,0,24.12,0,6.01,.31,6.01)
+      tower.add('spire',white,0,28.19,0,7.88,8.17,7.88,pi/8)
+      tower.box(iron,0,32.96,0,.185,1.41,.185)
+      for(const [x,z,w,d,h,yaw] of conventWings){
+        const wing=b.at(x,0,z,yaw)
+        wing.box(cream,0,h/2,0,w,h,d)
+        const rise=Math.min(w,d)*.226
+        wing.add('gable',0xa9664b,0,h+rise/2,0,Math.min(w,d),rise,Math.max(w,d),w<d?0:pi/2)
+      }
+    }
+    b.add('gable',0xa9664b,0,central?11.18:15.7,0,central?18:11,central?2.36:3.4,42)
+    if(central)b.add('fronton',white,0,0,21.08,1,1,.697)
+    for(const s of sides){
+      const x=s*(central?7.09:4.55),z=central?19:20.1
+      b.box(cream,x,14.4,z,central?4:2.46,9.33,central?4.8:2.48)
+      b.box(central?0xe7bb78:green,x,18.88,z,central?4.62:2.93,.77,central?4.77:2.93)
+      b.add('spire',white,x,21.88,z,central?4.22:2.89,5.28,central?4.22:2.89,pi/8)
+      b.box(0x694e30,x,25,z,.24,central?3.44:1.44,.24)
+    }
+    const silhouette=b.build(m)
+    silhouette.name=central?'Matriz · horizonte':'São Geraldo · horizonte'
+    silhouette.position.copy(church.position)
+    silhouette.rotation.copy(church.rotation)
+    for(const mesh of silhouette.children)mesh.castShadow=mesh.receiveShadow=false
+    scene.add(silhouette)
+    distant.set(church,silhouette)
+  }
+  function updateRange(x:number,z:number){
+    for(const model of models){
+      const d=Math.hypot(x-model.position.x,z-model.position.z)
+      model.visible=d<258
+      const far=distant.get(model)
+      if(far)far.visible=!model.visible&&d<skylineRange
+    }
+  }
+  return {models,rooms,era,coaches,setTime,spray,updateRange}
 }

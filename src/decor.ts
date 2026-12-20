@@ -154,7 +154,20 @@ export function reliefs(){
     crown.bezierCurveTo(x+.041,-.049,x+.292,-.049,x+1/3,.5)
   }
   crown.lineTo(.5,-.5);crown.closePath()
-  return {arch:panel(arch),rise:panel(rise),crown:panel(crown)}
+  // Matriz, in metres. The shoulder arcs meet the central crest above
+  // the choir. Give the pediment a real return when seen from the sides.
+  const fronton=new T.Shape()
+  fronton.moveTo(-5.26,9.83)
+  fronton.lineTo(-5.26,11.03)
+  fronton.bezierCurveTo(-5.09,12.04,-3.51,12.98,-2,13.15)
+  fronton.lineTo(-2,13.36)
+  fronton.bezierCurveTo(-2,14.57,-1.09,15.48,0,15.48)
+  fronton.bezierCurveTo(1.09,15.48,2,14.57,2,13.36)
+  fronton.lineTo(2,13.15)
+  fronton.bezierCurveTo(3.51,12.98,5.09,12.04,5.26,11.03)
+  fronton.lineTo(5.26,9.83)
+  fronton.closePath()
+  return {arch:panel(arch),rise:panel(rise),crown:panel(crown),fronton:panel(fronton)}
 }
 
 // One shared, arched palm frond. The paired leaflets bend away from the
