@@ -30,7 +30,7 @@ const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'
 const fromCM=([x,z]:Pair):Pair=>[x/100,z/100]
 const names=['Estação','Leque e Palco','Cine Virgínia','Prefeitura','Matriz','Basílica']
 // Replace the handoff's approximate road-node arrivals with model entrances.
-const replaced=new Set([0,2,3,4,8,9,10,12,15,16,19,22,29,31])
+const replaced=new Set([0,2,3,4,8,9,10,12,14,15,16,19,22,29,31])
 
 export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,visit:(i:number|Viewpoint)=>void,guide:(p:Waypoint)=>void){
   const [atlas,data]=await Promise.all([streets(),blocks(),document.fonts.ready])
@@ -56,6 +56,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   const visitorTerms:Record<string,string[]>={
+    'Mercado Municipal':['Municipal market','City market'],
     'Terminal Rodoviário':['Bus station','Terminal de autobuses'],
     'Museu da Cidade':['City museum','Museo de la ciudad'],
     'Biblioteca Pública Infantil':["Children’s library",'Biblioteca infantil'],

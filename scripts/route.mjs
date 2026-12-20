@@ -108,7 +108,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?31:27)
+    assert.equal(result.viewpoints,result.era==='Hoje'?32:28)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

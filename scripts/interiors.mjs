@@ -37,6 +37,13 @@ try{
         if(!view)throw Error('Missing destination '+name)
         // Some markers are at the outer gate, several metres before the door.
         const [x,z]=frame.world(door,front)
+        if(name==='Mercado Municipal'){
+          for(let z=back-1;z<=front+1;z+=.25){
+            const point=frame.world(0,z)
+            g.city.update(...point)
+            test(!g.walls.blocked(...point)&&!g.city.walls.blocked(...point),'through aisle to the second door')
+          }
+        }
         if(name==='Museu da Cidade'){
           const z=back*.53
           test(g.walls.blocked(...frame.world(0,z)),'bell pedestal collision')
@@ -75,7 +82,7 @@ try{
     }
     return {errors,checks}
   })
-  assert.equal(results.checks.length,36)
+  assert.equal(results.checks.length,38)
   assert.deepEqual(results.errors,[])
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
   if(photos){
@@ -91,6 +98,8 @@ try{
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
       ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
       ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
+      ['mercado','Mercado Municipal'],
+      ['feira','Mercado Municipal',[0,-1.5,0,-20,.069]],
       ['telhados','Rua Santa Helena',[1040,-395,1070,-412,-.7,27]],
       ['cobogo','Rua Major Mendes',[974.58,-373.734,966.69,-372.41,.065]],
       ['jardim','Praça Tiradentes',[159,-210,159,-228,.124]],

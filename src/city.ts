@@ -4,13 +4,14 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
 
 const foundations=[
+  ...districtHalls.map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
   ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
   [117,-745,40,62],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
   [-17,-627,34,32],[142,-440,14,11],[133,-387,27,12],[116,404,36,37],[277,632,41,34],[132,630,69,61],
@@ -600,7 +601,10 @@ export class City {
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     const reserved=(u:number,v:number,r:number)=>
-      parishes.some(({frame,width,depth,apron})=>{
+      districtHalls.some(({frame,width,depth})=>{
+        const [a,c]=frame.local(u,v)
+        return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<5+r
+      })||parishes.some(({frame,width,depth,apron})=>{
         const [a,c]=frame.local(u,v)
         return Math.abs(a)<width/2+1+r&&c> -depth-r&&c<apron+r
       })||reservedLots.some(([cx,cz,w,d])=>Math.abs(u-cx)<w+r&&Math.abs(v-cz)<d+r)||

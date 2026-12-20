@@ -99,6 +99,7 @@ export async function materials() {
     octagon:[new T.CylinderGeometry(.5,.5,1,8,1,false,pi/8),flat],
     globe:[new T.SphereGeometry(.5,12,9),lamp],
     post:[new T.CylinderGeometry(.5,.5,1,12),flat],spire:[new T.ConeGeometry(.5,1,8),flat],
+    produce:[new T.SphereGeometry(.5,7,5),flat],
     blade:[new T.OctahedronGeometry(.5),flat],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],

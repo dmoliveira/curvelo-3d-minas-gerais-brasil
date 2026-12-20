@@ -89,7 +89,11 @@ export const parishes=[
 ] as const
 export type Parish=typeof parishes[number]
 
-export const modelRoofs=new Set([11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
+export const market={name:'Mercado Municipal',square:'Rua Barão do Rio Branco',roof:17523,
+  frame:frontage([-303.63,-125.84],[-366.05,-128.41],0),width:62.47,depth:22.91,setback:16.4,pitch:.126}
+export const districtHalls=[market]
+
+export const modelRoofs=new Set([...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
 
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
@@ -201,7 +205,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
       entry:frame.world(...door),spawn,pitch
     })),
     ...stadiums(atlas).map(lot=>lot.view),
-    ...parishes.map(({name,square,frame,depth,pitch,setback})=>({
+    ...[...parishes,...districtHalls].map(({name,square,frame,depth,pitch,setback})=>({
       name,square,at:frame.world(0,-depth*.45),look:frame.world(0,0),entry:frame.world(0,.47),
       spawn:frame.world(0,setback),pitch
     })),
