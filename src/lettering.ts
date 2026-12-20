@@ -37,6 +37,7 @@ const lines=[
   'PERNAMBUCANAS','LIQUIDA','436','Santander','424','PRECIOSA','420','416','16',
   'CALDEIRA','CONTABILIDADE','TÉRMINO','POLÍCIA',
   '446','CASAS','BAHIA','HOSPITAL','DO DENTE','HOSPITAL DO DENTE',
+  'DROGARIA','A Ideal','MODAS','Cristina','MEDICAMENTOS','CONVENIÊNCIA','400','394','PCD',
   'Monfarma','M','405','FARMÁCIA','DE MANIPULAÇÃO','PRODUTOS NATURAIS','REGIÃO',
   'MEGA BEEF','FRIGORÍFICO','13','25','HOTEL','CHALÉ CENTRO','35','Cabocla','Modas',
   'RECEITA FEDERAL','POLÍCIA MILITAR','CORPO DE BOMBEIROS',
@@ -63,7 +64,7 @@ export function letteringSheet(){
     ctx.save()
     if(text==='MEGA BEEF'||text==='Monfarma')ctx.font='bold 56px serif'
     if(text==='Cabocla'||text==='Modas'||text==='BSW'||text==='H fashion')ctx.font='italic bold 56px serif'
-    if(text==='HOTEL')ctx.font='italic bold 56px sans-serif'
+    if(text==='HOTEL'||text==='Cristina'||text==='A Ideal')ctx.font='italic bold 56px sans-serif'
     ctx.translate(width*(column+.5),height*(row+.525))
     ctx.scale((width-36)/ctx.measureText(text).width,1)
     ctx.fillText(text,0,0)

@@ -19,7 +19,7 @@ export const reviewedHeights=new Map([
   [14683,12.417],[-5249,4.478],[10040,10.796],[14017,7.598],[-12339,5.893],[-10189,5.778],
   [-28042,18.897], // Geraldo Diniz, four balcony slabs and a separate rooftop storey
   [-11100,10.316],[13400,9.916],[-3684,9.688],[-19931,13.093],
-  [-22658,5.585],[-22504,8.122],[-19436,7.264], // south end of the square
+  [-22658,5.585],[-22504,8.122],[-19436,8.061], // south end of the square
   [17403,5.879],[-6634,15.613],[-24407,14.26],[944,12.242], // shop roof below the glazed Sica Pio corner
   [10381,10.734], // state office, sign band and recessed upper windows
   [-28431,11.72], // two rows of windows over the agency and arched gate

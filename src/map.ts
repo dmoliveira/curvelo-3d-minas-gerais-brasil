@@ -93,6 +93,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    'A Ideal Modas':['Bicicletas','A Ideal','Bikes','Bicicletas e roupas'],
+    'Drogaria Cristina':['Farmácia 394','Drogaria e Perfumaria Cristina','Pharmacy','Farmacia'],
     'Monfarma':['Farmácia de manipulação','Farmácia 405','Compounding pharmacy','Farmacia magistral'],
     'Mega Beef Frigorífico':['Mega Beff','Açougue','Butcher','Carnicería'],
     'Hotel Chalé Centro':['Hotel Chalé da Prata','Chalé Hotel'],

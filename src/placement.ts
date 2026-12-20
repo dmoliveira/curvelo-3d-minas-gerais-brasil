@@ -312,6 +312,10 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // Optional door = [centre relative to room, clear opening] in metres.
 // A pair of open aisles shares a counter. The first is the map approach.
 export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:-19436,edge:0,name:'A Ideal Modas',square:'Avenida Dom Pedro II, 400',
+    offset:0,width:13.342,depth:10.423,clearance:3.124,floor:0.132,setback:10.747,pitch:0.169,aisles:[4.442,-3.111]},
+  {roof:-19436,edge:1,name:'Drogaria Cristina',square:'Avenida Dom Pedro II, 394',
+    offset:0,width:12.134,depth:11.303,clearance:3.168,floor:0.157,setback:11.141,pitch:0.146,aisles:[1.832,-1.389]},
   {roof:14683,edge:0,name:'Monfarma',square:'Avenida Dom Pedro II, 405',
     offset:0,width:9.12,depth:6.457,clearance:3.045,floor:0.094,setback:8.047,pitch:0.128,door:[-1.69,2.719]},
   {roof:14683,edge:3,name:'Mega Beef Frigorífico',square:'Rua Joaquim Felício, 13',

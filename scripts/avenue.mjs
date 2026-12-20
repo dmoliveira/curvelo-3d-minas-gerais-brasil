@@ -128,6 +128,8 @@ try{
     ['passo-certo-calcados','Passo Certo Calçados'],
     ['h-fashion','H Fashion'],
     ['bsw-calcados','BSW Calçados'],
+    ['a-ideal-modas','A Ideal Modas'],
+    ['drogaria-cristina','Drogaria Cristina'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

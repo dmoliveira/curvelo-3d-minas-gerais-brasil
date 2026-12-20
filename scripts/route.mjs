@@ -256,6 +256,14 @@ try{
             }
           }
         }
+        if(id===-19436&&name==='A Ideal Modas'){
+          const tent=g.city.scenery.getObjectByName('tent')
+          if(g.era==='Hoje'){
+            if(!blocked(...frame.world(-5.004,1.349)))obstacles.push(['walk through tent'])
+            if(!tent||tent.count!==1||!tent.geometry.attributes.position.array.every(Number.isFinite))
+              obstacles.push(['invalid display tent'])
+          }else if(tent)obstacles.push(['modern display in 1963'])
+        }
         if(door&&g.era==='Hoje')for(const sign of [-1,1]){
           const [center,span]=door
           for(let u=span/2+.07;u<width/2-sign*center;u+=.14)
@@ -532,7 +540,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?130:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?132:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

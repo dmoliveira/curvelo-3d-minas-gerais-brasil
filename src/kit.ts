@@ -4,6 +4,7 @@ import {loadAsset} from './assets'
 import {paintedLeaves} from './aquarela'
 import {trades,type Trade} from './footprints'
 import {azulejo,asphalt,glazing,gardenFloor,ripples,redPavers,hexBlocks} from './surfaces'
+import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {habit} from './friar'
@@ -155,6 +156,7 @@ export async function materials() {
     pharmacy:[quad,lettering('Drogaria Centro Minas',3.13,.505,'#ffffff',null)],
     forte:[quad,lettering('FORTE',2.31,.53,'#283741',null)],
     civil:[quad,lettering('POLÍCIA CIVIL',3.61,.46,'#f8e6b7','#2e383c')],
+    tent:[fabric(),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.854})],
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
     bell:[bellGeometry(),metal],habit:[habit(),flat],
