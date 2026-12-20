@@ -5,18 +5,30 @@ import {basilicaFrame,matrizFrame} from './placement'
 type Frame=typeof basilicaFrame
 export type Room={
   name:string,frame:Frame,width:number,front:number,back:number,
-  floor:number,door:number,lightHeight:number,church?:boolean
+  floor:number,door:number,lightHeight:number,church?:boolean,octagonal?:boolean
+  stairs?:{width:number,run:number,landing:number}
 }
 export const churches:Room[]=[
-  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true},
+  {name:'Basílica de São Geraldo',frame:basilicaFrame,width:23,front:21.45,back:-21,floor:1.12,door:0,lightHeight:6.5,church:true,stairs:{width:23.6,run:2.65,landing:0}},
   {name:'Matriz de Santo Antônio',frame:matrizFrame,width:18,front:21.3,back:-21,floor:.105,door:0,lightHeight:5.5,church:true}
 ]
 
 export function inside(rooms:Room[],x:number,z:number){
   for(const room of rooms){
     const [u,v]=room.frame.local(x,z)
+    if(room.octagonal&&Math.abs(u)+Math.abs(v-room.back/2)>room.width/Math.SQRT2)continue
     if(Math.abs(u)<room.width/2&&v>room.back&&v<room.front)return room
   }
+}
+export function approach(rooms:Room[],x:number,z:number){
+  for(const room of rooms){
+    if(!room.stairs)continue
+    const {width,run,landing}=room.stairs
+    const [u,v]=room.frame.local(x,z)
+    if(Math.abs(u-room.door)<width/2&&v>=room.front&&v<room.front+run+landing)
+      return room.floor*clamp(1-(v-room.front-landing)/run,0,1)
+  }
+  return 0
 }
 export function roomFloor(room:Room,x:number,z:number){
   const [u,v]=room.frame.local(x,z)
@@ -38,9 +50,9 @@ export function barrier(walls:Walls,frame:Frame){
 
 const cream=0xfff2d6,gold=0xcb9348,oak=0x98634b,sides=[-1,1]
 // A real break in the wall keeps camera, light, and collision geometry in sync.
-export function opening(b:Batch,x:number,z:number,w:number,h:number,gap:number,lintel:number,color:number,depth=.34){
-  for(const s of sides)b.add('wall',color,x+s*(w+gap)*.25,h/2,z,(w-gap)/2,h,depth)
-  b.add('wall',color,x,(h+lintel)/2,z,gap+.01,h-lintel,depth)
+export function opening(b:Batch,x:number,z:number,w:number,h:number,gap:number,lintel:number,color:number,depth=.34,offset=0){
+  for(const s of sides)b.add('wall',color,x+offset/2+s*(w+gap)*.25,h/2,z,(w-gap)/2-s*offset,h,depth)
+  b.add('wall',color,x+offset,(h+lintel)/2,z,gap+.01,h-lintel,depth)
 }
 
 function chandelier(b:Batch,z:number,top:number){

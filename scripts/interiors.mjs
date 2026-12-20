@@ -17,7 +17,7 @@ try{
     const g=window.testGame
     g.pause()
     const {places}=await import('/src/places.ts')
-    const {inside,roomFloor}=await import('/src/rooms.ts')
+    const {inside,approach,roomFloor}=await import('/src/rooms.ts')
     const errors=[],checks=[]
     const advance=(key,frames)=>{
       g.keys.add(key)
@@ -31,17 +31,24 @@ try{
         const test=(condition,reason)=>{if(!condition)errors.push([g.era,name,reason,local()])}
         const view=[...places,...g.sights].find(p=>p.name===name)
         if(!view)throw Error('Missing destination '+name)
-        g.travel(view)
-        {
-          g.pace=1;advance('KeyW',Math.ceil(Math.hypot(view.spawn[0]-view.entry[0],view.spawn[1]-view.entry[1])*60/8.2)+34)
-          test(inside(g.sites.rooms,...g.position)===room,'from the map viewpoint')
+        // Some markers are at the outer gate, several metres before the door.
+        const [x,z]=frame.world(door,front)
+        if(room.stairs){
+          const height=approach(g.sites.rooms,...frame.world(door,front+.01))
+          test(Math.abs(height-room.floor)<.02,'level threshold')
         }
         for(const pace of [0,1,2]){
+          g.travel(view)
+          g.pace=pace
+          const speed=[2.8,8.2,16.5][pace]
+          const walk=Math.ceil((Math.hypot(view.spawn[0]-x,view.spawn[1]-z)+1.8)*60/speed)
+          advance('KeyW',walk)
+          test(inside(g.sites.rooms,...g.position)===room,'from map '+speed)
+          advance('KeyS',walk)
+          test(Math.hypot(g.position[0]-view.spawn[0],g.position[1]-view.spawn[1])<.35,'back to map '+speed)
           g.position=frame.world(door,front+2.35)
           g.city.update(...g.position)
           g.yaw=frame.yaw
-          g.pace=pace
-          const speed=[2.8,8.2,16.5][pace]
           const steps=Math.round((room.church?36:Math.min(6.5,front-back+1))*60/speed)
           advance('KeyW',steps)
           test(inside(g.sites.rooms,...g.position)===room,'enter '+speed)
@@ -56,7 +63,7 @@ try{
     }
     return {errors,checks}
   })
-  console.log(results.checks.length,'room and era combinations at three speeds')
-  assert(results.checks.length===18)
+  assert.equal(results.checks.length,28)
   assert.deepEqual(results.errors,[])
+  console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
 }finally{await browser.close()}

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {outline} from './footprints'
-import {lobby} from './publicRooms'
+import {lobby,type Plan} from './publicRooms'
 import type {Room} from './rooms'
 import {atDoor,facades,hallFrame,hallRoof} from './placement'
 import type {Blocks} from './places'
@@ -73,15 +73,18 @@ function school(b:Batch,block:Block){
   b.add('ring',cream,0,7.33,.64,.71,.71,.77)
   b.box(stone,0,8.14,.55,.42,.61,.38)
   // Recessed flank behind the gate.
-  for(const x of [11.38,14.28,17.12])sash(b,x,3.08,-5.12,1.7,2.75,ochre)
+  for(const x of [11.19,16.27])sash(b,x,3.08,-5.12,1.7,2.75,ochre)
   for(const x of [-13.73,-11.49])sash(b,x,3,-5.66,1.38,2.7,ochre)
   // The gate is beside the front block, clear of the classroom windows.
   for(const x of [9.78,12.52]){
     b.box(ochre,x,1.22,-.21,.41,2.55,.46)
     b.add('spire',burgundy,x,2.72,-.21,.68,.48,.68)
   }
-  rails(b,11.15,-.18,0,2.72,2.36,20,cream)
-  block(11.15,-.21,3.08,.38)
+  for(const k of sides){
+    const x=11.15+k*1.37
+    rails(b.at(x,0,-.18,pi/2),.68,0,0,1.36,2.36,10,cream)
+    block(x,-.8,.41,1.69)
+  }
 }
 
 // EAU 39. Three upstairs bays, dark timber eaves, ochre window surrounds
@@ -90,14 +93,14 @@ function liceu(b:Batch,block:Block){
   const trim=0xbd8343
   pitched(b,0,7.26,-6,14.64,2.16,12.36)
   pitched(b.at(4.22,0,-14.94),0,7.26,0,6.2,1.22,5.92)
-  for(const y of [.26,3.74,7.18])b.box(y<1?0x6d6257:wood,0,y,.064,14.72,.22,.26)
+  for(const y of [3.74,7.18])b.box(y<1?0x6d6257:wood,0,y,.064,14.72,.22,.26)
   for(const x of [-4.66,0,4.66]){
     b.box(trim,x,5.57,.14,2.14,2.77,.26)
     sash(b,x,5.58,.3,1.62,2.27,wood)
     b.box(trim,x,7,.18,2.41,.16,.36)
     for(const s of sides)b.box(wood,x+s*.4,5.39,.51,.73,1.87,.08)
   }
-  for(const x of [-5.64,-.85,3.52]){
+  for(const x of [-.85,3.52]){
     b.box(trim,x,1.8,.11,2.19,3.02,.21)
     if(x===-.85)sash(b,x,2.13,.25,1.74,2.05,wood)
     else for(const s of sides){
@@ -106,6 +109,12 @@ function liceu(b:Batch,block:Block){
       b.box(0x885035,x+s*.45,1.38,.4,.69,2.05,.1)
     }
   }
+  for(const s of sides){
+    b.box(trim,-4.69+s*1.035,1.76,.139,.27,3.18,.28)
+    b.add('wood',wood,-4.69+s*.89,1.61,-.63,.115,2.61,1.23)
+  }
+  b.box(trim,-4.69,3.23,.14,2.34,.28,.28)
+  block(-3.58,2.44,.16,.16)
   for(const [x,w] of [[-12.14,9.58],[9.24,3.86]]){
     b.box(0xada694,x,.36,.15,w,.9,.4)
     b.box(white,x,.85,.15,w+.14,.14,.48)
@@ -133,7 +142,7 @@ function liceu(b:Batch,block:Block){
 // terrace occupies the notch in the combined club and commercial roof.
 function club(b:Batch,block:Block){
   const ivory=0xf5efdc,rail=0xc7c8be
-  b.box(0xe0b573,-2.28,2.24,-2.48,8.94,4.55,.32)
+  b.box(0xe0b573,-2.28,4.21,-2.48,8.94,.91,.32)
   b.box(ivory,-2.42,4.81,-.69,10.28,.39,4.83)
   b.box(0xcac6b2,-2.42,.37,-.38,10.1,.81,5.14)
   for(let j=0;j<5;j++)b.box(0xded5bd,-2.13,.08+j*.154,2.69-j*.33,4.04,.17,.46)
@@ -141,7 +150,9 @@ function club(b:Batch,block:Block){
     b.add('post',red,x,2.65,1.03,.41,4.25,.41)
     b.add('post',cream,x,.91,1.03,.56,.42,.56)
   }
-  for(let j=0;j<5;j++)b.add('glass',0x435665,-5.65+j*1.57,2.54,-2.21,1.46,3.44,.13)
+  for(const x of [-5.65,-4.08,-.3,1.26])b.add('glass',0x435665,x,2.54,-2.21,1.46,3.44,.13)
+  for(const x of [-6.35,-.21])block(x,1.03,.48,.48)
+  block(4.26,-.86,6.58,6.58)
   for(const y of [5.12,5.48,5.84])b.box(rail,-2.53,y,1.59,10,.058,.07)
   for(let i=0;i<=10;i++)b.box(rail,-7.38+i*.97,5.39,1.59,.058,1,.068)
   const radius=3.35
@@ -164,9 +175,9 @@ function club(b:Batch,block:Block){
   for(const [x,w] of [[-5.92,3.44],[3.56,7.87]]){
     b.box(0x43454a,x,.34,3.18,w,.8,.29)
     rails(b,x,3.18,.69,w,1.74,Math.ceil(w/.21))
+    block(x,3.18,w,.3)
   }
-  rails(b,-2.26,3.18,0,3.82,2.1,21)
-  block(0,3.18,15.1,.3)
+  for(const k of sides)rails(b.at(-2.26+k*1.91,0,3.18,pi/2),.94,0,0,1.88,2.1,10)
   // Adjoining bays on the same machine-detected outline.
   for(let j=0;j<4;j++){
     const x=-10.38-j*5.92,z=j<2?.99:-1.01
@@ -195,8 +206,8 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
   b.box(blue,0,4.22,.67,18.41,.34,1.75)
   // Only the right-hand part of the frontage reaches the pavement.
   // The adjoining hotel forecourt has a low perforated screen.
-  b.box(white,3.61,1.93,-4.42,10.67,4.35,6.96)
-  block(3.61,-4.42,10.67,6.96)
+  b.box(white,3.61,1.93,-4.13,10.67,4.35,6.38)
+  block(3.61,-4.13,10.67,6.38)
   b.box(0x253960,3.61,3.42,-.74,10.9,1,.76)
   for(const x of [-.37,2.28,4.93,7.58]){
     b.add('glass',0x638090,x,1.52,-.87,2.36,2.71,.12)
@@ -216,7 +227,7 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
     returns.add('glass',0x476472,(j-1)*2.19,1.44,.07,2.03,2.71,.09)
     returns.box(white,(j-1)*2.19,1.44,.14,.071,2.82,.13)
   }
-  returns.box(0x253960,0,3.42,.19,7.36,1,.68)
+  returns.box(0x253960,.59,3.42,.19,5.85,1,.68)
   const wing=b.at(-9.17,0,-.11,-pi/2+.109)
   for(let j=0;j<12;j++)sash(wing,-j*3.91-1.74,6.28,.07,1.4,1.53,white)
   wing.box(blue,-23.4,4.12,.22,46.85,.39,.68)
@@ -226,8 +237,8 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
     for(const s of sides)wing.box(blue,-at+s*.46,3.77,.28,1.12,.43,.53,0,s*.45)
     block(-9.4-at*.109,-at,.58,.53)
   }
-  b.box(white,-.72,1.96,-15.05,14.1,4.4,15.14)
-  block(-.72,-15.05,14.1,15.14)
+  b.box(white,-.72,1.96,-20.53,14.1,4.4,4.21)
+  block(-.72,-20.53,14.1,4.21)
   b.box(cream,-3.56,1.98,-34.16,14.22,4.56,23.61, .109)
   block(-3.56,-34.16,14.22,23.61,.109)
   for(let j=0;j<4;j++){
@@ -241,10 +252,10 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
     entrance.box(cream,0,1.16,.14,.085,2.38,.12)
   }
   b.box(0xdacbb4,-5.56,.026,-3.73,7.6,.089,8.28)
-  b.box(white,-5.82,1.99,-7.36,8.06,4.51,.28)
-  block(-5.82,-7.36,8.06,.28)
+  b.box(white,-8.89,1.99,-7.36,2.1,4.51,.28)
+  block(-8.89,-7.36,2.1,.28)
   sash(b,-7.42,1.56,-7.14,2.48,2.72,blue)
-  sash(b,-4.12,1.56,-7.14,2.48,2.72,blue)
+  sash(b,-4.98,1.56,-7.14,2.12,2.72,blue)
   sign(modern,'HOTEL BANDEIRANTE',-6,3.67,-7.18,5.35,.58,0,'#5b3526','#ffefcf')
   b.box(blue,-9.25,3.07,.32,.62,2.32,.55)
   root.add(modern)
@@ -350,7 +361,18 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
   const records=Object.values(blocks.cells).flat()
   const offices=new T.Group()
   const parapets:Record<number,number>={14884:13.26,8272:5.75,2329:7.26,2408:8.57,13816:4.92}
-  for(const {frame,id} of [...facades,{frame:hallFrame,id:14884}]){
+  // Each index identifies the roof edge replaced by a working front wall.
+  // The hotel has its own open colonnade at ground level.
+  const plans:Record<number,Omit<Plan,'frame'|'name'> & {x:number,z:number,edge:number}>={
+    14884:{kind:'hall',x:-2.55,z:0,edge:4,width:14,depth:10,height:3.16,gap:2.57,paint:0xe8edee},
+    13816:{kind:'club',x:-2.21,z:-2.43,edge:6,width:9.44,depth:11.33,height:3.77,gap:2.14,
+      paint:0xe0b573,floor:.79,stairs:{width:3.79,run:1.67,landing:3.73}},
+    8272:{kind:'classroom',x:13.46,z:-5.12,edge:13,width:8.29,depth:12,height:3.84,gap:2.12,paint:0xffebd0},
+    2329:{kind:'liceu',x:0,z:0,edge:0,width:14.64,depth:11.77,height:3.42,gap:1.94,door:-4.69,
+      paint:0xffe1ac,floor:.32,stairs:{width:2.2,run:.89,landing:2.31}},
+    2408:{kind:'hotel',x:-.72,z:-7.36,edge:-1,width:14.1,depth:11.14,height:4.1,gap:1.82,door:-1.95,paint:0xffebc6}
+  }
+  for(const {frame,id,name} of [...facades,{frame:hallFrame,id:14884,name:'Prefeitura Municipal'}]){
     const root=site(frame.east,frame.south,frame.yaw),b=new Batch()
     const block:Block=(x,z,w,d,yaw=0)=>walls.add(...frame.world(x,z),w,d,frame.yaw+yaw)
     const points=id===14884?hallRoof.map(([x,z])=>new T.Vector2(x/100,z/100))
@@ -359,7 +381,8 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
       const [x,z]=frame.local(p.x,p.y)
       return new T.Vector2(x,-z)
     })
-    const base=id===2408?4.22:id===14884?3.28:-1.3
+    const plan=plans[id]
+    const base=plan.height+(plan.floor??.12)
     const top=parapets[id]
     const shell=new T.ExtrudeGeometry(new T.Shape(ring),{depth:top-base,bevelEnabled:false})
     const plaster=m.types.wall[1].clone()
@@ -370,37 +393,33 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     const body=new T.Mesh(shell.rotateX(-pi/2).translate(0,base,0),plaster)
     body.castShadow=body.receiveShadow=true
     root.add(body)
-    if(base<0)for(let i=0;i<points.length;i++){
-      const a=points[i],p=points[(i+1)%points.length]
-      walls.add((a.x+p.x)/2,(a.y+p.y)/2,a.distanceTo(p),.21,Math.atan2(a.y-p.y,p.x-a.x))
+    if(id!==2408)for(let i=0;i<ring.length;i++){
+      if(i===plan.edge)continue
+      const a=ring[i],p=ring[(i+1)%ring.length]
+      const x=(a.x+p.x)/2,z=-(a.y+p.y)/2,yaw=Math.atan2(p.y-a.y,p.x-a.x)
+      b.add('wall',plan.paint,x,base/2-.24,z,a.distanceTo(p)+.09,base+.49,.25,yaw)
+      block(x,z,a.distanceTo(p),.25,yaw)
     }
+    const plaques=new T.Group()
+    plaques.position.set(plan.x,0,plan.z);root.add(plaques)
+    lobby(b.at(plan.x,0,plan.z),plaques,walls,rooms,{...plan,name,frame:atDoor(frame,plan.x,plan.z)})
     if(id===14884){
       const services=new Batch()
-      // The public reception occupies only the front portion of the lot.
-      for(let i=0;i<ring.length;i++){
-        if(i===4)continue
-        const a=ring[i],p=ring[(i+1)%ring.length]
-        const x=(a.x+p.x)/2,z=-(a.y+p.y)/2,yaw=Math.atan2(p.y-a.y,p.x-a.x)
-        b.add('wall',0xe8edee,x,1.51,z,a.distanceTo(p)+.11,3.55,.25,yaw)
-        block(x,z,a.distanceTo(p),.25,yaw)
-      }
       for(const [x,w] of [[-10.18,1.27],[7.63,6.37]]){
         b.box(0xe8edee,x,1.54,0,w,3.54,.23)
         block(x,0,w,.23)
       }
-      const plaques=new T.Group()
-      plaques.position.x=-2.55;root.add(plaques)
-      lobby(b.at(-2.55,0,0),plaques,walls,rooms,{
-        kind:'hall',name:'Prefeitura Municipal',frame:atDoor(frame,-2.55,0),width:14,depth:10,
-        gap:2.57,height:3.16,paint:0xe8edee
-      })
       cityHall(b,block,root,services)
       offices.add(services.build(m))
       root.add(offices)
     }
     if(id===13816)club(b,block)
     if(id===2329)liceu(b,block)
-    if(id===8272)school(b,block)
+    if(id===8272){
+      b.add('wall',plan.paint,18.24,1.92,-5.59,1.48,4.13,.65)
+      block(18.24,-5.59,1.48,.65)
+      school(b,block)
+    }
     if(id===2408)hotel(b,block,root,modern)
     root.add(b.build(m))
   }

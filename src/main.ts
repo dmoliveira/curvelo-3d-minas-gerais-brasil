@@ -199,14 +199,14 @@ function open(name:string) {
     case 'controls':show('Controles',`
       <p class="fine">Pressione uma vez para correr ou dar um sprint. Repita o comando para voltar a caminhar. No celular, toque em Correr ou Sprint.</p>
       ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
-      <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. No celular, use o controle à esquerda, arraste à direita e toque nas pegadas para mudar de velocidade.</p>
+      <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. Nos locais com entrada aberta, avance para entrar. Use E para ler a história.</p>
       <button class="gold" data-open="close">Entendi</button>`);break
     case 'settings':settings();break
     case 'about':show('Curvelo',`<small>v${version} · Made by Diego Marinho</small>
       <p>Passeio pelo centro de Curvelo, Minas Gerais. A cidade é uma interpretação artística do traçado atual, com referências de 1963.</p>
       <p>Pesquisa: <a href="${inventory}" target="_blank">Inventário de Curvelo</a>, <a href="${plan}" target="_blank">Plano Diretor</a> e <a href="${places[2].url}" target="_blank">Curvelo Notícias</a>.</p>
       <p>Ruas de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL). Relevo de Mapzen e USGS.</p>
-      <p>Contornos de Microsoft Global ML Building Footprints e Google Open Buildings. Alturas estimadas por satélite (Google, 2023) e usos aproximados com dados do IBGE (CNEFE, 2022). Fachadas e andares são interpretações.</p>
+      <p>Contornos de Microsoft Global ML Building Footprints e Google Open Buildings. Alturas estimadas por satélite (Google, 2023) e usos aproximados com dados do IBGE (CNEFE, 2022). Fachadas, andares, interiores e acessos são interpretações.</p>
       <p>Arte de abertura: Codex. Música: “Volta à praça”, renderizada com FluidSynth.</p>
       <a class="source" href="https://github.com/dmoliveira/WorldCurvelo3D/blob/main/SOURCES.md" target="_blank">Fontes e licenças</a>`);break
     case 'pause':show('Jornada pausada',`<div class="choices">

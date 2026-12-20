@@ -4,7 +4,7 @@ import {historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoCentre,fountainCentre,stadiums} from './placement'
+import {archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
@@ -347,17 +347,32 @@ function leque(root:T.Group,atlas:Streets,m:Materials,walls:Walls){
   root.add(b.build(m))
 }
 
-function coreto(b:Batch){
-  const ochre=0xcf9554
+function coreto(b:Batch,walls:Walls,rooms:Room[]){
+  const ochre=0xcf9554,block=barrier(walls,coretoFrame)
+  rooms.push({name:coretoName,frame:atDoor(coretoFrame,0,3),door:0,front:0,back:-6,width:6,
+    floor:2.04,lightHeight:2.3,octagonal:true,stairs:{width:2.2,run:3.52,landing:0}})
+  for(let j=0;j<12;j++){
+    const h=(j+1)*.17,z=6.29-j*.29
+    b.add('marble',cream,0,h/2,z/.84,2.57,h,.36)
+    for(const s of sides)b.box(ochre,s*1.25,h/2+.12,z/.84,.18,h+.24,.36)
+  }
+  for(const s of sides){
+    block(s*1.05,4.83,.16,3.5)
+    b.box(iron,s*1.25,1.99,5.62,.081,.083,4.39,0,0,.45)
+    for(let i=0;i<4;i++)b.add('post',iron,s*1.25,2.39-i*.549,3.95+i*1.13,.071,.94,.071)
+  }
   b.add('post',ochre,0,.92,0,7.4,1.84,7.4)
   b.add('post',cream,0,1.93,0,7.74,.22,7.74)
   for(let i=0;i<8;i++){
     const a=i*pi/4,side=b.at(0,0,0,a)
     side.box(ochre,0,.98,3.4,2.9,1.96,.28)
-    side.box(0xfff7dd,0,1.19,3.55,2.39,1.36,.13)
-    side.box(iron,0,1.11,3.64,.64,.53,.05)
-    side.box(white,0,2.46,3.55,2.78,1.05,.28)
-    side.box(cream,0,3.01,3.57,2.9,.16,.4)
+    if(i!==0){
+      side.box(0xfff7dd,0,1.19,3.55,2.39,1.36,.13)
+      side.box(iron,0,1.11,3.64,.64,.53,.05)
+      side.box(white,0,2.46,3.55,2.78,1.05,.28)
+      side.box(cream,0,3.01,3.57,2.9,.16,.4)
+      block(2.98*Math.sin(a),2.98*Math.cos(a),2.45,.27,a)
+    }
     side.box(ochre,1.41,3.53,3.49,.39,3.14,.44)
     side.box(cream,1.41,4.99,3.49,.57,.27,.58)
     side.box(white,0,5.12,3.57,3.13,.34,.68)
@@ -373,7 +388,7 @@ function archive(root:T.Group,m:Materials,walls:Walls,rooms:Room[]){
   const plaques=new T.Group()
   plaques.position.z=3.7;root.add(plaques)
   lobby(b.at(0,0,3.7),plaques,walls,rooms,{
-    kind:'archive',name:archiveName,frame:archiveFrame,width:9.2,depth:7.4,height:4.1,floor:.82,gap:1.79,paint:0xfffbee
+    kind:'archive',name:archiveName,frame:archiveFrame,width:9.2,depth:7.4,height:4.1,floor:.82,stairs:{width:2.2,run:1.78,landing:1.16},gap:1.79,paint:0xfffbee
   })
   b.add('brick',red,0,.26,.55,9.38,.64,8.73)
   b.box(ochre,0,.68,0,9.36,.24,7.6)
@@ -682,8 +697,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     streetSigns.push(child)
   }
   leque(site(53,-21,0),atlas,m,walls)
-  build(...coretoCentre,0,coreto).scale.set(.84,1,.84)
-  walls.add(...coretoCentre,6.35,6.35)
+  build(...coretoCentre,coretoFrame.yaw,b=>coreto(b,walls,rooms)).scale.set(.84,1,.84)
   const spray=fountain(site(...fountainCentre,0),atlas,m,walls)
   const cinema=site(cinemaFrame.east,cinemaFrame.south,cinemaFrame.yaw)
   cinema.scale.x=cinemaScale

@@ -1,5 +1,5 @@
 import {Optics} from './optics'
-import {inside,roomFloor,furnishLights,type Room} from './rooms'
+import {approach,inside,roomFloor,furnishLights,type Room} from './rooms'
 import * as T from 'three'
 import {City, elevation} from './city'
 import {clamp,materials,pi,random,Walls,type Materials} from './kit'
@@ -9,7 +9,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {archiveFrame,basilicaFrame,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
+import {cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -232,7 +232,9 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.city.update(...this.position)
     this.lastHUD=0
-    this.hint(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos',3000)
+    const open=this.sites.rooms.some(r=>r.name===place.name)
+    this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
+      :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
   hint(message:string,ms=2400) {
     const label=el('hint')
@@ -392,7 +394,7 @@ export class Game {
     if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${action}`
     if(this.room){
       el('street').textContent=this.room.name
-      el('region').textContent='Interior · Saída pela entrada principal'
+      el('region').textContent=this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior · Saída pela entrada principal'
       return
     }
     const local=this.sights.find(p=>p.name===this.destination.name&&distance(this.position,p.entry)<34)
@@ -411,10 +413,6 @@ export class Game {
     this.city.update(x,z)
     if(Date.now()>=this.nextSky)this.light()
     const ground=this.city.ground(x,z)
-    const [bx,bz]=basilicaFrame.local(x,z)
-    const [ax,az]=archiveFrame.local(x,z)
-    const stairs=Math.abs(bx)<11.8&&bz>21?clamp((24.1-bz)*.46,0,1.12)
-      :Math.abs(ax)<1.1&&az>0?clamp((2.94-az)*.46,0,.82):0
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
     const room=inside(this.sites.rooms,x,z)
     if(room!==this.room){
@@ -422,7 +420,7 @@ export class Game {
       this.room=room
     }
     const indoors=!!room||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
-    this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):stairs)+(prefs.bob?Math.sin(this.stride)*.032:0),z)
+    this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
     if(distance(this.position,this.lastShadow)>14){
       this.lastShadow=[x,z]

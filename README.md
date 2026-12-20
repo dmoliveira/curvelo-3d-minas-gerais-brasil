@@ -19,6 +19,8 @@
 
 **Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Visit the railway exhibits, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
+Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gate at **Escola Municipal Dr. Viriato Diniz Mascarenhas** to reach a classroom. Visit the tables inside **Curvelo Clube**, the shaded lobby at **Hotel Bandeirante** and the stairs of the **Coreto** in Praça Tiradentes. The [sources](SOURCES.md) explain where the models rely on interpretation.
+
 **Visit at local time.** Tap the clock beside **Hoje**, or choose **Configurações → Horário → Hora de Curvelo**. The sun and moon follow the current date in Curvelo. Choose a fixed hour to compare the two eras under the same light.
 
 The interface is in Brazilian Portuguese. For English landmark notes, enable **Configurações → Textos históricos em inglês**.
