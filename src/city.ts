@@ -1,6 +1,8 @@
 import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
 import {altarFrame} from './placement'
 import {openAltar} from './openAltar'
+import {squareStreet} from './plazaStreet'
+import {inSquare} from './plazaRows'
 import {cornerGate} from './voluntarios'
 import {terrace} from './terrace'
 import {canopyIds,forecourts,pumps} from './forecourts'
@@ -230,7 +232,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
-    if(retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
+    if(inSquare(px,pz)||retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
@@ -338,7 +340,7 @@ function directionArrow(b:Batch,link:Link,ground:Ground){
 // across the nave. Lay markings on the level sanctuary foundation in metres.
 function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
   const f=basilicaFrame
-  const edges:Pair[]=[[-36,20],[-24,20],[-17,22],[-11,23],[11,23],[20,22.3],[26,22.3],
+  const edges:Pair[]=[[-36,20],[-29,20.8],[-22,21.77],[-17,22],[-11,23],[11,23],[20,22.3],[26,22.3],
     [26,30.3],[21,30.3],[14,34],[6,44],[-1,40],[-9,34],[-19,39],[-24,42],[-36,27]]
   road.patch(edges.map(([x,z]):Pair=>{
     const [u,v]=f.world(x,z)
@@ -351,7 +353,7 @@ function saoGeraldo(b:Batch,road:Surface,ground:Ground,modern:boolean){
   function stripe(ax:number,az:number,bx:number,bz:number,color=white,w=.13){
     paint.box(color,(ax+bx)/2,.032,(az+bz)/2,w,.009,Math.hypot(bx-ax,bz-az),Math.atan2(bx-ax,bz-az))
   }
-  for(const [x,z,length,yaw] of [[23,26.27,7.5,0],[-17.8,19,5.57,pi/2-.023],[-30.8,24.1,7.5,-.025]]){
+  for(const [x,z,length,yaw] of [[23,26.27,7.5,0]]){
     const crossing=paint.at(x,0,z,yaw)
     crossing.box(0xa13834,0,.025,0,4.33,.007,length)
     for(let n=0;n<Math.floor(length/.81);n++)
@@ -839,6 +841,8 @@ export class City {
           }
           palmIsland(b,walls,ring,ground,this.era==='Hoje')
         }
+      }else if(id==='w558564710'&&this.era==='Hoje'){
+        sidewalk.patch(ring,ground,.097)
       }else if(id==='w558564711'){
         // The São Geraldo island is off-centre within the traffic loop.
         lawn.patch(ring,ground,.13)
@@ -1095,6 +1099,7 @@ export class City {
         continue
       }
       if(!dirt&&w>=5&&l>38&&this.era==='Hoje'&&distanceTo(link,x,z)<135) {
+        if(link.name==='Praça São Geraldo'&&!link.oneway)continue
         if(link.oneway){directionArrow(b,link,ground);continue}
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
@@ -1107,6 +1112,8 @@ export class City {
     }
     if(near(116,-720,230)){
       saoGeraldo(b,road,ground,this.era==='Hoje')
+      if(this.era==='Hoje'&&near(71,-750,205))
+        squareStreet(b,walls,ground,road,walk,plaza,this.lights,tree,near(71,-750,118))
       // Tree-covered part of the lot inside the Uberaba and Santo
       // Antônio da Estrada edges, clear of the rear roof detections.
       const garden:Pair[]=[[32,-32],[61,-31],[68,-24],[77,18],[32,18],[32,-32]]
@@ -1151,16 +1158,13 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!inSquare(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
-      if(this.era==='Hoje'&&u>38&&u<85&&v< -758&&v> -793){
-        const [a,c]=altarFrame.local(u,v)
-        if(Math.abs(a)<deck.outer+4.3&&c>=deck.back-6&&c<deck.start+12)return true
-      }
+      if(this.era==='Hoje'&&inSquare(u,v))return true
       const [px,pz]=palmsFrame.local(u,v)
       if(Math.abs(px)<55&&pz> -163&&pz<5)return true
       for(const frame of [basilicaFrame,matrizFrame]){
@@ -1304,7 +1308,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(inSquare(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue

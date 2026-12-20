@@ -5,6 +5,7 @@ import type {City} from './city'
 import {car,pickup,van} from './motor'
 import {idealWalk,lot} from './idealPlan'
 import {inGarden} from './centenaryPlan'
+import {inSquare,diagonal,portal} from './plazaRows'
 import {parkingSpots} from './placement'
 
 const ink=0x211e1b,ivory=0xffedcf
@@ -246,7 +247,7 @@ export class Life {
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)
       if(distance(a,player)>120&&distance(b,player)>120)continue
       const mid:Pair=[(a[0]+b[0])/2,(a[1]+b[1])/2]
-      if(period||!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
+      if(period||!inSquare(...mid)&&!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
         const lane=(n:number,k:number)=>{
@@ -264,6 +265,8 @@ export class Life {
       count++
     }
     if(!period){
+      walk(diagonal.world(5,-8.69),diagonal.world(62.2,-8.69),3)
+      walk(portal.world(24,12.652),portal.world(68,12.652),2)
       // Here the mapped road shoulder runs through two parking bays.
       // Keep both lines of pedestrians on the shop side of the rack.
       walk(lot.world(-23.595,3.153),lot.world(1.242,3.203),2)

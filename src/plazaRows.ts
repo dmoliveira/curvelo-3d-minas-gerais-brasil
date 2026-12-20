@@ -1,0 +1,35 @@
+import {squareEdges} from './placement'
+import type {Pair} from './places'
+
+export const {park:diagonal,nave:portal,rear:uberaba}=squareEdges
+export type Edge=typeof diagonal
+
+// Keep the centre clear. The 1 m canopy layer picks up the larger
+// crowns, including the one behind the roof. Smaller trees and recently
+// pruned ones follow the two curbs, with a gap at the two crossings.
+type Tree=[Edge,number,number,number,number]
+export const squareTrees:Tree[]=[
+  [diagonal,-10.164,-6.249,6.82,7.43],[uberaba,21.82,9.29,6.245,7.67],
+  [diagonal,.272,-6.24,5.63,6.23],[diagonal,9.26,-6.16,6.35,6.46],
+  [diagonal,19.46,-6.228,6.868,7.72],[diagonal,29.12,-6.17,7.138,7.74],
+  [diagonal,40.735,-6.139,6.628,7.419],[diagonal,51.452,-6.334,7.881,10.61],
+  [portal,9.862,5.46,5.15,5.612],[portal,19.914,5.371,7.5,8.69],
+  [portal,32.32,9.622,9.88,13.88],[portal,39.33,5.138,6.33,7.58],
+  [portal,47.34,10.296,8.321,10.814],[portal,56.27,5.147,5.953,5.87],
+  [uberaba,48.724,5.445,6.086,6.816]
+]
+export const seedlings:Pair[]=[[30.615,5.052],[40.765,5.02]]
+export const seats:[Edge,number,number][]=[
+  [diagonal,-6.44,-6.321],[diagonal,3.353,-6.4],[diagonal,12.406,-6.388],
+  [diagonal,22.595,-6.38],[diagonal,32.411,-6.342],[diagonal,43.41,-6.411],
+  [diagonal,54.664,-6.327],[portal,13.315,5.39],[portal,22.82,5.531],
+  [portal,30.439,6.532],[portal,35.26,6.556],[portal,45.636,5.242],[portal,50.083,5.223],
+  [portal,59.35,5.256]
+]
+export const imageSeat:Pair=[71.386,7.406]
+
+export function inSquare(x:number,z:number){
+  if(x<25||x>108||z< -798||z> -711)return false
+  const [a,b]=diagonal.local(x,z)
+  return a<81.16&&b<7.77&&portal.local(x,z)[1]>-3.411&&uberaba.local(x,z)[1]>-1.219
+}

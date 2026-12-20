@@ -1,4 +1,5 @@
 import type {Streets} from './places'
+import {squareJunction,diagonalWidth} from './plazaPlan.ts'
 
 // IBGE sector 095, block faces 020-003 and 022-001. Project the ends
 // of the lane onto the two existing street lines. The walking width is
@@ -41,7 +42,12 @@ export function avenueRoads(atlas:Streets):Streets{
         [width,line.slice(1),levindo,id+'-west',surface,dir])
     }else if(id==='w159181431'||id==='w1417281469')
       roads.push([width,line,levindo,id,surface,dir])
-    else roads.push(row)
+    // Praça São Geraldo. Keep all three approaches on the same node.
+    // The old connection forced the diagonal into the edge of the garden.
+    else if(id==='w261081386'||id==='w261080652'||id==='w261080653'){
+      const approach=line.map(p=>p[0]===8645&&p[1]===-71435?squareJunction:p)
+      roads.push([id==='w261081386'?diagonalWidth:width,approach,row[2],id,surface,dir])
+    }else roads.push(row)
   }
   roads.push(alley)
   return {...atlas,roads}

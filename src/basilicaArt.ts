@@ -198,12 +198,65 @@ function light(red:boolean){
   return new T.MeshBasicMaterial({map:painted(c),alphaTest:.5})
 }
 
+// A small votive panel at the three-way entrance to the square.
+// Drawn with the same flat washes and gold edges as the aisle panels.
+function votive(){
+  const c=surface(256,416),gold='#dfb66a',brown='#422a2a',paper='#fbe6b2'
+  const haze=c.createRadialGradient(151,112,10,106,146,295)
+  haze.addColorStop(0,paper);haze.addColorStop(.6,'#c2976f');haze.addColorStop(1,'#684439')
+  c.fillStyle=haze;c.fillRect(0,0,256,416)
+  c.strokeStyle=paper;c.lineWidth=3;c.strokeRect(6,6,244,404)
+  for(let i=0;i<39;i++){
+    const a=i*.161
+    shape(c,'#fbefc366',142,106,142+135*Math.cos(a),106+135*Math.sin(a),
+      142+129*Math.cos(a+.062),106+129*Math.sin(a+.062))
+  }
+  disc(c,gold,141,109,78)
+  disc(c,paper,141,109,74)
+  disc(c,'#f5d492',141,109,71)
+  c.save()
+  c.translate(143,112);c.rotate(-.303)
+  disc(c,brown,0,-9,47)
+  for(let i=0;i<9;i++)disc(c,'#522d25',40*Math.cos(i*.4-3),38*Math.sin(i*.4-3)-11,12)
+  shape(c,'#b26b48',-30,18,-17,65,28,66,25,9)
+  shape(c,'#e5a576',-37,-21,-15,-30,18,-26,32,-6,20,27,-3,42,-22,40,-37,15)
+  shape(c,'#f8c68f',-35,-21,-6,-27,-12,5,-23,12,-10,15,-13,36,-23,35,-35,15)
+  shape(c,'#804532',-33,-6,-26,-9,-19,-6,-26,-4)
+  shape(c,'#804532',-8,-7,2,-11,17,-6,4,-7,-4,-3)
+  shape(c,brown,-7,0,9,-1,-2,3)
+  shape(c,brown,-30,0,-19,1,-25,3)
+  shape(c,'#9f5137',-21,23,1,20,-10,25)
+  c.restore()
+  shape(c,'#30222a',33,401,34,248,51,193,111,169,172,160,210,186,234,258,232,404)
+  shape(c,'#684036',43,401,48,251,67,194,99,187,65,255,61,404)
+  shape(c,'#684036',141,192,205,185,175,298,208,400,132,397,158,293)
+  shape(c,'#442534',163,221,206,184,186,305)
+  shape(c,paper,116,171,166,163,149,178,123,182)
+  c.save()
+  c.translate(101,246);c.rotate(-.479)
+  c.fillStyle=gold;c.fillRect(-11,-139,22,275);c.fillRect(-57,-92,114,22)
+  c.fillStyle='#35282c';c.fillRect(-9,-137,18,271);c.fillRect(-55,-90,110,18)
+  c.restore()
+  for(const [x,y,s] of [[140,219,-1],[95,288,1]]){
+    c.save()
+    c.translate(x,y);c.scale(s,1)
+    shape(c,'#251f29',-73,103,-35,0,6,12,-29,91)
+    shape(c,'#75473e',-23,29,-34,51,-51,64,-42,15)
+    shape(c,'#dc9269',-26,7,4,-15,27,-9,21,16,-18,27)
+    for(let j=0;j<4;j++)shape(c,'#f7c791',4,-15+j*7,44-j*6,-25+j*9,40-j*6,-17+j*9,0,-8+j*7)
+    c.restore()
+  }
+  for(let i=0;i<8;i++)star(c,22+30*i,390,i%2?6:10,gold,paper)
+  for(let i=0;i<4;i++)star(c,31+(i%2)*194,34+308*(i>>1),13,gold,paper)
+  return new T.MeshStandardMaterial({map:painted(c),roughness:.85})
+}
+
 export function basilicaArt(){
   const panel=new T.PlaneGeometry()
   return {
     apse:[apse(true),new T.MeshStandardMaterial({map:canopy(),roughness:.71,side:T.DoubleSide})],
     drape:[apse(false),new T.MeshStandardMaterial({roughness:.719,side:T.DoubleSide})],
-    aisle:[panel,aisle()],
+    votive:[panel,votive()],aisle:[panel,aisle()],
     ruby:[panel,light(true)],sapphire:[panel,light(false)]
   } as const
 }

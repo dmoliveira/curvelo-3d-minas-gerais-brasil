@@ -22,6 +22,8 @@ try{
     g.pause()
     const {cartography}=await import('/src/cartography.ts')
     const {altarFrame:f,plazaViews}=await import('/src/placement.ts')
+    const {diagonal,portal,uberaba,imageSeat,seedlings,seats,squareTrees}=await import('/src/plazaRows.ts')
+    const {rise,squareTables}=await import('/src/raised.ts')
     const {deck,lane,stageBarriers}=await import('/src/plazaPlan.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const local=()=>f.local(...g.position)
@@ -43,6 +45,14 @@ try{
         last=h
       }
       check(Math.abs(last-deck.rise)<.001,'Landing height')
+    }
+    for(const [f,x,z] of [...seats,...squareTrees,[portal,...imageSeat],...seedlings.map(p=>[uberaba,...p])]){
+      const p=f.world(x,z)
+      check(g.city.walls.blocked(...p)&&map.obstructed(p),'Furniture '+p)
+    }
+    for(const {x,z,u,v} of squareTables)for(let i=0;i<=100;i++){
+      const p=[x+(u-x)*i/100,z+(v-z)*i/100]
+      check(clear(p)&&Math.abs(g.city.streetLevel(...p)-g.city.ground(...p)-rise)<.001,'Crossing '+p)
     }
     let trips=0
     for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
@@ -69,6 +79,18 @@ try{
       g.pace=pace
       move('KeyW',8)
       check(local()[1]>deck.lip&&Math.abs(level(g.position)-.348)<.001,'Lower terrace')
+      // From the park side, ascend the first zebra crossing. Turn around
+      // the slab bench and cross again at the church. Follow the paved
+      // centre back to the east ramp of the outdoor altar.
+      const fork=diagonal.world(62.185,-9.74),corner=portal.world(74.02,9.279)
+      g.travel({...linked,custom:true,spawn:diagonal.world(62.185,8.56)})
+      g.pace=pace
+      for(const p of [fork,corner,portal.world(74.02,-3.89),corner,fork,diagonal.world(53,-10.561),linked.spawn]){
+        const dx=p[0]-g.position[0],dz=p[1]-g.position[1]
+        g.yaw=Math.atan2(-dx,-dz)
+        move('KeyW',Math.hypot(dx,dz))
+        check(Math.hypot(...p.map((v,i)=>v-g.position[i]))<.012,'Blocked approach to '+p)
+      }
       trips++
     }
     const point=f.world(.557,1.486)
@@ -83,5 +105,5 @@ try{
   })
   assert.deepEqual(errors,[])
   assert.equal(result.trips,9)
-  console.log('Both ramps and lower terrace at three speeds and frame rates, pin and era changes OK')
+  console.log('Park, two crossings, lower terrace and both ramps at three speeds and frame rates, pin and era changes OK')
 }finally{await browser.close()}

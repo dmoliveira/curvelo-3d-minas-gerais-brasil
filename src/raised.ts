@@ -29,6 +29,13 @@ export const decks=[
   [217.297,-365.811,225.987,-362.722,11]
 ].map(shape)
 
+// The diagonal by the bus stop and the one-way street by the western
+// portal are separate crossings. Both lead onto the paved square.
+export const squareTables=[
+  [86.805,-727.049,79.034,-719.751,12],
+  [105.677,-724.184,98.611,-722.823,8]
+].map(shape)
+
 // The red crossing in Rua Sica Pio Fernandes links the two corners.
 export const sicaTable=shape([181.414,-238.738,178.983,-231.049,9])
 
@@ -63,6 +70,8 @@ function rampHeight({x:a,z:b,c,s,length}:ReturnType<typeof shape>,x:number,z:num
 // Use the same approach slopes for shoes, wheels and paint. The fringe
 // at the long sides continues into the cuts in the curb on either side.
 export function crossingHeight(x:number,z:number){
+  if(x>75&&x<108&&z> -731&&z< -714)
+    return rise*Math.max(rampHeight(squareTables[0],x,z),rampHeight(squareTables[1],x,z))
   if(x>=165&&x<=176&&z>=-320&&z<=-311)return churchHeight(x,z)
   if(x>=175&&x<=186&&z>=-241&&z<=-228)return rise*rampHeight(sicaTable,x,z)
   if(x<145||x>241||x>178&&x<210||z< -401||z> -357)return 0

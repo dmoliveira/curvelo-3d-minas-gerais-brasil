@@ -1,0 +1,202 @@
+import {Matrix4} from 'three'
+import {pi,type Batch,type Walls} from './kit'
+import type {Pair} from './places'
+import type {Ground} from './landmarks'
+import type {Surface} from './city'
+import {busSign} from './busStop'
+import {crossing,raisedSign} from './travessia'
+import {squareTables} from './raised'
+import {markings} from './pedroStreet'
+import {car,motorcycle,pickup} from './motor'
+import {sides} from './plazaPlan'
+import {diagonal,portal,uberaba,seats,squareTrees,seedlings,imageSeat,type Edge} from './plazaRows'
+
+const stone=0xede7d9,iron=0x353b3e,steel=0x878982,paint=0xf5edda,amber=0xe6ad42
+const charcoal=0x29333b,mist=0xe8e5de,silver=0xa4a19d
+type Tree=(b:Batch,h:number,bloom:boolean,seed:number,d:number,near:boolean,clearance:number)=>void
+function slab(b:Batch){
+  b.add('marble',stone,0,.47,0,2.071,.12,.477)
+  for(const s of sides)b.box(0xd4cabc,.644*s,.19,0,.19,.479,.379)
+}
+
+function panel(b:Batch){
+  slab(b)
+  b.add('post',steel,0,1.543,0,.166,3.095,.166)
+  const frame=b.at(0,3.457,0,pi*.5+.204)
+  frame.box(iron,0,0,0,1.342,2.154,.128)
+  for(const s of sides){
+    const face=frame.at(0,0,0,s<0?pi:0)
+    face.add('votive',0xffffff,0,0,.071,1.296,2.106,1)
+    face.box(steel,.646,-.022,.089,.036,2.152,.051)
+  }
+}
+
+function twinLight(b:Batch,sign:boolean){
+  b.add('tapered',0x9b9b91,0,4.971,0,.289,10.371,.289)
+  for(const s of sides){
+    b.box(steel,1.163*s,10.391,0,2.425,.112,.113,0,s*.241)
+    b.add('body',iron,s*2.47,10.685,0,.972,.162,.378)
+    b.add('light',0xffefcb,s*2.47,10.61,0,.839,.097,.32)
+  }
+  if(!sign)return
+  b.box(stone,0,2.969,.145,.513,.843,.057)
+  b.add('disk',0xc52f29,0,3.111,.187,.448,.448,1)
+  b.add('disk',stone,0,3.111,.193,.344,.344,1)
+  b.letters('E',iron,0,3.111,.205,.142,.21)
+  b.box(0xc42f27,0,3.111,.21,.046,.398,.014,0,-.794)
+  b.add('body',iron,0,2.737,.192,.315,.049,.021)
+  b.add('body',iron,-.041,2.648,.192,.231,.043,.019)
+}
+
+function streetFurniture(b:Batch,walls:Walls,ground:Ground,lights:Pair[],tree:Tree,close:boolean){
+  const site=(f:Edge,x:number,z:number,w:number,d:number,a=0)=>{
+    const [u,v]=f.world(x,z),yaw=a+f.yaw
+    walls.add(u,v,w,d,yaw)
+    return b.at(u,ground(u,v),v,yaw)
+  }
+  for(const [f,x,z] of seats)slab(site(f,x,z,2.071,.477))
+  panel(site(portal,...imageSeat,2.071,.477))
+  for(const [i,[f,x,z,h,d]] of squareTrees.entries()){
+    const bed=site(f,x,z,.5,.5)
+    bed.box(0x7f624a,0,.008,0,1.16,.074,1.186)
+    for(const s of sides){
+      bed.box(stone,.587*s,.044,0,.087,.091,1.246)
+      bed.box(stone,0,.044,.582*s,1.144,.091,.088)
+    }
+    tree(bed,h,false,635+i*91,d,close,2.438)
+  }
+  for(const [i,[x,z]] of seedlings.entries()){
+    const bed=site(uberaba,x,z,.66,.66)
+    tree(bed,2.567,false,356+i,1.331,close,1.522)
+    for(let j=0;j<4;j++){
+      const side=bed.at(0,0,0,j*pi/2)
+      side.box(iron,.31,.911,.31,.042,1.861,.042)
+      for(const h of [.236,1.154,1.784])side.box(iron,0,h,.31,.631,.043,.038)
+      if(close)for(let k=-2;k<=2;k++)side.box(steel,k*.103,.99,.31,.024,1.594,.028)
+    }
+  }
+  for(const [f,x,z] of [[diagonal,61.402,-7.279],[diagonal,37.885,-6.738],
+    [diagonal,15.831,-6.43],[portal,42.356,5.276],[uberaba,23.435,5.464]] as const){
+    twinLight(site(f,x,z,.27,.27,f===diagonal?pi/2:-pi/2),x>60)
+    lights.push(f.world(x,z))
+  }
+  for(const s of sides){
+    const pole=site(diagonal,62.185-s*1.943,5.856*s,.083,.083,-s*pi/2)
+    pole.add('post',iron,0,1.594,0,.078,3.443,.078)
+    raisedSign(pole)
+  }
+  for(const x of [47.353,58.477]){
+    const p=site(diagonal,x,-5.886,.082,.082,pi/2-.09)
+    p.add('post',iron,0,1.367,0,.078,2.812,.078)
+    busSign(p,0x1a487f)
+  }
+}
+
+function parking(b:Batch,walls:Walls,ground:Ground){
+  // The public side entrance and the foot of its ramp stay free.
+  const cars:[Edge,number,number,number,number,('pickup'|'crew'|'classic'|'wagon')?][]=[
+    [portal,67.672,-1.926,1,0xf5e3bb,'classic'],[portal,62.457,-1.89,1,charcoal,'wagon'],
+    [portal,50.254,-1.936,1,silver],[portal,43.244,-1.931,1,0x792233],
+    [portal,64.76,2.933,-1,0x484445,'crew'],[portal,59.55,2.946,-1,charcoal,'wagon'],
+    [portal,50.16,2.96,-1,0x38484c],[portal,42.752,2.912,-1,silver,'wagon'],
+    [portal,36.913,2.985,-1,mist],[portal,30.817,2.933,-1,0x852421],
+    [portal,24.538,2.948,-1,0x76787a,'wagon'],
+    [diagonal,33.358,-4.071,-1,mist],[diagonal,27.876,-4.068,-1,0x373739],
+    [diagonal,22.336,-4.074,-1,silver],[diagonal,16.154,-4.035,-1,charcoal],
+    [diagonal,9.755,-4.131,-1,mist,'wagon'],[diagonal,4.082,-4.083,-1,0x171f2a],
+    [diagonal,55.177,4.098,1,charcoal,'wagon'],[diagonal,48.59,4.135,1,silver],
+    [diagonal,39.92,4.134,1,0x24313e],[diagonal,34.575,4.096,1,0x35383a],
+    [diagonal,26.838,4.045,1,mist,'crew'],[diagonal,20.666,4.134,1,0x434040,'pickup'],
+    [diagonal,14.243,4.023,1,mist],[diagonal,8.642,4.012,1,0x565451],
+    [uberaba,33.318,2.337,-1,0x343331]
+  ]
+  function parked(f:Edge,a:number,c:number,yaw:number,w:number,d:number){
+    const [x,z]=f.world(a,c),dx=Math.sin(yaw),dz=Math.cos(yaw)
+    const y=ground(x,z)
+    const slope=(ground(x-dx,z-dz)-ground(x+dx,z+dz))*.5
+    const vehicle=b.at(x,y+.023,z,yaw)
+    vehicle.transform.multiply(new Matrix4().makeRotationX(Math.atan(slope)))
+    walls.add(x,z,w,d,yaw)
+    return vehicle
+  }
+  for(const [f,x,z,dir,color,kind] of cars){
+    const truck=kind==='pickup'||kind==='crew'
+    const vehicle=parked(f,x,z,f.yaw+dir*pi/2,kind==='classic'?1.61:1.821,truck?4.512:4.074)
+    if(truck)pickup(vehicle,color,kind==='crew')
+    else car(vehicle,color,kind==='classic',kind==='wagon')
+  }
+  for(let i=0;i<10;i++){
+    const a=uberaba.yaw-.223+i%3*.098
+    motorcycle(parked(uberaba,14.937+i*1.238,2.537,a,.711,1.98),
+      [0x25282a,0x453f3a,0xab343b,0x35516c,0x721923][i%5])
+  }
+}
+
+function edging(b:Batch,ground:Ground,f:Edge,a:number,c:number,start:number,end:number){
+  const length=Math.hypot(c-a,end-start),n=Math.ceil(length/1.581)
+  const at=(j:number)=>f.world(a+(c-a)*j/n,start+(end-start)*j/n)
+  for(let i=0;i<n;i++){
+    const [x,z]=at(i),[u,v]=at(i+1),h=ground(x,z),k=ground(u,v)
+    b.box(stone,(x+u)/2,(h+k)/2+.023,(z+v)/2,Math.hypot(length/n,k-h)+.008,.166,.178,
+      Math.atan2(z-v,u-x),Math.atan2(k-h,length/n))
+  }
+}
+
+export function squareStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,walk:Surface,plaza:Surface,
+                            lights:Pair[],tree:Tree,close:boolean){
+  // Keep the east kerb beside the nave. The extra parking width is
+  // entirely on the plaza side, including on the rear one-way road.
+  road.grid(...portal.world(40.42,3.528),75.48,1.335,portal.yaw,.014,ground,1.325)
+  road.grid(...uberaba.world(32.94,3.334),54.82,.943,uberaba.yaw,.014,ground,1.131)
+  walk.grid(...diagonal.world(37.765,7.693),66.572,4.813,diagonal.yaw,-.026,ground,1.515)
+  walk.grid(...diagonal.world(32.282,-6.883),73.382,3.176,diagonal.yaw,-.026,ground,1.626)
+  streetFurniture(b,walls,ground,lights,tree,close)
+  parking(b,walls,ground)
+  for(const deck of squareTables)crossing(b,ground,deck)
+  for(const s of sides){
+    const edge=s*5.397
+    edging(b,ground,diagonal,s<0?-18.4:6.462,59.39,edge,edge)
+    edging(b,ground,diagonal,64.975,s<0?69.83:75.44,edge,edge)
+    const side=s<0?-3.076:4.247
+    edging(b,ground,portal,4.73,71.219,side,side)
+    if(s<0)edging(b,ground,portal,76.809,77.434,side,side)
+  }
+  const end:Pair[]=[diagonal.world(69.83,-5.397),[92.68,-721.053],[93.35,-720.753],
+    [96.724,-720.029],[97.569,-720.087],[98.248,-720.439],[98.801,-721.045],portal.world(76.809,4.247)]
+  // Round the point where a rectangular road segment would cut across
+  // the plaza and clip the foot of the sign.
+  for(let i=1;i<end.length;i++){
+    const [a,c]=portal.local(...end[i-1]),[u,v]=portal.local(...end[i])
+    edging(b,ground,portal,a,u,c,v)
+  }
+  plaza.patch([...end,portal.world(74.984,4.247),[91.897,-723.817]]
+    .map(([x,z]):Pair=>[x*100,z*100]),ground,.027,1.446)
+  edging(b,ground,uberaba,7.98,59.433,3.837,3.837)
+  const mark=markings(b,ground)
+  for(const s of sides){
+    for(const [a,c] of [[3.417,59.353],[65.031,73.084]])
+      mark(...diagonal.world(a,.133*s),...diagonal.world(c,.133*s),.112,amber)
+    const x=62.185+3.546*s
+    mark(...diagonal.world(x,0),...diagonal.world(x,-4.658*s),.312)
+    for(let a=6.42;a<54;a+=4.523)
+      mark(...diagonal.world(a,s*2.936),...diagonal.world(a+1.616,s*2.936),.081,0xcfc7b2)
+  }
+  for(const x of [51.297,55.989]){
+    const [u,v]=diagonal.world(x,-4.036)
+    const sign=b.at(u,ground(u,v)+.044,v,diagonal.yaw+pi/2)
+    sign.transform.multiply(new Matrix4().makeRotationX(-pi/2))
+    sign.letters('ÔNIBUS',0xe2d8c1,0,0,0,1.79,2.43)
+  }
+  for(let j=0;j<=10;j++)mark(...uberaba.world(14.61+j*1.238,1.224),...uberaba.world(14.257+j*1.238,3.564),.083)
+  mark(...uberaba.world(14.61,1.224),...uberaba.world(26.99,1.224),.081)
+  // Rectangular edge of the parking row, ending at the crosswalk.
+  for(const z of [1.762,4.011])mark(...portal.world(58.122,z),...portal.world(71.14,z),.089)
+  for(const a of [60.921,66.546,67.716,68.857,69.992,71.134])
+    mark(...portal.world(a,1.766),...portal.world(a,4.014),.094)
+  const paintLine=(a:Pair,c:Pair)=>mark(...a,...c,.229,0xd7cba9,.002)
+  paintLine(uberaba.world(35.27,20.144),diagonal.world(64.833,-6.106))
+  paintLine(uberaba.world(41.381,20.144),diagonal.world(68.645,-6.127))
+  paintLine(uberaba.world(47.493,20.144),portal.world(75.94,7.243))
+  mark(...diagonal.world(65.179,-4.82),...diagonal.world(69.807,-4.82),.119,paint)
+  mark(...diagonal.world(65.147,4.823),...diagonal.world(74.434,4.823),.123,paint)
+}

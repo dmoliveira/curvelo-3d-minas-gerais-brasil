@@ -64,6 +64,21 @@ function slabs(b:Batch,ground:Ground){
   }
 }
 
+export function raisedSign(pole:Batch){
+  pole.box(0x595757,0,3.004,0,.801,1.051,.062)
+  pole.box(amber,0,3.004,.045,.76,1.009,.061)
+  pole.box(ink,0,3.148,.083,.502,.502,.015,0,pi/4)
+  pole.box(amber,0,3.148,.103,.447,.447,.019,0,pi/4)
+  pole.add('disk',ink,-.017,3.291,.126,.096,.096,1)
+  pole.box(ink,0,3.157,.132,.066,.177,.012,0,.318)
+  for(const s of [-1,1]){
+    pole.box(ink,s*.049,3.047,.138,.038,.16,.013,0,s*.628)
+    pole.box(ink,s*.084,3.194,.138,.032,.16,.013,0,s*.872)
+  }
+  pole.letters('TRAVESSIA',ink,0,2.756,.099,.651,.122)
+  pole.letters('ELEVADA',ink,0,2.616,.099,.585,.116)
+}
+
 function signs(b:Batch,walls:Walls,ground:Ground){
   const post=(x:number,z:number,h:number,yaw:number)=>{
     const base=b.at(x,ground(x,z)+.113,z,yaw)
@@ -80,18 +95,7 @@ function signs(b:Batch,walls:Walls,ground:Ground){
   arrow.box(ink,.161,2.386,.083,.084,.281,.028)
   for(const [x,z,yaw] of [[161.542,-393.465,pi-.134],[165.641,-387.877,.582],[161.061,-385.244,1.662]]){
     const pole=post(x,z,3.447,yaw)
-    pole.box(0x595757,0,3.004,0,.801,1.051,.062)
-    pole.box(amber,0,3.004,.045,.76,1.009,.061)
-    pole.box(ink,0,3.148,.083,.502,.502,.015,0,pi/4)
-    pole.box(amber,0,3.148,.103,.447,.447,.019,0,pi/4)
-    pole.add('disk',ink,-.017,3.291,.126,.096,.096,1)
-    pole.box(ink,0,3.157,.132,.066,.177,.012,0,.318)
-    for(const s of [-1,1]){
-      pole.box(ink,s*.049,3.047,.138,.038,.16,.013,0,s*.628)
-      pole.box(ink,s*.084,3.194,.138,.032,.16,.013,0,s*.872)
-    }
-    pole.letters('TRAVESSIA',ink,0,2.756,.099,.651,.122)
-    pole.letters('ELEVADA',ink,0,2.616,.099,.585,.116)
+    raisedSign(pole)
     if(z< -391){
       pole.box(ink,0,.584,.046,.774,1.11,.099)
       pole.letters('MOTO',chalk,0,.908,.105,.605,.298)

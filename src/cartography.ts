@@ -1,5 +1,6 @@
 import {altarPark,deck,stageBarriers} from './plazaPlan'
 import {altarFrame} from './placement'
+import {inSquare,squareTrees,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
@@ -32,6 +33,8 @@ export class Cartography {
   memorials=new Path2D()
   openAltar=new Path2D()
   pavedSquare=new Path2D()
+  squareCrowns=new Path2D()
+  furniture=new Path2D()
   median=new Path2D()
   grass=new Path2D()
   footpaths=new Path2D()
@@ -62,6 +65,20 @@ export class Cartography {
       obstacle.rect(x-w/2,z-d/2,w,d)
       this.memorials.addPath(obstacle,stage)
     }
+    const solid=(x:number,z:number,yaw:number,w:number,d:number)=>{
+      const p=new Path2D()
+      p.rect(-w/2,-d/2,w,d)
+      this.furniture.addPath(p,new DOMMatrix().translate(x,z).rotate(-yaw*180/Math.PI))
+    }
+    for(const [f,u,v,,d] of squareTrees){
+      const [x,z]=f.world(u,v)
+      solid(x,z,f.yaw,.5,.5)
+      this.squareCrowns.moveTo(x+d/2,z)
+      this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
+    }
+    for(const p of seedlings)solid(...uberaba.world(...p),uberaba.yaw,.66,.66)
+    for(const [f,u,v] of seats)solid(...f.world(u,v),f.yaw,2.071,.477)
+    solid(...portal.world(...imageSeat),portal.yaw,2.071,.477)
     for(const bed of parkBeds)this.lawns.addPath(path(bed))
     for(const site of [centenary,santo]){
       const block=new Path2D(),{at,width:w,depth:d,yaw}=site
@@ -86,12 +103,14 @@ export class Cartography {
       wood:this.parks,stadium:this.grounds,fitness_station:this.recreation,playground:this.recreation
     }
     for(const [id,kind,ring] of atlas.plots){
+      if(id==='w558564710'){this.median.addPath(path(ring));continue}
       // The gym is tagged as a pitch, but the roof is visible from above.
       if(id!=='w550313158')surfaces[kind].addPath(path(ring))
     }
     for(const [cell,crowns] of Object.entries(blocks.canopy)){
       const tile=new Path2D()
       for(const [x,z,,d] of crowns){
+        if(inSquare(x+.5,z+.5))continue
         tile.moveTo(x+.5+d/20,z+.5)
         tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
       }
@@ -230,7 +249,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
-    if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||outsideGate(x,z)))return true
+    if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||inside(this.furniture)||outsideGate(x,z)))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
       const tile=this.cells.get(i+':'+j)
@@ -297,6 +316,8 @@ export class Cartography {
       ctx.fillStyle='#c5ad81';ctx.fill(this.openAltar)
       ctx.fillStyle='#fff0cf';ctx.fill(this.memorials)
       ctx.fillStyle='#305f3c';ctx.fill(this.palms)
+      if(scale>=.55)ctx.fill(this.squareCrowns)
+      if(scale>=1.75){ctx.fillStyle='#eee3c9';ctx.fill(this.furniture)}
     }
     ctx.fillStyle='#a88661';ctx.fill(this.recreation)
     if(scale>=.55){

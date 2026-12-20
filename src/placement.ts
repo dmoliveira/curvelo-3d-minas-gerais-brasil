@@ -1,5 +1,5 @@
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
-import {deck,lane,platformName,rampName as plazaRamp} from './plazaPlan.ts'
+import {deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
 import {gardenViews} from './centenaryPlan.ts'
 import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
@@ -54,6 +54,12 @@ export const basilicaEntries=[
     at:basilicaFrame.world(-12.886,stairDoor),entry:basilicaFrame.world(-11.6,flightZ),
     spawn:basilicaFrame.world(-17.934,flightZ),pitch:.143}
 ]
+// The diagonal and eastern approaches start at their northern ends.
+export const squareEdges={
+  park:frontage([40.35,-768.73],[squareJunction[0]/100,squareJunction[1]/100],0,0),
+  nave:frontage([88.73,-796.3],[104.3,-715.47],0,0),
+  rear:frontage([23.74,-788.68],[88.73,-796.3],0,0)
+}
 // The open roof in IBGE sector 187 sits in front of Rua Uberaba.
 export const altarFrame=frontage([56.738,-773.383],[77.027,-775.777],6.021)
 export const plazaViews=[

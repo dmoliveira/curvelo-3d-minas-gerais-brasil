@@ -1,5 +1,10 @@
 import type {Pair} from './places'
 
+// Shared junction of the diagonal, the road in front of the church and
+// the southbound branch. Centimetres, following the wedge on IBGE 187.
+export const squareJunction:Pair=[9047,-71536]
+export const diagonalWidth=10.66
+
 // Approximate plan in metres. South faces the roundabout. The eastern
 // approach is opposite the back of the church, the west one faces the park.
 export const deck={
