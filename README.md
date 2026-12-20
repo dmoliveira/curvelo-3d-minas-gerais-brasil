@@ -15,7 +15,9 @@
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 20 extra destinations in **Hoje** and 16 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 21 extra destinations in **Hoje** and 17 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+
+**Walk inside.** Choose **Museu da Cidade** or **Biblioteca Pública Infantil** on the map and walk forward through the door under the sign. Visit the railway exhibits, then follow the stairs at **Acervo Municipal Newton Corrêa**. Look for the public counters at **Prefeitura Municipal**, **Terminal Rodoviário** and **Hotel Marabá**, or walk down the produce aisle at **Supermercados Marques Center**. The compass points back to your chosen entrance.
 
 **Visit at local time.** Tap the clock beside **Hoje**, or choose **Configurações → Horário → Hora de Curvelo**. The sun and moon follow the current date in Curvelo. Choose a fixed hour to compare the two eras under the same light.
 
@@ -104,7 +106,7 @@ node scripts/capture.mjs
 node scripts/play.mjs
 ```
 
-With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (26 in **Hoje**, 22 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the README screenshots from the production preview, run `node scripts/gallery.mjs`.
+With the **development** server running, `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route and all arrival points (27 in **Hoje**, 23 in **1963**), including the approaches to the five rebuilt façades and four modern shops. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras. Substitute the actual Vite port. To refresh the README screenshots from the production preview, run `node scripts/gallery.mjs`.
 
 ## 🌎 How the city works
 

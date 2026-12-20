@@ -8,7 +8,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {basilicaFrame,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
+import {archiveFrame,basilicaFrame,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights,stores} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -399,7 +399,9 @@ export class Game {
     if(Date.now()>=this.nextSky)this.light()
     const ground=this.city.ground(x,z)
     const [bx,bz]=basilicaFrame.local(x,z)
-    const stairs=Math.abs(bx)<11.8&&bz>21?clamp((24.1-bz)*.46,0,1.12):0
+    const [ax,az]=archiveFrame.local(x,z)
+    const stairs=Math.abs(bx)<11.8&&bz>21?clamp((24.1-bz)*.46,0,1.12)
+      :Math.abs(ax)<1.1&&az>0?clamp((2.94-az)*.46,0,.82):0
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
     const room=inside(this.sites.rooms,x,z)
     if(room!==this.room){

@@ -32,7 +32,7 @@ try{
         const view=[...places,...g.sights].find(p=>p.name===name)
         if(!view)throw Error('Missing destination '+name)
         g.travel(view)
-        if(room.church){
+        {
           g.pace=1;advance('KeyW',Math.ceil(Math.hypot(view.spawn[0]-view.entry[0],view.spawn[1]-view.entry[1])*60/8.2)+34)
           test(inside(g.sites.rooms,...g.position)===room,'from the map viewpoint')
         }
@@ -57,6 +57,6 @@ try{
     return {errors,checks}
   })
   console.log(results.checks.length,'room and era combinations at three speeds')
-  assert(results.checks.length>=4)
+  assert(results.checks.length===18)
   assert.deepEqual(results.errors,[])
 }finally{await browser.close()}

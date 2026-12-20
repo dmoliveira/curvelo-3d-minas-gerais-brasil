@@ -79,8 +79,7 @@ async function desktop() {
   await key('t')
   assert.match(await guide.innerText(),/São Geraldo/)
   await key('m')
-  // This approach is perpendicular to the face of the city hall. The basilica
-  // starts on a diagonal, where continued forward input slides along the wall.
+  // The entrance at 487 is aligned with the reception desk.
   await p.locator('.place').nth(3).click()
   await p.keyboard.down('w')
   await p.waitForFunction(()=>parseInt(document.querySelector('#guide').innerText.split('·')[1])<13)
@@ -99,15 +98,17 @@ async function desktop() {
   await p.waitForFunction(()=>parseInt(document.querySelector('#guide').innerText.split('·')[1])<10)
   await key('r')
   assert.equal(await pace.textContent(),'Sprint')
-  await p.waitForFunction(()=>parseInt(document.querySelector('#guide').innerText.split('·')[1])<3)
-  // Keep pressing into the facade for several frames to test the solid portal.
+  await p.waitForFunction(()=>document.querySelector('#region').textContent.includes('Interior'))
+  await p.waitForFunction(()=>parseInt(document.querySelector('#guide').innerText.split('·')[1])>=8)
+  // Continue sprinting to verify the desk blocks forward movement.
   await p.evaluate(async()=>{for(let i=0;i<8;i++)await new Promise(requestAnimationFrame)})
   await p.keyboard.up('w')
-  assert.match(await guide.innerText(),/· [0-2] m/)
+  assert.match(await guide.innerText(),/· 8 m/)
   await p.screenshot({path:'artifacts/portal.jpg'})
   await p.keyboard.down('s')
   await p.waitForFunction(()=>parseInt(document.querySelector('#guide').innerText.split('·')[1])>10)
   await p.keyboard.up('s');await key('r')
+  assert.doesNotMatch(await p.locator('#region').innerText(),/Interior/)
   assert(await pace.isHidden())
   await p.keyboard.down('ArrowLeft')
   await p.waitForFunction(()=>document.querySelector('#interact').hidden)
@@ -155,7 +156,7 @@ async function desktop() {
       await p.waitForFunction(()=>document.querySelector('#guide').textContent.includes('Avenida Dom Pedro II, 14'))
       await key('m')
       await p.locator('#ruler:not(:empty)').waitFor()
-      assert.equal(await p.locator('#sights option:not([value=""])').count(),16)
+      assert.equal(await p.locator('#sights option:not([value=""])').count(),17)
       await search.fill(query)
       assert.equal(await p.locator('#matches button').count(),0)
       await p.locator('#overview').click();await key('m')
@@ -184,7 +185,7 @@ async function phone() {
   await p.locator('#ruler:not(:empty)').waitFor()
   await p.locator('#locate').tap()
   await p.locator('#overview').tap()
-  assert.equal(await p.locator('#sights option:not([value=""])').count(),20)
+  assert.equal(await p.locator('#sights option:not([value=""])').count(),21)
   await p.getByLabel('Outros lugares de Curvelo').selectOption('Terminal Rodoviário')
   assert.equal(await p.locator('#search').inputValue(),'Terminal Rodoviário')
   await p.locator('#visit').tap()

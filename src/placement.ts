@@ -12,6 +12,9 @@ function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
     local:(a:number,b:number):Pair=>[(a-east)*c-(b-south)*s,(a-east)*s+(b-south)*c]
   }
 }
+export function atDoor(frame:ReturnType<typeof frontage>,x:number,z:number){
+  return frontage(frame.world(x-1,z),frame.world(x+1,z),0)
+}
 export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
 export const matrizFrame=frontage([163.77,-266.14],[182.51,-267.16],21) // w261098605
 // OSM w550312351 includes the open southern end of the plot. Microsoft
@@ -35,6 +38,7 @@ export const fountainCentre:Pair=[38.1,-7.8] // basin w550181555
 // The OSM archive polygon includes the garden. Locate the gabled house and
 // the annex separately using building records 11838, 5525 and 8084.
 export const archiveCentre:Pair=[.37,473.82]
+export const archiveFrame=frontage([-4.23,477.52],[4.97,477.52],0)
 export const archiveName='Acervo Municipal Newton Corrêa'
 export const sportsCentre:Pair=[139.86,626.14]
 export const gymCentre:Pair=[93,665.5]
@@ -66,7 +70,7 @@ export function lotFront(atlas:Streets,lot:typeof neighbours[number]){
   const [,name,ring]=atlas.sites.find(([id])=>id===lot.id)!
   const point=(i:number):Pair=>[ring[i][0]/100,ring[i][1]/100]
   const frame=frontage(point(lot.front+1),point(lot.front),0)
-  return {name,ring,entry:frame.world(0,2.4)}
+  return {name,ring,frame,entry:frame.world(0,1.4)}
 }
 
 export const sportsName='Centro Esportivo Municipal Prefeito Paulo Dayrell'
@@ -138,12 +142,20 @@ export const stores=[
 export type Store=typeof stores[number]
 export const shopByRoof=new Map<number,Store>(stores.map(s=>[s.roof,s]))
 
+// The two door centres fall on the window spacing of their respective wings.
+export const stationRooms=[
+  {name:'Biblioteca Pública Infantil',x:3+7.5*37.5/11},
+  {name:'Museu da Cidade',x:-8.25}
+]
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     {name:'Coreto da Praça Tiradentes',square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:[coretoCentre[0],coretoCentre[1]-5],spawn:[169.6,-214.4],pitch:.083},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
-    {name:'Biblioteca Pública Infantil',square:'Praça Central do Brasil',at:stationFrame.world(28.57,0),entry:stationFrame.world(28.57,9),spawn:[4,361],pitch:.096},
-    {name:archiveName,square:'Avenida Integração, 50',at:archiveCentre,look:[3,477],entry:[-3.5,481],spawn:[-11.4,490.7],pitch:.067},
+    ...stationRooms.map(({name,x})=>({
+      name,square:'Praça Central do Brasil',at:stationFrame.world(x,0),entry:stationFrame.world(x,9),
+      spawn:stationFrame.world(x,26),pitch:.096
+    })),
+    {name:archiveName,square:'Avenida Integração, 50',at:archiveCentre,entry:archiveFrame.world(0,2.96),spawn:archiveFrame.world(0,14.33),pitch:.067},
     {name:'Praça de Esportes',square:'Centro Esportivo Paulo Dayrell',at:sportsCentre,entry:[64,642],spawn:[39,639],pitch:.075},
     {name:'Ginásio Coberto',square:'Praça de Esportes',at:gymCentre,entry:[68,663.5],spawn:[49,663],pitch:.139},
     ...neighbours.map(lot=>{

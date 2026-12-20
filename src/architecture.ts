@@ -1,7 +1,9 @@
 import * as T from 'three'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {outline} from './footprints'
-import {facades,hallFrame,hallRoof} from './placement'
+import {lobby} from './publicRooms'
+import type {Room} from './rooms'
+import {atDoor,facades,hallFrame,hallRoof} from './placement'
 import type {Blocks} from './places'
 
 const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
@@ -254,7 +256,7 @@ function hotel(b:Batch,block:Block,root:T.Group,modern:T.Group){
 // broad blank pier on the left and two continuous bands of office windows.
 function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
   const render=0xe8edee,frame=0xf9f6ee,aluminium=0xb5b5af
-  b.box(render,0,6.5,.01,21.61,13.45,.21)
+  b.box(render,0,8.25,.01,21.61,9.96,.21)
   b.box(frame,0,13.21,.038,21.72,.18,.32)
   b.box(0x947e70,5.36,.97,.15,10.74,2.14,.16)
   b.box(0x776358,-8.1,.37,.15,5.42,.98,.14)
@@ -291,13 +293,13 @@ function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
     services.box(0x7e7a74,x,y-.34,.72,1.02,.089,.96)
   }
   // Recessed entrance below the flags.
-  b.box(0x233337,-2.55,1.58,.196,5.44,3.24,.13)
+  b.box(0x233337,-2.55,3.2,.196,5.44,.22,.13)
   for(const k of sides){
     b.box(frame,-2.55+k*2.72,1.57,.45,.21,3.39,.71)
-    b.box(aluminium,-2.55+k*1.05,1.54,.32,.042,3.04,.058)
-    b.box(0xdacfaf,-2.55+k*.11,1.19,.39,.038,.6,.081)
+    b.box(aluminium,-2.55+k*1.31,1.54,.32,.042,3.04,.058)
+    b.box(0xdacfaf,-2.55+k*1.41,1.19,.39,.038,.6,.081)
   }
-  for(let j=0;j<4;j++){
+  for(const j of [0,3]){
     const x=-2.55+(j-1.5)*1.29
     b.add('glass',0x405c64,x,1.52,.279,1.25,2.99,.038)
     b.box(0x428164,x,1.39,.318,1.26,.15,.022)
@@ -343,7 +345,7 @@ function cityHall(b:Batch,block:Block,root:T.Group,services:Batch){
   }
 }
 
-export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:Materials,walls:Walls,blocks:Blocks){
+export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:Materials,walls:Walls,blocks:Blocks,rooms:Room[]){
   const modern=new T.Group()
   const records=Object.values(blocks.cells).flat()
   const offices=new T.Group()
@@ -357,7 +359,7 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
       const [x,z]=frame.local(p.x,p.y)
       return new T.Vector2(x,-z)
     })
-    const base=id===2408?4.22:-1.3
+    const base=id===2408?4.22:id===14884?3.28:-1.3
     const top=parapets[id]
     const shell=new T.ExtrudeGeometry(new T.Shape(ring),{depth:top-base,bevelEnabled:false})
     const plaster=m.types.wall[1].clone()
@@ -374,6 +376,24 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     }
     if(id===14884){
       const services=new Batch()
+      // The public reception occupies only the front portion of the lot.
+      for(let i=0;i<ring.length;i++){
+        if(i===4)continue
+        const a=ring[i],p=ring[(i+1)%ring.length]
+        const x=(a.x+p.x)/2,z=-(a.y+p.y)/2,yaw=Math.atan2(p.y-a.y,p.x-a.x)
+        b.add('wall',0xe8edee,x,1.51,z,a.distanceTo(p)+.11,3.55,.25,yaw)
+        block(x,z,a.distanceTo(p),.25,yaw)
+      }
+      for(const [x,w] of [[-10.18,1.27],[7.63,6.37]]){
+        b.box(0xe8edee,x,1.54,0,w,3.54,.23)
+        block(x,0,w,.23)
+      }
+      const plaques=new T.Group()
+      plaques.position.x=-2.55;root.add(plaques)
+      lobby(b.at(-2.55,0,0),plaques,walls,rooms,{
+        kind:'hall',name:'Prefeitura Municipal',frame:atDoor(frame,-2.55,0),width:14,depth:10,
+        gap:2.57,height:3.16,paint:0xe8edee
+      })
       cityHall(b,block,root,services)
       offices.add(services.build(m))
       root.add(offices)

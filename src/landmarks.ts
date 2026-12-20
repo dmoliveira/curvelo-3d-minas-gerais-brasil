@@ -1,9 +1,10 @@
-import {churches,nave,opening} from './rooms'
+import {lobby} from './publicRooms'
+import {churches,nave,opening,barrier,type Room} from './rooms'
 import {historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoCentre,fountainCentre,stadiums} from './placement'
+import {archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
@@ -158,14 +159,35 @@ function basilica(b:Batch) {
   }
 }
 
-function station(b:Batch) {
+function station(b:Batch,root:T.Group,walls:Walls,rooms:Room[]) {
+  const block=barrier(walls,stationFrame)
   const red=0x953f2f
   for(const end of stationEnds){
     const k=Math.sign(end),length=Math.abs(end)-3
     const wing=b.at(k*(3+length/2),0,0)
     const bays=Math.round(length/3.4),gap=length/bays
-    wing.add('wall',0xf2a157,0,2.58,0,length,5.16,14.8)
-    wing.add('brick',0xc56c58,0,.45,0,length+.16,.9,14.94)
+    const {name,x:door}=stationRooms[k<0?1:0]
+    const width=gap*3
+    const frame=atDoor(stationFrame,door,7.4)
+    const plaques=new T.Group()
+    plaques.position.set(door,0,7.4);root.add(plaques)
+    lobby(b.at(door,0,7.4),plaques,walls,rooms,{
+      kind:k<0?'museum':'library',name,frame,width,depth:11.9,height:4.57,gap:2.13,paint:0xf2a157
+    })
+    // Keep the original wing around a three-bay public room.
+    const [lo,hi]=[k*3,end].sort((a,b)=>a-b)
+    for(const [left,right,back,front] of [
+      [lo,door-width/2,-7.4,7.4],[door+width/2,hi,-7.4,7.4],[door-width/2,door+width/2,-7.4,-4.5]
+    ]){
+      if(right-left<.01)continue
+      const x=(left+right)/2,z=(back+front)/2
+      b.add('wall',0xf2a157,x,2.58,z,right-left,5.16,front-back)
+      b.add('brick',0xc56c58,x,.45,z,right-left,.9,front-back+.07)
+      block(x,z,right-left,front-back)
+    }
+    block(k*2.2,0,1.6,14.8)
+    b.add('wall',0xf2a157,door,4.92,1.45,width,.51,11.9)
+    for(const s of sides)b.add('brick',0xc56c58,door+s*(width+2.13)/4,.45,7.4,(width-2.13)/2,.9,.11)
     wing.box(cream,0,4.81,0,length+.3,.24,15)
     for(const s of sides){
       wing.add('roof',0xffffff,0,6.02,s*4.82,length+1.05,.2,10.1,0,0,s*.245)
@@ -173,9 +195,14 @@ function station(b:Batch) {
       facade.box(cream,0,4.72,2.19,length+1,.19,.13)
       for(let i=0;i<bays;i++) {
         const x=(i+.5)*gap-length/2
-        portal(facade,x,1.14,0,1.41,2.12,cream)
-        for(const j of sides)facade.box(brown,x+j*.795,2.15,.13,.18,2.3,.25)
-        for(const y of [1.84,2.57])facade.box(cream,x,y,.12,1.42,.05,.054)
+        if(s>0&&Math.abs(k*(3+length/2)+x-door)<.05){
+          portal(facade,x,.12,0,2.13,2.93,cream,'open')
+          for(const side of sides)block(door+side*1.055,6.68,.14,1.29)
+        }else{
+          portal(facade,x,1.14,0,1.41,2.12,cream)
+          for(const j of sides)facade.box(brown,x+j*.795,2.15,.13,.18,2.3,.25)
+          for(const y of [1.84,2.57])facade.box(cream,x,y,.12,1.42,.05,.054)
+        }
         const pillar=x-gap/2
         facade.box(red,pillar,2.56,0,.29,5.16,.43)
         facade.box(cream,pillar,4.65,0,.52,.28,.6)
@@ -341,11 +368,15 @@ function coreto(b:Batch){
 
 // EAU 17 and the Circuito Guimarães Rosa photograph show a small railway
 // house with a tiled veranda and a separate, much plainer archive wing.
-function archive(root:T.Group,m:Materials,walls:Walls){
+function archive(root:T.Group,m:Materials,walls:Walls,rooms:Room[]){
   const b=new Batch(),ochre=0xd39a49,red=0x9b4832
-  b.add('wall',0xfffbee,0,2.43,0,9.2,4.96,7.4)
+  const plaques=new T.Group()
+  plaques.position.z=3.7;root.add(plaques)
+  lobby(b.at(0,0,3.7),plaques,walls,rooms,{
+    kind:'archive',name:archiveName,frame:archiveFrame,width:9.2,depth:7.4,height:4.1,floor:.82,gap:1.79,paint:0xfffbee
+  })
   b.add('brick',red,0,.26,.55,9.38,.64,8.73)
-  b.box(ochre,0,.7,0,9.36,.24,7.6)
+  b.box(ochre,0,.68,0,9.36,.24,7.6)
   gable(b.at(0,0,0,pi/2),0,4.9,0,7.5,1.84,9.22,red)
   for(const k of sides){
     b.add('roof',0xf1dbca,0,5.76,k*2.04,9.97,.19,4.68,0,0,k*.45)
@@ -371,8 +402,7 @@ function archive(root:T.Group,m:Materials,walls:Walls){
   for(let n=0;n<4;n++)b.box(red,0,.076*(n+1),6.31-n*.33,1.91,.152*(n+1),.34)
   root.add(b.build(m))
   sign(root,'E.F.C.B.',-4.84,5.52,0,1.83,.54,-pi/2,'#39332c','#f9eacb')
-  walls.add(...archiveCentre,9.25,7.55)
-  walls.add(archiveCentre[0],archiveCentre[1]+4.35,9.48,1.59)
+  for(const k of sides)barrier(walls,archiveFrame)(k*2.85,.69,3.86,1.64)
   const wing=new Batch()
   for(const [x,z,w,d,h,c] of [[14.85,470.33,7.8,17.68,4.8,0xf5f4ee],[15.73,484.6,8.41,9.17,4,0xfffaf4],[8,474,6.3,8,3.45,0xe3ddd1]]){
     const block=wing.at(x-archiveCentre[0],0,z-archiveCentre[1])
@@ -390,13 +420,13 @@ function archive(root:T.Group,m:Materials,walls:Walls){
 
 // Use the named polygon instead of randomly decorating a machine-detected
 // rectangle on the same parcel. Heights and window rhythms are estimates.
-function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,lot:typeof neighbours[number]){
+function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,rooms:Room[],lot:typeof neighbours[number]){
   const [cx,cz]=lot.bounds
-  const {name,ring:outline}=lotFront(atlas,lot)
+  const {name,ring:outline,frame}=lotFront(atlas,lot)
   const points=outline.slice(0,-1).map(([x,z])=>new T.Vector2(x/100-cx,cz-z/100))
   const h=5.5+3.06*(lot.floors-1)
-  const geo=new T.ExtrudeGeometry(new T.Shape(points),{depth:h+.3,bevelEnabled:false})
-  const shell=new T.Mesh(geo.rotateX(-pi/2).translate(0,-.3,0),m.types.wall[1].clone())
+  const geo=new T.ExtrudeGeometry(new T.Shape(points),{depth:h-3.48,bevelEnabled:false})
+  const shell=new T.Mesh(geo.rotateX(-pi/2).translate(0,3.48,0),m.types.wall[1].clone())
   shell.material.color.set(0xddcfb7)
   shell.castShadow=shell.receiveShadow=true
   root.add(shell)
@@ -407,18 +437,23 @@ function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,lot:typeof
     const x=(a.x+d.x)/2,z=-(a.y+d.y)/2
     const angle=Math.atan2(a.y-d.y,a.x-d.x)
     const width=a.distanceTo(d),side=b.at(x,0,z,angle)
-    walls.add(x+cx,z+cz,width,.21,angle)
+    if(i!==lot.front){
+      walls.add(x+cx,z+cz,width,.21,angle)
+      side.add('wall',0xddcfb7,0,1.55,0,width+.034,3.92,.21)
+      side.add('brick',0xd7c6b8,0,.35,0,width,.78,.23)
+    }
     side.box(lot.trim,0,h-.36,0,width+.24,.72,.55)
     side.box(white,0,h,.02,width+.4,.18,.82)
-    side.add('brick',0xd7c6b8,0,.35,0,width,.78,.23)
     const bays=Math.max(1,Math.floor(width/3.6))
     const interval=width/bays
     if(width<3)continue
     for(let k=0;k<bays;k++){
       const u=(k+.5)*interval-width/2
-      side.add('glass',0x547686,u,1.88,.13,interval-.32,3.36,.14)
-      side.box(0xd9d8c7,u,1.9,.23,.069,3.43,.08)
-      side.box(0xd9d8c7,u,2.53,.23,interval-.28,.083,.08)
+      if(i!==lot.front||Math.abs(u)>1.68+interval/2){
+        side.add('glass',0x547686,u,1.88,.13,interval-.32,3.36,.14)
+        side.box(0xd9d8c7,u,1.9,.23,.069,3.43,.08)
+        side.box(0xd9d8c7,u,2.53,.23,interval-.28,.083,.08)
+      }
       for(let j=1;j<lot.floors;j++){
         const y=3.1+j*3.06
         side.box(white,u,y,.05,2.44,1.93,.31)
@@ -432,10 +467,16 @@ function neighbour(root:T.Group,atlas:Streets,m:Materials,walls:Walls,lot:typeof
       side.box(lot.trim,0,4.03,.74,width,1.04,1.74)
       side.box(white,0,3.54,.77,width+.18,.12,1.92)
       // Recessed double doors with a transom under the awning.
-      side.box(0x354542,0,1.68,.34,4.32,3.35,.24)
+      const plaques=new T.Group()
+      plaques.position.set(x,0,z);plaques.rotation.y=angle;root.add(plaques)
+      lobby(side,plaques,walls,rooms,{
+        kind:hotel?'hotel':terminal?'station':'market',name,frame,width,depth:hotel?10:14,
+        height:3.36,gap:3.1,paint:0xddcfb7
+      })
+      side.box(0x354542,0,3.19,.34,4.32,.31,.24)
       for(const k of sides){
-        side.add('glass',0x86a4a6,k*.91,1.44,.5,1.74,2.81,.09)
-        side.add('brass',0xc8b293,k*.157,1.23,.64,.052,.71,.073)
+        side.add('glass',0x86a4a6,k*1.825,1.55,.5,.55,2.81,.09)
+        side.add('brass',0xc8b293,k*1.61,1.23,.64,.052,.71,.073)
         side.box(0xefdcb4,k*2.19,1.73,.47,.34,3.47,.71)
         side.add('light',0xffefc9,k*2.21,2.97,.88,.22,.37,.16)
       }
@@ -555,9 +596,9 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     models.push(group)
     return group
   }
-  const build=(x:number,z:number,angle:number,builder:(b:Batch)=>void)=>{
+  const build=(x:number,z:number,angle:number,builder:(b:Batch,root:T.Group)=>void)=>{
     const b=new Batch(),root=site(x,z,angle)
-    builder(b);root.add(b.build(m))
+    builder(b,root);root.add(b.build(m))
     return root
   }
   const rooms=[...churches]
@@ -571,7 +612,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     basil.add(light)
     return light
   })
-  const depot=build(stationFrame.east,stationFrame.south,stationFrame.yaw,station)
+  const depot=build(stationFrame.east,stationFrame.south,stationFrame.yaw,(b,root)=>station(b,root,walls,rooms))
   sign(depot,'CURVELO',0,5.96,10.17,2.78,.61,0,'#fff8db','#342921')
   for(const end of stationEnds)sign(depot,'CURVELO',end+Math.sign(end)*.31,5.64,0,3.28,.71,Math.sign(end)*pi/2,'#fff8db','#342921')
   const today=new T.Group(),old=new T.Group()
@@ -607,18 +648,14 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     }
   }
   old.add(rails.build(m))
-  for(const end of stationEnds){
-    const inner=Math.sign(end)*1.4
-    walls.add(...stationFrame.world((end+inner)/2,0),Math.abs(end-inner),14.8,stationFrame.yaw)
-  }
   const parish=build(matrizFrame.east,matrizFrame.south,matrizFrame.yaw,b=>{
     matriz(b);nave(b,walls,churches[1])
   })
   const updateClock=towerClock(parish,m)
   sign(parish,'IHS',0,11.48,21.92,1.22,.68,0,'#b18042','#fff6dc')
-  const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,lot))
-  streetSigns.push(...historicFronts(site,m,walls,blocks))
-  streetSigns.push(archive(site(...archiveCentre,0),m,walls))
+  const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,rooms,lot))
+  streetSigns.push(...historicFronts(site,m,walls,blocks,rooms))
+  streetSigns.push(archive(site(...archiveCentre,0),m,walls,rooms))
   streetSigns.push(sign(site(...gymCentre,gymYaw),'GINÁSIO · PRAÇA DE ESPORTES',0,4.43,23.81,10.8,1,0,'#f5edd2','#245366'))
   for(const {stand,frame,side,name,trim} of stadiums(atlas)){
     const terrace=site(...stand,frame.yaw-side*pi/2)

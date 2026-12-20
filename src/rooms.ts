@@ -25,11 +25,11 @@ export function roomFloor(room:Room,x:number,z:number){
 export function furnishLights(room:Room,lamps:T.PointLight[],floor:number){
   const span=room.front-room.back
   lamps.forEach((lamp,i)=>{
-    const [x,z]=room.frame.world(0,room.back+span*[.146,.48,.817][i])
+    const [x,z]=room.frame.world(room.church?0:(i%2?-.165:.165)*room.width,room.back+span*[.19,.48,.817][i])
     lamp.position.set(x,floor+room.floor+room.lightHeight,z)
     lamp.distance=room.church?24:15
     lamp.color.set(i===1?0xfff0db:0xffd7a0)
-    lamp.intensity=room.church?(i===0?137:97):31
+    lamp.intensity=room.church?(i===0?137:97):21
   })
 }
 export function barrier(walls:Walls,frame:Frame){

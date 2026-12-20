@@ -47,7 +47,6 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   for(const p of places)index.set(p.name,p)
   index.set('Centro Cultural',places[0])
   index.set('Praça da Estação',places[0])
-  index.set('Museu da Cidade',places[0])
   index.set('Cine Virgínia',places[2])
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
