@@ -95,6 +95,8 @@ export const multiuso={name:'Antigo Matadouro · Espaço Multiuso',square:'Rua S
   roof:17792,frame:frontage([52.83,-1070.68],[62.61,-1067.62],0),width:10.25,depth:14.23,setback:14.5,pitch:.137}
 export const amalia={name:'Escola Municipal Maria Amália',square:'Av. Dr. Dalton Moreira Canabrava, 268',
   roof:15410,frame:frontage([-1042.95,235.99],[-1007.48,217.89],0),width:39.82,depth:16.2,setback:17.65,pitch:.099}
+export const chimneyCentre:Pair=[-26.51,1259.14] // OSM n5315212080
+export const chimneyName='Chaminé da Antiga Fábrica de Óleo'
 export const districtHalls=[market,multiuso,amalia]
 
 export const modelRoofs=new Set([...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
@@ -213,6 +215,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
       name,square,at:frame.world(0,-depth*.45),look:frame.world(0,0),entry:frame.world(0,.47),
       spawn:frame.world(0,setback),pitch
     })),
+    {name:chimneyName,square:'Avenida Antônio Olinto, 1060',at:chimneyCentre,look:chimneyCentre,entry:[-23.88,1256.2],spawn:[-11.25,1234.7],pitch:.511},
     ...(modern?stores:[])
   ]
 }

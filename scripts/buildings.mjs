@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
-import {bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
+import {chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
 import blocks from '../public/city/blocks.json' with {type:'json'}
@@ -9,6 +9,15 @@ import blocks from '../public/city/blocks.json' with {type:'json'}
 // Test the shipped data directly, without the large offline inputs.
 const ids=new Set()
 const records=Object.values(blocks.cells).flat()
+assert.deepEqual(chimneyCentre,streets.points[30][1].map(c=>c/100))
+for(const {roof,frame,width} of districtHalls){
+  assert(modelRoofs.has(roof))
+  const corners=outline(records.find(row=>row[2]===roof))
+  for(const end of [-1,1]){
+    const [x,z]=frame.world(end*width/2,0)
+    assert(corners.some(p=>Math.hypot(x-p.x,z-p.y)<.02),'front edge of '+roof)
+  }
+}
 let signs=0,openings=0,multiple=0
 let additions=0,heights=0,fronts=0,known=0,tall=0
 for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){

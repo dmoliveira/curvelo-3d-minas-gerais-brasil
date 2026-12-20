@@ -248,11 +248,22 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     const angle=Math.atan2(a.y-b.y,b.x-a.x)
     const side=batch.at(u,high,v,angle)
     barriers.add(u,v,width,.21,angle)
-    side.add('wall',color,0,(h+base)/2,-.079,width+.13,h-base,.22)
+    side.add('wall',id===6460?0xfff5e4:color,0,(h+base)/2,-.079,width+.13,h-base,.22)
     side.box(tiled?0xa75839:cream,0,h-.055,-.04,width+.22,.19,tiled?.48:.38)
     if(width<2.4)continue
     const front=fronts.includes(i)
     const primary=i===fronts[0]
+    // The former oil works has a service court with clerestory vents
+    // around the stack (EAU 14).
+    if(id===6460&&i>=5&&i<=9){
+      if(detail){
+        side.add('brick',0xb68963,0,(base+.84)/2,.04,width,.84-base,.12)
+        side.box(0x6c5240,0,h*.79,.04,width-.51,.073*h,.065)
+        for(let j=-1;j<=1;j++)side.box(cream,0,h*(.79+.024*j),.115,width-.4,.073,.14)
+        for(let j=1;j<width/5;j++)side.box(cream,j*5-width/2,h*.5,.095,.25,h,.26)
+      }
+      continue
+    }
     if(detail&&front){
       // Skirting, eaves and downpipes follow the measured edge, including slopes.
       side.add('brick',tiled?0xc9a78d:0xa2a29d,0,(base+.38)/2,.058,width,.38-base,.12)

@@ -8,7 +8,7 @@ import {mariaAmalia,historicFronts} from './architecture'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
-import {amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
+import {chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
 import type {Blocks,Streets} from './places'
@@ -651,6 +651,28 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     return root
   }
   const rooms=[...churches]
+  build(...chimneyCentre,0,(b,root)=>{
+    // EAU 14. Keep horizontal brick courses all the way up the taper.
+    const profile=[[1.66,-.22],[1.66,1.18],[1.58,1.26],[1.58,1.53],[1.52,1.59],
+      [.82,31.73],[.87,31.8],[.87,32.08],[.93,32.16],[.93,32.4],[.99,32.48],
+      [.99,32.94],[.94,33.02],[.94,33.13],[.68,33.13],[.68,32.51]]
+    const geo=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),48)
+    const {uv,position}=geo.attributes
+    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*8,position.getY(i))
+    const brick=m.types.brick[1].clone()
+    brick.color.setRGB(1.72,2.68,2.1)
+    const shaft=new T.Mesh(geo,brick)
+    shaft.castShadow=shaft.receiveShadow=true
+    root.add(shaft)
+    b.add('post',0x231914,0,32.53,0,1.38,.07,1.38)
+    for(const y of [2.13,10.4,19.3,26.96,31.55,32.83]){
+      const d=y>32?2.02:3.08-(y-1.59)*1.4/30.14
+      b.add('post',0x553a30,0,y,0,d,.072,d)
+    }
+    b.add('post',0x776554,.67,33.48,0,.042,1.74,.042)
+    sign(root,'FÁBRICA DE ÓLEO',.87,1.14,-1.45,1.16,.25,pi-.54,'#f7dfa4','#514232')
+    walls.add(...chimneyCentre,3.3,3.3)
+  })
   build(amalia.frame.east,amalia.frame.south,amalia.frame.yaw,(b,root)=>mariaAmalia(b,root,walls,rooms))
   build(multiuso.frame.east,multiuso.frame.south,multiuso.frame.yaw,(b,root)=>multiuseHall(b,root,walls,rooms))
   build(market.frame.east,market.frame.south,market.frame.yaw,(b,root)=>marketHall(b,root,walls,rooms))

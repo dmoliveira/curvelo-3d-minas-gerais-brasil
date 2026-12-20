@@ -4,13 +4,14 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {chimneyCentre,amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
 
 const foundations=[
+  [-21,1248,12,21],
   ...districtHalls.map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
   ...parishes.map(({frame,depth})=>[...frame.world(0,-depth/2),25,25]),
   [117,-745,40,62],[-24,421,48,84],[90,-16,73,53],[157,-270,53,56],
@@ -18,6 +19,7 @@ const foundations=[
   [218,1318,55,63],[950,987,65,53],[-1049,333,76,70],
 ]
 const reservedLots=[
+  [...chimneyCentre,7,12],
   ...facades.map(({frame})=>[frame.east,frame.south,7,12]),
   [116,-745,17,26],[-25,405,9,49],[136,-6,26,16],[172,-288,11,23],[132,-273,15,17],
   [...coretoCentre,5,5],[121,-710,35,21],[55,-25,33,33],[-6,397,16,47],[173,-259,11,7],
@@ -439,6 +441,16 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    if(near(...chimneyCentre,193)){
+      walk.grid(-18.34,1247.61,3.34,32.8,-.54,-.02,ground)
+      for(const [u,v,h] of [[-19.51,1252.97,4.1],[-24.84,1263.09,5.42]]){
+        const bed=b.at(u,ground(u,v),v)
+        bed.add('post',0xb66743,0,.13,0,1.79,.34,1.79)
+        bed.add('post',0x745937,0,.31,0,1.6,.04,1.6)
+        palm(bed,h)
+        walls.add(u,v,1.61,1.61)
+      }
+    }
     if(near(amalia.frame.east,amalia.frame.south,162)){
       const f=amalia.frame
       walk.grid(...f.world(0,2.06),40.1,4.26,f.yaw,-.013,ground)
