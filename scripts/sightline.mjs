@@ -79,7 +79,9 @@ try{
       const [x,z]=basilicaFrame.world(u,v)
       const eye=new T.Vector3(x,g.city.streetLevel(x,z)+1.62,z)
       const ray=new T.Raycaster(eye,tip.clone().sub(eye).normalize(),0,eye.distanceTo(tip))
-      const hit=ray.intersectObject(basil,true)[0]
+      g.city.update(x,z)
+      g.scene.updateMatrixWorld()
+      const hit=ray.intersectObjects([basil,g.city.scenery],true)[0]
       if(hit?.object.name!=='belfry')rays.push([u,v,'campanile hidden by '+hit?.object.name])
     }
     for(const [x,z] of [[151,-522],[155,-465],[156,-451],[157,-441]]){

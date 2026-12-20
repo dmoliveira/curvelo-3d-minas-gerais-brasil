@@ -528,7 +528,6 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     streetSigns.push(sign(terrace,name.toUpperCase(),0,6.35,4.76,27,1.42,0,'#fff6de',`#${trim.toString(16)}`))
   }
   for(const [x,z,angle,label] of [
-    [152.6,-721.2,-.16,'AV. JUSCELINO KUBITSCHEK'],
     [-5,393,1.03,'PRAÇA CENTRAL DO BRASIL'],
     [10,333,.1,'R. VISCONDE DE OURO PRETO'],
     [105.4,-23.7,-1.02,'PRAÇA BENEDITO VALADARES'],

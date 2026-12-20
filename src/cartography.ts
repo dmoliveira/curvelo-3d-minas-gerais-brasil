@@ -3,7 +3,7 @@ import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
-import {jkWall} from './jkPlan'
+import {jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
@@ -91,6 +91,15 @@ export class Cartography {
       this.squareCrowns.moveTo(x+d/2,z)
       this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
     }
+    for(const [u,v,,d] of jkTrees){
+      const [x,z]=basilicaFrame.world(u,v)
+      solid(x,z,basilicaFrame.yaw,.455,.455)
+      this.squareCrowns.moveTo(x+d/2,z)
+      this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
+    }
+    for(const p of jkPoles)solid(...basilicaFrame.world(...p),0,.274,.274)
+    for(const p of [jkStop,shrineSign])solid(...basilicaFrame.world(...p),0,.083,.083)
+    solid(...basilicaFrame.world(shelter.x,shelter.z+.131),basilicaFrame.yaw,shelter.w,.693)
     for(const [u,v,w,d,yaw] of courtWall)solid(...portal.world(u,v),portal.yaw+yaw,w,d)
     for(const [u,v,w,d] of northPlots)solid(...uberaba.world(u,v),uberaba.yaw,w,d)
     for(const p of northPoles)solid(...uberaba.world(...p),0,.274,.274)
@@ -129,7 +138,7 @@ export class Cartography {
     for(const [cell,crowns] of Object.entries(blocks.canopy)){
       const tile=new Path2D()
       for(const [x,z,,d] of crowns){
-        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5))continue
+        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5)||jkGarden(...basilicaFrame.local(x+.5,z+.5)))continue
         tile.moveTo(x+.5+d/20,z+.5)
         tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
       }

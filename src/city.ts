@@ -1,5 +1,6 @@
 import {jkPavement} from './jkPavement'
-import {jkFall} from './jkPlan'
+import {jkStreet} from './jkStreet'
+import {jkFall,jkGarden} from './jkPlan'
 import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
 import {altarFrame} from './placement'
 import {openAltar} from './openAltar'
@@ -1113,7 +1114,10 @@ export class City {
     }
     if(near(116,-720,230)){
       saoGeraldo(b,road,ground,this.era==='Hoje')
-      if(this.era==='Hoje')jkPavement(b,ground,walk)
+      if(this.era==='Hoje'){
+        jkPavement(b,ground,walk)
+        jkStreet(b,walls,ground,this.lights,tree,near(150,-740,121))
+      }
       if(this.era==='Hoje'&&near(71,-750,205))
         squareStreet(b,walls,ground,road,walk,plaza,this.lights,tree,near(71,-750,118))
       if(this.era==='Hoje'&&near(54,-731,208))
@@ -1161,6 +1165,7 @@ export class City {
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
+      if(link.name==='Avenida Juscelino Kubitschek'&&link.x<211)continue
       services(b,link,ground,walls,(u,v)=>
         near(u,v,148)&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
@@ -1174,6 +1179,7 @@ export class City {
       for(const frame of [basilicaFrame,matrizFrame]){
         const [a,c]=frame.local(u,v)
         if(Math.abs(a)<(frame===basilicaFrame?15:12)&&Math.abs(c)<24)return true
+        if(frame===basilicaFrame&&this.era==='Hoje'&&jkGarden(a,c))return true
         if(frame===basilicaFrame&&a> -12&&a<33&&c> -39&&c<4)return true
       }
       return false
@@ -1306,6 +1312,7 @@ export class City {
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w}=link
       if(w<5||link.dirt||link.divided)continue
+      if(this.era==='Hoje'&&link.name==='Avenida Juscelino Kubitschek'&&a<211)continue
       const rng=random(Math.round(449*a+c))
       for(let n=10;n<l-7;n+=14.5){
         const side=rng()<.5?1:-1
