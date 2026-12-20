@@ -10,6 +10,11 @@ The first six vertices of Microsoft roof 13715 retain the main block and the sho
 
 The second island follows the small triangular lawn on OSM way 558563774. The palms, roadside planting, shelter, markings and parked vehicles are illustrative. Their positions, sizes and colours are estimates. Reducing the flat zone south of the sanctuary allows the terrain grid to shape the climb from the roundabout earlier.
 
+## Ground cover
+
+* [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221), Zanaga et al. (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+* Save [S21W045](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21W045_Map.tif) as `.handoff/WorldCover-2021.tif` and run `uv run --python 3.12 scripts/landcover.py` to rebuild [land.png](public/city/land.png). The script reprojects the source and softens three groups of classes into wooded, open vegetation and bare-ground weights. A 5 m working grid only smooths transitions. The 2021 observations can predate new construction. Weathered colours, dry grasses, clumps, wind and terrain beyond the walking limits are artistic interpretation. Roads, paved areas, footprints and water use the more detailed city layers.
+
 ## Spatial data
 
 * [Streets, names, parks and Centro route](public/city/streets.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). This derived database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Extract bounds: −44.446, −18.770, −44.411, −18.735. Coordinates in centimetres, +X east, +Z south. In metres, x = (longitude + 44.43) × 105450, z = (−18.755 − latitude) × 110700. The 1,483.40 m Centro polyline joins road nodes, not building thresholds.

@@ -31,12 +31,12 @@ export async function materials() {
     for(const texture of [map,normalMap,orm])texture?.repeat.setScalar(1/scale)
     return new T.MeshStandardMaterial({map,normalMap,aoMap:orm,roughnessMap:orm,roughness:orm?1:.87})
   }
-  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,brick,soil,turf,wood,marble,terracotta,pavers,cover]=await Promise.all([
+  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,brick,soil,turf,wood,marble,terracotta,pavers,cover,land]=await Promise.all([
     surface('stone',3.6),surface('white_plaster_02',3.1),surface('telha',2),
     surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),
     surface('tijolo',1.6),surface('terra',3),load('grama'),
     surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85),
-    surface('brick_pavement_02',3.2),loader.loadAsync('./city/cover.png')
+    surface('brick_pavement_02',3.2),loader.loadAsync('./city/cover.png'),loader.loadAsync('./city/land.png')
   ])
   wood.roughness=.61
   marble.roughness=.46
@@ -141,7 +141,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,cover,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {types,cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

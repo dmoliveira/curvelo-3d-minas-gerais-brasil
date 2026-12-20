@@ -1,4 +1,5 @@
 import {basin,shoreline,grassyBanks} from './water'
+import {Meadow} from './meadow'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
@@ -487,6 +488,7 @@ export class City {
   near:Link[]=[]
   scenery=new T.Group()
   private horizon=new Horizon()
+  private meadow:Meadow
   walls=new Walls()
   last:Pair=[Infinity,Infinity]
   era=''
@@ -500,6 +502,7 @@ export class City {
   lakes:ReturnType<typeof basin>[]
   constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,sample:Ground) {
     grassyBanks(m.cover,atlas)
+    this.meadow=new Meadow(m.land,m.waterTime)
     this.lakes=atlas.parks.filter(([wet])=>wet).map(([,ring])=>basin(ring,sample))
     this.ground=(x,z)=>{
       for(const lake of this.lakes){
@@ -754,7 +757,7 @@ export class City {
       const {x:a,z:c,u,v,l,w,dirt}=link
       const angle=Math.atan2(u,v)
       const args=[a+u/2,c+v/2] as const
-      sidewalk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
+      if(!dirt)sidewalk.grid(...args,w+4,l+3.9,angle,-.045,ground,3)
       const surface=dirt?earth:w<=2?walk:road
       surface.grid(...args,w,l+1.35,angle,w<=2?-.018:.009,ground,2.5)
       if(link.crossing!==undefined&&this.era==='Hoje')crosswalk(b,link,ground,road)
@@ -930,7 +933,7 @@ export class City {
     }
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w}=link
-      if(w<5)continue
+      if(w<5||link.dirt)continue
       const rng=random(Math.round(449*a+c))
       for(let n=10;n<l-7;n+=14.5){
         const side=rng()<.5?1:-1
@@ -956,6 +959,8 @@ export class City {
         if(dist<155)walls.add(u,v,.48,.48)
       }
     }
+    if(prefs.quality==='Alta')this.meadow.add(group,x,z,ground,(u,v)=>
+      !onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
     group.add(b.build(this.m))
   }
 }

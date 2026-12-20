@@ -82,21 +82,34 @@ export function asphalt(material:T.MeshStandardMaterial){
 
 // Forecourts, pavements and roads have their own surfaces. Only blend the
 // base terrain. Surface emits metre UVs (east, north), PNG row zero is north.
-export function gardenFloor(stone:T.MeshStandardMaterial,turf:T.Texture,cover:T.Texture){
+export function gardenFloor(stone:T.MeshStandardMaterial,turf:T.Texture,cover:T.Texture,land:T.Texture){
   const material=stone.clone()
   material.onBeforeCompile=shader=>{
     shader.uniforms.canopy={value:cover}
+    shader.uniforms.land={value:land}
     shader.uniforms.turf={value:turf}
-    shader.fragmentShader='uniform sampler2D canopy,turf;\n'+shader.fragmentShader
+    shader.fragmentShader='uniform sampler2D canopy,turf,land;\n'+shader.fragmentShader
       .replace('#include <map_fragment>',`
         #include <map_fragment>
         vec2 metres=vMapUv*3.6;
         vec2 atlas=(metres+1640.)/vec2(3600.,3800.);
         float density=texture2D(canopy,atlas).r;
         vec3 lawn=texture2D(turf,metres*.25).rgb;
+        // WorldCover bands are wooded, open vegetation and bare ground.
+        // Keep the canopy and modelled paving in charge on developed lots.
+        vec3 fields=texture2D(land,atlas).rgb;
+        float outside=max(abs(atlas.x-.5),abs(atlas.y-.5));
+        fields=mix(fields,vec3(0.,1.,0.),smoothstep(.5,.514,outside));
+        float pasture=fields.g+fields.r;
         float edge=smoothstep(.025,.52,density+.3*(lawn.g-.26));
         vec3 grass=lawn*mix(vec3(1.55,.99,.68),vec3(.61,.76,.64),density);
-        diffuseColor.rgb=mix(diffuseColor.rgb,grass,edge);
+        float mottling=texture2D(turf,mat2(.029,.018,-.018,.029)*metres).g;
+        float coverWeight=smoothstep(.12,.84,pasture+fields.b+.48*(mottling-.23));
+        vec3 sunlit=mix(vec3(1.38,1.02,.65),vec3(2.08,1.28,.72),smoothstep(.12,.43,mottling));
+        vec3 meadow=lawn*mix(sunlit,vec3(.91,.97,.71),fields.r);
+        meadow=mix(meadow,vec3(.45,.217,.092)*(.54+1.42*lawn.g),fields.b);
+        diffuseColor.rgb=mix(mix(diffuseColor.rgb,meadow,coverWeight),grass,edge);
+        edge=max(edge,coverWeight);
       `)
       .replace('#include <normal_fragment_maps>',`
         #include <normal_fragment_maps>

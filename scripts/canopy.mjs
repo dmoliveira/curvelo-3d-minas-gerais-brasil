@@ -5,6 +5,10 @@ import {outline} from '../src/footprints.ts'
 import atlas from '../public/city/blocks.json' with {type:'json'}
 import streets from '../public/city/streets.json' with {type:'json'}
 
+const land=readFileSync('public/city/land.png')
+assert.equal(land.readUInt32BE(16),720)
+assert.equal(land.readUInt32BE(20),760)
+assert.equal(land[25],2,'expected RGB land-cover weights')
 const mask=readFileSync('public/city/cover.png')
 assert.equal(mask.readUInt32BE(16),900)
 assert.equal(mask.readUInt32BE(20),950)
