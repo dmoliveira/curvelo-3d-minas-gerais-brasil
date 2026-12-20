@@ -1,0 +1,252 @@
+import type {Batch} from './kit'
+import {awning} from './raimunda'
+import {coffeeCounter} from './superminas'
+import {drivingDesk} from './autoescola'
+
+const white=0xfffbef,cream=0xf9e7c5,cloth=0xe4d6be,mint=0xc6d8c8,limewash=0xe3ded1
+const red=0xbd322b,wine=0x8f3434,yellow=0xf3b438,ink=0x26282c,grey=0x757471,metal=0xb6b1a8
+const pi=Math.PI,sides=[-1,1]
+type Block=(x:number,z:number,w:number,d:number)=>void
+
+function scallops(b:Batch,w:number,tone:number,piping:number){
+  const n=Math.ceil(w/.316),step=w/n
+  b.box(tone,0,.052,0,w,.149,.061)
+  for(let i=0;i<n;i++){
+    const x=(i+.5)*step-w/2
+    b.add('fanlight',piping,x,-.02,.033,step+.007,.235,1,0,pi)
+    b.add('fanlight',tone,x,.004,.04,step+.006,.233,1,0,pi)
+  }
+}
+
+function cafe(b:Batch,w:number,h:number,close:boolean){
+  b.box(mint,0,3.166,.174,w,.824,.371)
+  for(const s of sides){
+    b.box(mint,s*(w/2-.506),1.323,.139,1.014,3.291,.297)
+    b.box(0x759782,s*1.71,1.443,.176,.047,2.723,.057)
+    b.box(0x91a39a,s*1.349,2.226,.112,.757,.037,.019)
+    if(close){
+      b.box(metal,s*1.057,1.043,.144,.034,.563,.052)
+      b.add('disk',wine,s*1.416,2.504,.124,.299,.299,1)
+      b.add('ring',cream,s*1.416,2.507,.128,.249,.249,.131)
+    }
+  }
+  b.letters('540',0x566f62,-2.288,2.513,.304,.451,.219)
+  b.box(0xb9a486,0,3.137,.368,w-.481,.834,.161)
+  b.letters('DOCE & CIA',white,0,3.256,.463,3.414,.524)
+  b.letters('CAFÉ E SORVETERIA',white,0,2.904,.462,2.575,.201)
+  b.add('roof',0xae917e,0,(h+3.664)/2,.338,w-.056,.141,1.519,0,0,.562)
+  b.box(limewash,0,3.591,1.184,w+.036,.184,.306)
+  scallops(b.at(0,3.474,1.326),w-.032,cloth,0x82644f)
+  if(close)for(let j=0;j<24;j++){
+    b.add('body',j%3?0x624d43:0x816052,(j-11.5)*(w-.184)/24,3.679,1.037,.154,.105,.291,0,0,.42)
+  }
+}
+
+// Both bays belong to the driving school. Earlier Street View dates
+// show the same desk with the cloth raised and the sign visible.
+function display(b:Batch,w:number,h:number,close:boolean){
+  b.box(limewash,0,(h+3.512)/2,.113,w,h-3.486,.313)
+  b.box(white,0,3.631,.347,w+.019,.172,.719)
+  b.box(0xc5bda9,0,3.561,.359,w,.047,.725)
+  b.box(yellow,-1.568,3.023,.193,w-3.141,1.036,.39)
+  b.box(white,(w-3.146)/2,3.023,.193,3.161,1.036,.389)
+  b.letters('AUTO ESCOLA',ink,1.623,3.283,.405,2.354,.411)
+  b.letters('SANTA HELENA',red,1.615,2.793,.406,2.873,.453)
+  b.box(red,-1.571,3.295,.393,3.018,.254,.032)
+  b.letters('CENTRO DE FORMAÇÃO DE CONDUTORES',white,-1.571,3.303,.416,2.912,.202)
+  b.letters('CATEGORIAS A E B',red,-1.567,2.839,.401,2.293,.344)
+  const door=b.at(-1.06,0,.104)
+  door.add('window',0x333d44,0,2.359,0,2.983,.313,.085)
+  for(const s of sides){
+    door.box(0xa9a8a6,.734*s,1.094,.011,1.461,2.224,.127)
+    door.box(grey,s*1.493,1.224,.027,.05,2.53,.114)
+  }
+  door.box(metal,0,2.164,.126,2.994,.074,.079)
+  b.box(white,1.774,1.186,.195,2.061,2.683,.272)
+  b.letters('AUTO ESCOLA',ink,1.774,2.261,.346,1.523,.267)
+  b.letters('SANTA HELENA',red,1.774,1.98,.346,1.912,.328)
+  b.box(red,1.773,1.641,.339,1.832,.131,.018)
+  b.letters('MATRÍCULAS',ink,1.767,.423,.353,1.704,.307)
+  if(!close)return
+  b.add('body',0x4d5559,1.716,1.004,.36,1.443,.367,.064)
+  b.add('body',0x2b3a43,1.798,1.232,.36,.853,.271,.066)
+  for(const s of sides){
+    b.add('disk',ink,1.693+s*.483,.845,.411,.308,.308,1)
+    b.add('ring',metal,1.693+s*.483,.845,.42,.195,.195,.157)
+  }
+  const banner=b.at(.458,0,.359,.124)
+  banner.add('post',ink,.221,1.122,0,.038,2.379,.038)
+  banner.box(0xad6989,0,1.197,.016,.538,1.896,.041)
+  banner.add('fanlight',0xad6989,0,2.139,.016,.538,.577,1)
+  banner.box(red,0,1.627,.052,.093,.908,.028)
+  banner.letters('534',white,0,.741,.052,.376,.287)
+}
+
+function reception(b:Batch,w:number,h:number,close:boolean){
+  b.box(limewash,0,(h+3.512)/2,.147,w,h-3.486,.323)
+  b.box(white,0,3.637,.329,w,.177,.819)
+  b.box(yellow,0,3.154,.244,w,.827,.203)
+  b.letters('AUTO ESCOLA',ink,.189,3.284,.367,2.324,.397)
+  b.box(cloth,.015,3.082,.61,w-.116,.08,1.413,0,0,1.155)
+  b.box(cloth,.015,2.407,1.224,w-.113,.077,.793,0,0,.146)
+  scallops(b.at(.015,2.209,1.615),w-.114,cloth,0xc26353)
+  for(const s of sides){
+    b.box(metal,s*(w/2-.177),2.88,.817,.037,.039,1.832,0,0,.692)
+    b.box(grey,-1.541+s*.151,1.836,.13,.254,.361,.131)
+    if(close)b.box(ink,-1.541+s*.151,1.856,.208,.161,.155,.03)
+  }
+  b.box(ink,.42,.121,.072,1.647,.065,.231)
+}
+
+export function schoolFront(b:Batch,id:number,edge:number,w:number,h:number,close:boolean){
+  if(id===9388){
+    if(edge===0)cafe(b,w,h,close)
+    if(edge===1)display(b,w,h,close)
+    return
+  }
+  if(edge===0)reception(b,w,h,close)
+  if(edge===1)bakery(b,w,close)
+  if(edge===2)phoneShop(b,w,close)
+  if(edge===3)serviceGate(b,w,h,close)
+}
+
+function bakery(b:Batch,w:number,close:boolean){
+  b.box(yellow,0,3.476,.073,w,1.845,.269)
+  for(const s of sides){
+    const x=s*(w/2-.196)
+    b.box(yellow,x,1.326,.167,.405,2.93,.183)
+    b.add('wood',0x9a6852,x,.552,.267,.406,1.508,.111)
+  }
+  b.box(0xd7b887,0,3.04,.221,w-.71,.94,.16)
+  b.letters('Bela Gula',wine,0,3.138,.328,1.945,.484)
+  b.letters('Salgados',0x59362b,0,2.818,.332,1.158,.213)
+  b.letters('524',ink,w/2-.226,1.705,.278,.279,.179)
+  const sign=b.at(-w/2+.135,3.013,.891,pi/2)
+  sign.box(wine,0,0,0,1.428,.928,.115)
+  for(const s of sides){
+    const face=sign.at(0,0,0,s<0?pi:0)
+    face.box(0xf8c355,0,0,.073,1.32,.833,.036)
+    face.letters('Bela Gula',wine,0,.128,.095,1.144,.371)
+    face.letters('Salgados',ink,0,-.195,.095,.798,.214)
+  }
+  awning(b.at(0,3.752,.166),w-.101,0x928d80,close)
+}
+
+function phoneShop(b:Batch,w:number,close:boolean){
+  b.box(yellow,0,3.731,.118,w,.998,.266)
+  b.box(ink,.035,3.368,.333,w+.029,1.377,.516)
+  b.box(red,-w/2+.037,3.406,.387,.181,1.503,.583)
+  b.box(red,.026,4.099,.427,w+.18,.146,.537)
+  b.letters('L',white,-.139,3.578,.608,.54,.861)
+  b.letters('R',red,.339,3.578,.608,.643,.861)
+  b.letters('Celular & Acessórios',white,.04,3.016,.607,2.426,.268)
+  b.box(0x141518,-1.291,1.345,.067,.569,2.817,.292)
+  b.letters('522',white,-1.293,2.311,.22,.423,.313)
+  b.box(yellow,1.447,1.158,.172,.311,3.183,.155)
+  b.box(cloth,.059,2.788,.701,w,.091,1.12,0,0,.223)
+  scallops(b.at(.057,2.593,1.197),w,cloth,grey)
+  if(close)for(let j=-2;j<=2;j++)b.add('light',white,j*.517,3.992,.616,.124,.041,.052)
+}
+
+function serviceGate(b:Batch,w:number,h:number,close:boolean){
+  const metalwork=b.at(0,0,.148)
+  metalwork.add('window',0x343736,0,1.35,0,w-.155,2.983,.096)
+  metalwork.box(0x8e877a,0,(h+2.557)/2,.019,w,h-2.531,.071)
+  for(const s of sides){
+    metalwork.box(yellow,s*(w/2-.067),1.241,.066,.134,2.813,.118)
+    metalwork.box(white,s*(w/2-.152),1.294,.112,.071,2.697,.071)
+  }
+  for(let j=0;j<(close?30:14);j++){
+    const y=.135+j*(close?.087:.179)
+    metalwork.box(0xded8c9,0,y,.124,w-.263,close?.038:.055,.072)
+  }
+  metalwork.box(white,0,1.343,.128,.071,2.674,.087)
+  metalwork.add('roof',0xb5a18a,0,2.934,.487,w+.059,.14,1.376,0,-.137,.19)
+  metalwork.box(cream,0,2.821,1.138,w+.084,.127,.136,0,-.137)
+}
+
+function iceCream(b:Batch,desk:Batch,block:Block,y:number){
+  coffeeCounter(desk)
+  for(const s of sides){
+    b.box(mint,s*2.435,1.115,-3.398,.12,2.33,6.472)
+    const side=b.at(s*2.323,1.854,-3.471,-s*pi/2)
+    side.box(0x749887,0,0,0,1.823,1.023,.072)
+    side.letters(s>0?'Sorvetes':'Café',white,0,.274,.048,1.192,.332)
+    for(let j=-1;j<=1;j++){
+      const x=j*.426
+      side.add('spire',0xd39b68,x,-.24,.064,.226,.342,.075,0,pi)
+      side.add('disk',[0x814531,0xf1a78d,0xfbea96][1+j],x,-.054,.093,.246,.242,1)
+    }
+  }
+  const casework=b.at(1.718,y,-2.692)
+  casework.add('body',0xc2dbcc,0,.428,0,1.06,.867,3.435)
+  casework.box(metal,0,.857,0,1.123,.077,3.504)
+  casework.add('balcony',0x9bb6b7,-.521,1.067,0,.083,.626,3.454,0,.365)
+  casework.add('balcony',0x9bb6b7,0,1.332,0,.968,.048,3.406)
+  const colors=[0xd49183,0x734737,0xc5d387,0xffdfac,0x8a708d,0xc69267,0xffb767]
+  for(let j=0;j<7;j++)for(const s of sides){
+    const z=(j-3)*.461,x=s*.239
+    casework.add('body',0xe8e6da,x,.94,z,.453,.155,.437)
+    casework.add('body',colors[(j+1+s)%7],x,1.012,z,.407,.145,.406)
+  }
+  block(1.718,-2.692,1.145,3.536)
+}
+
+function savory(b:Batch,desk:Batch,block:Block,y:number){
+  for(const s of sides){
+    b.box(0x425660,s*1.218,.596,-2.988,.109,1.413,4.946)
+    b.box(0xe6b94e,s*1.218,1.866,-2.988,.109,1.209,4.946)
+  }
+  const warmer=b.at(-.783,y,-.855)
+  warmer.add('body',metal,0,.386,0,.781,.789,1.418)
+  for(let j=0;j<4;j++){
+    const h=.797+j*.219
+    warmer.box(metal,0,h,0,.782,.031,1.416)
+    if(j===3)break
+    for(let k=-3;k<=3;k++)for(const s of sides){
+      const tone=j===1?0xe0b062:0xd4913f
+      warmer.add('produce',tone,.17*s,h+.081,k*.183,.229,.114,.161)
+      if(j===1)warmer.add('spire',tone,.17*s,h+.154,k*.183,.188,.146,.134)
+    }
+  }
+  warmer.add('balcony',0x99b8c2,.373,1.125,0,.03,.64,1.369)
+  warmer.add('balcony',0x99b8c2,0,1.12,.69,.757,.67,.034)
+  block(-.783,-.855,.781,1.417)
+  desk.box(yellow,0,.546,.319,2.324,.849,.095)
+  desk.letters('Bela Gula',wine,0,.543,.378,1.652,.414)
+  desk.box(0x364247,0,1.883,-.868,2.329,.768,.128)
+  desk.letters('Salgados',white,0,1.884,-.795,1.582,.398)
+}
+
+function accessories(b:Batch,desk:Batch,block:Block,y:number){
+  const colors=[0xb75353,0x437580,0x37496a,0xcca778,0xae8885,0x815183]
+  for(const s of sides){
+    const rack=b.at(s*.919,y,-2.602,-s*pi/2)
+    rack.box(ink,0,1.217,0,2.121,2.557,.187)
+    for(let i=-4;i<=4;i++)for(let j=0;j<5;j++){
+      const x=i*.218,h=.536+j*.383
+      rack.add('body',colors[(i+6+2*j+s)%6],x,h,.134,.173,.311,.066)
+      rack.box(ink,x-.046,h+.093,.174,.063,.072,.018)
+    }
+    block(s*.919,-2.602,.342,2.121)
+  }
+  desk.box(ink,0,.521,.331,2.123,.836,.098)
+  desk.letters('LR',white,0,.592,.387,.657,.448)
+  desk.box(red,0,.253,.396,1.907,.045,.028)
+}
+
+export function helenaRoom(b:Batch,desk:Batch,id:number,edge:number,block:Block,y:number){
+  if(id===9388)return iceCream(b,desk,block,y)
+  if(edge===1)return savory(b,desk,block,y)
+  if(edge===2)return accessories(b,desk,block,y)
+  drivingDesk(b,desk,1.207,red)
+  desk.box(yellow,0,1.912,-.924,2.548,.794,.092)
+  desk.letters('SANTA HELENA',ink,0,1.936,-.863,2.114,.381)
+  for(const s of sides){
+    const chair=b.at(s*.858,y,-2.507)
+    chair.add('body',ink,0,.514,0,.461,.117,.402)
+    chair.add('body',ink,0,.845,.168,.457,.467,.093)
+    for(const t of sides)chair.box(grey,.164*t,.241,0,.03,.489,.186)
+    block(s*.858,-2.507,.459,.432)
+  }
+}

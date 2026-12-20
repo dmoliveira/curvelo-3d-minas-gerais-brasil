@@ -5,7 +5,7 @@ type Barrier=(x:number,z:number,w:number,d:number)=>void
 const pi=Math.PI,cream=0xf9f2df,grey=0x919389,irons=0x5b5a57,charcoal=0x2f302f,wood=0x774728
 const green=0x427550,beige=0xdab88a,sides=[-1,1]
 
-function awning(b:Batch,w:number,color:number,close:boolean){
+export function awning(b:Batch,w:number,color:number,close:boolean){
   b.box(color,0,0,.637,w,.067,1.544,0,0,.578)
   b.box(color,0,-.462,1.266,w,.179,.063)
   for(const s of sides){

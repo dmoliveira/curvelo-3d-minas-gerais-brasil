@@ -88,6 +88,11 @@ try{
     ['rede-albatroz','Rede Albatroz'],
     ['sicoob-uniao-central','Sicoob União Central'],
     ['edificio-santo-antonio','Edifício Santo Antônio'],
+    ['doce-cia','Doce & Cia'],
+    ['auto-escola-santa-helena','Auto Escola Santa Helena'],
+    ['bela-gula','Bela Gula'],
+    ['lr-celular-acessorios','LR Celular & Acessórios'],
+    ['secretaria-de-estado-de-fazenda','Secretaria de Estado de Fazenda'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

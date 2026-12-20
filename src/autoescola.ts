@@ -137,14 +137,14 @@ export function drivingSchool(face:Batch,edge:number,w:number,h:number,close:boo
   }
 }
 
-export function drivingDesk(b:Batch,table:Batch){
-  table.box(blue,0,.533,.343,1.944,.64,.063)
+export function drivingDesk(b:Batch,table:Batch,offset=.962,tone=blue){
+  table.box(tone,0,.533,.343,1.944,.64,.063)
   table.letters('MATRÍCULAS',white,0,.534,.383,1.812,.418)
   table.box(iron,.493,1.169,.066,.376,.074,.23)
   table.box(dark,.497,1.296,.056,.527,.351,.062)
   for(const d of sides){
-    const chart=b.at(d*.962,1.697,-2.016,-d*Math.PI/2)
-    chart.box(blue,0,0,0,2.204,1.286,.073)
+    const chart=b.at(d*offset,1.697,-2.016,-d*Math.PI/2)
+    chart.box(tone,0,0,0,2.204,1.286,.073)
     chart.box(white,0,0,.047,2.102,1.164,.038)
     for(let i=0;i<8;i++)pictogram(chart.at((i%4-1.5)*.494,i<4?.266:-.266,.081),(i+5+d)%5)
   }

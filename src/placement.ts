@@ -310,6 +310,16 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // In a full-width shop the glass can extend well past the way in.
 // Optional door = [centre relative to room, clear opening] in metres.
 export const squareShops:(typeof tradicao & {door?:Pair})[]=[
+  {roof:9388,edge:0,name:'Doce & Cia',square:'Praça Tiradentes, 540',
+    offset:0,width:5.361,depth:7.189,clearance:2.774,floor:0.087,setback:6.697,pitch:0.147,door:[0.024,1.996]},
+  {roof:9390,edge:0,name:'Auto Escola Santa Helena',square:'Praça Tiradentes, 534',
+    offset:0.42,width:2.961,depth:4.633,clearance:2.756,floor:0.125,setback:7.301,pitch:0.119},
+  {roof:9390,edge:1,name:'Bela Gula',square:'Praça Tiradentes, 524',
+    offset:-0.025,width:2.907,depth:5.607,clearance:2.569,floor:0.157,setback:6.533,pitch:0.123},
+  {roof:9390,edge:2,name:'LR Celular & Acessórios',square:'Praça Tiradentes, 522',
+    offset:0.211,width:2.532,depth:5.075,clearance:2.631,floor:0.112,setback:6.022,pitch:0.164},
+  {roof:10381,edge:0,name:'Secretaria de Estado de Fazenda',square:'Praça Tiradentes, 510',
+    offset:-1.27,width:3.38,depth:6.125,clearance:2.951,floor:0.108,setback:10.53,pitch:0.193,door:[0,1.677]},
   {roof:-28526,edge:0,name:'Rede Albatroz',square:'Praça Tiradentes, 548 · Loja 01',
     offset:0,width:7.323,depth:7.712,clearance:3.173,floor:0.082,setback:6.384,pitch:0.269,door:[0.058,2.174]},
   {roof:-28526,edge:1,name:'Sicoob União Central',square:'Praça Tiradentes, 548 · Loja 02',

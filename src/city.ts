@@ -7,6 +7,7 @@ import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
 import {Horizon,streetRange,skylineRange} from './horizon'
+import {fazendaCourt} from './fazenda'
 import {santoRoof} from './santoAntonio'
 import {building} from './buildings'
 import {bandstandGarden} from './bandstandGarden'
@@ -914,6 +915,7 @@ export class City {
       squareLane(b,walls,ground,this.lights,walk)
       westPark(b,walls,ground,walk,this.lights)
       civicGarden(b,walls,walk,lawn,ground)
+      fazendaCourt(b,walls,ground,walk,lawn)
       for(const [x,z,h,d] of [[136.53,-251.741,11.791,12.41],[131.041,-254.413,6.44,5.974]]){
         tree(b.at(x,ground(x,z),z),h,false,6103,d,near(x,z,126))
         walls.add(x,z,h*.054,h*.054)
