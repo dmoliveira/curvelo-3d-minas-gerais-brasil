@@ -1,3 +1,4 @@
+import {roseTrim,roseWindow} from './rose'
 import {multiuseHall} from './multiuso'
 import {marketHall} from './market'
 import {buildParish} from './parish'
@@ -21,17 +22,6 @@ export type Ground=(x:number,z:number)=>number
 function cross(b:Batch,x:number,y:number,z:number,h=1.6) {
   b.add('brass',0xd3a252,x,y,z,.09,h,.09)
   b.add('brass',0xd3a252,x,y+h*.19,z,h*.61,.09,.09)
-}
-function rose(b:Batch,y:number,z:number,r:number,trim=green) {
-  b.add('disk',dark,0,y,z,r*2,r*2,1)
-  for(const [size,color] of [[2.24,trim],[1.99,cream],[1.86,trim],[.52,gold]])
-    b.add('ring',color,0,y,z+.08,size*r,size*r,1)
-  for(let i=0;i<12;i++){
-    const a=i*pi/6
-    b.add('ring',0xb99460,Math.sin(a)*r*.55,y+Math.cos(a)*r*.55,z+.1,r*.29,r*.65,.65,0,-a)
-    b.box(trim,0,y,z+.11,.047,1.83*r,.06,0,a)
-  }
-  b.add('disk',0xcb783e,0,y,z+.13,.41*r,.41*r,1)
 }
 function portal(b:Batch,x:number,y:number,z:number,w:number,h:number,trim:number,isDoor:boolean|'open'=false) {
   const r=w/2
@@ -89,7 +79,9 @@ function basilica(b:Batch) {
   gable(b,0,14,0,11.2,3.4,42.3,green)
   for(const s of sides)b.add('roof',0xffbe91,s*2.82,15.86,-.09,6.85,.17,42.21,0,-s*.546)
   cross(b,0,18.04,21)
-  rose(b,11.1,21.24,2.08)
+  b.add('light',0xfff3cf,0,18.06,21.056,.079,1.53,.04)
+  b.add('light',0xfff3cf,0,18.34,21.056,.96,.079,.04)
+  roseTrim(b)
   b.add('arch',green,0,11.04,21.32,6.24,6.24,1.6)
   for(let j=-8;j<=8;j++){
     const h=17.15-Math.abs(j)*.306
@@ -146,7 +138,22 @@ function basilica(b:Batch) {
       b.add('disk',white,x+s*1.08,7.58,21.72,.58,.58,1)
     }
     b.add('arch',white,x,4.71,21.58,3.54,3.54,1.19)
-    portal(b,x,6.7,21.63,.46,.86,green)
+    // Three round lights in the fanlight and the shallow arched niche
+    // in each of the green porch gables.
+    b.add('fanlight',cream,x,4.72,21.56,2.67,2.67,1)
+    for(const n of [-1,0,1]){
+      const d=n?.62:.79
+      b.add('disk',0x41302e,x+n*.83,n?5.15:5.41,21.59,d,d,1)
+      b.add('ring',0xcd9764,x+n*.83,n?5.15:5.41,21.61,d,d,.54)
+    }
+    b.box(white,x,7.25,21.67,.91,1.29,.12)
+    b.add('fanlight',white,x,7.89,21.74,.91,.91,1)
+    if(!x){
+      b.add('disk',dark,x,7.79,21.75,.7,.7,1)
+      b.box(dark,x,7.31,21.75,.7,.98,.07)
+      b.add('trunk',0x92644b,x,7.21,21.83,.41,.82,.24)
+      b.add('ball',0xffcb8c,x,7.74,21.83,.21,.24,.23)
+    }
   }
   for(let i=0;i<7;i++) {
     b.box(0xa1896e,0,.08*(i+1),23.8-.35*i,23.6,.16*(i+1),.39)
@@ -765,7 +772,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   const cinema=site(cinemaFrame.east,cinemaFrame.south,cinemaFrame.yaw)
   cinema.scale.x=cinemaScale
   const loader=new GLTFLoader()
-  const [outside,inside]=await Promise.all(['Virginia-front','Virginia-1963'].map(async file=>{
+  const cinemaModel=async(file:string)=>{
     const obj=(await loader.loadAsync(`./city/${file}.glb`)).scene
     obj.traverse(n=>{
       if(!(n instanceof T.Mesh))return
@@ -780,7 +787,8 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     })
     cinema.add(obj)
     return obj
-  }))
+  }
+  const [outside,inside]=await Promise.all([cinemaModel('Virginia-front'),cinemaModel('Virginia-1963'),roseWindow(basil,loader)])
   inside.position.set(0,.12,-8)
   outside.getObjectByName('Shopfront')!.visible=false
   const b=new Batch()

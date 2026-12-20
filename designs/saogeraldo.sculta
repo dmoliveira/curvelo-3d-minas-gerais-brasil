@@ -1,0 +1,17 @@
+# Basílica de São Geraldo, Curvelo. The XY face turns upright in Three.js.
+# Approximate outside diameter in metres, relative to the mapped nave width.
+units("m")
+radius=1.98
+depth=0.185
+roundel=0.385
+petals=6
+teeth=24
+# Outline of the paired lobes between two radial ribs.
+side=[(.186,.485),(.292,.657),(.446,.913),(.537,1.092),(.549,1.182),(.533,1.274),(.492,1.349),(.428,1.414),(.351,1.452),(.264,1.461),(.170,1.441),(.094,1.402),(.041,1.351)]
+heart=side+[(0,1.275)]+[(-0.041,1.351),(-0.094,1.402),(-0.17,1.441),(-0.264,1.461),(-0.351,1.452),(-0.428,1.414),(-0.492,1.349),(-0.533,1.274),(-0.549,1.182),(-0.537,1.092),(-0.446,0.913),(-0.292,0.657),(-0.186,0.485)]+[(0,.523)]
+_foil=extrude2d(heart,-depth,depth)
+_light=extrude2d([(-.159,1.695),(.159,1.695),(0,1.907)],-depth,depth)
+rose=cyl(radius,depth,segs=120)
+rose=rose | cut(cyl(roundel,2*depth,segs=48))
+rose=rose | cut([_foil | rot(0,0,360*i/petals) for i in range(petals)])
+rose=rose | cut([_light | rot(0,0,360*i/teeth) for i in range(teeth)]) | color(.56,.66,.45)

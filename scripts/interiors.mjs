@@ -98,6 +98,7 @@ try{
       ['biblioteca','Biblioteca Pública Infantil',[-.24,-1.37,.8,-10,.014]],
       ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
       ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
+      ['rosacea','Basílica de São Geraldo',[0,34,0,21,.538]],
       ['lago','Lago Sanitária'],
       ['chamine','Chaminé da Antiga Fábrica de Óleo'],
       ['multiuso','Antigo Matadouro · Espaço Multiuso'],
