@@ -163,22 +163,28 @@ function easternFront(b:Batch,walls:Walls,ground:Ground,walk:Surface){
 
 // Continue along w123296198, from the Travessa to the next bend.
 const lane=frontage([204.73,-316.14],[190.43,-278.02],0,0)
+// The alignment changes at the office garden. Continue all placements
+// along the second segment so poles and parked cars stay at the curb.
+export const retailLane=frontage([190.43,-278.02],[170.94,-237.82],0,0)
+const bend=Math.hypot(204.73-190.43,316.14-278.02)
+const officeCurb=(u:number,v:number)=>u<=bend?lane.world(u,v):retailLane.world(u-bend,v)
+export const loadingPole=officeCurb(49.656,-4.105)
 export const storefrontTrees=[
   [9.627,5.016,4.377],[20.131,5.407,4.095],[26.155,5.394,4.253],
   [41.621,7.753,6.522],[48.062,6.264,5.516]
-].map(([u,h,d])=>[...lane.world(u,-4.136),h,d])
+].map(([u,h,d])=>[...officeCurb(u,-4.136),h,d])
 
 function schoolKerb(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
-  const north=lane.yaw-pi/2,south=lane.yaw+pi/2
-  const high=lane.world(17.107,-4.201),low=lane.world(49.656,-4.105)
-  powerLine(b,walls,ground,[[...frontPole,-.342],[...high,south],[...low,south]],[[0,1],[1,2]],1)
-  for(const [x,z] of [high,low]){
-    const p=b.at(x,ground(x,z),z,lane.yaw)
+  const south=lane.yaw+pi/2
+  const high=lane.world(17.107,-4.201),low=loadingPole
+  powerLine(b,walls,ground,[[...frontPole,-.342],[...high,south],[...low,retailLane.yaw+pi/2]],[[0,1],[1,2]],1)
+  for(const [x,z,yaw] of [[...high,lane.yaw],[...low,retailLane.yaw]]){
+    const p=b.at(x,ground(x,z),z,yaw)
     p.box(steel,0,7.193,.803,.083,1.982,.085,0,0,.962)
     p.box(steel,0,7.877,1.987,.087,1.421,.088,0,0,1.341)
     p.add('body',steel,0,8.062,2.79,.436,.197,.679)
     p.add('light',0xffedc9,0,7.993,2.826,.361,.141,.583)
-    lights.push([x+Math.sin(lane.yaw)*2.747,z+Math.cos(lane.yaw)*2.747])
+    lights.push([x+Math.sin(yaw)*2.747,z+Math.cos(yaw)*2.747])
   }
   const [x,z]=lane.world(14.737,-4.137)
   const sign=b.at(x,ground(x,z),z,south+.122)
@@ -194,7 +200,7 @@ function schoolKerb(b:Batch,walls:Walls,ground:Ground,lights:Pair[]){
   // Leave a break in each row at the map approaches and the drive.
   for(const [u,tone] of [[9.622,0xf6f4ea],[14.903,0x783541],[27.698,0xf1f2eb],
     [34.144,0xf3f0e4],[40.686,0x24272d],[45.794,0xfdf9f1]]){
-    const [cx,cz]=lane.world(u,-2.966)
+    const [cx,cz]=officeCurb(u,-2.966),north=(u>bend?retailLane:lane).yaw-pi/2
     const body=b.at(cx,ground(cx,cz)+.019,cz,north)
     car(body,tone,false)
     body.add('shade',dark,0,.019,0,2.34,1,4.793)

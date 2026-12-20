@@ -24,6 +24,7 @@ import {travessaCrossing} from './travessa'
 import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
+import {sicaStreet,clinicTree,sicaFootway} from './sicaStreet'
 import {squareLane,storefrontTrees} from './squareLane'
 import {streetTree} from './streetTree'
 import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
@@ -204,6 +205,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
+    if(link.name==='Rua Sica Pio Fernandes'&&px>176.32&&px<184.11&&pz> -241.301&&pz< -228.771)continue
     // Individual curb cuts meet the four raised crossings by the hotel.
     if(px>151&&px<167.54&&pz> -418.15&&pz< -378.63)continue
     if(px>146.21&&px<152.5&&pz> -378.63&&pz< -368.84)continue
@@ -912,6 +914,12 @@ export class City {
       villaGarden(b,walls,ground,walk,lawn,near(151,-406,96))
       busLane(b,walls,walk,ground,this.lights)
     }
+    if(this.era==='Hoje'&&near(185,-244,171)){
+      sicaStreet(b,walls,ground,walk,this.lights)
+      const [u,v]=clinicTree
+      tree(b.at(u,ground(u,v),v),8.276,false,470,7.961,near(u,v,99),3.412)
+      walls.add(u,v,.491,.491)
+    }
     if(this.era==='Hoje'&&near(196,-381,213)){
       travessia(b,walls,ground,walk,road)
       squareLane(b,walls,ground,this.lights,walk)
@@ -1068,7 +1076,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!sicaFootway(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1216,6 +1224,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
+        if(this.era==='Hoje'&&sicaFootway(px,pz))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue

@@ -33,7 +33,7 @@ const lines=[
   'SECRETARIA DE ESTADO DE FAZENDA','510','ADMINISTRAÇÃO FAZENDÁRIA',
   'LOJAS AMERICANAS','484','TIM','Telefonia','N','I','27',
   'SANTO ANTÔNIO','CLÍNICA SANTO ANTÔNIO','Vantagens','CURVELO','Vamos Sorrir',
-  'D E N T I S T A S','Centro Odontológico','RECEPÇÃO','Clínica Santo Antônio'
+  'D E N T I S T A S','Centro Odontológico','RECEPÇÃO','Clínica Santo Antônio','CARGA E','DESCARGA'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

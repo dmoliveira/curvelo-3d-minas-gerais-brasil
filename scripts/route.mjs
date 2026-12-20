@@ -36,7 +36,7 @@ try{
     const {approach,churches}=await import('/src/rooms.ts')
     const {coretoFrame,matrizFrame,matrizEntries,taxiView,taxiBooth}=await import('/src/placement.ts')
     const {parkGate}=await import('/src/parkRise.ts')
-    const {decks,half,run,rise,painted,churchTable}=await import('/src/raised.ts')
+    const {decks,sicaTable,half,run,rise,painted,churchTable}=await import('/src/raised.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
       const obstacles=[]
@@ -60,7 +60,8 @@ try{
       // Cross every raised and painted zebra in both eras. These cut through
       // the streams of traffic and the centre-line route misses most.
       g.city.update(161,-390)
-      for(const deck of [...decks,...painted]){
+      for(const deck of [...decks,sicaTable,...painted]){
+        g.city.update(deck.x,deck.z)
         const {x,z,c,s,length}=deck
         for(let at=-.65;at<length+.65;at+=.125)for(const v of [-.431,0,.431]){
           const u=x+c*at-s*v,t=z+s*at+c*v

@@ -21,6 +21,9 @@ export const decks=[
   [217.297,-365.811,225.987,-362.722,11]
 ].map(shape)
 
+// The red crossing in Rua Sica Pio Fernandes links the two corners.
+export const sicaTable=shape([181.414,-238.738,178.983,-231.049,9])
+
 export const refuge=[
   [161.11,-395.689],[161.41,-396.109],[161.926,-395.942],[166.446,-387.921],
   [166.282,-387.413],[161.072,-384.676],[160.583,-384.926],[160.472,-385.413]
@@ -43,18 +46,21 @@ export function churchHeight(x:number,z:number){
   return rise*Math.max(0,Math.min(1,(top+run-u)/run,(side+landing-v)/landing))
 }
 
+function rampHeight({x:a,z:b,c,s,length}:ReturnType<typeof shape>,x:number,z:number){
+  const along=c*(x-a)+s*(z-b),across=Math.abs(c*(z-b)-s*(x-a))
+  const end=Math.min((along+.986)/.986,(length+.986-along)/.986)
+  return Math.max(0,Math.min(1,end,(half+run-across)/run))
+}
+
 // Use the same approach slopes for shoes, wheels and paint. The fringe
 // at the long sides continues into the cuts in the curb on either side.
 export function crossingHeight(x:number,z:number){
   if(x>=165&&x<=176&&z>=-320&&z<=-311)return churchHeight(x,z)
+  if(x>=175&&x<=186&&z>=-241&&z<=-228)return rise*rampHeight(sicaTable,x,z)
   if(x<145||x>241||x>178&&x<210||z< -401||z> -357)return 0
   const island=x>230?stationIsland:refuge
   let up=0,margin=Infinity
-  for(const {x:a,z:b,c,s,length} of decks){
-    const along=c*(x-a)+s*(z-b),across=Math.abs(c*(z-b)-s*(x-a))
-    const left=Math.min((along+.986)/.986,(length+.986-along)/.986)
-    up=Math.max(up,Math.min(1,left,(half+run-across)/run))
-  }
+  for(const deck of decks)up=Math.max(up,rampHeight(deck,x,z))
   for(let i=0;i<island.length;i++){
     const [a,b]=island[i],[u,v]=island[(i+1)%island.length]
     margin=Math.min(margin,((u-a)*(z-b)-(v-b)*(x-a))/Math.hypot(u-a,v-b))

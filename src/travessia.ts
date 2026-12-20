@@ -9,7 +9,7 @@ import {decks,half,run,rise,refuge,stationIsland,painted} from './raised'
 
 const pi=Math.PI,chalk=0xfff6de,ink=0x26262b,brick=0xb45346,amber=0xf8b937
 
-function crossing(b:Batch,ground:Ground,deck:typeof decks[number],flat=false){
+export function crossing(b:Batch,ground:Ground,deck:typeof decks[number],flat=false){
   const {x,z,u,v,n,length,c,s,yaw}=deck
   const angle=Math.atan(rise/run),pitch=Math.atan2(ground(u,v)-ground(x,z),length)
   const midX=(x+u)/2,midZ=(z+v)/2
