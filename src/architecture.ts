@@ -2,8 +2,8 @@ import * as T from 'three'
 import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {outline} from './footprints'
 import {lobby,type Plan} from './publicRooms'
-import type {Room} from './rooms'
-import {atDoor,facades,hallFrame,hallRoof} from './placement'
+import {barrier,type Room} from './rooms'
+import {amalia,atDoor,facades,hallFrame,hallRoof} from './placement'
 import type {Blocks} from './places'
 
 const white=0xfffaea,cream=0xf5e4c2,wood=0x513226,iron=0x283337,red=0x944631
@@ -424,4 +424,62 @@ export function historicFronts(site:(x:number,z:number,angle:number)=>T.Group,m:
     root.add(b.build(m))
   }
   return [modern,offices]
+}
+
+// EAU 12. The protected front is just the first part of the former school.
+// The long west wing and the offset classrooms follow the rear roof edges.
+export function mariaAmalia(b:Batch,root:T.Group,walls:Walls,rooms:Room[]){
+  const {frame,name}=amalia
+  const paint=0xfff1d9,blue=0x35516a
+  const block=barrier(walls,frame)
+  lobby(b,root,walls,rooms,{name,frame,kind:'classroom',width:10.25,depth:16.2,height:5.19,
+    paint,gap:2.49,stairs:{width:3.26,run:1.81,landing:.88},floor:.63})
+  pitched(b,0,5.83,-8.1,10.33,1.21,16.2)
+  for(const [x,z,w,d] of [[-12.55,-5.34,14.92,10.68],[12.55,-4.73,14.92,9.46],[-15.05,-22.87,9.93,24.38]]){
+    const wing=b.at(x,0,z)
+    wing.add('wall',paint,0,2.44,0,w,5.89,d)
+    block(x,z,w,d)
+    if(z< -10)pitched(wing,0,5.39,0,w,1.58,d)
+    else pitched(wing.at(0,0,0,pi/2),0,5.37,0,d,1.55,w)
+  }
+  b.add('wall',paint,0,5.62,.03,10.54,.81,.47)
+  for(const s of sides){
+    b.box(blue,s*10.54,.423,.147,18.45,.86,.21)
+    b.box(white,s*10.54,.94,.19,18.45,.16,.31)
+    for(const y of [4.86,5.25])b.box(cream,s*11.29,y,.14,17.46,.14,.59)
+    for(let j=0;j<5;j++){
+      const x=s*(4.22+j*3.39)
+      sash(b,x,2.95,.123,2.52,2.16,white)
+      for(let k=-4;k<=4;k++)b.box(blue,x+k*.28,2.95,.32,.046,2.13,.055)
+      for(const dy of [-.42,.04])b.box(blue,x,2.95+dy,.32,2.51,.058,.067)
+    }
+    b.box(white,s*1.88,3.05,.43,.64,6.1,.95)
+    b.box(blue,s*1.88,2.17,.938,.29,2.91,.056)
+    b.box(cream,s*1.88,4.15,.44,.92,.26,1.1)
+    b.box(white,s*1.88,.82,.4,.92,1.66,1.18)
+    b.add('light',0xffda8c,s*1.88,3.24,.991,.154,.331,.122)
+    b.box(blue,s*2.45,3.51,.34,.49,.63,.12)
+    b.box(white,s*10.79,.31,3.23,18,.62,.29)
+    rails(b.at(s*10.79,0,0),0,3.23,.62,18,.71,91,blue)
+    for(let k=0;k<=5;k++){
+      const x=s*(1.79+k*3.6)
+      b.box(paint,x,.733,3.23,.43,1.46,.44)
+      b.box(white,x,1.48,3.23,.52,.13,.53)
+    }
+    block(s*10.79,3.23,18,.4)
+    block(s*1.84,1.35,.51,2.81)
+    b.box(paint,s*1.84,.513,1.38,.51,1.06,2.8)
+  }
+  b.add('arch',paint,0,3.21,.43,3.42,1.58,.91)
+  b.add('fanlight',blue,0,3.51,.136,2.55,1.08,1)
+  b.box(paint,0,4.89,.46,5.61,1.45,.92)
+  b.box(cream,0,5.71,.46,5.89,.22,1.17)
+  b.box(blue,0,5.96,.38,5.68,.12,1.11)
+  sign(root,'ESCOLA MUNICIPAL',0,5.14,.946,3.86,.27,0,'#3a4d5c',null)
+  sign(root,'MARIA AMÁLIA',0,4.73,.946,4.44,.51,0,'#34465d',null)
+  b.add('marble',white,0,.313,.44,3.24,.626,.91)
+  for(let j=0;j<5;j++){
+    const h=(j+1)*.126
+    b.add('marble',cream,0,h/2,2.55-j*.366,3.22,h,.38)
+  }
 }

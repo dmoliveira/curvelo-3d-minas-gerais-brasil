@@ -82,7 +82,7 @@ try{
     }
     return {errors,checks}
   })
-  assert.equal(results.checks.length,40)
+  assert.equal(results.checks.length,42)
   assert.deepEqual(results.errors,[])
   console.log(results.checks.length,'room and era combinations at three speeds, entrances and map approaches clear')
   if(photos){
@@ -99,6 +99,7 @@ try{
       ['dom-pedro','Avenida Dom Pedro II',[98,44,86,57,.057]],
       ['santa-helena','Rua Santa Helena',[1039.4,-414.16,1051.53,-414.8,.06]],
       ['multiuso','Antigo Matadouro · Espaço Multiuso'],
+      ['amalia','Escola Municipal Maria Amália'],
       ['mercado','Mercado Municipal'],
       ['feira','Mercado Municipal',[0,-1.5,0,-20,.069]],
       ['telhados','Rua Santa Helena',[1040,-395,1070,-412,-.7,27]],

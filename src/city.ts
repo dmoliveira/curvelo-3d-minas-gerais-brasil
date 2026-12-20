@@ -4,7 +4,7 @@ import {Roofs} from './roofs'
 import * as T from 'three'
 import {Batch,clamp,pi,random,Walls,type Materials} from './kit'
 import {type Pair,type Streets,type Blocks,places,prefs} from './places'
-import {multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
+import {amalia,multiuso,districtHalls,parishes,basilicaFrame,matrizFrame,stationFrame,stationEnds,facades,modelRoofs,busBays,coretoFrame,coretoCentre,gymCentre,localSights,stores,neighbours,parkingSpots,rowTrees,sportsCentre,stadiums} from './placement'
 import {coach} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
@@ -439,6 +439,17 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    if(near(amalia.frame.east,amalia.frame.south,162)){
+      const f=amalia.frame
+      walk.grid(...f.world(0,2.06),40.1,4.26,f.yaw,-.013,ground)
+      for(const s of sides)for(const a of [5.74,15.57]){
+        const [u,v]=f.world(s*a,1.92)
+        const base=b.at(u,ground(u,v),v)
+        base.add('post',0xb89979,0,.09,0,1.21,.2,1.21)
+        palm(base,a>10?6.81:6.1)
+        walls.add(u,v,.58,.58)
+      }
+    }
     if(near(multiuso.frame.east,multiuso.frame.south,250)){
       const f=multiuso.frame
       lawn.grid(...f.world(0,29),13.8,57,f.yaw,-.066,ground)
