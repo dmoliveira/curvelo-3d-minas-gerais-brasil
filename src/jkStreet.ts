@@ -3,8 +3,8 @@ import type {Ground} from './landmarks'
 import type {Pair} from './places'
 import {busSign} from './busStop'
 import {powerLine} from './pedroStreet'
-import {basilicaFrame as f} from './placement'
-import {jkPoles,jkStop,jkTrees,shelter,shrineSign} from './jkPlan'
+import {basilicaFrame as f,gardenWall} from './placement'
+import {gatePoles,jkPoles,jkStop,jkTrees,shelter,shrineSign} from './jkPlan'
 
 const dark=0x213831,steel=0x86867f,snow=0xfff9e9,brown=0x84452d
 type Tree=(b:Batch,h:number,bloom:boolean,seed:number,d:number,near:boolean,clearance:number)=>void
@@ -113,12 +113,23 @@ export function jkStreet(b:Batch,walls:Walls,ground:Ground,lights:Pair[],tree:Tr
   busShelter(at(x,z))
   walls.add(...f.world(x,z+.131),w,.693,f.yaw)
   powerLine(b,walls,ground,jkPoles.map(p=>[...f.world(...p),f.yaw+pi/2]),[[0,1],[1,2],[2,3]])
+  // Low service lines end on the tiled return at number 20.
+  const service:Pair=[61.984,35.822]
+  const insulator=at(...service)
+  for(const y of [6.76,7.08])insulator.add('post',0x49433f,0,y,0,.076,.778,.076,0,0,pi/2)
+  powerLine(b,walls,ground,[...jkPoles.slice(1,3).map((p):[number,number,number]=>[...f.world(...p),f.yaw+pi/2]),
+    [...f.world(...service),f.yaw]],[[0,2,true],[1,2,true]],3)
   for(const [j,[u,v]] of jkPoles.entries()){
     const pole=at(u,v)
     arm(pole)
     lights.push(f.world(u,v+3.245))
     if(j===0)directions(pole.at(0,0,0,pi/2))
     if(j===1)busSign(pole.at(.154,0,0,pi/2-.238),0x245a86)
+  }
+  for(const [u,v] of gatePoles){
+    const [x,z]=gardenWall.world(u,v)
+    arm(b.at(x,ground(x,z),z,gardenWall.yaw))
+    lights.push(gardenWall.world(u,v+3.245))
   }
   const sign=at(...jkStop,pi+.224)
   sign.add('post',steel,0,1.391,0,.076,2.827,.076)

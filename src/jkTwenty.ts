@@ -13,7 +13,7 @@ function rails(b:Batch,w:number,d:number,n:number){
 }
 
 function slider(b:Batch,y:number,close:boolean){
-  const x=-1.243,w=2.184,h=2.47
+  const x=-1.069,w=2.184,h=2.47
   const door=b.at(x,y,.168)
   door.box(0x7f7568,0,h/2,0,w+.173,h+.122,.032)
   door.box(0xece7d5,0,h/2,.024,w,h,.033)
@@ -108,15 +108,15 @@ export function twenty(b:Batch,w:number,h:number,close:boolean){
   const tower=(w/2+joint)/2,width=w/2-joint
   b.add('wall',0xfff7e7,tower,h+.56,-2.676,width,1.266,5.53)
   b.add('lozenge',grape,tower,(h+terrace+1.217)/2,.149,width,h-terrace+1.217,.182)
-  b.add('marble',0x3c3732,0,terrace-.106,.788,w+.026,.213,1.676)
-  b.box(0xf6efda,0,terrace-.225,.778,w,.052,1.632)
+  b.add('marble',0x3c3732,0,terrace-.106,.733,w-.481,.213,1.57)
+  b.box(0xf6efda,0,terrace-.225,.723,w-.509,.052,1.526)
   for(const x of [-3.302,-1.02,1.427,3.519])b.add('disk',0xeeeadd,x,terrace-.257,1.296,.143,.143,1,0,0,Math.PI/2)
-  rails(b.at(0,terrace,0),w-.116,1.566,8)
+  rails(b.at(0,terrace,0),w-.625,1.456,8)
   for(const y of [balcony,h-.386]){
-    b.box(pearl,-1.258,y-.085,.542,2.818,.17,1.186)
-    b.add('azulejo',0xefdfcb,-1.258,y-.082,1.142,2.833,.181,.036)
+    b.box(pearl,-1.084,y-.085,.542,2.818,.17,1.186)
+    b.add('azulejo',0xefdfcb,-1.084,y-.082,1.142,2.833,.181,.036)
   }
-  rails(b.at(-1.258,balcony,0),2.716,1.096,2)
+  rails(b.at(-1.084,balcony,0),2.716,1.096,2)
   for(const y of [terrace,balcony])slider(b,y,close)
   if(!close)return
   const pot=b.at(.659,terrace,1.228)

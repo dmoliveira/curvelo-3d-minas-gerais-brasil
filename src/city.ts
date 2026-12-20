@@ -1,6 +1,7 @@
+import {steelWorkshop} from './jkShed'
 import {jkPavement} from './jkPavement'
 import {jkStreet} from './jkStreet'
-import {jkFall,jkGarden,benchStop,gateTrees} from './jkPlan'
+import {jkFall,jkGarden,benchStop,gateTrees,jkFrontage} from './jkPlan'
 import {clippedTree} from './aerialRoots'
 import {eastCorner} from './eastCorner'
 import {gardenWall} from './placement'
@@ -1130,6 +1131,7 @@ export class City {
       saoGeraldo(b,road,ground,this.era==='Hoje')
       if(this.era==='Hoje'){
         jkPavement(b,ground,walk)
+        steelWorkshop(b,walls,ground,near(190,-723,89))
         jkStreet(b,walls,ground,this.lights,tree,near(150,-740,121))
       }
       if(this.era==='Hoje'&&near(71,-750,205))
@@ -1193,7 +1195,7 @@ export class City {
       for(const frame of [basilicaFrame,matrizFrame]){
         const [a,c]=frame.local(u,v)
         if(Math.abs(a)<(frame===basilicaFrame?15:12)&&Math.abs(c)<24)return true
-        if(frame===basilicaFrame&&this.era==='Hoje'&&jkGarden(a,c))return true
+        if(frame===basilicaFrame&&this.era==='Hoje'&&(jkGarden(a,c)||jkFrontage(a,c)))return true
         if(frame===basilicaFrame&&a> -12&&a<33&&c> -39&&c<4)return true
       }
       return false

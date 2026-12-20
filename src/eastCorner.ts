@@ -23,7 +23,7 @@ function lip(b:Batch,ground:Ground,a:Pair,c:Pair,white:boolean,low=false){
   }
 }
 
-function noParking(b:Batch){
+export function noParking(b:Batch){
   b.add('post',0x91887c,0,1.236,0,.066,2.53,.066)
   b.add('disk',0xaaa79c,0,2.291,-.039,.571,.571,1,Math.PI)
   b.add('disk',0xffffff,0,2.291,.038,.569,.569,1)

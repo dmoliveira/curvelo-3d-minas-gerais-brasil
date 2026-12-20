@@ -4,7 +4,7 @@ import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,im
 import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {jkGarden,jkWall,jkPoles,jkStop,jkTrees,shelter,shrineSign,benchStop,
-  gatePoles,gateTrees,stumpAt,jkHouseSign,jkGarage,lotCorner,frontPath} from './jkPlan'
+  gatePoles,gateTrees,stumpAt,jkHouseSign,jkGarage,lotCorner,frontPath,workshop,jkBin,jkSign,workshopTree,jkFrontage} from './jkPlan'
 import {entranceSteps,front,halfNave,incline,reach,stair,stairDoor,turret} from './basilicaPlan'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {outline} from './footprints'
@@ -98,6 +98,14 @@ export class Cartography {
       this.squareCrowns.moveTo(x+d/2,z)
       this.squareCrowns.arc(x,z,d/2,0,Math.PI*2)
     }
+    const {x:sx,z:sz,width:sw,depth:sd,apron:sr}=workshop
+    solid(...basilicaFrame.world(sx,sz+(sd-sr)/2),basilicaFrame.yaw,sw,sd+sr)
+    solid(...basilicaFrame.world(...jkBin),basilicaFrame.yaw,.48,.42)
+    solid(...basilicaFrame.world(...jkSign),0,.074,.074)
+    const [tx,tz,,crown]=workshopTree,[east,south]=basilicaFrame.world(tx,tz)
+    solid(east,south,0,.536,.536)
+    this.squareCrowns.moveTo(east+crown/2,south)
+    this.squareCrowns.arc(east,south,crown/2,0,Math.PI*2)
     const side=gardenWall
     for(const [u,v,,d] of gateTrees){
       const [x,z]=side.world(u,v)
@@ -155,7 +163,7 @@ export class Cartography {
     for(const [cell,crowns] of Object.entries(blocks.canopy)){
       const tile=new Path2D()
       for(const [x,z,,d] of crowns){
-        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5)||jkGarden(...basilicaFrame.local(x+.5,z+.5)))continue
+        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5)||jkGarden(...basilicaFrame.local(x+.5,z+.5))||jkFrontage(...basilicaFrame.local(x+.5,z+.5)))continue
         tile.moveTo(x+.5+d/20,z+.5)
         tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
       }

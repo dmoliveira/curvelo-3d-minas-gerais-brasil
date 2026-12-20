@@ -6,7 +6,8 @@ import {car,pickup,van} from './motor'
 import {idealWalk,lot} from './idealPlan'
 import {inGarden} from './centenaryPlan'
 import {inSquare,diagonal,portal} from './plazaRows'
-import {parkingSpots} from './placement'
+import {parkingSpots,basilicaFrame as church,gardenWall} from './placement'
+import {jkSouth,jkKerb} from './jkPlan'
 
 const ink=0x211e1b,ivory=0xffedcf
 const clothes=[0xc9894b,0x76a8ac,0xebe3c4,0xad4b3c,0x62785d,0x456579,0xf2cb72]
@@ -247,7 +248,9 @@ export class Life {
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)
       if(distance(a,player)>120&&distance(b,player)>120)continue
       const mid:Pair=[(a[0]+b[0])/2,(a[1]+b[1])/2]
-      if(period||!inSquare(...mid)&&!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
+      const [east,south]=church.local(...mid)
+      const byGate=east> -4&&east<82&&south>18&&south<73
+      if(period||!byGate&&!inSquare(...mid)&&!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
         const lane=(n:number,k:number)=>{
@@ -265,6 +268,12 @@ export class Life {
       count++
     }
     if(!period){
+      // The street centre line misses the wider shoulder by more than
+      // two metres. Use both measured kerbs and the path behind the trees.
+      walk(church.world(21.444,jkSouth(21.444)+1.162),church.world(73.986,jkSouth(73.986)+1.162),1)
+      walk(church.world(17.778,jkKerb(17.778)-.991),church.world(41.096,jkKerb(41.096)-.991),1)
+      walk(church.world(47.056,jkKerb(47.056)-1.355),church.world(76.271,jkKerb(76.271)-1.355),1)
+      walk(gardenWall.world(1.844,4.095),gardenWall.world(37.199,4.095),2)
       walk(diagonal.world(5,-8.69),diagonal.world(62.2,-8.69),3)
       walk(portal.world(24,12.652),portal.world(68,12.652),2)
       // Here the mapped road shoulder runs through two parking bays.

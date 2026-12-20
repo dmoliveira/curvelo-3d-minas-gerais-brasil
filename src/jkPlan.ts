@@ -74,3 +74,12 @@ export const gateTrees=[
 export const gatePoles:Pair[]=[[10.189,7.385],[37.567,7.385]]
 export const benchStop:Pair=[30.964,6.648]
 export const gateCurb=7.761
+
+// This frontage is missing from both roof layers. The rear edge is approximate.
+// Keep its ramp and doors on the same plan as the present-day map.
+export const workshop={x:68.241,z:36.618,width:11.536,depth:15.118,apron:1.012}
+export const jkSign:Pair=[64.544,33.881]
+export const jkBin:Pair=[65.178,33.925]
+export const workshopTree=[76.586,33.972,8.627,7.703] as const
+export const jobSite=(x:number,z:number)=>Math.abs(x-workshop.x)<workshop.width/2+.32&&z>workshop.z-workshop.apron-.32&&z<workshop.z+workshop.depth+.32
+export const jkFrontage=(x:number,z:number)=>x>17&&x<79&&z>24&&z<44
