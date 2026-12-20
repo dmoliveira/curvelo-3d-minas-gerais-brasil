@@ -1,3 +1,4 @@
+import {canopyIds,forecourts,pumps} from './forecourts'
 import {basin,shoreline,grassyBanks} from './water'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
@@ -561,6 +562,11 @@ export class City {
     const lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
+    for(const site of forecourts){
+      if(!near(site.x,site.z,streetRange))continue
+      parking.grid(site.x,site.z,site.length+.6,site.width+.6,site.yaw,-.045,ground)
+      if(this.era==='Hoje')pumps(b,walls,ground,site,near(site.x,site.z,92))
+    }
     if(near(176,792,276)){
       const f=palmsFrame
       palmeiras(b,walls,ground,x,z)
@@ -880,7 +886,7 @@ export class City {
       for(const record of this.blocks.cells[`${i}:${j}`]??[]) {
         const [px,pz,id]=record
         const distance=Math.hypot(px/100-x,pz/100-z)
-        if(distance>=streetRange||modelRoofs.has(id))continue
+        if(distance>=streetRange||modelRoofs.has(id)||canopyIds.has(id))continue
         building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id],this.blocks.hips?.[id],this.blocks.exposed?.[id],this.blocks.homes?.[id])
       }
     }

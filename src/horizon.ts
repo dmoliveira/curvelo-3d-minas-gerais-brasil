@@ -1,3 +1,4 @@
+import {canopyIds} from './forecourts'
 import * as T from 'three'
 import {streetRecord,outline,profile,type Building} from './footprints'
 import type {Ground} from './landmarks'
@@ -34,7 +35,7 @@ export class Horizon {
     for(let i=cx-range;i<=cx+range;i++)for(let j=cz-range;j<=cz+range;j++){
       for(const row of blocks.cells[i+':'+j]??[]){
         const d2=(row[0]/100-x)**2+(row[1]/100-z)**2
-        if(d2<streetRange**2||d2>=skylineRange**2||modelRoofs.has(row[2]))continue
+        if(d2<streetRange**2||d2>=skylineRange**2||modelRoofs.has(row[2])||canopyIds.has(row[2]))continue
         visible.push(row)
         count+=(streetRecord(row).length-6)/2
       }

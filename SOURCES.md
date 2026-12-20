@@ -135,3 +135,14 @@ The [offline frontage pass](scripts/homes.py) uses the 2022 IBGE CNEFE source li
 We consolidate observations less than 4 m apart along the same edge. Only the edge index and rounded metre bins along the wall ship with the game. We do not publish house numbers, raw locations, names or counts of residents. These data suggest which way a home faces. They cannot identify the exact door, number of dwellings, paint, garage or window pattern. The game uses the matches in Hoje only.
 
 Of 2,279 roof matches, 49 lie outside the walking limits. Within the playable area, 2,230 roofs have 2,421 inferred entrances. On 235 roofs none of the matches faced the previously preferred wall. On 168 roofs we found more than one possible entrance. We left the roof geometry intact where the datasets disagreed on separate structures. The [checks](scripts/homes.mjs) work on the published atlas alone.
+
+## Open service stations
+
+Four roofs were solid buildings in the game. Each one is close to a mapped fuel stop. The [models](src/forecourts.ts) use the measured long edge, an estimated clear height and colours interpreted from the linked views. The islands follow the centre line. Pumps, details and lane dimensions are approximations. The pavement stays open in the 1963 reconstruction, for which we have no pump layout.
+
+| Area | Street | OpenStreetMap node | Roof | Visual reference |
+| --- | --- | --- | --- | --- |
+| B3 | Rua Afonso Pena | [2670083788](https://www.openstreetmap.org/node/2670083788) | 14610 | [Red fascia, blue base](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7555299,-44.4360221&heading=8&pitch=4&fov=100) |
+| C3 | Praça Tiradentes | [2667155691](https://www.openstreetmap.org/node/2667155691) | 14382 | [End facing the square](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.751607,-44.4278576&heading=110&pitch=4&fov=100) |
+| C3 | Rua João Pinheiro | [2670389488](https://www.openstreetmap.org/node/2670389488) | 13027 | [Three supporting pillars](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524305,-44.4263645&heading=129&pitch=4&fov=100) |
+| E3 | Avenida Bias Fortes | [2666944226](https://www.openstreetmap.org/node/2666944226) | 15143 | [Posto Rio Pinheiro](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7520424,-44.4179213&heading=80&pitch=4&fov=100) |

@@ -1,3 +1,4 @@
+import {canopyIds,forecourts} from './forecourts'
 import {roadProfile} from './roads'
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {streetRecord,outline} from './footprints'
@@ -128,12 +129,18 @@ export class Cartography {
         }
       }
     }
+    // Walkable under the open canopy. Only the pump islands collide.
+    for(const {corners} of forecourts){
+      this.parking.moveTo(...corners[0])
+      for(const point of corners.slice(1))this.parking.lineTo(...point)
+      this.parking.closePath()
+    }
     // Within the archive and sports grounds, highlight the individual
     // Microsoft roof outlines instead of colouring the whole parcel.
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
-        if(reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
+        if(canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
         const p=modelRoofs.has(record[2])?this.sites:tile
         const points=outline(streetRecord(record))
         p.moveTo(points[0].x,points[0].y)

@@ -22,6 +22,9 @@ try{
     const {route}=g.city.atlas
     const {places}=await import('/src/places.ts')
     const {stationFrame,cinemaFrame,lakeName,chimneyName,palmsStop,palmsFrame,palmsGate,reservoirs,districtHalls,facades,parishes,stores}=await import('/src/placement.ts')
+    const {forecourts}=await import('/src/forecourts.ts')
+    const {cartography}=await import('/src/cartography.ts')
+    const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
@@ -59,6 +62,18 @@ try{
       if(!blocked(140,-636.29))obstacles.push('missing forecourt rear wall')
       g.city.update(520,-92)
       if(!blocked(518.15,-92))obstacles.push('missing bank at Lago Sanitária')
+      for(const {x,z,roof,world,length,islands} of forecourts){
+        g.city.update(x,z)
+        for(const u of islands)if(blocked(...world(u,0))!==(g.era==='Hoje'))
+          obstacles.push(['wrong pump collision',roof,u])
+        for(const lane of [-2,2])for(let u=-length*.45;u<length*.45;u+=.25){
+          const p=world(u,lane)
+          if(blocked(...p)||map.obstructed(p)||!map.openSpace(p)){
+            obstacles.push(['blocked forecourt',roof,...p])
+            break
+          }
+        }
+      }
       const views=[...places,...g.sights]
       for(const {name,entry,spawn} of views){
         g.city.update(...spawn)
