@@ -85,6 +85,9 @@ try{
     ['creditiva','Creditiva'],
     ['bradesco','Bradesco'],
     ['lojas-carvalho','Lojas Carvalho'],
+    ['rede-albatroz','Rede Albatroz'],
+    ['sicoob-uniao-central','Sicoob União Central'],
+    ['edificio-santo-antonio','Edifício Santo Antônio'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

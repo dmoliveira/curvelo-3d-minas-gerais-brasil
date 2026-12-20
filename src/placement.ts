@@ -310,6 +310,12 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
 // In a full-width shop the glass can extend well past the way in.
 // Optional door = [centre relative to room, clear opening] in metres.
 export const squareShops:(typeof tradicao & {door?:Pair})[]=[
+  {roof:-28526,edge:0,name:'Rede Albatroz',square:'Praça Tiradentes, 548 · Loja 01',
+    offset:0,width:7.323,depth:7.712,clearance:3.173,floor:0.082,setback:6.384,pitch:0.269,door:[0.058,2.174]},
+  {roof:-28526,edge:1,name:'Sicoob União Central',square:'Praça Tiradentes, 548 · Loja 02',
+    offset:0,width:7.303,depth:5.919,clearance:3.128,floor:0.099,setback:6.764,pitch:0.207,door:[-0.902,1.883]},
+  {roof:-28526,edge:2,name:'Edifício Santo Antônio',square:'Praça Tiradentes, 546',
+    offset:0,width:1.754,depth:5.126,clearance:2.578,floor:0.112,setback:7.43,pitch:0.346},
   {roof:-28431,edge:0,name:'Bradesco',square:'Praça Tiradentes, 568',
     offset:0,width:7.391,depth:5.15,clearance:2.628,floor:0.107,setback:7.395,pitch:0.194,door:[-1.592,1.519]},
   {roof:-28431,edge:2,name:'Lojas Carvalho',square:'Praça Tiradentes, 568',

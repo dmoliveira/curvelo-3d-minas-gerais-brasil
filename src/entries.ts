@@ -1,3 +1,4 @@
+import {santoRoom} from './santoAntonio'
 import {carvalhoRoom} from './carvalho'
 import {galleryRoom} from './graoMogol'
 import {reception} from './tiradentes541'
@@ -137,6 +138,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   // padding on the rear wall used to intrude into the shop around the corner.
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
+  if(id===-28526)return santoRoom(b,table,barrier,y,shop.edge)
   if(id===-28431)return carvalhoRoom(b,table,barrier,y,shop.edge===0)
   if(id===15262)return galleryRoom(b,shop.edge,w,shop.counter,y,barrier)
   if(id===17789)return reception(b,table,shop.edge===1)

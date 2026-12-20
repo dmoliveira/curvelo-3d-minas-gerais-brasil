@@ -6,7 +6,8 @@ import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
-import {Horizon,streetRange} from './horizon'
+import {Horizon,streetRange,skylineRange} from './horizon'
+import {santoRoof} from './santoAntonio'
 import {building} from './buildings'
 import {bandstandGarden} from './bandstandGarden'
 import {isTiradentes,parkBeds,parkTrees,inPark} from './tiradentes'
@@ -1052,6 +1053,7 @@ export class City {
         building(b,walls,tiles,slabs,record,ground,this.era==='Hoje',distance,this.blocks.fronts?.[id],this.blocks.hips?.[id],this.blocks.exposed?.[id],this.blocks.homes?.[id])
       }
     }
+    if(this.era==='Hoje'&&near(220,-317,skylineRange))santoRoof(b,ground,Math.hypot(220-x,-317-z))
     group.add(this.horizon.mesh(this.blocks,ground,x,z,this.era==='Hoje'))
     if(tiles.vertices.length)group.add(tiles.mesh(this.m.roof))
     if(slabs.vertices.length)group.add(slabs.mesh(this.m.concrete))

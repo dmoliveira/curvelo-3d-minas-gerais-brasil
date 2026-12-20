@@ -1,5 +1,5 @@
 import {piercedGable} from '../src/decor.ts'
-import {sharedShops,streetFrame} from '../src/placement.ts'
+import {avenueStops,sharedShops,squareShops,streetFrame} from '../src/placement.ts'
 import {Mesh,Raycaster,Vector3} from 'three'
 import {alley,avenueRoads,barata,levindo,raimunda,travessa,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
@@ -149,6 +149,15 @@ for(const [i,row] of eastBlock.entries()){
   assert.equal(fronts.length,expected.length)
   assert(lengths.every((n,j)=>Math.abs(n-expected[j])<.04))
   if(i<2)assert(p[fronts.length].equals(outline(eastBlock[i+1])[0]))
+}
+for(const {roof,edge,name,offset,width,door} of squareShops){
+  if(!door)continue
+  const [centre,open]=door,{frame,width:span}=streetFrame(roof,edge)
+  assert(open>1.18&&Math.abs(centre)+open/2+.205<width/2,'fixed display panes '+name)
+  assert(width/2+Math.abs(offset)<=span/2,'room outside roof '+name)
+  const pin=avenueStops.find(s=>s.name===name)
+  for(const p of [pin.spawn,pin.at,pin.entry])
+    assert(Math.abs(frame.local(...p)[0]-(offset+centre))<1e-6,'missed shop door '+name)
 }
 // Each street door must use its own bay on the same roof edge. Avoid
 // duplicate fronts or unused slivers between neighbouring shop rooms.
