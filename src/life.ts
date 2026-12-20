@@ -3,6 +3,7 @@ import {Batch,pi,random,type Walls,type Materials,type Part} from './kit'
 import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
 import {car,pickup,van} from './motor'
+import {idealWalk,lot} from './idealPlan'
 import {inGarden} from './centenaryPlan'
 import {parkingSpots} from './placement'
 
@@ -244,7 +245,8 @@ export class Life {
       const point=(n:number,d:number):Pair=>[x+(n*u+side*d*v)/l,z+(n*v-side*d*u)/l]
       const a=point(3,w*.5+.75),b=point(l-3,w*.5+.75)
       if(distance(a,player)>120&&distance(b,player)>120)continue
-      if(period||!inGarden((a[0]+b[0])/2,(a[1]+b[1])/2))walk(a,b,2)
+      const mid:Pair=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+      if(period||!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
         const lane=(n:number,k:number)=>{
@@ -262,6 +264,10 @@ export class Life {
       count++
     }
     if(!period){
+      // Here the mapped road shoulder runs through two parking bays.
+      // Keep both lines of pedestrians on the shop side of the rack.
+      walk(lot.world(-23.595,3.153),lot.world(1.242,3.203),2)
+      walk(lot.world(.775,2.814),lot.world(25.852,2.751),2)
       walk([152.902,-247.265],[150.98,-213.241],1)
       walk([171.008,-248.117],[163.338,-231.064],1)
       walk([158.737,-217.613],[163.462,-230.617],1)

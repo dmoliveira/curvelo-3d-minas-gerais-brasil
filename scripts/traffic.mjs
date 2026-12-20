@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {roadProfile} from '../src/roads.ts'
+import {cristinaBays} from '../src/idealPlan.ts'
 import {felicioParking,wedgeNorth,wedgeSouth} from '../src/felicioPlan.ts'
 import {taxiBikes,irineuBays} from '../src/dinizPlan.ts'
 import {island} from '../src/centenaryPlan.ts'
@@ -36,11 +37,11 @@ function insideIsland(x,z,ring=island){
 }
 // Test the van body against all parked vehicles. Looking at
 // the centre of the moving car misses the tail when it swings out.
-const parked=[...taxiBikes,...irineuBays,...felicioParking].map(({x,z,yaw,width,depth})=>({
+const parked=[...taxiBikes,...irineuBays,...felicioParking,...cristinaBays].map(({x,z,yaw,width,depth})=>({
   x,z,c:Math.cos(yaw),s:Math.sin(yaw),a:width/2,b:depth/2
 }))
 function clearOfParking(at,dir){
-  if(at.z< -246||at.z> -191||at.x<70||at.x>148)return
+  if(at.z< -246||at.z> -123||at.x<70||at.x>163)return
   for(const {x,z,c,s,a,b} of parked){
     const dx=x-at.x,dz=z-at.z
     if(Math.abs(dx)>6||Math.abs(dz)>6)continue

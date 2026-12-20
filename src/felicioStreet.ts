@@ -114,14 +114,14 @@ function mast(b:Batch,side:number){
   if(side===1)keepRight(b.at(3.061,5.124,.143),0)
 }
 
-function poleSign(b:Batch){
+export function poleSign(b:Batch){
   b.add('disk',white,0,0,0,.643,.643,1)
   b.add('ring',red,0,0,.014,.635,.635,.289)
   b.letters('E',ink,0,-.006,.036,.245,.389)
   b.box(red,0,0,.043,.581,.067,.012,0,-.873)
 }
 
-function curvedLamp(b:Batch){
+export function curvedLamp(b:Batch){
   for(let j=0;j<11;j++){
     const a=(j+.5)*pi/22
     b.add('post',steel,1.972*(1-Math.cos(a)),6.133+1.972*Math.sin(a),0,.061,.289,.061,0,-a)

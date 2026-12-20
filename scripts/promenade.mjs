@@ -82,6 +82,8 @@ try{
     sidewalk(eastPark,1,-369,-242.5,5.82)
     const sica={west:4.255,x:u=>-237.82+(u-170.94)*28/88.57}
     sidewalk(sica,-1,178.31,233.85,5.672,true)
+    const {curb,lot}=await import('/src/idealPlan.ts')
+    sidewalk({west:0,x:curb,world:lot.world},-1,-24.035,26.55,5.275,true)
     const {southCurb,pharmacyCurb}=await import('/src/felicioPlan.ts')
     sidewalk({east:0,x:southCurb},1,77.53,139.335,2.951,true)
     sidewalk({west:0,x:pharmacyCurb},-1,-192,-171.5,2.407)

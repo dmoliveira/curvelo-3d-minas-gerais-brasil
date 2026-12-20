@@ -25,6 +25,8 @@ import {crossingHeight} from './raised'
 import {busLane,hotelCurb} from './busStop'
 import {arcadeGarden} from './arcade'
 import {bankDoors} from './domPedroStores'
+import {idealTrees,idealWalk,lot} from './idealPlan'
+import {idealStreet} from './idealStreet'
 import {felicioStreet,felicioTrees,felicioWalk} from './felicioStreet'
 import {dinizStreet,dinizTrees,dinizWalk} from './dinizStreet'
 import {centenaryGarden} from './centenary'
@@ -216,7 +218,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
-    if(retailKerb(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
+    if(retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
@@ -943,6 +945,16 @@ export class City {
       tree(b.at(u,ground(u,v),v),8.276,false,470,7.961,near(u,v,99),3.412)
       walls.add(u,v,.491,.491)
     }
+    if(this.era==='Hoje'&&near(163,-172,197)){
+      idealStreet(b,walls,ground,road,walk)
+      for(const [u,v,h,d] of idealTrees){
+        tree(b.at(u,ground(u,v),v),h,false,Math.round(u*103),d,near(u,v,97),2.846)
+        walls.add(u,v,.417,.417)
+      }
+      const [u,v]=lot.world(8.293,-8.559)
+      palm(b.at(u,ground(u,v),v),9.128)
+      walls.add(u,v,.366,.366)
+    }
     if(this.era==='Hoje'&&near(112,-193,197)){
       felicioStreet(b,walls,ground,road,walk)
       for(const [u,v,h,d] of felicioTrees){
@@ -1122,7 +1134,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1138,7 +1150,7 @@ export class City {
       return false
     }
     const addTree=(u:number,v:number,h:number,flower=false)=>{
-      if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37)||this.era==='Hoje'&&(felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v)))return
+      if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37)||this.era==='Hoje'&&(idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v)))return
       if(flower)this.bloom.push([u,ground(u,v),v,h,h*1.03])
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
@@ -1270,7 +1282,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(sicaFootway(px,pz)||retailWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue
@@ -1286,7 +1298,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(dist>234||this.era==='Hoje'&&(felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
+        if(dist>234||this.era==='Hoje'&&(idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39

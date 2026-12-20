@@ -39,8 +39,8 @@ function modas(b:Batch,table:Batch,block:Block,width:number){
   fluorescent(b,2.847,width)
   tent(b.at(-5.004,-.053,1.349,-.112))
   block(-5.004,1.349,1.652,1.747)
-  b.box(0xdaa747,4.411,-.057,.856,2.212,.027,.918)
-  for(let i=-6;i<=6;i++)b.box(0xecbd52,4.411+i*.155,-.034,.822,.037,.023,.771)
+  b.box(0xdaa747,4.411,.003,.856,2.212,.027,.918)
+  for(let i=-6;i<=6;i++)b.box(0xecbd52,4.411+i*.155,.026,.822,.037,.023,.771)
   for(const [i,[x,z,shirt,skirt]] of [[-5.987,.398,pink,white],[-1.937,.461,pink,pink],[-1.237,.469,cream,cream],
      [1.437,-.328,white,cream],[2.098,-.418,red,white],[5.834,.406,white,red]].entries()){
     const figure=b.at(x,0,z,Math.sin(i)*.319)
