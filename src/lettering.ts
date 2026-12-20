@@ -5,7 +5,7 @@ import * as T from 'three'
 // of the panel is set in metres by the individual frontage.
 const lines=[
   'GRIS','Eficaz','GALERIA','835','ESPAÇO LIVRE','DUARTE','DESPACHANTE',
-  'VIMAIS','RESTAURANTE','VIP Eletro'
+  'VIMAIS','RESTAURANTE','SABOR NO PÃO','WL PLACAS','PLACAS VEICULARES'
 ] as const
 export type Lettering=typeof lines[number]
 const width=512,height=80

@@ -328,7 +328,8 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground){
   road.grid(151.42,-642.25,2.94,8.77,.058,.014,ground,1.5)
   walk.grid(154.14,-642.65,6.34,11.81,.011,-.017,ground)
   walk.grid(151.29,-671.3,5.75,13.6,.106,-.024,ground)
-  walk.grid(154.2,-600,5.7,73,.018,-.028,ground)
+  walk.grid(157.36,-597.16,10.22,71.39,.018,-.028,ground)
+  walk.grid(141.21,-580.36,3.19,39.16,.018,-.026,ground,1.95)
   walk.grid(140.27,-617.54,4.41,38.19,.018,-.028,ground,1.8)
   walk.grid(134.85,-617.23,10.18,3.86,.116,-.021,ground,1.64)
   const {start,finish,west,east,x:axis,yaw:grade}=galleryLane
@@ -966,7 +967,7 @@ export class City {
     if(this.era==='Hoje')for(const link of this.near){
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!(u>133&&u<156&&v< -599&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
+        near(u,v,148)&&!(u>133&&u<156&&v< -560&&v> -701)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
     }
     const nearNave=(u:number,v:number)=>{
@@ -988,13 +989,13 @@ export class City {
     // Clipped crowns along the avenue. Keep the corner crossing, the
     // service forecourt and the shop entrances open between trunks.
     if(this.era==='Hoje'&&near(143,-632,246)){
-      const east=[-595,-586,-579,-567]
-      const west=[-597,-590,-581,-569]
+      const east=[-600.52,-589.84,-582.49]
+      const west=[-599.51,-590.43,-578.86,-570.59]
       const trees:Pair[]=[[137.5,-693.7],[144,-675.73],[150,-666.5],[154.02,-639.6],
         ...[-635.81,-623.44,-615.96,-606.23].map((z):Pair=>[galleryLane.x(z)+7.02,z]),
         ...[-634.1,-627.2,-613.03,-605.17].map((z):Pair=>[galleryLane.x(z)-5.447,z]),
-        ...east.map((z):Pair=>[151.25+(z+639)*.018,z]),
-        ...west.map((z):Pair=>[141.52+(z+638)*.018,z])]
+        ...east.map((z):Pair=>[galleryLane.x(z)+7.1,z]),
+        ...west.map((z):Pair=>[galleryLane.x(z)-5.55,z])]
       for(const [u,v] of trees){
         if(!near(u,v,171)||walls.blocked(u,v))continue
         const seed=Math.round(-v*11)

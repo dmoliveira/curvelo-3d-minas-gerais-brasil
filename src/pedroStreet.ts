@@ -123,8 +123,9 @@ export function northStreets(b:Batch,walls:Walls,ground:Ground){
   walls.add(153.91,-647.62,1.34,1.34)
   powerLine(b,walls,ground,[
     [136.71,-692.19],[145.91,-669.58],[151.27,-650.55],[141.02,-653.32],
-    [153.54,-621.56],[140.98,-623.33]
-  ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true]])
+    [153.54,-621.56],[140.98,-623.33],
+    [154.69,-592.57],[141.21,-593.03],[154.7,-567.75],[141.78,-564.61]
+  ],[[0,1],[1,2],[2,3,true],[2,4],[3,5],[4,5,true],[4,6],[5,7],[6,7,true],[6,8],[7,9],[8,9,true]])
 }
 
 // The low wall and open mesh gate finish the return on roof 13715.
@@ -181,7 +182,7 @@ export function galleryPassage(b:Batch,walls:Walls,ground:Ground){
 // curb allow for wider parking on the east and a narrower west apron.
 // North and south endpoints are taken from the two atlas nodes.
 export const galleryLane={
-  start:-640.95,finish:-599.95,west:5.21,east:6.29,
+  start:-640.95,finish:-561.71,west:5.21,east:6.29,
   x:(z:number)=>146.26+(z+640.95)*1.49/83.6,
   yaw:Math.atan2(1.49,83.6)
 }
@@ -200,7 +201,9 @@ export function galleryParking(b:Batch,walls:Walls,ground:Ground){
     // Keep the restaurant passage clear across the full road.
     [-613.47,-4.14,0xd3d0ca],[-607.82,-4.14,0x53585b],[-602.03,-4.14,0xdfdcd5],
     [-634.36,5.021,0x464749],[-628.79,5.021,0x343437],[-623.38,5.021,0xe7e8e3],
-    [-617.92,5.021,0xbfc0c2],[-604.36,5.021,0x828586]
+    [-617.92,5.021,0xbfc0c2],[-604.36,5.021,0x828586],
+    [-596.31,-4.14,0x303641],[-583.73,-4.14,0x883d35],
+    [-589.54,5.021,0x484750],[-583.58,5.021,0x1c456e],[-576.56,5.021,0xe8e8e5],[-570.91,5.021,0x444545]
   ]
   for(const [z,offset,color] of cars){
     const x=lane.x(z)+offset
@@ -216,7 +219,7 @@ export function galleryParking(b:Batch,walls:Walls,ground:Ground){
       stripe(u,z+d,u+(offset>0?.66:-.56),z+d,.098,chalk)
     }
   }
-  for(const [z,side,count] of [[-622.21,-1,2],[-614.71,1,7]]){
+  for(const [z,side,count] of [[-622.21,-1,2],[-614.71,1,7],[-596.77,1,2],[-578.41,-1,8]]){
     for(let i=0;i<count;i++){
       const v=z+i*1.188,x=lane.x(v)+(side===1?5:-4.06)
       const yaw=side*1.914+.116*Math.sin(i*57)

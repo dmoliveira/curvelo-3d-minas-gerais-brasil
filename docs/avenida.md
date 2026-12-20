@@ -31,3 +31,14 @@ Compare January 2026 with the game in **Hoje**. These are public street referenc
 
 - [Looking back toward São Geraldo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7493606,-44.4285821&heading=35&pitch=7&fov=95), the orange wall reads Espaço Livre. We placed the wall, three risers and railing in the setback between 5274 and 2239. The patio is walkable at the game’s street level and the camera rises on the steps. The two parasols and furniture suggest the outdoor seating visible in January 2026. We could not verify the interior.
 - [Facing east](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7495444,-44.4285706&heading=72&pitch=10&fov=95), the dark gate and the Duarte panel sit below the stepped white parapet of 4309. The much lower building on 1397 has a stone base and grey cladding. Its street wall is edge 1. The earlier detailing appeared on a side wall.
+
+### The veranda, the bakery and Vimais
+
+The two pairs below face opposite directions from the same stretch of Dom Pedro II, also in January 2026.
+
+| West | East |
+| --- | --- |
+| [Two timber shutters and a recessed yellow veranda](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7496371,-44.4285669&heading=274&pitch=10&fov=90) on 9211 | [Low tiled porch and green and white fence](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7496371,-44.4285669&heading=88&pitch=9&fov=90) on 10853 |
+| [Sabor no Pão, WL Placas and the shutter](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7497269,-44.4285667&heading=263&pitch=6&fov=90) on the rest of 9211 | [Two levels of balconies and the three ground-floor bays](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7497269,-44.4285667&heading=92&pitch=14&fov=90) on 14387 |
+
+The revised split between 10853 and 14387 follows the roof break visible on Open Buildings rows 24803 and 12987. Moving the west frontage towards rows 1207, 25408 and 5632 leaves a pavement beside the parking lane. The offsets from the avenue axis, furniture and positions of the clipped trees are estimates. The blue pickup, the bus and other transient vehicles in the photographs do not follow a timetable in the game.

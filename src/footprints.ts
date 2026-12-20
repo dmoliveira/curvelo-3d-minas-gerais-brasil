@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [9211,4.69],[10853,4.98],[14387,10.81], // veranda, tiled frontage and two balcony levels
   [3381,5.45],[9291,5.1],[-25867,5.25], // shops flanking the gallery and the tiled house
   [2239,4.42],[4309,9.44],[1397,4.78], // terrace, stepped parapet and low stone base
   [18081,7.35],[1308,8.2], // projecting flat-roofed wings on Dom Pedro II

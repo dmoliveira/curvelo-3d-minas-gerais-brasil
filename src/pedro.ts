@@ -1,3 +1,4 @@
+import {blueShop,vimais,westVeranda} from './fleury'
 import type {Batch} from './kit'
 import type {Ground} from './landmarks'
 
@@ -8,7 +9,7 @@ const white=0xfff9e9,gray=0x717d81,iron=0x393d3b,wine=0x793439
 export const streetColors:Record<number,number>={
   13715:0xfffdfa,18081:0xf7f4ee,1308:0xfdfdf9,5274:0xd9d6c6,11830:0xa5a6af,
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
-  850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xffebaa
+  850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8
 }
 
 function grille(b:Batch,x:number,y:number,w:number,h:number,close:boolean){
@@ -320,6 +321,12 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     }
   }else if(id===8174&&edge===8){
     for(let i=-2;i<=2;i++)grille(b,i*w/5,1.83,1.68,1.76,close)
+  }else if(id===9211&&edge===5){
+    westVeranda(b,w,h,close,ground)
+  }else if(id===10853&&edge===2){
+    vimais(b,w,h,close)
+  }else if(id===14387&&edge===2){
+    blueShop(b,w,h,close)
   }else if(id===4309&&edge===0){
     duarte(b,w,h,close)
   }else if(id===1397&&edge===1){
