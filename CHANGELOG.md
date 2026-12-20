@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.34.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.34.0) · Do pergolado ao cruzeiro de São Geraldo
+
+- Na [Praça São Geraldo](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cruzeiro-da-praca-sao-geraldo), o cruzeiro fica atrás da cobertura do altar ao ar livre. Suba pela [rampa do lado da basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rampa-da-praca-sao-geraldo), vire à esquerda junto à grade e desça pela outra ponta. Os dois degraus da frente levam ao patamar mais baixo.
+- Do outro lado da rua, entre no [pergolado](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=pergolado-da-praca) e procure a [árvore de raízes aéreas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=arvore-de-raizes-aereas). As copas agora avançam sobre os carros estacionados. Os quatro pontos novos aparecem no mapa em **Hoje**.
+- As duas travessias elevadas ligam o jardim à praça e à entrada lateral da basílica. Reposicionamos a bifurcação e o ponto de ônibus. Os carros seguem os dois sentidos da rua diagonal e fazem o retorno pela Rua Juvenal Gonzaga.
+- Testamos os caminhos a pé, em corrida e em sprint. Os 11 circuitos de trânsito passam por 31.572 posições de teste em cada época. Os veículos representam uma cena possível. As medidas do altar, os caminhos sob as copas e os detalhes das raízes são estimativas.
+- Veja [o cruzeiro e as travessias](docs/images/cruzeiro.jpg), [o pergolado e a árvore](docs/images/pergolado.jpg) e [os ângulos usados na revisão](docs/avenida.md#c2--cruzeiro-e-pergolado).
+
 ## [0.33.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.33.0) · Cinco entradas da Basílica de São Geraldo
 
 - A Basílica de São Geraldo ganhou duas entradas na Rua Uberaba. Suba a [rampa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=basilica-rampa-da-rua-uberaba) e vire à direita para entrar. Na outra ponta da galeria, desça a [escada lateral](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=basilica-escada-da-rua-uberaba) ao lado do corrimão central. Os dois pontos de partida funcionam em **Hoje** e **1963**.

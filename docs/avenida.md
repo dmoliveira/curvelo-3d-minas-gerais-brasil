@@ -17,6 +17,24 @@ For a short circuit, start at the [foot of the ramp](https://dmoliveira.github.i
 
 Compare the [game interior](images/nave.jpg) with [the view from the nave](https://www.a12.com/redentoristas/noticias/oitava-de-sao-geraldo-2022-festa-comeca-neste-sabado). The game uses a repeating pair of lights and a symbolic blue half-dome. Paintings, sculptures and side altars are interpretations.
 
+## C2 · Cruzeiro e pergolado
+
+In **Hoje**, start at the [pergola](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=pergolado-da-praca). Walk between the centre columns and turn right in front of the bench. Leave past the four bins, then follow the edge of the garden to the [tree with aerial roots](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=arvore-de-raizes-aereas). Turn back towards the roundabout. The raised red crossing beside the bus stop leads onto the paved square.
+
+![Pergola and its open bays, hanging roots and the raised crossing](images/pergolado.jpg)
+
+| Street View | What to look for in the game |
+| --- | --- |
+| [Garden entrance](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483828,-44.4293106&heading=224.53&pitch=-0.24&fov=75) and [mature tree](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.748229,-44.4294576&heading=234.66&pitch=4.86&fov=75) · January 2026 | Five openings with green seats between planters. North of the entrance a low branch reaches across the parking row. |
+| [Approach from the fork](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7485065,-44.4291219&heading=310.58&pitch=-4.27&fov=90) and [back towards the roundabout](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483828,-44.4293106&heading=128.56&pitch=0.49&fov=75) · January 2026 | Two yellow lines, triangles on the slope and a break in the parking by the bus stop. Both sides have tactile paving. |
+| [Looking at the church](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7485065,-44.4291219&heading=43.72&pitch=2.1&fov=90) · January 2026 | A bench and devotional panel by the second crossing. Cross towards the small cream car to reach the ramp along the west wall. |
+| [The outdoor altar](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7481864,-44.4294672&heading=47.25&pitch=5.02&fov=75) · January 2026 | The front steps end on a low terrace. Both ramps start on the square and run up to the rail at the back. |
+| [Behind the cross](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7478363,-44.4294277&heading=137.89&pitch=27.81&fov=90) · December 2024 | The base of the cross stands at the rear, outside the trusses. The sloping pavement exposes more of the platform here. |
+
+Start [facing the cross](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=cruzeiro-da-praca-sao-geraldo) or [on the right of the stage](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rampa-da-praca-sao-geraldo). On the latter view, hold **W** until the rear rail, turn left to cross the deck, and turn left again to descend the other ramp. Dimensions and the paths under the canopy are estimates.
+
+![Outdoor altar, east ramp, rear cross and pedestrian link to the basilica](images/cruzeiro.jpg)
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.
