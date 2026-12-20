@@ -15,8 +15,9 @@ try {
     await page.screenshot({path:`docs/images/${file}.jpg`,quality:91})
   }
   for(const [id,file] of [
-    [5,'basilica'],[0,'estacao'],[4,'matriz'],[1,'leque'],[2,'virginia'],
-    ['coreto','coreto'],['newton correa','acervo'],['terminal rodoviario','terminal'],
+    [5,'basilica'],[0,'estacao'],[3,'prefeitura'],[4,'matriz'],[1,'leque'],[2,'virginia'],
+    ['curvelo clube','clube'],['liceu','liceu'],['viriato diniz','escola'],['bandeirante','bandeirante'],
+    ['sacolao abc','sacolao'],['specially','special'],['coreto','coreto'],['newton correa','acervo'],['terminal rodoviario','terminal'],
     ['ginásio','ginasio'],['salvo filho','estadio'],['fonte luminosa','fonte'],[2,'cinema']
   ]){
     await page.keyboard.press('m')

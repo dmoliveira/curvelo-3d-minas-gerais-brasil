@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.4.0 · Fachadas de Curvelo
+
+- Visit **Prefeitura Municipal** on Avenida Dom Pedro II. The long office windows, the lettering beside the entrance and the flags above 487 follow the city photograph. The maps distinguish the building from the open part of the lot.
+- Find **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** and **Escola Municipal Dr. Viriato Diniz Mascarenhas** in **M → Outros lugares**. In **Hoje**, four more stops show shops whose names and street numbers agree across OpenStreetMap and IBGE.
+- The [building atlas](SOURCES.md#how-the-buildings-were-placed) now has 18,960 roof outlines, including 430 additional detections. Maps, 3D walls, roof edges and walking collisions follow the same corners. Shop windows and front doors face the street.
+- In **Hoje**, satellite estimates inform building heights and 2022 census records help distinguish homes, businesses and public buildings. Where heights are missing, ordinary buildings stay low. The 1963 reconstruction keeps the modern street plan.
+
 ## [0.3.1](https://github.com/dmoliveira/WorldCurvelo3D/releases/tag/v0.3.1) · Pelas ruas de Curvelo
 
 - Open **M → Outros lugares** to visit 12 more places. Try `Newton Corrêa`, `Ginásio Coberto` or `Salvo Filho`. The six historical stops still track your discoveries.

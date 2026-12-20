@@ -1,5 +1,12 @@
 # Curvelo browser and route checks
 
+## 0.4.0 · 20 December 2026
+
+- **Atlas.** Rebuilt the atlas from the handoff and the [additional data](../SOURCES.md#how-the-buildings-were-placed). The importer found no roof intersecting an estimated traffic lane plus 0.5 m. The packaged-data check covered 18,960 unique rings, 430 supplemental outlines, 16,712 height estimates, 8,470 inferred uses and 13,843 roofs with at least one visible street edge. It also checks the model frontages, City Hall entrance and four shop bays. These figures describe coverage and geometry. They cannot verify individual building heights or current tenants.
+- **Walking.** The development route check sampled 1,483.394 m in each direction, with 2,999 positions per era, zero blocked samples and a maximum adjacent terrain change of 0.0754 m or less. It checked arrivals and targets for 26 places in **Hoje** and 22 in **1963**, plus the direct approaches to City Hall, the four other new façades and the four modern shops at intervals up to 0.25 m. These are static collision checks. The eight traffic circuits separately passed 22,757 pose checks with a minimum corner clearance of 0.091 m.
+- **Map and era.** Played the production preview in Chromium. Searched for each new destination, approached the City Hall doors and walked backwards, and switched eras at Sacolão ABC. The shop name disappeared from search and its street address stayed on the compass. The geometry check counted one sign per named shop in **Hoje** and none in **1963**.
+- **Browser checks.** The 960 × 600 desktop session covered the clock, route guidance, movement, history cards, collision, night rain and persistence. The 390 × 844 emulated touch session counted 20 extra destinations in **Hoje**, visited the terminal, returned to the basilica and used the joystick to reach the history prompt. Reviewed the new façades in the [gallery](../README.md#-in-the-game). Physical phones and real-world measurements remain untested.
+
 ## 0.3.1 · December 2026
 
 - **Atlas.** `npm run atlas`, `cargo fmt --check` and `npm run build` passed. Compared the exported street coordinates to ordered OSM nodes for 84 one-way sections and four roundabouts. All 602 positions matched at centimetre precision. This checks data alignment, not physical survey accuracy.

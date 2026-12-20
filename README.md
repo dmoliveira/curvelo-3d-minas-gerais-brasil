@@ -25,26 +25,38 @@ The interface is in Brazilian Portuguese. For English landmark notes, enable **C
 
 ![First-person view of the Basílica de São Geraldo with the compass pointing to its doors](docs/images/basilica.jpg)
 
+**Along Avenida Dom Pedro II.** Choose **M → Prefeitura Municipal** and look for 487 under the flags. Compare the view with the [municipal photograph](https://curvelo.mg.gov.br/wp-content/uploads/2026/05/prefeitura-de-curvelo-21.jpg). Further along the avenue, look for the hotel’s blue columns at 615 and the Liceu veranda at 651.
+
+| Prefeitura Municipal · 487 | Hotel Bandeirante · 615 |
+|---|---|
+| ![The flags, planters and long windows of City Hall](docs/images/prefeitura.jpg) | ![Blue posts and the recessed forecourt on the street corner](docs/images/bandeirante.jpg) |
+| **Antigo Liceu Mineiro · 651** | **Escola Dr. Viriato Diniz Mascarenhas** |
+| ![Shuttered upper windows and the timber veranda](docs/images/liceu.jpg) | ![The stepped crest and six tall windows facing Praça Cesário Alvim](docs/images/escola.jpg) |
+| **Curvelo Clube** | **Praça Benedito Valadares** |
+| ![Glazing around the curved end of the club terrace](docs/images/clube.jpg) | ![The folded concrete canopy of the Leque](docs/images/leque.jpg) |
+
 | Cine Teatro Virgínia · Hoje | Cine Teatro Virgínia · 1963 |
 |---|---|
 | ![Horizontal sunshades and the vertical sign from the restoration study](docs/images/virginia.jpg) | ![The 1963 interpretation of the cinema entrance](docs/images/cinema.jpg) |
-| **Praça Benedito Valadares** | **After dark** |
-| ![The folded concrete canopy of the Leque](docs/images/leque.jpg) | ![Illuminated jets in the fountain beside the Leque](docs/images/fonte.jpg) |
 | **Praça Central do Brasil** | **Avenida Integração, 50** |
 | ![The station entrance and square](docs/images/estacao.jpg) | ![The railway house and annex at Acervo Municipal Newton Corrêa](docs/images/acervo.jpg) |
 
 <details>
-<summary>More views: maps, Praça Tiradentes, the terminal and sports grounds</summary>
+<summary>More views of Centro, the station district and sports grounds</summary>
 
 | Centro walking route | A closer look at the station district |
 |---|---|
 | ![Map of the six stops](docs/images/mapa.jpg) | ![Search result for the municipal archive](docs/images/busca.jpg) |
 | **Matriz de Santo Antônio** | **Coreto da Praça Tiradentes** |
 | ![The clock and twin towers of the Matriz](docs/images/matriz.jpg) | ![The separate ochre and white bandstand](docs/images/coreto.jpg) |
+| **Avenida Dom Pedro II, 14** | **Avenida Antônio Olinto, 229** |
+| ![Produce display at Sacolão ABC](docs/images/sacolao.jpg) | ![Specially Pizzaria on the ground floor](docs/images/special.jpg) |
 | **Praça de Esportes** | **Ginásio Coberto** |
 | ![Map showing the covered courts and pools](docs/images/esportes.jpg) | ![Entrance to the gym from Avenida Antônio Olinto](docs/images/ginasio.jpg) |
 | **Estádio Paulo Salvo Filho** | **Terminal Rodoviário** |
 | ![View from the touchline](docs/images/estadio.jpg) | ![Intercity coaches outside the terminal](docs/images/terminal.jpg) |
+
+![Illuminated jets in the fountain beside the Leque after dark](docs/images/fonte.jpg)
 
 </details>
 
