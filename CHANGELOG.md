@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.26.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.26.0) · Da sorveteria ao jardim da Fazenda
+
+- Siga pela calçada em frente à Matriz em **Hoje**. Entre na [Doce & Cia, 540](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=doce-cia) e na [Auto Escola Santa Helena, 534](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-santa-helena). A vitrine e a porta sob o toldo pertencem à mesma escola.
+- No 524, olhe para a Matriz de dentro da [Bela Gula](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bela-gula). Ao lado, procure a faixa vermelha da [LR Celular & Acessórios](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lr-celular-acessorios). O telhado da garagem desce até a grade da [Secretaria de Estado de Fazenda, 510](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=secretaria-de-estado-de-fazenda). Passe pelo portão para chegar à recepção.
+- Olhe de volta para o Coreto. As três fileiras de janelas na parede cinza do Edifício Santo Antônio e as quatro na lateral branca corrigem a altura e o recuo da versão anterior. As árvores podadas deixam as fachadas à vista.
+- [Compare os seis ângulos de C3](docs/avenida.md#c3--five-entrances-opposite-the-matriz). Usamos o Street View de agosto de 2025 e conferimos a autoescola também em 2022 e 2023. As medidas são aproximadas. Imaginamos os interiores, o mobiliário e os produtos. Curvelo 3D é uma recriação experimental com apoio de IA.
+
+![Cinco entradas na lateral da Praça Tiradentes](docs/images/matriz-leste.jpg)
+
+![O Edifício Santo Antônio, a sorveteria, a vista da Matriz e a entrada da Fazenda](docs/images/matriz-lojas.jpg)
+
 ## [0.25.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.25.0) · Do portão em arco às sacadas do Edifício Santo Antônio
 
 - Na lateral leste da Praça Tiradentes, procure o portão branco entre o [Bradesco](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bradesco) e as [Lojas Carvalho](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lojas-carvalho). As duas jardineiras em zigue-zague passam sobre o arco.

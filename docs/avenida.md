@@ -240,6 +240,27 @@ The five arrivals aim through the doorways. Hold **W** to step inside. The first
 
 ![Original interiors in the two banks, clothing and bedding stores](images/tiradentes-vitrines.jpg)
 
+## C3 · Five entrances opposite the Matriz
+
+Continue south along the east sidewalk, with the church on your right. From here you can see where the tall block ends, how the canopies meet and where the street wall steps back behind the fence. All five map stops open in **Hoje**.
+
+| Compare in Street View | Walk in the game |
+| --- | --- |
+| [After the garage at 546](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7521746,-44.428068&heading=131.1&pitch=-2.45&fov=90) | At [Doce & Cia, 540](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=doce-cia), walk between the two panes under the cream scalloped canopy. |
+| [Two bays with a single school](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.752237,-44.4280942&heading=124&pitch=3&fov=75) | Walk along the orange sign to [Auto Escola Santa Helena, 534](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=auto-escola-santa-helena). Enter on the right of the display, between the meters and the tree. |
+| [At the yellow and black signs](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.752331,-44.4281315&heading=87.32&pitch=6.6&fov=75) | Find the food display on the left of [Bela Gula, 524](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=bela-gula). Turn around for a glimpse of the church. Next door [LR Celular & Acessórios, 522](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=lr-celular-acessorios) has a separate entrance and a red band over the sign. |
+| [Beside the white grille](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524234,-44.4281674&heading=69.07&pitch=1.96&fov=50) | The garage roof slopes down towards the fence. Follow that fence to the only opening onto the garden. |
+| [Concrete fascia and two rows of glazing](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524234,-44.4281674&heading=120.37&pitch=8&fov=75) | At [Secretaria de Estado de Fazenda, 510](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=secretaria-de-estado-de-fazenda), go through the gate and take the paved path to the reception desk. |
+| [Looking back towards the Coreto](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524234,-44.4281674&heading=50&pitch=24&fov=50) | Above the trees, find three rows of windows on the grey wall of Edifício Santo Antônio. The white return shows four. This reverse view helped correct the upper floors in v0.26.0. |
+
+![Street entrances at 540, 534, 524, 522 and 510](images/matriz-leste.jpg)
+
+Use August 2025 where available. The panorama links can open a more recent visit. At the school, use **See more dates** to compare May 2022 with August 2023 and August 2025. The raised awning in 2022 shows the school desk in the next opening. The later views show the same meters and counter beneath the awning. That is why both openings belong to one stop.
+
+![The return above the low shops, the café, a view of the Matriz from the snack bar and the gate to the state office](images/matriz-lojas.jpg)
+
+Only the street-facing portions have photographic references. The rooms, planted beds, counters, illustrations, stock and parked vehicles are interpretations. The doors indicate public areas in the game. They say nothing about real opening hours.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

@@ -4,9 +4,15 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · From 540 to 510 in v0.26.0
+
+Continue on the [east sidewalk opposite the Matriz](avenida.md#c3--five-entrances-opposite-the-matriz). The café, driving school, snack bar, phone shop and state office have five separate arrivals. The grey and white upper wings of Edifício Santo Antônio now follow the view back towards the Coreto. The street trees have raised crowns and the garage loses height towards the office garden.
+
+![The drop to the low shops, two interiors and the path into the state office](images/matriz-lojas.jpg)
+
 ### C3 · Five doors facing the Coreto in v0.25.0
 
-The [eastern sidewalk](avenida.md#c3--the-east-side-of-praça-tiradentes) runs past Bradesco, the arched gate, Lojas Carvalho, Rede Albatroz, Sicoob and the lobby of Edifício Santo Antônio. These five entrances are separate stops in **Hoje**. The balcony levels, gate pattern and order of signs have street references. Room layouts and setbacks are estimates. Farther south the low shops still need individual review.
+The [eastern sidewalk](avenida.md#c3--the-east-side-of-praça-tiradentes) runs past Bradesco, the arched gate, Lojas Carvalho, Rede Albatroz, Sicoob and the lobby of Edifício Santo Antônio. These five entrances are separate stops in **Hoje**. The balcony levels, gate pattern and order of signs have street references. Room layouts and setbacks are estimates. The low shops to the south are covered in the [next section of the walk](avenida.md#c3--five-entrances-opposite-the-matriz).
 
 ![The eastern buildings facing the gardens in the game](images/tiradentes-leste.jpg)
 
