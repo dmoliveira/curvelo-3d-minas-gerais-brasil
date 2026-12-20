@@ -1,5 +1,6 @@
 import {parkBeds,parkTrees,isTiradentes} from './tiradentes'
 import {streetRecord,outline} from './footprints'
+import {waterTower,tibiraTank,tibiraTower,pumpHouse,reservoirRoofs} from './placement'
 import {chimneyCentre,parishes,basilicaFrame,conventWings,hallRoof,modelRoofs,coretoCentre,rowTrees,stadiums} from './placement'
 import type {Blocks,Pair,Streets,Waypoint} from './places'
 
@@ -82,6 +83,11 @@ export class Cartography {
       const pose=new DOMMatrix().translate(...basilicaFrame.world(x,z)).rotate(-(basilicaFrame.yaw+angle)*180/Math.PI)
       this.sites.addPath(wing,pose)
     }
+    for(const [c,r] of [[waterTower,5.99],[tibiraTank,6.45],[tibiraTower,3.83]] as const){
+      this.sites.moveTo(c[0]+r,c[1])
+      this.sites.arc(...c,r,0,2*Math.PI)
+    }
+    this.sites.rect(pumpHouse[0]-3.21,pumpHouse[1]-2.375,6.42,4.75)
     this.sites.moveTo(chimneyCentre[0]+1.62,chimneyCentre[1])
     this.sites.arc(...chimneyCentre,1.62,0,2*Math.PI)
     this.sites.moveTo(coretoCentre[0]+3.3,coretoCentre[1])
@@ -113,6 +119,7 @@ export class Cartography {
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
+        if(reservoirRoofs.has(record[2]))continue
         const p=modelRoofs.has(record[2])?this.sites:tile
         const points=outline(streetRecord(record))
         p.moveTo(points[0].x,points[0].y)

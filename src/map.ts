@@ -86,6 +86,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   const visitorTerms:Record<string,string[]>={
+    'Caixa d’Água da Copasa':['Caixa d agua','Caixa dagua','Water tower','Torre de agua'],
+    'Reservatórios do Tibira':['Rua Lino de Oliveira','Water tanks','Depósitos de agua'],
     [squareName]:['Praça de São Geraldo','Saint Gerard square','Plaza de San Gerardo'],
     [lakeName]:['Sanitária lake','Laguna Sanitária'],
     [chimneyName]:['Oil factory chimney','Chimenea de la fábrica de aceite'],

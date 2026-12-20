@@ -50,6 +50,15 @@ export const coretoCentre:Pair=[186.97,-339.06]
 export const coretoName='Coreto da Praça Tiradentes'
 const [cx,cz]=coretoCentre
 export const coretoFrame=frontage([cx+.05,cz-1],[cx-.05,cz+1],0)
+export const waterTower:Pair=[85.23,564.045] // w758752202
+export const tibiraTank:Pair=[164.505,1200.97] // w758756091
+export const tibiraTower:Pair=[166.32,1183.54]
+export const pumpHouse:Pair=[164.86,1190.94]
+export const reservoirRoofs=new Set([9754,17404,12273])
+export const reservoirs=[
+  {name:'Caixa d’Água da Copasa',square:'Avenida Antônio Olinto, 297',at:waterTower,look:waterTower,entry:[71,557.4],spawn:[55.3,548.2],pitch:.27},
+  {name:'Reservatórios do Tibira',square:'Rua Lino de Oliveira',at:tibiraTank,look:[165,1192],entry:[153.77,1195.9],spawn:[141.8,1205.1],pitch:.382}
+] satisfies (Viewpoint & {at:Pair,square:string})[]
 export const fountainCentre:Pair=[38.1,-7.8] // basin w550181555
 // The OSM archive polygon includes the garden. Locate the gabled house and
 // the annex separately using building records 11838, 5525 and 8084.
@@ -101,7 +110,7 @@ export const chimneyCentre:Pair=[-26.51,1259.14] // OSM n5315212080
 export const chimneyName='Chaminé da Antiga Fábrica de Óleo'
 export const districtHalls=[market,multiuso,amalia]
 
-export const modelRoofs=new Set([...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
+export const modelRoofs=new Set([...reservoirRoofs,...districtHalls.map(h=>h.roof),11838,5525,8084,13714,5992,...parishes.map(p=>p.roof),...facades.map(p=>p.id)])
 
 // Protected modelling space for the mapped buildings near the south end
 // of the walk. Bounds are centre and half-extents, not the rendered outlines.
@@ -222,6 +231,7 @@ export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,
     {name:lakeName,square:'Avenida Sanitária',at:[511.28,-112.68],entry:[519.86,-92.1],spawn:[522.27,-92.1],look:[514,-118],pitch:-.104},
     // A reverse view from the roundabout, looking down the avenue.
     {name:squareName,square:'Avenida Dom Pedro II',at:[131,-700],spawn:[131,-700],entry:[138,-670],pitch:.031},
+    ...reservoirs,
     ...(modern?stores:[])
   ]
 }

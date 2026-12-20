@@ -10,6 +10,11 @@ The first six vertices of Microsoft roof 13715 retain the main block and the sho
 
 The second island follows the small triangular lawn on OSM way 558563774. The palms, roadside planting, shelter, markings and parked vehicles are illustrative. Their positions, sizes and colours are estimates. Reducing the flat zone south of the sanctuary allows the terrain grid to shape the climb from the roundabout earlier.
 
+## Reservoirs, C4 and C5
+
+* © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The envelope of [way 758752202](https://www.openstreetmap.org/way/758752202) anchors the 20 m central tower. EAU 172, page 13 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf), gives Avenida Antônio Olinto, 297. [Copasa’s 2024 account and photo](https://news.copasa.com.br/copasa-revitaliza-reservatorio-historico-de-curvelo/) show the 1950 reservoir and restoration. The [street view](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.760012,-44.429407&heading=110&pitch=17&fov=103) guides the flared stem, white wall, blue posts and gallery. The modern red-orange lighting is one interpretation of the campaign lighting. The colours can change in reality.
+* [Way 758756091](https://www.openstreetmap.org/way/758756091) locates the low storage cylinder beside Rua Lino de Oliveira. The [Tibira street view](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.765853,-44.42856&heading=90&pitch=18&fov=110) shows another elevated tank north of it, the tiled pump house in between and the open fence. The model replaces source envelopes 17404 and 12273 here and 9754 at the central tower. Heights in Tibira, the north tower centre, lighting, gates and smaller architectural details are estimates. The two sites are exterior views. No photograph is shipped as a texture.
+
 ## Ground cover
 
 * [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221), Zanaga et al. (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.

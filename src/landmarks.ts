@@ -12,6 +12,8 @@ import {Batch,pi,sign,Walls,type Materials} from './kit'
 import {chimneyCentre,amalia,multiuso,market,parishes,archiveFrame,atDoor,stationRooms,archiveCentre,archiveName,basilicaFrame,cinemaFrame,cinemaScale,gymCentre,matrizFrame,stationFrame,stationEnds,neighbours,lotFront,coretoFrame,coretoName,coretoCentre,fountainCentre,stadiums} from './placement'
 import {fountain} from './fountain'
 import {gymYaw} from './sports'
+import {waterTower,tibiraTank} from './placement'
+import {historicTower,tibira} from './reservoirs'
 import type {Blocks,Streets} from './places'
 
 const cream=0xffefc8,green=0x6f9074,white=0xfff8db,brown=0x78412a,iron=0x272e2c,gold=0xf3b852
@@ -722,6 +724,10 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     return root
   }
   const rooms=[...churches]
+  const tower=site(...waterTower,0),structure=new Batch()
+  const illuminate=historicTower(tower,structure,walls,ground)
+  tower.add(structure.build(m))
+  build(...tibiraTank,0,(b,root)=>tibira(root,b,walls,ground))
   build(...chimneyCentre,0,(b,root)=>{
     // EAU 14. Keep horizontal brick courses all the way up the taper.
     const profile=[[1.66,-.22],[1.66,1.18],[1.58,1.26],[1.58,1.53],[1.52,1.59],
@@ -885,6 +891,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
   for(const k of sides)coaches.add(...stationFrame.world(k*15,-11),18.5,3.3,stationFrame.yaw)
   let afterDark=0
   function uplights(){
+    illuminate(today.visible,afterDark)
     for(const [i,lamp] of lights.entries())lamp.intensity=(i===2?225:104)*afterDark*Number(today.visible)
   }
   function setTime(time:string,night:number){

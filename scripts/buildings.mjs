@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {ShapeUtils} from 'three'
+import {waterTower,tibiraTower,tibiraTank,pumpHouse,reservoirRoofs} from '../src/placement.ts'
 import {matrizFrame,coretoFrame,coretoCentre,chimneyCentre,districtHalls,bellTower,basilicaFrame,conventWings,parishes,modelRoofs,stores,facades,hallEntrance,hallFrame,hallRoof} from '../src/placement.ts'
 import {streetRecord,frontageBays,outline,profile,trades} from '../src/footprints.ts'
 import streets from './../public/city/streets.json' with {type:'json'}
@@ -106,6 +107,11 @@ assert(bellTower[0]>11.5)
 assert(conventWings.every(([x,z])=>x>11.5||z< -21))
 assert(!ids.has(-9251),'the adjoining house is already modelled')
 for(const id of modelRoofs)assert(ids.has(id))
+for(const id of [9754,17404,12273])assert(reservoirRoofs.has(id)&&modelRoofs.has(id))
+assert.deepEqual(waterTower,[85.23,564.045])
+assert.deepEqual(tibiraTank,[164.505,1200.97])
+assert(tibiraTower[1]+3.83<pumpHouse[1]-2.375)
+assert(pumpHouse[1]+2.375<tibiraTank[1]-6.45)
 for(const {roof,edge,frame,way,width,depth} of parishes){
   const record=records.find(r=>r[2]===roof)
   const points=outline(record)
