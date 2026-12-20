@@ -188,7 +188,9 @@ export function nave(batch:Batch,walls:Walls,room:Room){
     }
   }else{
     opening(batch,0,20.91,18,10,2.74,3.12,wall)
-    opening(batch,0,21.03,11,10,2.74,3.12,0xfffaef,.048)
+    // Thin whitewashed central panel between the two cream towers.
+    for(const k of sides)batch.box(0xfffaef,k*3.435,5,21.097,4.13,10,.032)
+    batch.box(0xfffaef,0,6.56,21.097,2.74,6.88,.032)
     for(const k of sides)block(k*5.186,21,7.63,.52)
   }
   for(const s of sides){

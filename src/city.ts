@@ -408,6 +408,15 @@ export class City {
         // The São Geraldo island is off-centre within the traffic loop.
         lawn.patch(ring,ground,.13)
         flowerBed(b,ring,ground)
+      }else if(id==='w558565159'||id==='w558565160'){
+        lawn.patch(ring,ground,-.062)
+        for(let i=1;i<ring.length;i++){
+          const [u,v]=ring[i-1],[a,c]=ring[i],length=Math.hypot(u-a,v-c)/100
+          const px=(u+a)/200,pz=(v+c)/200
+          if(this.links.some(link=>distanceTo(link,px,pz)<link.w/2+.15))continue
+          const rim=b.at(px,ground(px,pz),pz,Math.atan2(v-c,a-u))
+          rim.box(0xdad1b1,0,-.024,0,length,.13,.22)
+        }
       }else if(kind==='swimming_pool'){
         pool.patch(ring,ground,-.024)
         for(let j=1;j<ring.length;j++){
@@ -484,7 +493,24 @@ export class City {
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
     if(Math.hypot(x-170,z+251)<205){
-      walk.grid(166,-259,24,10,.054,-.032,ground)
+      walk.grid(...matrizFrame.world(-3.8,27.27),25.9,12.62,matrizFrame.yaw,-.032,ground)
+      const [u,v]=matrizFrame.world(-13.35,22.73)
+      const palmBed=b.at(u,ground(u,v),v,matrizFrame.yaw)
+      palm(palmBed,10.7)
+      walls.add(u,v,.4,.4)
+      lawn.grid(u,v,5.48,6.08,matrizFrame.yaw,-.016,ground)
+      for(const s of sides){
+        hedge(palmBed.at(0,0,s*2.79),4.99,.76,190+s)
+        hedge(palmBed.at(s*2.48,0,0,pi/2),5.54,.78,166+s)
+      }
+      walls.add(u,v,5.14,5.68,matrizFrame.yaw)
+      for(const x of [-10,10]){
+        const [px,pz]=matrizFrame.world(x,21.41)
+        if(this.links.some(link=>distanceTo(link,px,pz)<link.w/2+.4))continue
+        const seat=b.at(px,ground(px,pz),pz,matrizFrame.yaw+pi/2)
+        bench(seat)
+        walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
+      }
       walk.grid(...coretoCentre,10,8,0,-.036,ground)
       walk.grid(161,-238,3.1,23,-.28,-.03,ground)
     }
@@ -550,12 +576,12 @@ export class City {
       return false
     }
     const addTree=(u:number,v:number,h:number,flower=false)=>{
-      if(!near(u,v)||nearNave(u,v))return
+      if(!near(u,v)||nearNave(u,v)||onStreet(u,v,.37))return
       tree(b.at(u,ground(u,v),v),h,flower,Math.floor(u*419+v*39))
       walls.add(u,v,.51,.51)
     }
     for(const [u,v] of this.trees){
-      if(!near(u,v)||walls.blocked(u,v)||onStreet(u,v,.4))continue
+      if(walls.blocked(u,v))continue
       addTree(u,v,6.9+Math.cos(u*5+v)*1.7)
     }
     for(const [a,c,h] of [[36,9,11],[42,3,12],[39,-8,14],[45,-14,11],[35,-22,12],[41,-27,14]]){
@@ -591,12 +617,12 @@ export class City {
     }
     for(const [u,v,h,fl] of [
       [96,-696,14,0],[136,-736,8,0],
-      [100,-728,8,1],[84,-735,12,0],[80,-704,11,0],[95,-675,8,1],[157,-691,10,0],
+      [100,-728,8,1],[84,-735,12,0],[80,-704,11,0],[95,-675,8,1],
       [-2,385,9,1],[1,414,12,0],[-3,427,11,1],[15,396,10,0],[-7,379,7,0],[105,-17,4.7,0],[104,-2,4.7,0],
-      [89,-28,9,0],[86,5,9,1],[35,-20,9,0],[66,-34,8,1],[156,-243,8,0],[190,-254,8,0],
+      [89,-28,9,0],[86,5,9,1],[35,-20,9,0],[66,-34,8,1],[156,-243,8,0],
       [32,-38,9,0],[39,-45,8,1],[49,-44,7,0],[57,-48,9,0],[75,-55,8,0],[80,-41,11,0],
       [35,9,7,1],[61,11,9,0],[76,13,8,0],[31,-24,10,0],[42,-30,8,0],
-      [154,-218,8,0],[158,-283,9,0],[97,-755,8,0],[163,-263,5.3,0],
+      [154,-218,8,0],[158,-283,9,0],[97,-755,8,0],[184,-283,9.2,0],[187,-297,11,0],
       [-5,454,8,0],[6,461,7,0],[-6,495,9,1],[6,495,7,0],[245,661,7,0],[262,660,6,1],[270,672,8,0],
       [35,-57,8,0],[55,-56,9,0],[78,-53,8,0],[30,19,9,0],[53,18,8,0],[81,18,9,0]
     ])addTree(u,v,h,!!fl)
@@ -606,11 +632,11 @@ export class City {
       palm(b.at(u,ground(u,v),v),7.47+Math.sin(x)*.47)
       walls.add(u,v,.38,.38)
     }
-    for(const [u,v,h] of [[-6,370,7],[-6,386,6.5],[-6,412,7.6],[-6,425,7.3],[158,-285,10],[73,-42,6.8],[90,-36,6.7],[245,674,6.5],[264,674,7],[76,644,6.4],[84,644,6.3],[92,644,6.7]]) {
-      if(!near(u,v,95)||nearNave(u,v))continue
+    for(const [u,v,h] of [[-6,370,7],[-6,386,6.5],[-6,412,7.6],[-6,425,7.3],[73,-42,6.8],[90,-36,6.7],[245,674,6.5],[264,674,7],[76,644,6.4],[84,644,6.3],[92,644,6.7]]) {
+      if(!near(u,v,95)||nearNave(u,v)||onStreet(u,v,.32))continue
       palm(b.at(u,ground(u,v),v),h);walls.add(u,v,.36,.36)
     }
-    for(const [u,v] of [[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31],[186,-245],[159,-247]]) {
+    for(const [u,v] of [[90,-726],[-4,390],[-4,408],[-6,420],[80,-23],[66,-31],[159,-247]]) {
       if(!near(u,v))continue
       const planter=b.at(u,ground(u,v),v)
       planter.add('post',0xa8896a,0,.22,0,2.96,.58,2.96)

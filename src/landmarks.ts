@@ -252,6 +252,13 @@ function matriz(b:Batch) {
   cross(b,0,14.34,21.47)
   for(const s of sides) {
     b.box(0xfffaef,s*7,7.8,19,3.9,15.6,5.24)
+    // Horizontal cornices and the smaller returns around the belfry.
+    for(const [y,w,d] of [[9.52,4.12,5.42],[10.29,4.46,5.75],[15.29,4.21,5.51],[15.91,4.41,5.75]])
+      b.box(white,s*7,y,19,w,.124,d)
+    for(const k of sides){
+      b.box(trim,s*7+k*1.44,13.29,21.67,.17,4.22,.16)
+      b.box(cream,s*7+k*1.46,15.17,21.73,.42,.28,.29)
+    }
     for(let j=0;j<6;j++)b.box(0xe6c594,s*7,j*.3+.15,21.71,4.21-j*.05,.276,.48-j*.046)
     for(const y of [1,9.9,11,15.6])b.box(trim,s*7,y,19,4.32,.4,5.63)
     portal(b,s*7,11.71,21.63,1.44,2.28,trim)
@@ -291,7 +298,17 @@ function matriz(b:Batch) {
   face.add('disk',white,0,11.48,.82,2.15,2.15,1)
   face.add('ring',trim,0,11.48,.85,2.22,2.22,1.45)
   gable(face,0,4.46,.5,4.43,1.25,1,trim)
-  rose(face,6.14,1.06,1.01,trim)
+  face.add('disk',0x36424a,0,6.49,.84,1.52,1.52,1)
+  face.add('ring',trim,0,6.49,.89,1.77,1.77,1.3)
+  face.add('ring',white,0,6.49,.95,1.5,1.5,.71)
+  for(const k of sides){
+    for(let j=0;j<7;j++){
+      const t=j/6
+      face.add('blade',trim,k*(.83+.64*t),6.49+.87*Math.cos(t*pi),.856,.36,.41,.21,0,-k*(t-.5)*pi)
+    }
+    face.add('spire',cream,k*2.48,12.25,.74,.64,1.63,.64)
+    face.add('ball',gold,k*2.48,13.12,.74,.28,.33,.28)
+  }
   portal(face,0,0,.11,2.73,3.06,trim,'open')
 }
 
@@ -672,7 +689,7 @@ export async function landmarks(scene:T.Scene,m:Materials,ground:Ground,walls:Wa
     matriz(b);nave(b,walls,churches[1])
   })
   const updateClock=towerClock(parish,m)
-  sign(parish,'IHS',0,11.48,21.92,1.22,.68,0,'#b18042','#fff6dc')
+  sign(parish,'IHS',0,11.48,21.92,1.32,.86,0,'#aa7432',null)
   const streetSigns:T.Object3D[]=neighbours.map(lot=>neighbour(site(lot.bounds[0],lot.bounds[1],0),atlas,m,walls,rooms,lot))
   streetSigns.push(...historicFronts(site,m,walls,blocks,rooms))
   streetSigns.push(archive(site(...archiveCentre,0),m,walls,rooms))
