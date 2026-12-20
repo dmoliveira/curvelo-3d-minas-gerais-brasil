@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {Batch,clamp,pi,Walls} from './kit'
 import {parishAisles} from './matrizNave'
-import {churchFloor} from './churchGrade'
+import {churchFloor} from './matrizPlan'
 import {retabulo} from './retabulo'
 import {matrizEntry,matrizDoorsInside} from './matriz'
 import {basilicaFrame,matrizFrame} from './placement'

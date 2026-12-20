@@ -22,6 +22,7 @@ export interface Waypoint {
   name: string
   entry: Pair
   road?: boolean
+  translateLabel?:boolean
 }
 export interface Viewpoint extends Waypoint {
   spawn: Pair

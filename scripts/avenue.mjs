@@ -19,6 +19,10 @@ try{
     ['antigo-liceu-mineiro','Antigo Liceu Mineiro'],
     ['prefeitura-municipal','Prefeitura Municipal'],
     ['matriz-de-santo-antonio','Matriz de Santo Antônio'],
+    ['matriz-9-degraus','Matriz de Santo Antônio'],
+    ['matriz-12-degraus','Matriz de Santo Antônio'],
+    ['matriz-3-degraus-e-rampa','Matriz de Santo Antônio'],
+    ['matriz-5-degraus','Matriz de Santo Antônio'],
     ['coreto-da-praca-tiradentes','Coreto da Praça Tiradentes']
   ]){
     await visit(slug)
@@ -28,9 +32,9 @@ try{
     await p.keyboard.down('w')
     try{
       await p.waitForFunction(name=>document.querySelector('#street')?.textContent===name&&
-        /Saia pela entrada|Saída pela escada/.test(document.querySelector('#region')?.textContent),name)
+        (name==='Matriz de Santo Antônio'?/4 saídas laterais/:/Saia pela entrada|Saída pela escada/).test(document.querySelector('#region')?.textContent),name)
     }finally{await p.keyboard.up('w')}
-    console.log(name,'linked walk inside OK')
+    console.log(slug,'linked walk inside OK')
   }
   await visit('casa-luciano')
   assert.equal(await p.locator('#sights').inputValue(),'Casa Luciano')

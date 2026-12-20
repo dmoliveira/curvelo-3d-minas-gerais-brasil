@@ -34,7 +34,7 @@ try{
     const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
     const {approach,churches}=await import('/src/rooms.ts')
-    const {coretoFrame,matrizFrame}=await import('/src/placement.ts')
+    const {coretoFrame,matrizFrame,matrizEntries}=await import('/src/placement.ts')
     const {parkGate}=await import('/src/parkRise.ts')
     const {decks,half,run,rise,painted,churchTable}=await import('/src/raised.ts')
     function scan(){
@@ -305,7 +305,7 @@ try{
         g.city.update(...spawn)
         if(blocked(...spawn))obstacles.push([name,'spawn'])
         if(blocked(...entry))obstacles.push([name,'entrance'])
-        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
+        if(name===places[4].name||name===places[5].square||name===lakeName||name===chimneyName||name===places[3].name||[palmsStop,...matrizEntries,...reservoirs,...districtHalls,...facades,...parishes,...chapelViews,...stores,...avenueStops,...visits].some(f=>f.name===name)){
           const dx=entry[0]-spawn[0],dz=entry[1]-spawn[1]
           const steps=Math.ceil(Math.hypot(dx,dz)/.25)
           for(let i=1;i<steps;i++){
@@ -383,7 +383,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?84:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?88:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

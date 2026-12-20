@@ -3,10 +3,10 @@ import {explored} from './exploration'
 import {sectors,sectorAt,west,east,north,south,cellWidth,cellHeight} from './grid'
 import {favorites} from './favorites'
 import {inCity,nearestStreet,pin} from './arrivals'
-import {t} from './locale'
+import {t,waypointLabel} from './locale'
 import {cartography} from './cartography'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
-import {lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
+import {matrizEntries,lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
 
 export const mapPanel=`
   <div class="map-frame">
@@ -85,6 +85,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   index.set('Praça da Estação',places[0])
   index.set('Cine Virgínia',places[2])
   index.set('Edifício Sede Prefeito Olavo de Matos',places[3])
+  const sideEntries=new Set<Waypoint>(matrizEntries)
   const sights=localSights(atlas,prefs.era==='Hoje')
   const more=root.parentElement!.querySelector<HTMLSelectElement>('#sights')!
   // Keep the address list separate. One street can have many destinations
@@ -154,7 +155,11 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       if(/, \d/.test(term))addresses.push([term,sight])
       else index.set(term,sight)
     }
-    more.add(new Option(sight.name,sight.name))
+    if(sight.translateLabel){
+      index.set(t(sight.name,'en'),sight)
+      index.set(t(sight.name,'es'),sight)
+    }
+    more.add(new Option(waypointLabel(sight),sight.name))
     if(sight.name==='Praça de Esportes')index.set(sportsName,sight)
     if(sight.name==='Estádio Paulo Salvo Filho')index.set('Estádio Salvo Filho',sight)
     if(sight.name==='Terminal Rodoviário')index.set('Rodoviária de Curvelo',sight)
@@ -279,14 +284,16 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       const [u,v]=project(selected.entry)
       circle(u,v,7,'#67ece4')
       ctx.font='750 13px "Manrope Variable"'
-      const half=ctx.measureText(selected.name).width/2
+      const label=waypointLabel(selected)
+      const half=ctx.measureText(label).width/2
       const tx=clamp(u,half+8,w-66-half)
-      if(u>=0&&u<=w&&free(tx,v-24,half+5,11))text(selected.name,tx,v-24,'#99fff2')
+      if(u>=0&&u<=w&&free(tx,v-24,half+5,11))text(label,tx,v-24,'#99fff2')
     }
     ctx.font='700 11px "Manrope Variable"'
     tags.clear()
     const mark=(name:string,point:Pair,sight?:Viewpoint)=>{
       if(name===selected?.name)return
+      if(sight)name=waypointLabel(sight)
       const [u,v]=project(point)
       const half=ctx.measureText(name).width/2
       if(sight){
@@ -302,7 +309,10 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       if(!free(u,v,half+6,13))return
       text(name,u,v,name.includes('Praça')?'#b1e4ac':'#e3ceab')
     }
-    for(const sight of sights)if(scale>=.54||sight.name===lakeName||sight.name==='Terminal Rodoviário')mark(sight.name,sight.at,sight)
+    for(const sight of sights){
+      if(scale<1.6&&sideEntries.has(sight))continue
+      if(scale>=.54||sight.name===lakeName||sight.name==='Terminal Rodoviário')mark(sight.name,sight.at,sight)
+    }
     for(const [i,[name,point]] of atlas.points.entries()){
       if(replaced.has(i)||scale<.54&&![13,24].includes(i))continue
       mark(name,fromCM(point))
@@ -385,7 +395,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   function focus(target:Waypoint,zoomIn=true){
     showGrid(false)
     tip.hidden=true
-    results.hidden=true;search.value=target.name;search.blur()
+    results.hidden=true;search.value=waypointLabel(target);search.blur()
     more.value=sights.some(p=>p.name===target.name)?target.name:''
     const arrival=canVisit(target)?target:pin(atlas,target.entry,false,target)
     selected=arrival
@@ -457,11 +467,11 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     results.replaceChildren(...matches.map(([name,p])=>{
       const button=document.createElement('button')
       if(numbered&&name!==p.name){
-        button.textContent=p.name
+        button.textContent=waypointLabel(p)
         const address=document.createElement('small')
         address.textContent=name
         button.append(address)
-      }else button.textContent=normalize(p.name).includes(query)?p.name:name
+      }else button.textContent=normalize(p.name).includes(query)?waypointLabel(p):name
       button.onclick=()=>focus(p)
       return button
     }))

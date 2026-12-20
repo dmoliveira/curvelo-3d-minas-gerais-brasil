@@ -4,7 +4,7 @@ import {porchHeight} from './quintais'
 import {terraceHeight} from './terrace'
 import {clearArrival,nearestStreet} from './arrivals'
 import {cartography} from './cartography'
-import {t,language} from './locale'
+import {t,language,waypointLabel} from './locale'
 import {west,east,north,south} from './grid'
 import {visitSector} from './exploration'
 import {Flock} from './birds'
@@ -20,7 +20,7 @@ import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
-import {avenueStops,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {avenueStops,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -180,7 +180,8 @@ export class Game {
     const d=Math.round(distance(this.position,p.entry))
     const guide=el('guide')
     guide.querySelector('svg')!.style.transform=`rotate(${turn(angle-heading)}deg)`
-    const destination=p.name.length>31?p.name.slice(0,29)+'…':p.name
+    const label=waypointLabel(p)
+    const destination=label.length>31?label.slice(0,29)+'…':label
     const text=`${destination} · ${d} m`
     if(guide.lastElementChild!.textContent!==text)guide.lastElementChild!.textContent=text
   }
@@ -276,7 +277,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
-    const open=this.sites.rooms.some(r=>r.name===place.name)
+    const open=this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
@@ -436,6 +437,7 @@ export class Game {
     const near=this.life.near
     const facingActor=near&&((x-near.pos[0])*Math.sin(this.yaw)+(z-near.pos[1])*Math.cos(this.yaw))>.7*distance(near.pos,this.position)
     this.target=nearest<8?id:Math.abs(this.pitch)<.94&&!facingActor?aimed:-1
+    if(this.room?.frame===matrizFrame||matrizEntries.some(p=>distance(p.entry,this.position)<4.5))this.target=4
     if(this.target>=0)id=this.target
     const prompt=el('interact')
     prompt.hidden=this.target<0&&!near
@@ -444,7 +446,8 @@ export class Game {
     if(!prompt.hidden)prompt.textContent=`${mobile?'':'[ E ]  '}${t(action)}`
     if(this.room){
       el('street').textContent=this.room.name
-      el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':'Interior imaginado · Saia pela entrada')
+      el('region').textContent=t(this.room.octagonal?'Praça Tiradentes · Saída pela escada':
+        this.room.frame===matrizFrame?'Interior imaginado · 4 saídas laterais':'Interior imaginado · Saia pela entrada')
       return
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)
@@ -458,7 +461,7 @@ export class Game {
     const local=this.sights.find(p=>p.name===this.destination.name&&
       distance(this.position,p.entry)<Math.max(34,distance(p.spawn,p.entry)+.5))
       ??(this.target<0?this.sights.find(p=>distance(p.entry,this.position)<Math.min(16,nearest)):undefined)
-    el('street').textContent=local?.name??(nearest<45?name:this.city.street(...this.position))
+    el('street').textContent=local?t(local.name):(nearest<45?name:this.city.street(...this.position))
     el('region').textContent=local?.square.replace('Reconstrução aproximada',t('Reconstrução aproximada'))??(nearest<45?places[id].square:'Curvelo · Minas Gerais')
   }
   draw=(now:number)=>{

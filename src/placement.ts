@@ -1,3 +1,4 @@
+import {stairsAtMatriz} from './matrizPlan.ts'
 import {visits} from './venues.ts'
 import {avenueRoofs} from './avenuePlan.ts'
 import {outline} from './footprints.ts'
@@ -42,6 +43,12 @@ export const conventWings=[
 // The twin towers are on the north edge of w261098605. Left to right
 // from the square is east to west, with the chancel toward City Hall.
 export const matrizFrame=frontage([180.13,-310.69],[161.38,-309.67],21)
+// Put the pin on the flight and the visitor on the pavement in front.
+export const matrizEntries=stairsAtMatriz.map(({name,door:{v},side,count})=>({
+  name,translateLabel:true,square:side>0?'Avenida Dom Pedro II · Praça Tiradentes':'Praça Tiradentes',
+  at:matrizFrame.world(side*10.62,v),entry:matrizFrame.world(side*9.07,v),
+  look:matrizFrame.world(0,v),spawn:matrizFrame.world(side*(side>0?14.507:13.447),v),pitch:count*.018
+}))
 // OSM w550312351 includes the open southern end of the plot. Microsoft
 // roof 14884 (projected centimetres) locates the six corners of the offices.
 export const hallRoof:Pair[]=[
@@ -355,6 +362,7 @@ export const avenueStops=[
 
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
+    ...matrizEntries,
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({

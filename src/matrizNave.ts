@@ -1,5 +1,5 @@
 import {type Batch,pi} from './kit'
-import {sideDoors,chapelDoor,towerDoor,churchFloor} from './churchGrade'
+import {sideDoors,chapelDoor,towerDoor,churchFloor} from './matrizPlan'
 
 type Block=(x:number,z:number,w:number,d:number,yaw?:number)=>void
 const sides=[-1,1],paint=0xfffaef,milk=0xfff1d7,wood=0x65312a,stone=0xe7bb78,pale=0xffdfac

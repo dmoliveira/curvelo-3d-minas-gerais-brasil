@@ -66,7 +66,7 @@ try{
           test(check(9)===0,'closes on departure')
         }
         if(name==='Matriz de Santo Antônio'){
-          const {riser,stairsAtMatriz,treadEnd,eastRamp,towerDoor}=await import('/src/churchGrade.ts')
+          const {riser,stairsAtMatriz,treadEnd,eastRamp,towerDoor}=await import('/src/matrizPlan.ts')
           const datum=g.city.ground(frame.east,frame.south),level=datum+room.floor
           const at=(u,v)=>{
             const p=frame.world(u,v)

@@ -37,6 +37,8 @@ try{
     await p.locator('#home [data-open=map]').click()
     await p.locator('#sights:enabled').waitFor()
     for(const [en,es,place] of [
+      ['3 steps and ramp','3 escalones y rampa','Matriz · 3 degraus e rampa'],
+      ['12 steps','12 escalones','Matriz · 12 degraus'],
       ['Saint Gerard square','Plaza de San Gerardo','Praça Voluntários da Pátria'],
       ['emergency department','urgencias','Pronto Atendimento Municipal'],
       ['health clinic','centro de salud','UBS Rubens Lucena'],
@@ -52,6 +54,11 @@ try{
       await p.locator('#search').fill(code==='en'?en:es)
       await p.locator('#search').press('Enter')
       assert.equal(await p.locator('#sights').inputValue(),place)
+      if(place.startsWith('Matriz · ')){
+        const label='Matriz · '+(code==='en'?en:es)
+        assert.equal(await p.locator('#sights option:checked').textContent(),label)
+        assert.equal(await p.locator('#search').inputValue(),label)
+      }
       assert(await p.locator('#visit').isVisible())
     }
     await p.locator('#search').fill(term)

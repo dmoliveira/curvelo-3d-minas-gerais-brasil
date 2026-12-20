@@ -1,5 +1,5 @@
 import {pi,type Batch} from './kit'
-import {churchFloor,riser,stairsAtMatriz,treadEnd,flightEdges,eastRamp,type MatrizStair} from './churchGrade'
+import {churchFloor,riser,stairsAtMatriz,treadEnd,flightEdges,eastRamp,type MatrizStair} from './matrizPlan'
 
 type Block=(x:number,z:number,w:number,d:number,yaw?:number)=>void
 const stone=0x908476,edge=0xc4b49d,sill=0xcdbca7

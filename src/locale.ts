@@ -1,3 +1,4 @@
+import type {Waypoint} from './places'
 import editions from './editions.json'
 import messages from './messages.json'
 
@@ -12,6 +13,12 @@ export let language=original
 
 export function t(text:string,lang=language){
   return lang==='pt-BR'?text:strings[text]?.[lang==='en'?0:1]??text
+}
+
+// Only descriptive wayfinding labels opt in. Keep names, custom pins and
+// saved values stable even if their text also occurs in the UI dictionary.
+export function waypointLabel(p:Waypoint){
+  return p.translateLabel?t(p.name):p.name
 }
 
 // Translate UI copy only. Do not rewrite map names, saved option values,
