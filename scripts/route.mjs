@@ -63,6 +63,11 @@ try{
         const panel=g.city.scenery.getObjectByName('shop'+store.node)
         if((g.era==='Hoje')!==(panel?.count===1))obstacles.push([store.name,'sign in '+g.era])
       }
+      // Rua Major Mendes has a generated ceramic screen in the modern scene.
+      g.city.update(974.58,-373.73)
+      const lattice=g.city.scenery.getObjectByName('cobogo')
+      if((g.era==='Hoje')!==Boolean(lattice?.count))obstacles.push(['ceramic screen in '+g.era])
+      if(lattice&&!lattice.geometry.attributes.position.array.every(Number.isFinite))obstacles.push('invalid screen geometry')
       // Multiple uses on a single Avenida Dom Pedro II roof. Only one
       // of the surveyed bays on this wall supports an ice cream sign.
       const block=Object.values(g.city.blocks.cells).flat().find(r=>r[2]===2141)

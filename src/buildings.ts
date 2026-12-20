@@ -104,8 +104,79 @@ function business(side:Batch,width:number,h:number,trim:number,seed:number,shop?
     side.add('light',0xffedbf,k*width*.3,y-.085,.85,.58,.036,.21)
 }
 
+// Fit a door and one or two framed openings into a measured street bay.
+// These are local architectural motifs, with no invented address or shop sign.
+function residence(b:Batch,span:number,h:number,seed:number,trim:number,close:boolean,ground:Ground){
+  const design=Math.floor(seed/3)%5
+  const centred=span>6.35&&(design===0||design===3)
+  const side=seed%2?1:-1
+  const dx=centred?0:side*(span*.5-1.14)
+  // Sample the slope again at the door jamb, away from the bay midpoint.
+  const m=b.transform.elements
+  const bottom=ground(m[12]+dx*m[0],m[14]+dx*m[2])-m[13]-.08
+  const door=b.at(0,bottom,0)
+  const tall=Math.min(h-.26-bottom,2.42),width=centred?1.37:1.12
+  const wood=design===0||design===2
+  door.box(trim,dx,tall/2,.14,width+.27,tall,.19)
+  door.add(wood?'wood':'box',wood?0xa37051:cream,dx,tall*.45,.239,width,tall*.9,.081)
+  door.add('window',0x758987,dx,tall*.944,.24,width,tall*.08,.055)
+  if(close){
+    for(const s of [-1,1]){
+      const x=dx+s*width*.25
+      for(const y of [.244,.67]){
+        door.box(wood?0x623e2f:trim,x,tall*y,.283,width*.41,tall*.371,.038)
+        door.box(wood?0x8d5435:cream,x,tall*y,.301,width*.34,tall*.319,.036)
+      }
+      door.box(trim,x,tall*.943,.294,.032,tall*.098,.054)
+    }
+    door.add('brass',0xeac189,dx-side*width*.36,1.07,.353,.059,.277,.097)
+    door.box(0xd6b996,dx,tall+.08,.28,width+.51,.131,.78)
+    door.box(0x857663,dx,.082,.26,width+.28,.165,.58)
+  }
+  const area=centred?span*.5-.88:span-2.14
+  const count=centred?2:clamp(Math.floor(area/2.62),1,4)
+  const run=centred?area:area/count
+  const head=Math.min(2.42,h-.26),height=head*.557,y=head*.666
+  for(let j=0;j<count;j++){
+    const x=centred?(j===0?-1:1)*(.87+area*.5):-side*1.04+(j+.5-count/2)*run
+    const shutters=wood&&run>2.17
+    const w=Math.min(shutters?1.52:2.29,run*(shutters?.56:.76))
+    windowBay(b,x,y,w,height,trim,true)
+    if(design===1&&j===0){
+      b.add('cobogo',seed%2?0xc5714c:cream,x,y,.245,w,height,.148)
+    }else if(shutters){
+      const leaf=Math.min(.47,run*.17)
+      for(const s of [-1,1]){
+        const u=x+s*(w*.5+.102+leaf*.5)
+        b.box(trim,u,y,.15,leaf,height,.118)
+        if(close)for(let k=0;k<10;k++){
+          b.box(trim,u,y+height*(k-4.5)*.088,.222,leaf*.78,height*.078,.056,0,0,.49)
+        }
+      }
+    }else if(close){
+      for(let k=1;k<Math.ceil(w/.18);k++)
+        b.box(0x394441,x+w*(k/Math.ceil(w/.18)-.5),y,.238,.023,height,.024)
+      for(const t of [-.29,.29])b.box(0x394441,x,y+t*height,.238,w,.034,.03)
+    }
+    if(close&&design===3){
+      const sill=y-height*.5
+      b.box(0xad563e,x,sill+.089,.369,w*.86,.223,.286)
+      for(let i=0;i<7;i++){
+        const u=x+(i-3)*w*.106
+        b.add('leaf',0x83a253,u,sill+.27,.36,.33,.34,1,i*.7)
+        b.add('blade',i%2?0xfe6c57:0xffbf80,u,sill+.371,.46,.14,.14,.146)
+      }
+    }
+  }
+  b.box(trim,0,h-.08,.16,span,.157,.42)
+  if(design===4){
+    b.add('roof',0xcd7b54,0,Math.max(head,tall+bottom)+.19,.46,span-.08,.13,1.04,0,0,.218)
+    b.box(0x763e32,0,Math.max(head,tall+bottom)+.05,.935,span,.081,.087)
+  }
+}
+
 function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,modern:boolean,
-                {floors,shop,shed,use}:ReturnType<typeof profile>,primary:boolean,store:Store|undefined,fronts:Front[]){
+                {floors,shop,shed,use}:ReturnType<typeof profile>,primary:boolean,store:Store|undefined,fronts:Front[],close:boolean){
   const trim=trims[seed%trims.length],m=side.transform.elements
   const step=top/floors
   const bays=frontageBays(width,bayCount(width,shed),fronts)
@@ -132,9 +203,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
       bay.box(cream,0,height+.09,.23,span,.16,.64)
       bay.box(0xd3a977,w/2-.43,1.14,.33,.044,.34,.08)
     }else if(primary&&modern&&span>4.4&&use!=='p'&&use!=='a'&&floors<4&&(seed+i)%3===1){
-      // The two other panels contain fictitious street numbers.
-      bay.add((seed+i)%2?'house1':'house3',0xffffff,0,h/2,.123,span,h,1)
-      bay.box(cream,0,h,.16,span+.07,.17,.48)
+      residence(bay,span,h,seed+i,trim,close,ground)
     }else{
       const door=i===0&&primary
       const n=Math.max(1,Math.floor(span/2.4)),w=span/n
@@ -197,7 +266,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
       }
     }
     if(detail&&front)facade(side,width,h,ground,seed+i,modern,style,primary,store?.edge===i?store:undefined,
-      modern&&frontsByUse?frontsByUse.filter(([edge])=>edge===i):[])
+      modern&&frontsByUse?frontsByUse.filter(([edge])=>edge===i):[],distance<65)
     if(floors===1||(!front&&floors<3))continue
     const count=clamp(Math.floor(width/3),1,14)
     const w=width/count,step=h/floors

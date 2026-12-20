@@ -89,6 +89,21 @@ function feather(){
     polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2})
 }
 
+// A perforated ceramic cobogó. The diagonal reveals cast real shadows
+// onto the setback glazing. One extrusion is shared across all instances.
+function lattice(){
+  const screen=new T.Shape()
+  screen.moveTo(-.5,-.5);screen.lineTo(.5,-.5);screen.lineTo(.5,.5);screen.lineTo(-.5,.5);screen.closePath()
+  for(let i=0;i<4;i++)for(let j=0;j<5;j++){
+    const x=(i+.5)/4-.5,y=(j+.5)/5-.5
+    const diamond=new T.Path()
+    diamond.moveTo(x-.112,y);diamond.lineTo(x,y+.089)
+    diamond.lineTo(x+.112,y);diamond.lineTo(x,y-.089);diamond.closePath()
+    screen.holes.push(diamond)
+  }
+  return new T.ExtrudeGeometry(screen,{depth:1,bevelEnabled:false}).translate(0,0,-.5)
+}
+
 export function decor(){
   const quad=new T.PlaneGeometry(),horizontal=quad.clone().rotateX(-Math.PI/2)
   const mosaic=encaustic()
@@ -99,6 +114,7 @@ export function decor(){
     `)
   }
   return {
+    cobogo:[lattice(),new T.MeshStandardMaterial({roughness:.86})],
     lancet:[quad,lancet()],
     marblePost:[new T.CylinderGeometry(.48,.5,1,24),veins()],
     mosaic:[quad,mosaic],

@@ -31,9 +31,9 @@ export async function materials() {
     for(const texture of [map,normalMap,orm])texture?.repeat.setScalar(1/scale)
     return new T.MeshStandardMaterial({map,normalMap,aoMap:orm,roughnessMap:orm,roughness:orm?1:.87})
   }
-  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,homes,brick,soil,turf,wood,marble,terracotta,pavers,cover]=await Promise.all([
+  const [stone,plaster,tile,paving,tar,leaves,flowers,sky,brick,soil,turf,wood,marble,terracotta,pavers,cover]=await Promise.all([
     surface('stone',3.6),surface('white_plaster_02',3.1),surface('telha',2),
-    surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),load('casas'),
+    surface('concrete_pavement_02',2.5),surface('asphalt_04',5.15),load('leaves'),load('ipe'),load('sky'),
     surface('tijolo',1.6),surface('terra',3),load('grama'),
     surface('oak_wood_planks',1.9),surface('marble_01',2.2),surface('patterned_terracotta_tiling',2.85),
     surface('brick_pavement_02',3.2),loader.loadAsync('./city/cover.png')
@@ -76,14 +76,7 @@ export async function materials() {
   shape.moveTo(-.5,-.5);shape.lineTo(.5,-.5);shape.lineTo(0,.5);shape.closePath()
   const gable=new T.ExtrudeGeometry(shape,{bevelEnabled:false,depth:1}).translate(0,0,-.5)
   const cube=new T.BoxGeometry(), quad=new T.PlaneGeometry()
-  const houses=new T.MeshStandardMaterial({map:homes,roughness:.75,emissiveMap:homes,emissive:0xffcf8f,emissiveIntensity:0})
-  function panel(i:number) {
-    const geo=quad.clone(),uv=geo.getAttribute('uv')
-    for(let j=0;j<uv.count;j++)uv.setXY(j,(i%2)*.5+.006+uv.getX(j)*.488,i<2?.506+uv.getY(j)*.489:.006+uv.getY(j)*.488)
-    return [geo,houses] as const
-  }
-  // Prepare the four small fascia textures once. Rebuilding the streamed
-  // scenery only allocates new instances, exactly like the house panels.
+  // Prepare the shop lettering once across streamed cells.
   const names=Object.fromEntries(stores.map(shop=>[
     'shop'+shop.node,[quad,lettering(shop.name,6,.79,'#fff8de','#'+shop.trim.toString(16))]
   ])) as Record<`shop${Store['node']}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
@@ -99,7 +92,6 @@ export async function materials() {
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
     brick:[cube,brick],
-    house0:panel(0),house1:panel(1),house2:panel(2),house3:panel(3),
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
@@ -122,7 +114,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,houses,roof,grass,water,pool,soil}
+  return {types,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover),paving,pavers,sky,tar,rain,panes,lamp,glass,roof,grass,water,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']
