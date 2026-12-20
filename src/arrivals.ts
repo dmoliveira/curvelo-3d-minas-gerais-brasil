@@ -1,7 +1,8 @@
+import {west,east,north,south} from './grid'
 import type {Pair,Streets,Viewpoint,Waypoint} from './places'
 
 // Clip before projecting. OSM ways continue past the playable boundary.
-export const inCity=([x,z]:Pair)=>x>=-1640&&x<=1960&&z>=-2160&&z<=1640
+export const inCity=([x,z]:Pair)=>x>=west&&x<=east&&z>=north&&z<=south
 export function nearestStreet(atlas:Streets,[u,v]:Pair,only?:string){
   let best=Infinity
   let hit:{at:Pair,name:string,width:number,yaw:number}|undefined
@@ -13,7 +14,7 @@ export function nearestStreet(atlas:Streets,[u,v]:Pair,only?:string){
       const length=dx*dx+dz*dz
       if(!length)continue
       let lo=0,hi=1
-      for(const [p,d,min,max] of [[x,dx,-1640,1960],[z,dz,-2160,1640]]){
+      for(const [p,d,min,max] of [[x,dx,west,east],[z,dz,north,south]]){
         if(!d){if(p<min||p>max)hi=-1;continue}
         const a=(min-p)/d,b=(max-p)/d
         lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b))

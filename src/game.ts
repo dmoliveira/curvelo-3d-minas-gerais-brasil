@@ -1,6 +1,8 @@
 import {clearArrival,nearestStreet} from './arrivals'
 import {cartography} from './cartography'
 import {t,language} from './locale'
+import {west,east,north,south} from './grid'
+import {visitSector} from './exploration'
 import {Flock} from './birds'
 import {Blossoms} from './aquarela'
 import {Optics} from './optics'
@@ -400,8 +402,8 @@ export class Game {
     const ds=dt*speed/Math.max(1,Math.hypot(sx,sz))
     const cos=Math.cos(this.yaw),sin=Math.sin(this.yaw)
     const [x,z]=this.position
-    const u=clamp(x+(cos*sx+sin*sz)*ds,-1640,1960)
-    const v=clamp(z+(cos*sz-sin*sx)*ds,-2160,1640)
+    const u=clamp(x+(cos*sx+sin*sz)*ds,west,east)
+    const v=clamp(z+(cos*sz-sin*sx)*ds,north,south)
     const blocked=(a:number,b:number)=>this.walls.blocked(a,b)||this.city.walls.blocked(a,b)
       ||(prefs.era==='1963'&&this.sites.coaches.blocked(a,b))
     if(!blocked(u,z))this.position[0]=u
@@ -451,6 +453,7 @@ export class Game {
     while(this.ticks>=1/60) {this.step(1/60);this.ticks-=1/60}
     const [x,z]=this.position
     this.city.update(x,z)
+    visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
     const ground=this.city.ground(x,z)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)

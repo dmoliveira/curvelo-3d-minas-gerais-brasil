@@ -2,7 +2,7 @@ import {t,language,localize,setLanguage} from './locale'
 import './style.css'
 import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
-  LocateFixed,Minus,Plus,Route,Search} from 'lucide'
+  Grid2X2,LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
 import {savedPanel} from './favorites'
 import {drawMap,mapPanel} from './map'
@@ -12,7 +12,7 @@ import {version} from '../package.json'
 const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
-const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,LocateFixed,Minus,Plus,Route,Search}
+const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,Grid2X2,LocateFixed,Minus,Plus,Route,Search}
 let disposeMap:(()=>void)|undefined
 function dismiss(){
   // A dialog's native close event may arrive after the next map has opened.

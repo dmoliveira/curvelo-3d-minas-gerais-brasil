@@ -25,7 +25,7 @@ No menu, abra o **Mapa da cidade**. Toque numa rua ou pesquise o nome dela e esc
 
 ## Guarde até dez lugares
 
-Abra o mapa com **M** ou toque no minimapa. Marque a estrela de um ponto ou escolha **Favoritos → Salvar onde estou** para guardar também a direção do olhar. Toque no nome de um favorito para voltar, no lápis para mudar o nome ou na lixeira para liberar espaço. Os favoritos ficam neste navegador e são compartilhados entre os três idiomas. Pontos a menos de dois metros um do outro contam como o mesmo lugar.
+Abra o mapa com **M** ou toque no minimapa. Toque no contador da grade para ver as áreas que já visitou. Experimente **C2** para São Geraldo ou **C3** para a Praça Tiradentes. Em dias sem chuva, olhe para o céu para ver os bandos de aves. Marque a estrela de um ponto ou escolha **Favoritos → Salvar onde estou** para guardar também a direção do olhar. Toque no nome de um favorito para voltar, no lápis para mudar o nome ou na lixeira para liberar espaço. Os favoritos ficam neste navegador e são compartilhados entre os três idiomas. Pontos a menos de dois metros um do outro contam como o mesmo lugar.
 
 ![Mapa com três favoritos em Curvelo](docs/images/favoritos.jpg)
 
@@ -48,6 +48,10 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 3. Walk through the central arch of the **Centro Cultural**. Look at the pictures on the walls, continue to the far side, then press **T** to bring back the railway platform.
 
 **Choose where you start.** On the title screen open the map, tap a position or search a street and choose **Start here**. A rooftop or water selection moves to a nearby street. Use the star to keep up to ten distinct places on this browser. To save a view, turn to face the scene, open **M → Favorites** and choose **Save my current view**. Tap any saved name to travel there. The pencil and trash buttons let you rename or remove it.
+
+**Explore by area.** Open the map with **M** or tap the minimap, then choose the grid counter. Pick an area, tap a spot and visit. A check marks each area you have reached on this device. Try **C2** for São Geraldo or **C3** for Praça Tiradentes. Watch for birds above the rooftops in dry daylight. [See all 25 area checks](docs/grid.md).
+
+[![Visited areas and current location](docs/images/areas.jpg)](docs/grid.md)
 
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
@@ -184,6 +188,7 @@ node scripts/buildings.mjs
 node scripts/roofs.mjs
 node scripts/canopy.mjs
 node scripts/traffic.mjs
+node scripts/birds.mjs
 node scripts/capture.mjs
 node scripts/play.mjs
 node scripts/languages.mjs

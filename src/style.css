@@ -402,3 +402,20 @@ progress {width:135px;accent-color:var(--gold);height:6px}
   .language {top:max(16px,env(safe-area-inset-top));left:16px}
   .language select {padding:7px 0;font-size:12px}
 }
+
+/* The grid uses the canvas projection underneath real, focusable buttons. */
+#sectors {position:absolute;top:9px;right:9px;border:1px solid #c8d9bb52;border-radius:7px;background:#12231ff5;color:var(--gold);font-size:12px;font-weight:800;gap:6px;height:35px;padding:0 9px;box-shadow:0 2px 10px #0004}
+#sectors[aria-expanded=false] svg:last-child,#sectors[aria-expanded=true] svg:first-child {display:none}
+#sectors:hover,#sectors[aria-expanded=true] {background:var(--gold);color:var(--ink)}
+.map-frame .map-search {max-width:calc(100% - 114px)}
+.exploring :is(.map-search,.map-tools,#ruler) {display:none}
+.exploring #map {cursor:default;pointer-events:none}
+.exploring #map-tip {top:9px;bottom:auto;left:10px;right:auto;display:flex;align-items:center;height:35px;max-width:calc(100% - 114px);font-size:12px;font-weight:750}
+#sector-list {position:absolute;top:calc(50% + 21px);left:50%;transform:translate(-50%,-50%);display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);outline:1px solid #fff2c3aa;box-shadow:0 0 0 100vmax #07191399;z-index:0}
+#sector-list button {min-width:0;padding:0;border:1px solid #fbe2a745;background:#172e292b;container-type:inline-size}
+#sector-list span {font-size:clamp(10px,21cqw,16px);font-weight:800;background:#152d28e6;color:var(--paper);padding:3px 10%;border-radius:6px;white-space:nowrap}
+#sector-list .visited {background:#77d7aa36}
+#sector-list .visited span {color:#aff3bf}
+#sector-list button:is(:hover,:focus-visible,[aria-current]) {background:#f7c56552;outline:2px solid var(--gold);outline-offset:-2px}
+#sector-list button:is(:hover,:focus-visible,[aria-current]) span {color:var(--ink);background:var(--gold)}
+.exploring :is(#map-tip,#sectors) {z-index:1}

@@ -1,3 +1,5 @@
+import {explored} from './exploration'
+import {sectors,sectorAt,west,east,north,south,cellWidth,cellHeight} from './grid'
 import {favorites} from './favorites'
 import {inCity,nearestStreet,pin} from './arrivals'
 import {t} from './locale'
@@ -12,6 +14,10 @@ export const mapPanel=`
       <label><i data-i="Search"></i><input id="search" autocomplete="off" type="search" placeholder="Rua ou lugar" aria-label="Buscar rua ou lugar"></label>
       <div id="matches" hidden></div>
     </div>
+    <button id="sectors" title="Áreas exploradas" aria-label="Áreas exploradas" aria-controls="sector-list" aria-expanded="false">
+      <i data-i="Grid2X2"></i><span></span><i data-i="X"></i>
+    </button>
+    <div id="sector-list" aria-label="Escolha uma área" role="group" hidden></div>
     <div class="map-tools">
       <button id="zoom-in" title="Ampliar" aria-label="Ampliar"><i data-i="Plus"></i></button>
       <button id="zoom-out" title="Reduzir" aria-label="Reduzir"><i data-i="Minus"></i></button>
@@ -50,6 +56,22 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const startButton=ui('visit')
   if(!player)startButton.lastChild!.textContent=t('Começar aqui')
   const ruler=root.querySelector<HTMLElement>('#ruler')!
+  const toggle=ui('sectors')
+  const grid=root.querySelector<HTMLElement>('#sector-list')!
+  const count=explored.size+'/'+sectors.length
+  const current=player&&sectorAt(...player.position)
+  toggle.querySelector('span')!.textContent=count
+  let region:typeof current
+  function showGrid(open:boolean){
+    grid.hidden=!open
+    root.classList.toggle('exploring',open)
+    toggle.setAttribute('aria-expanded',String(open))
+    toggle.title=t(open?'Voltar ao mapa':'Áreas exploradas')
+    toggle.setAttribute('aria-label',toggle.title+' · '+count)
+    tip.textContent=t(open?'Escolha uma área':'Toque no mapa para escolher um ponto')
+    region=undefined
+  }
+  showGrid(false)
   const labels:Label[]=[]
   const avenues:Label[]=[]
   const index=new Map<string,Waypoint>()
@@ -132,14 +154,28 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const project=([a,b]:Pair):Pair=>[w/2+(a-x)*scale,h/2+(b-z)*scale]
   function render(){
     frame=0
-    x=clamp(x,-1640,1960);z=clamp(z,-2160,1640)
+    if(!grid.hidden){
+      const fit=Math.min((w-20)/(east-west),(h-62)/(south-north))
+      grid.style.width=fit*(east-west)+'px'
+      grid.style.height=fit*(south-north)+'px'
+      base.draw(ctx,(west+east)/2,(north+south)/2-21/fit,w,h,fit)
+      return
+    }
+    x=clamp(x,west,east);z=clamp(z,north,south)
     base.draw(ctx,x,z,w,h,scale,false,selected)
+    if(region){
+      const [u,v]=project([region.x,region.z])
+      ctx.save()
+      ctx.strokeStyle='#ffda89';ctx.lineWidth=2;ctx.setLineDash([5,4])
+      ctx.strokeRect(u,v,cellWidth*scale,cellHeight*scale)
+      ctx.restore()
+    }
     const metres=[10,20,50,100,200,500,1000].find(n=>n*scale>=42)??1000
     ruler.style.width=`${metres*scale}px`
     ruler.textContent=metres===1000?'1 km':`${metres} m`
     ctx.lineJoin='round';ctx.textBaseline='middle';ctx.textAlign='center'
     // Reserve space for controls and priority labels before placing street names.
-    const occupied:number[][]=[[0,0,search.parentElement!.offsetWidth+24,54],[w-60,0,w,242],[0,h-45,125,h]]
+    const occupied:number[][]=[[0,0,search.parentElement!.offsetWidth+24,54],[w-102,0,w,48],[w-60,48,w,242],[0,h-45,125,h]]
     if(selected)occupied.push([w-root.querySelector('.map-actions')!.clientWidth-16,h-60,w,h])
     const free=(u:number,v:number,dx:number,dy:number)=>{
       if(u-dx<2||u+dx>w-2||v-dy<2||v+dy>h-2)return false
@@ -286,10 +322,12 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const canVisit=(target:Waypoint):target is Viewpoint=>'spawn' in target
   const hideActions=()=>{ui('set-guide').hidden=ui('visit').hidden=true;saved.select()}
   const clear=()=>{
+    showGrid(false)
     selected=undefined;results.hidden=true;hideActions();search.value='';more.value=''
     tip.hidden=false;tip.textContent=t('Toque no mapa para escolher um ponto')
   }
   function focus(target:Waypoint,zoomIn=true){
+    showGrid(false)
     tip.hidden=true
     results.hidden=true;search.value=target.name;search.blur()
     more.value=sights.some(p=>p.name===target.name)?target.name:''
@@ -303,6 +341,36 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
       scale=2
     }
     redraw()
+  }
+  toggle.onclick=()=>{
+    const open=!!grid.hidden
+    clear()
+    showGrid(open)
+    redraw()
+  }
+  for(const cell of sectors){
+    const button=document.createElement('button')
+    const visited=explored.has(cell.id)
+    button.dataset.area=cell.id
+    button.classList.toggle('visited',visited)
+    if(cell===current)button.setAttribute('aria-current','location')
+    const status=cell===current?'Minha posição':visited?'Já visitada':'Ainda por explorar'
+    button.title=cell.id+' · '+t(status)
+    button.setAttribute('aria-label',button.title)
+    const label=document.createElement('span')
+    label.textContent=cell.id+(visited?' ✓':'')
+    button.append(label)
+    button.onclick=()=>{
+      showGrid(false)
+      region=cell
+      ;[x,z]=cell.center
+      scale=Math.min((w-76)/cellWidth,(h-88)/cellHeight)
+      z-=5/scale
+      tip.textContent=cell.id+' · '+t('Toque no mapa para escolher um ponto')
+      toggle.focus({preventScroll:true})
+      redraw()
+    }
+    grid.append(button)
   }
   more.disabled=false
   more.onchange=()=>{
@@ -348,11 +416,12 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   ui('zoom-out').onclick=()=>zoom(1/1.7)
   canvas.onwheel=e=>{
     e.preventDefault()
-    zoom(Math.exp(-clamp(e.deltaY,-240,240)*.003),e.offsetX,e.offsetY)
+    if(grid.hidden)zoom(Math.exp(-clamp(e.deltaY,-240,240)*.003),e.offsetX,e.offsetY)
   }
   const pointers=new Map<number,Pair>()
   let tap:Pair|undefined
   canvas.onpointerdown=e=>{
+    if(!grid.hidden)return
     results.hidden=true
     canvas.setPointerCapture(e.pointerId)
     pointers.set(e.pointerId,[e.offsetX,e.offsetY])
