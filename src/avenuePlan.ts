@@ -103,7 +103,11 @@ export const avenueRoofs=[
   // -831 includes the north half of the chalet which the smaller
   // outline omits. The ridgeline runs back from the avenue.
   roof(16928,21,'h',[0],[[179.37,-418.19],[180.45,-403.98],[189.28,-404.28],
-    [199.73,-404.91],[199.26,-418.81],[195.43,-418.74]])
+    [199.73,-404.91],[199.26,-418.81],[195.43,-418.74]]),
+  // Rows -3950 and -22250 span a single gated house beside the hotel.
+  // Set back the main wall under the long, tiled four-bay veranda.
+  roof(13406,16,'h',[0],[[145.21,-397.454],[144.38,-414.195],[136.14,-413.794],
+    [136.34,-409.979],[127.416,-409.519],[127.99,-397.05]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
