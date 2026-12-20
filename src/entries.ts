@@ -1,3 +1,4 @@
+import {officeFloor,officeSteps,propertyDesk,lunchBar} from './sete'
 import {departmentStore} from './department'
 import {clothing,petShop} from './bras'
 import {shopfront} from './hortifruti'
@@ -43,12 +44,15 @@ export function insideEntry(x:number,z:number){
     const {frame,width,counter}=shop
     if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>12)continue
     const [u,v]=frame.local(x,z)
+    if(shop.name==='Habitar Imóveis'&&officeSteps(u,v))return shop
     if(Math.abs(u)<width/2-.15&&v>=counter&&v<(shop.id===-6325?1.214:.397))return shop
   }
 }
 
-export function entryFloor({id,level,frame}:Entry,x:number,z:number,ground:Ground){
-  const v=frame.local(x,z)[1]
+export function entryFloor({id,name,level,frame}:Entry,x:number,z:number,ground:Ground){
+  const [u,v]=frame.local(x,z)
+  if(name==='Habitar Imóveis'&&v>=0)
+    return officeFloor(u,v,ground(frame.east,frame.south)+level,ground(x,z))
   const t=Math.max(0,Math.min(1,v/(id===-6325?1.214:.397)))
   return (ground(frame.east,frame.south)+level)*(1-t)+ground(x,z)*t
 }
@@ -78,6 +82,7 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   barrier(0,-d,w,.18)
   for(const s of [-1,1]){
     b.add('wall',0xd9cbb5,s*(w/2-.114),top/2-.19,-d/2,.192,top+.439,d+.247)
+    barrier(s*(w/2-.114),-d/2,.192,d+.247)
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
     const jamb=shop.name?.205:office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)
@@ -97,7 +102,12 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const table=b.at(0,y,shop.counter)
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
-  barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  // Fill exactly from the back wall to the lip of the counter. Symmetric
+  // padding on the rear wall used to intrude into the shop around the corner.
+  const back=-d-.088,front=shop.counter+.3325
+  barrier(0,(front+back)/2,w,front-back)
+  if(shop.name==='Habitar Imóveis')return propertyDesk(b,table,barrier,y,ground)
+  if(shop.name==='Nelliu’s Lanches')return lunchBar(b,table,barrier,ground)
   if(id===7353)return departmentStore(b,table,barrier,w)
   if(id===11921){
     if(shop.name==='Sítios e Quintais'){

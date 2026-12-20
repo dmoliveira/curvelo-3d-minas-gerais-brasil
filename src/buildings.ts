@@ -282,8 +282,8 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     const u=(a.x+b.x)/2,v=(a.y+b.y)/2,width=a.distanceTo(b)
     const angle=Math.atan2(a.y-b.y,b.x-a.x)
     const side=batch.at(u,high,v,angle)
-    const entries=modern&&detail?shopsByRoof.get(id):undefined
-    if(entries&&entries[0].edge===i){
+    const entries=modern&&detail?shopsByRoof.get(id)?.filter(shop=>shop.edge===i):undefined
+    if(entries?.length){
       const foot=ground(u,v)-high
       const door=side.at(0,foot,0)
       for(const entry of entries)entryShell(door,barriers,entry,h-foot,color,ground)

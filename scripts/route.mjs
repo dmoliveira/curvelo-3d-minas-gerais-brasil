@@ -5,6 +5,8 @@ const base=process.argv[2]||'http://127.0.0.1:5173/'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
   const p=await browser.newPage({viewport:{width:900,height:600}})
+  p.setDefaultTimeout(60000)
+  p.on('pageerror',e=>console.error(e.message))
   await p.route('**/src/game.ts*',async route=>{
     const response=await route.fetch()
     await route.fulfill({response,body:await response.text()+`
@@ -142,8 +144,23 @@ try{
       if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
       // Sample through each doorway to the service counter. The tiled
       // floor is below the player's eye, including the two shallow steps.
-      for(const {frame,id,counter} of openShops.values()){
+      for(const {frame,id,counter,width,name} of openShops.values()){
         g.city.update(frame.east,frame.south)
+        if(g.era==='Hoje'){
+          for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
+            if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
+          if(name==='Habitar Imóveis'){
+            for(let u=4.67;u>3.414;u-=.067)if(blocked(...frame.world(u,.602)))obstacles.push(['office ramp approach',u])
+            let previous
+            for(let u=3.414;u>0;u-=.067){
+              const p=frame.world(u,.602),shop=insideEntry(...p)
+              if(blocked(...p)||shop?.frame!==frame){obstacles.push(['office ramp',u]);break}
+              const h=entryFloor(shop,...p,g.city.ground)
+              if(previous!==undefined&&Math.abs(previous-h)>.03)obstacles.push(['office ramp step',u])
+              previous=h
+            }
+          }
+        }
         for(const u of id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
           if(g.era==='1963'){
             if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
@@ -279,7 +296,7 @@ try{
       const spawn=frame.world(id===-6325?0:.73,-1.065)
       g.travel({name:'Loja',spawn,entry:frame.world(0,-3),pitch:.024,custom:true})
       if(Math.hypot(g.position[0]-spawn[0],g.position[1]-spawn[1])>.01)
-        throw new Error('Lost custom camera in '+id)
+        throw new Error('Lost custom camera in '+id+' '+name+' at '+spawn+' (moved to '+g.position+')')
       g.switchEra()
       if(blocked(...g.position)||map.obstructed(g.position))throw new Error('Trapped in former shop '+id)
       g.switchEra()
@@ -301,7 +318,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?67:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?69:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

@@ -97,6 +97,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Ponto do Açaí':['Açaí bar','Jugos'],
     'Sítios e Quintais':['662','Pet Shop','Tienda de mascotas'],
     'Atacadão do Brás':['650','Clothes','Ropa'],
+    'Habitar Imóveis':['614','Caixa Aqui','Real estate','Inmobiliaria'],
+    'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Rua Sete de Setembro, 5','Snack bar','Cafetería'],
     'Magazine Luiza':['Magalu','Praça Tiradentes, 615','Department store','Grandes almacenes'],
     'Hotel Bandeirante':['Avenida Dom Pedro II, 615'],
     'Bar do Zalem':['Corner café','Café de la esquina'],

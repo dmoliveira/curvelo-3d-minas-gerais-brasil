@@ -285,7 +285,11 @@ export const sharedShops=[
 // offsets along the actual edge and distances perpendicular to it.
 export const squareShops=[
   {roof:7353,edge:2,name:'Magazine Luiza',square:'Praça Tiradentes, 615',
-    offset:-.79,width:17.38,depth:6.386,clearance:3.219,floor:.094,setback:14.06,pitch:.279}
+    offset:-.79,width:17.38,depth:6.386,clearance:3.219,floor:.094,setback:14.06,pitch:.279},
+  {roof:845,edge:0,name:'Habitar Imóveis',square:'Praça Tiradentes, 614',
+    offset:-1.13,width:2.532,depth:4.256,clearance:2.731,floor:.361,setback:8.69,pitch:.073},
+  {roof:845,edge:1,name:'Nelliu’s Lanches',square:'Rua Sete de Setembro, 5',
+    offset:-2.431,width:6.178,depth:2.957,clearance:2.79,floor:.142,setback:8.61,pitch:.058}
 ]
 // Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.

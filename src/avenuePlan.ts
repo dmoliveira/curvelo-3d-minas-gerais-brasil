@@ -112,7 +112,11 @@ export const avenueRoofs=[
   // the tall blue wings and clip the two glazed ends toward the square.
   roof(7353,29,'b',[1,2,3],[[178.604,-399.891],[178.19,-392.256],[181.36,-389.566],
     [205.63,-387.479],[209.17,-389.391],[214.86,-388.829],[215.232,-396.237],
-    [205.014,-396.882],[183.25,-398.159],[183.316,-399.555]])
+    [205.014,-396.882],[183.25,-398.159],[183.316,-399.555]]),
+  // The corner on Sete de Setembro has two separate shopfronts under
+  // one roof. The shorter edge at the south end opens onto the square.
+  roof(845,9,'b',[0,1],[[215.058,-387.759],[221.224,-387.263],[222.362,-400.53],
+    [216.034,-400.948],[215.45,-396.25]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.
