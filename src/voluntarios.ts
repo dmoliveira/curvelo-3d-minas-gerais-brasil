@@ -20,22 +20,6 @@ function screen(b:Batch,width:number,bottom:number,top:number,solid=false){
   }
 }
 
-// The root flare, two cuts and a remnant of a branch are all below
-// the crown of the first live tree. Keep the public footway behind it.
-function stump(b:Batch){
-  const bark=0x635342
-  b.add('trunk',bark,0,.499,0,.877,1.217,.78)
-  for(const s of [-1,1]){
-    const h=1.316+.092*s
-    b.add('trunk',0x584a3e,s*.211,h-.372,0,.479,.817,.544,.15,-s*.276)
-    b.add('post',0xc4986e,s*.317,h+.023,-.015,.271,.018,.314,.15,-s*.276)
-  }
-  for(let i=0;i<11;i++){
-    const root=b.at(0,-.014,0,i*2.399)
-    root.add('trunk',i%2?0x594b3f:0x77634f,.358,.191,0,.337,.863,.211,0,.777+.137*(i%3))
-  }
-}
-
 export function cornerGate(b:Batch,walls:Walls,ground:Ground){
   const at=(x:number,z=0,turn=0)=>{
     const [u,v]=f.world(x,z)
@@ -76,6 +60,6 @@ export function cornerGate(b:Batch,walls:Walls,ground:Ground){
   walls.add(...f.world(frontPath,-2.333),4.666,.183,f.yaw+pi/2)
   at(19.756,-2.894,pi/2).add('wall',0xf5dfb8,0,1.085,0,5.788,2.676,.212)
   walls.add(...f.world(19.756,-2.894),5.788,.212,f.yaw+pi/2)
-  stump(at(...stumpAt))
+  at(...stumpAt).add('stump',0xffffff,0,0,0,1,1,1,.417)
   walls.add(...f.world(...stumpAt),.93,.883,f.yaw)
 }

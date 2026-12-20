@@ -27,10 +27,7 @@ function source(){
   return ()=>((seed=Math.imul(1664525,seed)+1013904223)>>>0)/4294967296
 }
 
-// One mesh for the spreading trunk on the park side of the crossing.
-// Sections follow a curved centreline. The radial ridges extend through
-// consecutive rings, deepening where roots divide near the pavement.
-export function rootWood(){
+function timber(){
   const positions:number[]=[],colors:number[]=[],faces:number[]=[],roll=source()
   function stem(knots:Knot[],sides:number,colour:number,flute=.06){
     const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>new T.Vector3(x,y,z)))
@@ -61,6 +58,22 @@ export function rootWood(){
       }
     }
   }
+  function finish(){
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+    geo.setIndex(faces)
+    geo.computeVertexNormals()
+    return geo
+  }
+  return {stem,finish,roll}
+}
+
+// One mesh for the spreading trunk on the park side of the crossing.
+// Sections follow a curved centreline. The radial ridges extend through
+// consecutive rings, deepening where roots divide near the pavement.
+export function rootWood(){
+  const {stem,finish,roll}=timber()
   stem([[0,-.265,0,1.49],[.072,.641,-.047,1.248],[-.077,2.497,.053,1.156],
     [.09,3.448,.112,1.014],[-.485,5.129,.32,.898],[.433,7.935,.411,.621],
     [-.17,12.179,.381,.432],[.568,16.004,.618,.146]],32,0x635142,.172)
@@ -100,12 +113,7 @@ export function rootWood(){
       at(a+lean*.83,d+.055,h*.184,r*.89),at(a+lean*.68,d+.17,.126,r*.94),
       at(a+lean*.45,d+.501,-.098,r*.783)],5,[0x896e4d,0x564a3d,0x716247,0x867665][j%4])
   }
-  const geo=new T.BufferGeometry()
-  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
-  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-  geo.setIndex(faces)
-  geo.computeVertexNormals()
-  return geo
+  return finish()
 }
 
 export function aerialRoots(b:Batch,detail:boolean){
@@ -139,4 +147,53 @@ export function aerialRoots(b:Batch,detail:boolean){
     }
   }
   tuft([0,15.422,0,1],13.816,9.66,true)
+}
+
+
+// Most of the trunks on this side have been hard-pruned. A fluted
+// base splits into short, nearly horizontal forks below a shallow crown.
+// Keep the walking edge clear of the short buttresses on the paving.
+export function streetWood(cut=false){
+  const {stem,roll,finish}=timber()
+  stem([[0,-.107,0,.498],[.016,.18,.012,.381],[-.066,.81,.017,.299],
+    [.048,1.078,-.028,.275],[.054,cut?1.178:1.513,-.06,.247]],19,0x746959,.167)
+  for(let i=0;i<15;i++){
+    const a=i*2.399,r=.064+roll()*.07
+    stem([at(a,.081,1.119+roll()*.134,r*.72),at(a-.106,.233,.726,r*.844),
+      at(a-.224,.293,.335,r),at(a-.086,.446,.135,r*.91),
+      at(a+.218,.644+roll()*.182,.031,r*.59),at(a+.25,.773+roll()*.157,-.067,r*.356)],
+      6,i%2?0x817460:0x5d5246,.129)
+  }
+  if(cut){
+    const ends:Knot[]=[[.249,1.544,-.058,.181],[-.237,1.313,.053,.16],[.119,1.177,.288,.103]]
+    for(const [x,y,z,r] of ends){
+      stem([[0,.636,0,r*1.274],[x*.61,1.037,z*.71,r*1.185],[x,y,z,r]],11,0x705b46,.128)
+      for(const [f,c] of [[.84,0xc8a671],[.627,0xb38b5e],[.223,0xdab882]])stem(
+        [[x,y-.039,z,r*f],[x,y+.008-.009*f,z,r*f]],10,c)
+    }
+  }else for(let j=0;j<7;j++){
+    const a=j*2.399+.063*roll(),h=2.667+roll()*.812,d=1.638+roll()*.402
+    const split=at(a+.119,.941,h-.546,.131)
+    stem([at(a,.138,1.041,.181),at(a-.133,.449,1.714,.164),split,
+      at(a-.112,d*.84,h-.234,.096),at(a-.088,d,h,.052),at(a+.027,d+.416,h+.624,.026)],
+      8,j%3===0?0x87745e:0x675b48,.114)
+    stem([split,at(a+.342,1.205,h,.076),at(a+.484,1.464,h+.637,.042),
+      at(a+.363,1.794,h+1.23,.024)],6,0x705b4c)
+  }
+  return finish()
+}
+
+export function clippedTree(b:Batch,h:number,d:number,seed:number){
+  b.add('streetWood',0xffffff,0,0,0,d/8,h/6.48,d/8,seed)
+  b.add('shade',0x393527,0,.023,0,d*.644,1,d*.631)
+  for(let j=0;j<24;j++){
+    const a=j*2.4+seed,r=j===0?0:d*(.197+.096*Math.cos(j*3.312))
+    const y=h*(.668+.051*Math.cos(a*2)+.094*(j%2))
+    const bush=b.at(r*Math.cos(a),y,r*Math.sin(a),a)
+    const c=[0x4d7045,0x719048,0x5b7f47,0x87a353,0x6c9344][j%5]
+    const w=(.373+.121*Math.sin(j*2.281))*d,high=(j%2?.374:.443)*h
+    for(let i=0;i<3;i++)
+      bush.add('leaf',c,0,0,0,w,high,1,i*1.241,.351*Math.sin(a+i),.319*Math.cos(a+3*i))
+    bush.add('leaf',0x476638,0,-.836,0,w,high,1,a,0,1.462)
+  }
 }

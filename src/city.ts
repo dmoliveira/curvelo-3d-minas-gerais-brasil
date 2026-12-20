@@ -1,6 +1,7 @@
 import {jkPavement} from './jkPavement'
 import {jkStreet} from './jkStreet'
 import {jkFall,jkGarden,benchStop,gateTrees} from './jkPlan'
+import {clippedTree} from './aerialRoots'
 import {eastCorner} from './eastCorner'
 import {gardenWall} from './placement'
 import {altarPark,altarRise,deck,stageFall} from './plazaPlan'
@@ -459,7 +460,7 @@ function avenue(b:Batch,walls:Walls,walk:Surface,road:Surface,ground:Ground,conc
   eastCorner(b,walls,ground,concrete,road)
   for(const [a,c,h,d] of gateTrees){
     const [x,z]=at(a,c)
-    tree(b.at(x,ground(x,z),z),h,false,Math.round(a*316),d,true,2.36)
+    clippedTree(b.at(x,ground(x,z),z),h,d,a)
     walls.add(x,z,.59,.59,yaw)
   }
   for(let j=0;j<4;j++){

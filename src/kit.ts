@@ -7,7 +7,7 @@ import {azulejo,fieldstone,asphalt,glazing,gardenFloor,ripples,redPavers,hexBloc
 import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
-import {rootWood} from './aerialRoots'
+import {rootWood,streetWood} from './aerialRoots'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
@@ -189,6 +189,8 @@ export async function materials() {
     trailing:[palmFrond(true),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     rootWood:[rootWood(),new T.MeshLambertMaterial({vertexColors:true})],
+    streetWood:[streetWood(),new T.MeshLambertMaterial({vertexColors:true})],
+    stump:[streetWood(true),new T.MeshLambertMaterial({vertexColors:true})],
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     lightPane:[new T.CircleGeometry(.5,8,0,pi/3),lamp],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
