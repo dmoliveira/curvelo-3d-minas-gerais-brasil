@@ -204,8 +204,9 @@ export function redPavers(base:T.MeshStandardMaterial){
 // Glazed ceramic squares on commercial façades, laid in 10 cm courses.
 // Integrate the joints across a pixel so the grid fades into the colour
 // of the wall at the far side of a square and at glancing angles.
-export function azulejo(){
+export function azulejo(diagonal=false){
   const mat=new T.MeshStandardMaterial({roughness:.37})
+  mat.customProgramCacheKey=()=>diagonal?'lozenge':'squareTile'
   mat.onBeforeCompile=shader=>{
     const varyings='varying vec2 tileCourse;\n'
     shader.vertexShader=varyings+shader.vertexShader.replace('#include <begin_vertex>',`
@@ -213,6 +214,7 @@ export function azulejo(){
       vec3 tileSize=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
       vec3 cell=position*tileSize*10.;
       tileCourse=abs(normal.y)>.5?cell.xz:vec2(abs(normal.x)>.5?cell.z:cell.x,cell.y);
+      ${diagonal?'tileCourse=mat2(.492,-.492,.492,.492)*tileCourse;':''}
     `)
     shader.fragmentShader=varyings+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
@@ -225,6 +227,7 @@ export function azulejo(){
       float shade=fract(dot(tile,vec2(.317837,.7951))+.5249*fract(dot(tile.yx,vec2(.639,.75))));
       float detail=1.-smoothstep(.14,.95,max(filterWidth.x,filterWidth.y));
       diffuseColor.rgb*=(.955+(shade-.5)*.091*detail)*(1.-.55*joint);
+      ${diagonal?'diffuseColor.rgb+=vec3(.122,.085,.07)*joint;':''}
     `).replace('#include <roughnessmap_fragment>',`
       #include <roughnessmap_fragment>
       roughnessFactor+=joint*.43;

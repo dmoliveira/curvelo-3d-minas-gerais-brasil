@@ -170,7 +170,7 @@ export async function materials() {
     ...decor(),...basilicaArt(),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
-    brick:[cube,brick],azulejo:[cube,azulejo()],fieldstone:[cube,fieldstone()],
+    brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
     window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],

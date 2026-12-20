@@ -11,6 +11,10 @@ function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[])
 }
 
 export const avenueRoofs=[
+  // Two glass bays sit between the garage gates and a separate steel
+  // shed. Retain the rear edge of MS 7810 and the step beside the tower.
+  roof(7810,20,'b',[2],[[177.39,-704.82],[188.35,-706.9],[184.85,-723.16],[176.67,-721.4],
+    [177.83,-715.99],[175.43,-715.48]]),
   // The high double light faces Praça São Geraldo, in line with the shop.
   roof(13407,15,'b',[1,2],[[104.711,-781.488],[97.316,-780.064],[98.434,-774.26],[105.829,-775.684]]),
   // Twin bays face the square. The long wall turns down Rua Uberaba

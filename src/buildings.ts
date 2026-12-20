@@ -1,3 +1,4 @@
+import {twenty} from './jkTwenty'
 import {carport,greyTile} from './squareHomes'
 import {dinizTower} from './dinizTower'
 import {diningRoom} from './tradicao'
@@ -324,6 +325,19 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
       continue
     }
     barriers.add(u,v,width,.21,angle)
+    if(modern&&id===7810){
+      const level=ground(u,v)-high
+      if(i===2)twenty(side.at(0,level,0),width,h-level,distance<82)
+      else{
+        side.add('wall',0xfffafa,0,(h+base)/2,-.097,width+.022,h-base,.206)
+        if(i===3){
+          side.box(0x615857,-1.867,h-4.192,.033,.922,1.147,.079)
+          side.add('window',0x344440,-1.867,h-4.192,.085,.779,1.041,.046)
+          side.add('balcony',0x92acb8,-1.867,h-3.558,.213,1.019,.036,.464,0,0,.142)
+        }
+      }
+      continue
+    }
     if(garage&&(i===3||i===4)){
       if(i===3){
         const foot=ground(u,v)-high
