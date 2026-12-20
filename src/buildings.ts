@@ -286,7 +286,7 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     if(entry&&entry.edge===i){
       const foot=ground(u,v)-high
       const door=side.at(0,foot,0)
-      entryShell(door,barriers,entry,h-foot,color)
+      entryShell(door,barriers,entry,h-foot,color,ground)
       pedroFront(door,id,i,width,h-foot,distance<80,ground)
       continue
     }

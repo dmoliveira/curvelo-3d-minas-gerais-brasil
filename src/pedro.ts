@@ -1,3 +1,4 @@
+import {barAssociation,dentalOffice,greenAwning,serviceWing} from './conselho'
 import {grocer,whiteCorner,cornerBar,lowShops} from './fleuryShops'
 import {festa,twinWindows,rankWall} from './canabrava'
 import {blueShop,vimais,westVeranda} from './fleury'
@@ -13,6 +14,7 @@ export const streetColors:Record<number,number>={
   3381:0xf8f7ec,9291:0xe6e4df,[-25867]:0xfffcf7,2239:0xf4f2e9,
   850:0xffdc9e,8174:0xefe8d1,4309:0xededeb,1397:0xf7f2e9,9211:0xfff6da,10853:0xfffdfa,14387:0xd3ded8,
   [-14169]:0xf8f7ec,[-6325]:0xffca22,16472:0xebe6ce,16298:0xd5dfae,
+  [-27771]:0xe5e4df,949:0xf9f3ea,11169:0xf9f8f1,15470:0xf2e8d2,
   9487:0xfcfcf6,[-19907]:0xfcf4d6,[-13142]:0xfff9eb,13404:0xe3ccb0
 }
 
@@ -352,6 +354,14 @@ export function pedroFront(b:Batch,id:number,edge:number,w:number,h:number,close
     cornerBar(b,w,h,edge,close,ground)
   }else if(id===13404&&edge===0){
     lowShops(b,w,h,close)
+  }else if(id===-27771){
+    if(edge===3)greenAwning(b,w,h,close)
+  }else if(id===949&&edge===1){
+    serviceWing(b,w,h,close)
+  }else if(id===11169&&edge===3){
+    barAssociation(b,w,h,ground)
+  }else if(id===15470&&edge===1){
+    dentalOffice(b,w,h,ground)
   }else if(id===4309&&edge===0){
     duarte(b,w,h,close)
   }else if(id===1397&&edge===1){

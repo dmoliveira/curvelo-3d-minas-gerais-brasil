@@ -6,7 +6,8 @@ import * as T from 'three'
 const lines=[
   'GRIS','Eficaz','GALERIA','835','ESPAÇO LIVRE','DUARTE','DESPACHANTE',
   'VIMAIS','RESTAURANTE','SABOR NO PÃO','WL PLACAS','PLACAS VEICULARES',
-  'Fazendo a Festa','7','9','4','E','MOTOTÁXI','Sacolão Santo Antônio','BAR DO ZALEM','ROTATIVO'
+  'Fazendo a Festa','7','9','4','E','MOTOTÁXI','Sacolão Santo Antônio','BAR DO ZALEM','ROTATIVO',
+  'OAB','O','A','B','729','731','Odontologia'
 ] as const
 export type Lettering=typeof lines[number]
 const width=512,height=80

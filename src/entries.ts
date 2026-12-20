@@ -6,14 +6,25 @@ import type {Ground} from './landmarks'
 
 // Only the shallow part visible through an open shopfront is represented.
 // Use the same street edge for the jambs, the camera and the way out.
-function entry(id:number,edge:number,depth:number,level:number,clearance:number){
+export function streetFrame(id:number,edge:number){
   const row=avenueRoofs.find(r=>r[2]===id)!
   const points=outline(row),a=points[edge],b=points[(edge+1)%points.length]
+  return {width:a.distanceTo(b),frame:frontage(a.toArray(),b.toArray(),0)}
+}
+
+// A doorway may occupy only part of a roof edge. The counter, room,
+// return point and map checks all use its own local coordinates.
+function entry(id:number,edge:number,depth:number,level:number,clearance:number,bay?:[number,number]){
+  const {width:span,frame:base}=streetFrame(id,edge)
+  const [offset,width]=bay??[0,span]
+  const frame=frontage(base.world(offset-width/2,0),base.world(offset+width/2,0),0)
   const counter=-depth+(id===-6325?.477:1.081)
-  return {id,edge,depth,level,clearance,counter,width:a.distanceTo(b),frame:frontage(a.toArray(),b.toArray(),0)}
+  return {id,edge,depth,level,clearance,counter,width,frame,offset,span}
 }
 type Entry=ReturnType<typeof entry>
 export const openShops=new Map([
+  entry(11169,3,4.47,.146,3.02,[.824,3.604]),
+  entry(-27771,3,4.074,.124,3.143,[2.051,6.17]),
   entry(-19907,0,4.111,.111,3.023),
   entry(-13142,0,3.713,.099,3.082),
   entry(-6325,0,2.641,.237,2.867)
@@ -35,14 +46,24 @@ export function entryFloor({id,level,frame}:Entry,x:number,z:number,ground:Groun
 }
 
 const white=0xfaf0dc,grey=0x706f69
-export function entryShell(b:Batch,walls:Walls,shop:Entry,h:number,color:number){
-  const {frame,depth:d,width:w,level:y,clearance:top,id}=shop
+export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:number,ground:Ground){
+  const {frame,depth:d,width:w,level:y,clearance:top,id,offset,span}=shop
+  const rise=ground(frame.east,frame.south)-wall.transform.elements[13]
+  const b=wall.at(offset,rise,0)
+  h-=rise
   const barrier=(x:number,z:number,width:number,depth:number)=>walls.add(...frame.world(x,z),width,depth,frame.yaw)
-  const grocery=id===-19907,party=id===-6325
+  const grocery=id===-19907,party=id===-6325,office=id===11169,cafe=id===-27771
+  for(const s of [-1,1]){
+    const sideWidth=(span-w)/2-s*offset
+    if(sideWidth<.01)continue
+    const x=s*(w+sideWidth)/2
+    b.add('wall',color,x,top/2-.41,-.079,sideWidth+.111,top+.82,.228)
+    barrier(x,0,sideWidth,.21)
+  }
   // A shop in the foreground can have an open ground floor without
   // discarding its upper storeys or cutting an opening in the far wall.
-  b.add('wall',color,0,(h+top)/2,-.079,w+.122,h-top,.228)
-  b.box(white,0,h-.069,-.033,w+.109,.144,.31)
+  b.add('wall',color,-offset,(h+top)/2,-.079,span+.122,h-top,.228)
+  b.box(white,-offset,h-.069,-.033,span+.109,.144,.31)
   b.add('marble',0xc2b69d,0,y-.184,-d/2,w,.368,d+.156)
   b.box(white,0,top,-d/2,w,.123,d+.27)
   b.add('wall',party?0x8e3460:0xe4dac0,0,top/2-.106,-d,w,top+.379,.176)
@@ -50,13 +71,14 @@ export function entryShell(b:Batch,walls:Walls,shop:Entry,h:number,color:number)
   for(const s of [-1,1]){
     b.add('wall',0xd9cbb5,s*(w/2-.114),top/2-.19,-d/2,.192,top+.439,d+.247)
     b.add('light',0xfff1d6,s*w*.225,top-.081,-d*.45,.172,.053,d*.51)
-    const jamb=party?w/2-1.182:grocery?.374:.777
+    const jamb=office?.965:cafe?.213:party?w/2-1.182:grocery?.374:.777
     const x=s*(w/2-jamb/2)
     b.add('wall',color,x,top/2-.135,.073,jamb,top+.361,.29)
     barrier(x,.053,jamb,.32)
     if(grocery)barrier(s*w*.299,.585,1.962,.936)
+    if(cafe&&s>0)barrier(2.178,-1.118,1.491,.831)
   }
-  if(!party){
+  if(!party&&!office&&!cafe){
     const post=grocery?.239:.863
     b.add('wall',color,0,top/2,.088,post,top,.412)
     barrier(0,.088,post,.412)
@@ -66,6 +88,20 @@ export function entryShell(b:Batch,walls:Walls,shop:Entry,h:number,color:number)
   table.add('wood',party?0x7a2151:0x654834,0,.49,0,w-.376,.984,.594)
   table.box(white,0,1.003,0,w-.332,.086,.665)
   barrier(0,(shop.counter-d)/2,w,d+shop.counter+.631)
+  if(office){
+    b.add('wood',0x604438,0,1.974,-d+.14,2.83,1.225,.108)
+    b.letters('OAB',0xf5eddf,0,2.001,-d+.211,1.364,.687)
+    table.box(0x2c312d,-.761,1.109,0,.32,.062,.229)
+    table.box(0x2c312d,-.761,1.211,0,.057,.236,.07)
+    table.box(0x33373a,-.761,1.443,0,.601,.393,.078)
+    for(let i=0;i<4;i++)table.box(i%2?0xded9c3:0xa45736,.963,1.097+i*.046,.033,.253,.039,.33,0,.015)
+    for(const s of [-1,1]){
+      const notice=b.at((w*.5-.218)*s,1.79,-1.811,-s*Math.PI/2)
+      notice.box(0x813c32,0,0,0,1.176,.794,.044)
+      for(let i=-1;i<=1;i++)notice.box(white,i*.344,.046,.047,.278,.391,.025,0,i*.051)
+    }
+    return
+  }
   const palette=party?[0xee6298,0xd39539,0x944cb8,0x45869c]:[0x31583d,0x924732,0xd99c3c,0x466080]
   for(let i=0;i<3;i++){
     const v=1.129+i*.406

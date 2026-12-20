@@ -245,7 +245,7 @@ export const stationRooms=[
   {name:'Museu da Cidade',x:-8.25}
 ]
 export const squareName='Praça Voluntários da Pátria'
-// Street-facing stops at the Fleury junction. A look target at the
+// Street-facing stops on Dom Pedro II. A look target at the
 // storefront keeps the saved view useful across changes of field of view.
 export const avenueStops=[
   {roof:-6325,name:'Fazendo a Festa',square:'Avenida Dom Pedro II, 794',at:[160.05,-564.03],
@@ -253,7 +253,11 @@ export const avenueStops=[
   {roof:-13142,name:'Bar do Zalem',square:'Avenida Dom Pedro II',at:[159.58,-548.53],
     entry:[159.05,-547.11],spawn:[150.21,-544.51],pitch:.063},
   {roof:-19907,name:'Sacolão Santo Antônio',square:'Avenida Dom Pedro II',at:[141.72,-539.28],
-    entry:[141.88,-539.916],spawn:[150.28,-540.57],pitch:.26}
+    entry:[141.88,-539.916],spawn:[150.28,-540.57],pitch:.26},
+  {roof:-27771,name:'Lanchonete do toldo verde',square:'Avenida Dom Pedro II',at:[142.449,-529.55],
+    entry:[143.097,-529.601],spawn:[151.72,-530.28],pitch:.181},
+  {roof:11169,name:'OAB Curvelo',square:'Avenida Dom Pedro II, 729',at:[139.32,-510.176],
+    entry:[139.908,-510.223],spawn:[151.282,-511.129],pitch:.071}
 ] satisfies (Viewpoint & {at:Pair,square:string,roof:number})[]
 
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{

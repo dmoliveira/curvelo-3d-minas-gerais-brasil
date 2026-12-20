@@ -8,6 +8,7 @@ import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
 import {giveWay,shelter} from './pedro'
+import {officeGardens} from './conselho'
 import {marketLane,marketStreet} from './marketStreet'
 import {fleuryCrossing} from './fleuryCrossing'
 import {drive} from './canabrava'
@@ -473,7 +474,7 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,z,1.3,1.3)
   }
 }
-class Surface {
+export class Surface {
   vertices:number[]=[]
   uv:number[]=[]
   indices:number[]=[]
@@ -869,6 +870,7 @@ export class City {
       road.grid(axis(mid)+(east-west)/2,mid,west+east,finish-start,yaw,.013,ground,1.91)
       walk.grid(axis(mid)+8.778,mid,7.791,finish-start,yaw,-.026,ground,1.84)
       walk.grid(axis(mid)-6.331,mid,4.631,finish-start,yaw,-.026,ground,1.85)
+      officeGardens(b,walls,walk,lawn,ground)
       marketStreet(b,walls,ground,this.lights)
     }
     for(const {at,yaw,id} of parkingSpots)walls.add(...at,1.83,id===1?4.6:4.02,yaw)
