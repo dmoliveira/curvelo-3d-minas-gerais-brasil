@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · Basílica in v0.33.0
+
+[Rua Uberaba](avenida.md#c2--basílica-de-são-geraldo) had a solid wall where two entrances should have been. The seven bays now end at the setback. The central and side aisles meet at both doors. On the square, the outer towers have shutters. The open bells sit farther back on the east. The three doors across the front have separate widths, steps and collision checks. Five sightlines from the new start guard against the wall opposite the church hiding the doors again. Roofs 6452 and 8174, the gate and the east pavement now follow the low profiles seen beside the shelter. Interior photographs informed the white shrine, green backdrop and two-tone arches. The exact colours and dimensions remain estimates, and the two eras share the same interpretation.
+
+![The steps facing the square, west ramp, side stairs and nave](images/uberaba.jpg)
+
 ### C3 · Ideal and Cristina in v0.32.0
 
 [The crossing from Monfarma](avenida.md#c3--a-ideal-and-drogaria-cristina) ends beside A Ideal Modas. The original service road continued through an empty plot next to the pharmacy. A sliding gate and fence now close it. The curb, bike racks and motorcycle bays follow the small bend in the frontage. The first render showed a second curb running through the parking area. It also put pedestrians between the parked cars and traffic. The new walking lines stay between the displays and the trees.

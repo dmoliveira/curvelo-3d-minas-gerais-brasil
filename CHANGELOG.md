@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.33.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.33.0) · Cinco entradas da Basílica de São Geraldo
+
+- A Basílica de São Geraldo ganhou duas entradas na Rua Uberaba. Suba a [rampa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=basilica-rampa-da-rua-uberaba) e vire à direita para entrar. Na outra ponta da galeria, desça a [escada lateral](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=basilica-escada-da-rua-uberaba) ao lado do corrimão central. Os dois pontos de partida funcionam em **Hoje** e **1963**.
+- Revimos as três portas da praça, os sete degraus, a rosácea, as venezianas das torres e a pequena torre à direita. Os sinos aparecem nos arcos do campanário, mais ao fundo.
+- Na [nave central](docs/images/nave.jpg), siga as estrelas do piso até a imagem de São Geraldo, sob o dossel branco. Os vitrais, a pintura da cúpula e os altares laterais são interpretações das referências disponíveis. As duas épocas compartilham o mesmo interior.
+- O passeio começa na calçada, a 31 metros da entrada principal. Ao olhar para trás em **Hoje**, você vê os portões de metal, o muro com base de pedra e os dois telhados sobrepostos. Quem volta de 1963 dentro de um dos jardins fechados reaparece na calçada.
+- Corrigimos o desvio para o lado ao parar diante de uma grade inclinada. Testamos as cinco portas a pé, correndo e em sprint.
+- Confira as [quatro vistas do jogo](docs/images/uberaba.jpg) e as [comparações com a praça e a Rua Uberaba](docs/avenida.md#c2--basílica-de-são-geraldo).
+
 ## [0.32.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.32.0) · Duas vitrines na Avenida Dom Pedro II
 
 - Cruze a avenida a partir da Monfarma para visitar a [A Ideal Modas](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=a-ideal-modas) e a [Drogaria Cristina](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=drogaria-cristina). Cada loja tem duas entradas e um salão visitável em **Hoje**.

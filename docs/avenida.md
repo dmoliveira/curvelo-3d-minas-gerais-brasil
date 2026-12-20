@@ -4,6 +4,19 @@ Walk south in **Hoje**. The left side of the walk is east, the right side west. 
 
 The Google Street View links are for comparison. They can open a neighbouring panorama or a more recent capture. All geometry, lettering and materials in the game are drawn separately. Location and orientation come from the [local map and roof layers](../SOURCES.md). Heights, colours, recesses and furniture are visual estimates. Passing the route test checks access, not resemblance.
 
+## C2 · Basílica de São Geraldo
+
+For a short circuit, start at the [foot of the ramp](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=basilica-rampa-da-rua-uberaba). Hold **W** to the rail and **D** to enter. In the nave, turn left towards the shrine. Use the opening in the pews and turn left again to go out by the second door. Keep to one side of the central handrail. From the street, turn left to return to the square.
+
+| Street View | What to look for |
+| --- | --- |
+| [Facing the church from the roundabout](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=350&pitch=18&fov=75) · January 2026 | Seven steps across three portals. The central one is taller, the small square turret stands at the right end. Look through the [two openings on the bell tower](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484562,-44.4286381&heading=300.33&pitch=32.5&fov=75) behind the eastern aisle. |
+| [Corner opposite the palms](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=68.28&pitch=4.24&fov=75) · January 2026 | Turn around from the default start. Follow the stone base and grille to the small gate, garage and two overlapping roofs. Beyond them, a [red-tiled eave behind the shelter](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7488773,-44.4287763&heading=86.46&pitch=1.53&fov=75) leads to the laundry corner. |
+| [Portal detail](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7486735,-44.4287289&heading=337.68&pitch=6.66&fov=37.5) · January 2026 | Pairs of arches under a small round pane, the niche below the rose, two narrow shutters at different heights on each tower. The centre door stays open in the game. |
+| [Looking along the ramp](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7484637,-44.4290171&heading=47.07&pitch=16.25&fov=75) · December 2024 | The landing turns into the second bay. After two more pairs of windows, the fifth bay opens onto the [steps with a centre rail](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7483656,-44.4290367&heading=30.15&pitch=-9.09&fov=37.5). Two more pairs of windows precede a setback. |
+
+Compare the [game interior](images/nave.jpg) with [the view from the nave](https://www.a12.com/redentoristas/noticias/oitava-de-sao-geraldo-2022-festa-comeca-neste-sabado). The game uses a repeating pair of lights and a symbolic blue half-dome. Paintings, sculptures and side altars are interpretations.
+
 ## C2 · Praça São Geraldo and Rua João Camilo de Oliveira
 
 The images consulted for these views were dated January 2026.
