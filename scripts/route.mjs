@@ -148,7 +148,7 @@ try{
       if(g.era==='Hoje'&&!blocked(166.338,-569.08))obstacles.push('rear gate')
       // Sample through each doorway to the service counter. The tiled
       // floor is below the player's eye, including the two shallow steps.
-      for(const {frame,id,counter,width,name,door} of openShops.values()){
+      for(const {frame,id,counter,width,name,door,aisles} of openShops.values()){
         g.city.update(frame.east,frame.south)
         if(g.era==='Hoje'){
           if(name==='Restaurante Tradição'){
@@ -197,7 +197,13 @@ try{
           for(let u=span/2+.07;u<width/2-sign*center;u+=.14)
             if(!blocked(...frame.world(center+sign*u,.04)))obstacles.push(['missing display pane',name,sign,u])
         }
-        for(const u of door?[door[0]]:name==='Bela Gula'?[-.179,0,.179]:id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
+        if(aisles&&g.era==='Hoje'){
+          if(!blocked(...frame.world(0,0)))obstacles.push(['missing centre pier',id])
+          for(let u=aisles[1];u<=aisles[0];u+=.077){
+            if(blocked(...frame.world(u,-1.137)))obstacles.push(['partition between aisles',id,u])
+          }
+        }
+        for(const u of aisles?aisles:door?[door[0]]:name==='Bela Gula'?[-.179,0,.179]:id===-19907?[-.63,.63]:id===-22175?[-1.727,.81]:id===-13142||id===-8342?[-1.51,1.51]:[0]){
           if(g.era==='1963'){
             if(!blocked(...frame.world(u,0)))obstacles.push(['modern shop in 1963',id])
             continue
@@ -416,7 +422,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?99:40)
+    assert.equal(result.viewpoints,result.era==='Hoje'?103:40)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

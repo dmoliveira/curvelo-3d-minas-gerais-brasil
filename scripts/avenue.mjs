@@ -93,6 +93,10 @@ try{
     ['bela-gula','Bela Gula'],
     ['lr-celular-acessorios','LR Celular & Acessórios'],
     ['secretaria-de-estado-de-fazenda','Secretaria de Estado de Fazenda'],
+    ['lojas-americanas','Lojas Americanas'],
+    ['tim','TIM'],
+    ['vamos-sorrir','Vamos Sorrir'],
+    ['clinica-santo-antonio','Clínica Santo Antônio'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

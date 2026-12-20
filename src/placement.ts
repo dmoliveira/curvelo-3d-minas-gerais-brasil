@@ -309,7 +309,16 @@ export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'A
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 // In a full-width shop the glass can extend well past the way in.
 // Optional door = [centre relative to room, clear opening] in metres.
-export const squareShops:(typeof tradicao & {door?:Pair})[]=[
+// A pair of open aisles shares a counter. The first is the map approach.
+export const squareShops:(typeof tradicao & {door?:Pair,aisles?:Pair})[]=[
+  {roof:17403,edge:0,name:'Lojas Americanas',square:'Praça Tiradentes, 484',
+    offset:-2.53,width:6.766,depth:8.812,clearance:2.974,floor:0.073,setback:6.596,pitch:0.246,aisles:[1.613,-1.509]},
+  {roof:17403,edge:1,name:'TIM',square:'Praça Tiradentes, 478',
+    offset:0.168,width:3.2,depth:5.97,clearance:2.701,floor:0.112,setback:6.764,pitch:0.13,door:[0.611,1.328]},
+  {roof:-6634,edge:1,name:'Vamos Sorrir',square:'Praça Tiradentes, 470',
+    offset:0.025,width:2.67,depth:5.113,clearance:2.52,floor:0.097,setback:7.923,pitch:0.251},
+  {roof:-6634,edge:3,name:'Clínica Santo Antônio',square:'Rua Sica Pio Fernandes, 27',
+    offset:-1.731,width:2.117,depth:4.697,clearance:2.519,floor:0.105,setback:5.942,pitch:0.216},
   {roof:9388,edge:0,name:'Doce & Cia',square:'Praça Tiradentes, 540',
     offset:0,width:5.361,depth:7.189,clearance:2.774,floor:0.087,setback:6.697,pitch:0.147,door:[0.024,1.996]},
   {roof:9390,edge:0,name:'Auto Escola Santa Helena',square:'Praça Tiradentes, 534',
@@ -371,8 +380,8 @@ export const hoardingDepth=2.57
 export const avenueStops=[
   {roof:-26621,name:'Casa Luciano',square:'Praça Tiradentes, 507',at:luciano.frame.world(0,0),
     entry:luciano.frame.world(0,hoardingDepth+.611),spawn:luciano.frame.world(0,11.465),pitch:.373},
-  ...squareShops.map(({roof,edge,name,square,offset,setback,pitch,door})=>{
-    const {frame}=streetFrame(roof,edge),u=offset+(door?.[0]??0)
+  ...squareShops.map(({roof,edge,name,square,offset,setback,pitch,door,aisles})=>{
+    const {frame}=streetFrame(roof,edge),u=offset+(door?.[0]??aisles?.[0]??0)
     return {roof,name,square,at:frame.world(u,-.06),entry:frame.world(u,.475),spawn:frame.world(u,setback),pitch}
   }),
   ...sharedShops.map(({frame,name,square,roof})=>({

@@ -30,7 +30,10 @@ const lines=[
   'ADVOCACIA','ED. SANTO ANTÔNIO','548','REDE','ALBATROZ','SICOOB','União Central',
   'R','DOCE & CIA','CAFÉ E SORVETERIA','540','Sorvetes','Bela Gula','524','LR','Celular & Acessórios','522',
   'SANTA HELENA','CENTRO DE FORMAÇÃO DE CONDUTORES','CATEGORIAS A E B','534',
-  'SECRETARIA DE ESTADO DE FAZENDA','510','ADMINISTRAÇÃO FAZENDÁRIA'
+  'SECRETARIA DE ESTADO DE FAZENDA','510','ADMINISTRAÇÃO FAZENDÁRIA',
+  'LOJAS AMERICANAS','484','TIM','Telefonia','N','I','27',
+  'SANTO ANTÔNIO','CLÍNICA SANTO ANTÔNIO','Vantagens','CURVELO','Vamos Sorrir',
+  'D E N T I S T A S','Centro Odontológico','RECEPÇÃO','Clínica Santo Antônio'
 ] as const
 export type Lettering=typeof lines[number]
 // Tile the labels in two dimensions so adding a block of shops does

@@ -1,3 +1,5 @@
+import {clinicRoom} from './sicaPio'
+import {retailRoom} from './americanas'
 import {receptionHall} from './fazenda'
 import {helenaRoom} from './santaHelena'
 import {santoRoom} from './santoAntonio'
@@ -28,10 +30,10 @@ function entry(id:number,edge:number,depth:number,level:number,clearance:number,
   const counter=-depth+(id===-6325?.477:1.081)
   return {id,edge,depth,level,clearance,counter,width,frame,offset,span,origin:0,name:''}
 }
-type Entry=ReturnType<typeof entry>&{door?:[number,number]}
+type Entry=ReturnType<typeof entry>&{door?:[number,number],aisles?:[number,number]}
 export const openShops:Entry[]=[
-  ...squareShops.map(({roof,edge,depth,floor,clearance,offset,width,name,door})=>({
-    ...entry(roof,edge,depth,floor,clearance,[offset,width]),name,door
+  ...squareShops.map(({roof,edge,depth,floor,clearance,offset,width,name,door,aisles})=>({
+    ...entry(roof,edge,depth,floor,clearance,[offset,width]),name,door,aisles
   })),
   ...sharedShops.map(({roof:id,edge,width,frame,origin,name})=>({
     id,edge,frame,origin,name,width,span:width,offset:0,depth:4.078,counter:-2.997,level:.096,clearance:3.02
@@ -141,6 +143,8 @@ export function entryShell(wall:Batch,walls:Walls,shop:Entry,h:number,color:numb
   const back=-d-.088,front=shop.counter+.3325
   barrier(0,(front+back)/2,w,front-back)
   if(id===10381)return receptionHall(b,table)
+  if(id===-6634)return clinicRoom(b,table,barrier,y,shop.edge)
+  if(id===17403)return retailRoom(b,table,barrier,y,shop.edge)
   if(id===9388||id===9390)return helenaRoom(b,table,id,shop.edge,barrier,y)
   if(id===-28526)return santoRoom(b,table,barrier,y,shop.edge)
   if(id===-28431)return carvalhoRoom(b,table,barrier,y,shop.edge===0)
