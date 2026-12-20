@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.36.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.36.0) · O pátio e os ciprestes da Basílica
+
+- Em **Hoje**, atravesse a Rua Uberaba em frente à Dedo de Gente. O toldo branco da [Secretaria e Loja da Basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=secretaria-e-loja-da-basilica) protege duas entradas. As duas chegam ao mesmo balcão.
+- Comece no [Pátio da Secretaria](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=patio-da-secretaria). Passe pelo lado aberto do portão e vire à esquerda para entrar pela terceira porta. É possível voltar à praça por qualquer uma das duas saídas sob o toldo.
+- Continue até o [Jardim da Basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=jardim-da-basilica). Há três bancos de cada lado da cobertura curva. O portão do jardim fica fechado. Acima dos ciprestes, a parede curva acompanha a meia cúpula azul que se vê da nave.
+- O passeio com ajuda de IA continua experimental. A comparação usa vistas de dezembro de 2024. As alturas e o interior da loja são estimativas. O campanário aparece menos que na referência em um dos ângulos do jardim.
+- Veja [a esquina da Secretaria](docs/images/secretaria.jpg), [o jardim e a capela](docs/images/jardim-da-basilica.jpg) e [o percurso com as referências](docs/avenida.md#c2--west-of-the-sanctuary).
+
 ## [0.35.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.35.0) · A Rua Uberaba atrás do cruzeiro
 
 - Comece atrás do cruzeiro na [Cooperativa Dedo de Gente](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=cooperativa-dedo-de-gente), no 65. Suba os dois degraus, passe pela porta de madeira e olhe de volta para a rua pelas janelas azuis. No 49, as duas entradas da [Protege JP](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=protege-jp) passam por baixo da varanda.

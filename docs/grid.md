@@ -4,6 +4,14 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · Courtyard in v0.36.0
+
+The [walk behind São Geraldo](avenida.md#c2--west-of-the-sanctuary) now reaches the same shop through both street doors and the side courtyard. The next gate is closed. The upper wall wraps around the blue half-dome visible from the nave. The game estimates the heights and interprets the shop interior.
+
+![The corner of the Secretaria, two entrances, grilles and counter](images/secretaria.jpg)
+
+![The paired windows, covered gate, rounded chancel and half-dome](images/jardim-da-basilica.jpg)
+
 ### C2 · Uberaba in v0.35.0
 
 The north sidewalk of [Rua Uberaba](avenida.md#c2--rua-uberaba) now passes five separate façades behind the São Geraldo cross. The game treats the gate at number 39 as a boundary. You can visit the other four shops or reception areas. The walk test samples the public footway at intervals under 5 cm and replays the same route at three speeds and three frame rates. The views compare two different capture dates.
