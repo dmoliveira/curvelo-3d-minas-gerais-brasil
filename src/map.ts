@@ -106,6 +106,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     'Habitar Imóveis':['Caixa Aqui','Real estate','Inmobiliaria'],
     'Nelliu’s Lanches':['Nelliu','Nellius Lanches','Nelliu\'s Lanches','Snack bar','Cafetería'],
     'Magazine Luiza':['Magalu','Department store','Grandes almacenes'],
+    'Gerência de Recursos Humanos':['RH da Prefeitura','Departamento de Pessoal','Human resources','Recursos humanos municipales'],
+    'Itaú':['Banco Itaú','Agência 3077','Itaú Unibanco'],
     'Musilar':['Instrumentos musicais','Music shop','Instrumentos musicales'],
     'Eletrônica Curvelo':['Consertos','Electronics','Electrónica'],
     'Tok Final':['Avenida Dom Pedro II, 577'],

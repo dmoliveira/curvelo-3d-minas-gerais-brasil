@@ -54,6 +54,8 @@ try{
     ['rota-do-corpo','Rota do Corpo'],
     ['musilar','Musilar'],
     ['eletronica-curvelo','Eletrônica Curvelo'],
+    ['gerencia-de-recursos-humanos','Gerência de Recursos Humanos'],
+    ['itau','Itaú'],
     ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)

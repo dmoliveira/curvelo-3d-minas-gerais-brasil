@@ -143,7 +143,11 @@ export const avenueRoofs=[
   // The lime frontage is a separate two-storey building filling
   // the six-metre gap before the bank. Clear the rear roof at 2903.
   roof(-4475,16,'b',[0],[[149.068,-332.625],[149.439,-340.012],
-    [126.198,-340.576],[126.121,-333.589]])
+    [126.198,-340.576],[126.121,-333.589]]),
+  // MS 17789 and Open Buildings 16655. The municipal door shares
+  // a single continuous upper storey with the bank at number 541.
+  roof(17789,16,'b',[0,1],[[148.257,-316.07],[148.632,-323.603],[149.07,-332.432],
+    [123.84,-333.03],[123.55,-322.17],[129.65,-322.01],[129.5,-316.57]])
 ]
 
 // Discard derived edge annotations only where the polygon has changed.

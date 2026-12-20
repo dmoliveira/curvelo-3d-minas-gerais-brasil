@@ -289,6 +289,10 @@ export const sharedShops=[
 export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
   offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 export const squareShops=[
+  {roof:17789,edge:0,name:'Gerência de Recursos Humanos',square:'Praça Tiradentes, 541',
+    offset:-2.587,width:1.831,depth:4.216,clearance:2.682,floor:0.114,setback:7.338,pitch:0.164},
+  {roof:17789,edge:1,name:'Itaú',square:'Praça Tiradentes, 541',
+    offset:-2.867,width:2.642,depth:5.951,clearance:2.634,floor:0.084,setback:6.448,pitch:0.199},
   {roof:16932,edge:2,name:'Musilar',square:'Rua Raimunda Souza Marques, 13',
     offset:2.084,width:4.027,depth:4.97,clearance:2.992,floor:0.13,setback:7.186,pitch:0.118},
   {roof:-15806,edge:0,name:'Eletrônica Curvelo',square:'Rua Raimunda Souza Marques, 27',
