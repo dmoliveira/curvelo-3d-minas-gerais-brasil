@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.37.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.37.0) · As três torres vistas da Avenida JK
+
+- Na [travessia da Avenida JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=travessia-da-avenida-jk), siga em frente sobre as nove faixas brancas. Do outro lado, vire à esquerda para os degraus da Basílica ou à direita para descer junto ao muro. Os carros seguem pela rotatória e pelas ruas do quarteirão.
+- Do [ponto de ônibus da Basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ponto-de-onibus-da-basilica), olhe para as três torres. A mais alta fica sobre a nave lateral. Agora há quatro sinos na mesma armação. Em **Hoje**, escolha **Noite** para ver o campanário aceso e a luz entre os pilares.
+- Passe pelo portão vinho, pela cobertura curva do ponto e pelo muro de tijolos até a esquina da Rua Santo Antônio da Estrada. As duas partidas também estão disponíveis em inglês e espanhol.
+- O passeio com ajuda de IA continua experimental. As alturas, as árvores e a inclinação da rua são aproximações. A revisão considera as vistas de dezembro de 2024 e janeiro de 2026. As casas do outro lado da JK ainda precisam de ajustes.
+- Compare [a descida da JK](docs/images/avenida-jk.jpg), [a Basílica à noite](docs/images/basilica-iluminada.jpg) e [as referências do Street View](docs/avenida.md#c2--avenida-jk).
+
 ## [0.36.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.36.0) · O pátio e os ciprestes da Basílica
 
 - Em **Hoje**, atravesse a Rua Uberaba em frente à Dedo de Gente. O toldo branco da [Secretaria e Loja da Basílica](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=secretaria-e-loja-da-basilica) protege duas entradas. As duas chegam ao mesmo balcão.

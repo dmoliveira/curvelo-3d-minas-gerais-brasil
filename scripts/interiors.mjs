@@ -289,7 +289,7 @@ try{
     // Room poses use the doorway coordinates from the movement tests.
     // Street views use absolute atlas metres facing the surveyed edges.
     for(const [file,name,pose,time='Tarde',weather='Sol',style='Aquarela'] of [
-      ['santuario','Basílica de São Geraldo',[31,60,0,17,-.395,27]],
+      ['santuario','Basílica de São Geraldo',[34,65,0,16,-.319,27]],
       ['nave','Basílica de São Geraldo',[0,13.6,0,-14,.143]],
       ['paroquia','Matriz de Santo Antônio',[0,12,0,-14,.107]],
       ['museu','Museu da Cidade',[0,-1.4,0,-10,0]],

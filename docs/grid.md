@@ -4,6 +4,14 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 · East of the basilica in v0.37.0
+
+[Walk the garden wall](avenida.md#c2--avenida-jk) from the crossing to the shelter. The brickwork steps down to Rua Santo Antônio da Estrada. The west and east sides now give two different views of the same bell chamber. The low square next to the aisle remains in place.
+
+![Avenida JK, the crossing, shelter and stone wall](images/avenida-jk.jpg)
+
+![The basilica at night from the park, steps and avenue](images/basilica-iluminada.jpg)
+
 ### C2 · Courtyard in v0.36.0
 
 The [walk behind São Geraldo](avenida.md#c2--west-of-the-sanctuary) now reaches the same shop through both street doors and the side courtyard. The next gate is closed. The upper wall wraps around the blue half-dome visible from the nave. The game estimates the heights and interprets the shop interior.

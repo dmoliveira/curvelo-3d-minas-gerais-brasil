@@ -28,6 +28,10 @@ Comece pela [rampa da Rua Uberaba](https://dmoliveira.github.io/curvelo-3d-minas
 
 [![Basílica vista da praça, rampa, escada e nave central](docs/images/uberaba.jpg)](docs/avenida.md#c2--basílica-de-são-geraldo)
 
+Na [faixa da JK](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=travessia-da-avenida-jk), atravesse em frente aos pilares verdes. À esquerda ficam os degraus da Basílica. À direita, o muro desce até o [ponto de ônibus](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ponto-de-onibus-da-basilica). Ao anoitecer, olhe por cima do telhado para ver os sinos iluminados.
+
+[![Três torres acima da JK, faixa branca, abrigo e esquina de pedra](docs/images/avenida-jk.jpg)](docs/avenida.md#c2--avenida-jk)
+
 No menu, abra o **Mapa da cidade**. Toque numa rua ou pesquise o nome dela e escolha **Começar aqui**. Para acompanhar as fotos, procure **Praça Voluntários da Pátria**. Você começa de costas para a basílica. Passe pelo canteiro das palmeiras e olhe para trás ao chegar ao ponto de ônibus. Depois, siga pela Avenida Dom Pedro II.
 
 Na **Rua João Camilo de Oliveira**, a entrada laranja da lavanderia fica à esquerda. Do outro lado da avenida, a faixa vermelha contorna as vagas em frente à Polícia Civil. [Compare os dois lados da rua](docs/avenida.md).
@@ -152,9 +156,11 @@ Abra o mapa com **M** ou toque no minimapa. Procure o nome do lugar e escolha **
 
 **Walk through São Geraldo.** Come up the [ramp on Rua Uberaba](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=basilica-rampa-da-rua-uberaba) and turn right at the rail. Walk past the pews to the patterned aisle. Turn left to see the small white shrine and again at the next side door to take the [stairs back to the street](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=basilica-escada-da-rua-uberaba). All five entrances work in both eras. The interior is an interpretation.
 
+**Count the three towers.** Look uphill from the [JK bus stop](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=ponto-de-onibus-da-basilica), then try the [crossing](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=travessia-da-avenida-jk). Walk straight across and turn left for the church steps. At night, look up for [the lit bell chamber](docs/images/basilica-iluminada.jpg).
+
 **Find a familiar street.** Tap the minimap, search `Dom Pedro II` and choose **Guiar até aqui**. Both maps highlight the avenue in turquoise. The compass points to the nearest part of it when you set the destination. Drag to explore, pinch or use **+ / −** to zoom, and tap the crosshair to find yourself again.
 
-**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 140 extra destinations in **Hoje** and 36 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
+**Go beyond the six stops.** Open **M → Outros lugares**, choose **Ginásio Coberto** and press **Visitar**. Cross Avenida Antônio Olinto and walk through the open doors onto the court. There are 142 extra destinations in **Hoje** and 36 in **1963**. Try **Curvelo Clube**, **Antigo Liceu Mineiro**, **Hotel Bandeirante** or search for `Viriato Diniz` to see the school on Praça Cesário Alvim. In **Hoje**, search for `Sacolão ABC`, `Don Ratón`, `Mega Lanches` or `Specially Pizzaria` to see four [mapped storefronts](SOURCES.md#present-day-storefronts).
 
 **Find a numbered entrance.** Search `615` to compare Hotel Bandeirante on Avenida Dom Pedro II with Magazine Luiza on Praça Tiradentes. The map also accepts `Dom Pedro II 615` and `Praça Tiradentes, 615`.
 
@@ -224,7 +230,7 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 
 | São Geraldo from above | The CURVELLO sign at the station |
 |---|---|
-| ![The bell tower beside the nave, red crossings and garden](docs/images/santuario.jpg) | ![Two arched windows under the original spelling of Curvelo](docs/images/curvello.jpg) |
+| ![The bell chamber over the east aisle, garden and JK crossing](docs/images/santuario.jpg) | ![Two arched windows under the original spelling of Curvelo](docs/images/curvello.jpg) |
 
 | Inside the Basílica | Inside the Matriz |
 |---|---|
@@ -341,7 +347,7 @@ node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 node scripts/explore.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
 ```
 
-With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route, the four side entrances and the stairs on the square and all arrival points (146 in **Hoje**, 42 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check 32 stretches along the reviewed blocks of Dom Pedro II and across Praça Tiradentes. Use `node scripts/walls.mjs` to compare the spatial index with the full collision scan. Run `node scripts/clearance.mjs http://127.0.0.1:5173/` to check the van body against the walls, trees and parked vehicles on all eleven circuits in both eras. Run `node scripts/square.mjs http://127.0.0.1:5173/` to walk under the pergola, over both crossings and up the ramps at three speeds. Use `node scripts/sightline.mjs http://127.0.0.1:5173/` to check the towers from four points along the walk and the transition between the two levels of detail. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras, including the three portals, side stairs and ramp at São Geraldo. To update only selected photographs, add a comma-separated list such as `--photos=nave,rosacea` to the interiors check. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
+With the **development** server running, use `node scripts/starts.mjs http://127.0.0.1:5173/` for map starts with mouse and touch. Then `node scripts/route.mjs http://127.0.0.1:5173/` checks the walking route, the four side entrances and the stairs on the square and all arrival points (148 in **Hoje**, 42 in **1963**). Run `node scripts/promenade.mjs http://127.0.0.1:5173/` to check 32 stretches along the reviewed blocks of Dom Pedro II and across Praça Tiradentes. Use `node scripts/walls.mjs` to compare the spatial index with the full collision scan. Run `node scripts/clearance.mjs http://127.0.0.1:5173/` to check the van body against the walls, trees and parked vehicles on all eleven circuits in both eras. Run `node scripts/square.mjs http://127.0.0.1:5173/` to walk under the pergola, over both crossings and up the ramps at three speeds. Use `node scripts/sightline.mjs http://127.0.0.1:5173/` to check the towers from four points along the walk and the transition between the two levels of detail. Run `node scripts/frontages.mjs http://127.0.0.1:5173/` to render one residential view in each of the 25 areas. Run `node scripts/interiors.mjs http://127.0.0.1:5173/` to test entering and leaving at each speed in both eras, including the three portals, side stairs and ramp at São Geraldo. To update only selected photographs, add a comma-separated list such as `--photos=nave,rosacea` to the interiors check. Substitute the actual Vite port. To refresh the gallery, run `node scripts/gallery.mjs` against the production preview and add `--photos` to the development interiors check for the indoor and night views.
 
 ## 🌎 How the city works
 
