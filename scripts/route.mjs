@@ -148,7 +148,24 @@ try{
       for(const {frame,id,counter,width,name} of openShops.values()){
         g.city.update(frame.east,frame.south)
         if(g.era==='Hoje'){
-          for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
+          if(name==='Restaurante Tradição'){
+            // The door facing Dom Pedro II and the one on the diagonal
+            // share one room. Walk in through one and out through the other.
+            const {frame:f,width:w}=streetFrame(id,0)
+            for(let v=-.61;v> -9.98;v-=.237)
+              if(!blocked(...f.world(-w/2+.076,v)))obstacles.push(['restaurant partition',v])
+            for(let x=-2.91;x<4.74;x+=.21)
+              if(!blocked(...f.world(x,-10.36)))obstacles.push(['dining room back',x])
+            const path=[f.world(0,1.57),f.world(0,-2.5),frame.world(0,-3.18),frame.world(0,1.57)]
+            let previous
+            for(let j=1;j<path.length;j++)for(let k=0;k<=72;k++){
+              const p=path[j-1].map((n,i)=>n+(path[j][i]-n)*k/72),shop=insideEntry(...p)
+              const h=shop?entryFloor(shop,...p,g.city.ground):g.city.ground(...p)
+              if(blocked(...p)||j===2&&shop?.frame!==frame||previous!==undefined&&Math.abs(h-previous)>.045)
+                obstacles.push(['dining room',...p])
+              previous=h
+            }
+          }else for(const s of [-1,1])for(let v=-.57;v>counter;v-=.25)
             if(!blocked(...frame.world(s*(width/2-.119),v)))obstacles.push(['missing shop wall',id,s,v])
           if(name==='Habitar Imóveis'){
             for(let u=4.67;u>3.414;u-=.067)if(blocked(...frame.world(u,.602)))obstacles.push(['office ramp approach',u])
@@ -319,7 +336,7 @@ try{
     console.log(result)
     assert(Math.abs(result.metres-1484)<14.84)
     assert(result.maxStep<.18)
-    assert.equal(result.viewpoints,result.era==='Hoje'?71:36)
+    assert.equal(result.viewpoints,result.era==='Hoje'?72:36)
     assert.deepEqual(result.obstacles,[])
   }
 } finally {

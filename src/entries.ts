@@ -1,3 +1,4 @@
+import {diningThreshold} from './tradicao'
 import {stationOffice} from './posto'
 import {drivingDesk} from './autoescola'
 import {officeFloor,officeSteps,propertyDesk,lunchBar} from './sete'
@@ -44,7 +45,11 @@ for(const shop of openShops){
 export function insideEntry(x:number,z:number){
   for(const shop of openShops){
     const {frame,width,counter}=shop
-    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>12)continue
+    if(Math.abs(frame.east-x)+Math.abs(frame.south-z)>(shop.id===16932?18:12))continue
+    if(shop.id===16932&&shop.edge===1){
+      if(diningThreshold(x,z)<.846)return shop
+      continue
+    }
     const [u,v]=frame.local(x,z)
     if(shop.name==='Habitar Imóveis'&&officeSteps(u,v))return shop
     if(Math.abs(u)<width/2-.15&&v>=counter&&v<(shop.id===-6325?1.214:.397))return shop
@@ -55,7 +60,9 @@ export function entryFloor({id,name,level,frame}:Entry,x:number,z:number,ground:
   const [u,v]=frame.local(x,z)
   if(name==='Habitar Imóveis'&&v>=0)
     return officeFloor(u,v,ground(frame.east,frame.south)+level,ground(x,z))
-  const t=Math.max(0,Math.min(1,v/(id===-6325?1.214:.397)))
+  const t=id===16932&&name==='Restaurante Tradição'
+    ?Math.max(0,Math.min(1,diningThreshold(x,z)/.846))
+    :Math.max(0,Math.min(1,v/(id===-6325?1.214:.397)))
   return (ground(frame.east,frame.south)+level)*(1-t)+ground(x,z)*t
 }
 

@@ -48,7 +48,8 @@ try{
     ['mais-celular','Mais Celular'],['casa-de-carnes-rocha','Casa de Carnes Rocha'],['ponto-do-acai','Ponto do Açaí'],
     ['sitios-e-quintais','Sítios e Quintais'],['atacadao-do-bras','Atacadão do Brás'],
     ['magazine-luiza','Magazine Luiza'],['habitar-imoveis','Habitar Imóveis'],['nelliu-s-lanches','Nelliu’s Lanches'],
-    ['auto-escola-do-povo','Auto Escola do Povo'],['posto-sao-geraldo','Posto São Geraldo']]
+    ['auto-escola-do-povo','Auto Escola do Povo'],['posto-sao-geraldo','Posto São Geraldo'],
+    ['restaurante-tradicao','Restaurante Tradição']]
   for(const [slug,name] of shops){
     await visit(slug)
     assert.equal(await p.locator('#sights').inputValue(),name)

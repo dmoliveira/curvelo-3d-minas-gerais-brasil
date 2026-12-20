@@ -1,3 +1,4 @@
+import {diningRoom} from './tradicao'
 import {workBay} from './posto'
 import {entryShell,shopsByRoof} from './entries'
 import {venueWall} from './institutions'
@@ -283,6 +284,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
     const u=(a.x+b.x)/2,v=(a.y+b.y)/2,width=a.distanceTo(b)
     const angle=Math.atan2(a.y-b.y,b.x-a.x)
     const side=batch.at(u,high,v,angle)
+    if(modern&&detail&&id===16932&&i<2){
+      // One clipped dining room links the two doorways.
+      if(i===0)diningRoom(batch,barriers,ground,high+h,distance<80)
+      continue
+    }
     const entries=modern&&detail?shopsByRoof.get(id)?.filter(shop=>shop.edge===i):undefined
     if(entries?.length){
       const foot=ground(u,v)-high

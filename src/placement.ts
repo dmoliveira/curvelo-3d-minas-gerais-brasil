@@ -283,7 +283,10 @@ export const sharedShops=[
 ]
 // Faces which open onto the square. Measures are in metres, with
 // offsets along the actual edge and distances perpendicular to it.
+export const tradicao={roof:16932,edge:1,name:'Restaurante Tradição',square:'Avenida Dom Pedro II',
+  offset:0,width:1.449,depth:7.201,clearance:3.294,floor:.179,setback:10.552,pitch:.194}
 export const squareShops=[
+  tradicao,
   {roof:7353,edge:2,name:'Magazine Luiza',square:'Praça Tiradentes, 615',
     offset:-.79,width:17.38,depth:6.386,clearance:3.219,floor:.094,setback:14.06,pitch:.279},
   {roof:845,edge:0,name:'Habitar Imóveis',square:'Praça Tiradentes, 614',
