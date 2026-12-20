@@ -1,5 +1,16 @@
 # Release notes
 
+## [0.24.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.24.0) · Da escadaria da Matriz ao ponto de táxi
+
+- Suba os [nove degraus ao lado da torre](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-9-degraus), atravesse a nave da Matriz de Santo Antônio e saia pela [rampa](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-3-degraus-e-rampa). Mais perto do altar, a outra passagem liga as escadas de [doze](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-12-degraus) e [cinco degraus](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=matriz-5-degraus). As quatro entradas aparecem em **Mapa → Outros lugares**.
+- Na Dom Pedro II, siga o muro baixo com bancos curvos. Do outro lado da igreja, procure a faixa de tijolos que contorna a rampa. Atrás da sacristia, passe entre os carros e entre na cabine do [ponto de táxi](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=ponto-de-taxi-da-matriz).
+- Os pedestres escolhem trechos livres para caminhar. Uma queda de desempenho durante o sprint já não permite atravessar paredes finas. Os canteiros elevados ficam fora dos pontos de partida.
+- [Veja os ângulos de comparação de C3](docs/avenida.md#c3--four-side-doors-at-the-matriz). A inclinação das ruas, os degraus e a mobília são aproximações. A mesma igreja aparece em **1963**, sem a cabine moderna. É uma reconstrução experimental com apoio de IA.
+
+![Escadarias e passagens laterais da Matriz](docs/images/matriz-passagens.jpg)
+
+![Jardins, rampa, ponto de táxi e janelão em cruz](docs/images/matriz-volta.jpg)
+
 ## [0.23.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.23.0) · As portas ilustradas da Prefeitura
 
 - Depois da Casa Luciano, siga até o número 487 da Avenida Dom Pedro II, em C3. Na [Prefeitura Municipal](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=prefeitura-municipal), procure as três bandeiras, o nome do edifício à esquerda e as grades do andar intermediário.

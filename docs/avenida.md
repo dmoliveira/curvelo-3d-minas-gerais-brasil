@@ -203,6 +203,25 @@ Keep the Matriz on your left as you pass the narrow gap after Casa Luciano. The 
 
 ![Number 487, the two opening panels, reception and the garden](images/prefeitura-487.jpg)
 
+## C3 · Four side doors at the Matriz
+
+The towers face north toward the Coreto. From the Travessa, turn down either side of the church. The first pair of doors opens onto the same aisle. So does the pair nearer the chancel. Use the links in the middle column to start at street level.
+
+| From the street | In the game | What to look for |
+| --- | --- | --- |
+| [West by the tower, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.752276,-44.4285305&heading=80.07&pitch=-6.11&fov=41) | [9 steps](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=matriz-9-degraus) | The lower steps flare around one corner toward the towers. |
+| [East by the tower, August 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.752331,-44.4281315&heading=321.76&pitch=-7.6&fov=75) | [3 steps and a ramp](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=matriz-3-degraus-e-rampa) | Turn left on leaving the doorway to face the Travessa. The ramp runs the other way against the wall. |
+| [West by the chancel, January 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524518,-44.4285398&heading=92&pitch=8&fov=85) | [12 steps](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=matriz-12-degraus) | The longest flight opens between banks of grass. The parish board stands to your right as you enter. |
+| [East by the chancel, August 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7524234,-44.4281674&heading=252&pitch=-3&fov=88) | [5 steps](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=matriz-5-degraus) | The blue plaque is beside the door. Two white planters lead toward the lower windows of the sacristy. |
+
+![Both routes through the church, seen from the side doors and the central aisle](images/matriz-passagens.jpg)
+
+Under the [four circular windows on Dom Pedro II](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7523601,-44.4285348&heading=95&pitch=0&fov=90), the low wall curves inward between two trees. Continue past the [three palms](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525397,-44.4285443&heading=86&pitch=-3&fov=90). Turn left at the back of the church for the [taxi stand](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7527253,-44.4285525&heading=58&pitch=-2&fov=23). You can [step inside the booth](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=ponto-de-taxi-da-matriz) in **Hoje**. The [tables under the trees](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.75268,-44.4282791&heading=276&pitch=-7&fov=75) follow the wall around to the [southern corner](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7525957,-44.4282391&heading=271&pitch=-5&fov=81).
+
+![Matriz garden, eastern paving, taxi booth and the cross on the southern wall](images/matriz-volta.jpg)
+
+The [regional tourism circuit](https://igrguimaraesrosa.org.br/atrativocultural/matriz-de-santo-antonio-curvelo) shows the arch, pews and chancel steps. We used those photographs to choose materials and proportions. Stair counts are estimates from the visible treads. The gradient, aisle widths, window details and furniture are game interpretations. **1963** shares the main church geometry for exploration. Its side doors and landscaping have no separate period survey.
+
 ## C3 · Liceu and Matriz
 
 **At 651, on your right.** [Six tall ochre surrounds](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7510173,-44.4284793&heading=276&pitch=14&fov=95) run along the east side of roof 2329. The lower opening with a guard is the fourth from the left. The veranda shown in EAU 39 of the [municipal inventory](https://curvelo.mg.gov.br/wp-content/uploads/2026/11/Listagem-de-Bens-Tombados-e-Inventariados-Atualizacao-2026.pdf#page=2) is **around the corner**. [Look through the white gate](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=274&pitch=12&fov=95), then [turn north](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-18.7511057,-44.4284735&heading=298&pitch=22&fov=95). The overhang returns along the south wall. The low tiled outbuilding opposite it corresponds to roof 13928.

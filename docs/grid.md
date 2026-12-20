@@ -4,6 +4,12 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C3 · The Matriz block in v0.24.0
+
+Try the [two cross aisles](avenida.md#c3--four-side-doors-at-the-matriz) on foot. Looking through each side door gives a reference for the relative height of the streets. The western garden keeps three curved seats. On the east, the paving narrows beside the sacristy. In **Hoje**, follow the tables to the [taxi rank](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=ponto-de-taxi-da-matriz) and walk between the parked cars to enter the booth.
+
+![The two approaches and interior of the Matriz](images/matriz-passagens.jpg)
+
 ### C3 · The doors at 487 in v0.23.0
 
 Open [City Hall](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=prefeitura-municipal) in **Hoje** and walk in under the flags. The [street comparisons](avenida.md#c3--at-the-municipal-office) cover both visible sides of the building, the portal and the garden. Follow the sidewalk from Casa Luciano past the motorcycle bays, or turn into the path parallel to the stone ledge. The game uses original illustrations on the glass and an imagined reception.
