@@ -9,6 +9,7 @@ import {Meadow} from './meadow'
 import {Horizon,streetRange} from './horizon'
 import {building} from './buildings'
 import {isTiradentes,parkBeds,parkTrees} from './tiradentes'
+import {gardenSteps,parkRise} from './parkRise'
 import {giveWay,shelter} from './pedro'
 import {porchWalls} from './embala'
 import {officeGardens} from './conselho'
@@ -62,16 +63,29 @@ export function elevation(grid:number[][]):Ground {
     const i=Math.floor(u), j=Math.floor(v), a=u-i,b=v-j
     return ((1-b)*((1-a)*grid[j][i]+a*grid[j][i+1])+b*((1-a)*grid[j+1][i]+a*grid[j+1][i+1]))*.01
   }
-  // The Matriz and the stair landing in the adjoining northern park
-  // share a level foundation. Keep the southern edge at its original grade.
+  // Form a level base at the Matriz before adding the low rise to the
+  // bandstand. The avenue stays flat beside both church and park.
   const flats=foundations.map(([x,z,w,d,north=d])=>[x,z,w,d,sample(x,z),north])
-  return (x,z)=>{
+  const grade:Ground=(x,z)=>{
     let h=sample(x,z)
     for(const [u,v,w,d,target,north] of flats) {
       const dist=Math.max(Math.abs(x-u)-w,z-v-d,v-z-north)
       if(dist<56)h=T.MathUtils.lerp(target,h,T.MathUtils.smoothstep(dist,0,56))
     }
     return h
+  }
+  // A neighbouring building's blend reaches into the garden. Keep the
+  // step foundations and deck level without flattening the whole park.
+  const deck=grade(...coretoCentre),gate=grade(165.827,-340.682)
+  return (x,z)=>{
+    let h=grade(x,z)
+    if(x<161||x>205||z< -370||z> -319)return h
+    const [u,v]=coretoFrame.local(x,z)
+    const stairs=Math.max(Math.abs(v-21.2)-.89,Math.abs(u+.629)-2.485)
+    h=T.MathUtils.lerp(gate,h,T.MathUtils.smoothstep(stairs,0,2.28))
+    const platform=Math.max(-v-3,v-6.28,Math.abs(u)-3)
+    h=T.MathUtils.lerp(deck,h,T.MathUtils.smoothstep(platform,0,4.12))
+    return h+parkRise(x,z)
   }
 }
 const sides=[-1,1]
@@ -427,8 +441,8 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,-255,7.9,.41)
   }
   // Globe lamps, curved low seats, concrete benches, palms and cycads.
-  for(const [x,z,yaw] of [[175.28,-321.41,.03],[179.07,-321.44,.03],[163.51,-335.83,-1.57],
-    [164.35,-344.47,-1.58],[196.57,-335.35,-1.65],[201.28,-345.5,-1.72],
+  for(const [x,z,yaw] of [[175.28,-321.41,.03],[179.07,-321.44,.03],[162.373,-335.338,-1.618],
+    [161.977,-330.522,-1.618],[161.44,-325.369,-1.618],[162.951,-345.427,-1.618],[196.57,-335.35,-1.65],[201.28,-345.5,-1.72],
     [181.24,-365.64,0],[188.83,-365.11,0],[172.5,-353.7,-1.58]]){
     const seat=b.at(x,ground(x,z),z,yaw),stone=0xe7decb
     seat.box(stone,0,.46,0,1.95,.117,.58)
@@ -504,11 +518,11 @@ export class Surface {
   indices:number[]=[]
   // Sample inside the actual park/lake boundary. Split long triangular faces
   // until their interiors follow the same terrain grid as the nearby streets.
-  patch(points:Pair[],ground:Ground,offset:number) {
+  patch(points:Pair[],ground:Ground,offset:number,step=8) {
     const ring=points.map(([x,z])=>new T.Vector2(x/100,z/100))
     const tri=(a:T.Vector2,b:T.Vector2,c:T.Vector2)=>{
       const ab=a.distanceToSquared(b),ac=a.distanceToSquared(c),bc=b.distanceToSquared(c)
-      if(Math.max(ab,ac,bc)>64) {
+      if(Math.max(ab,ac,bc)>step*step) {
         if(bc>ab&&bc>=ac)return tri(b,c,a)
         if(ac>ab)return tri(c,a,b)
         const m=a.clone().lerp(b,.5)
@@ -750,7 +764,7 @@ export class City {
     }
     // Extend the 20 m elevation grid beneath the low-detail skyline.
     floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
-    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,ground)
+    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,(x,z)=>ground(x,z)-parkRise(x,z))
     this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     for(const lake of this.lakes){
@@ -779,9 +793,9 @@ export class City {
       // A park outline includes paved forecourts, especially around the depot.
       if(ring.some(([u,v])=>u<0&&v>34000&&v<52000))continue
       if(isTiradentes(ring)){
-        walk.patch(ring,ground,-.025)
+        walk.patch(ring,ground,-.027,1.96)
         for(const bed of parkBeds){
-          lawn.patch(bed,ground,.018)
+          lawn.patch(bed,ground,.041,1.695)
           if(!near(187,-342,162))continue
           for(let i=1;i<bed.length;i++){
             const [u,v]=bed[i-1],[a,c]=bed[i],length=Math.hypot(a-u,c-v)/100
@@ -964,6 +978,7 @@ export class City {
         bench(seat)
         walls.add(px,pz,2.16,.59,matrizFrame.yaw+pi/2)
       }
+      gardenSteps(b,walls,walk,ground)
       tiradentes(b,walls,walk,ground,this.lights)
     }
     for(const {frame,apron,width} of parishes){

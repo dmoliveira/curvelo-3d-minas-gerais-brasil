@@ -33,6 +33,8 @@ try{
     const {cartography}=await import('/src/cartography.ts')
     const map=cartography(g.city.atlas,g.city.blocks)
     const blocked=(x,z)=>g.walls.blocked(x,z)||g.city.walls.blocked(x,z)||(g.era==='1963'&&g.sites.coaches.blocked(x,z))
+    const {coretoFrame}=await import('/src/placement.ts')
+    const {parkGate}=await import('/src/parkRise.ts')
     const {decks,half,run,rise,painted}=await import('/src/raised.ts')
     function scan(){
       let metres=0,previous=0,maxStep=0,samples=0
@@ -206,6 +208,24 @@ try{
         g.city.update(x,z)
         if(blocked(x,z)||map.obstructed([x,z]))obstacles.push(['alley',x,z])
         if(i>55&&i<500&&g.city.street(x,z)!==link[2])obstacles.push(['alley name',x,z])
+      }
+      // Walk the three steps from Dom Pedro II, then follow the
+      // middle of the paved path to the foot of the bandstand stairs.
+      g.city.update(...coretoFrame.world(0,16.7))
+      for(const side of [-1,0,1]){
+        let prev
+        const low=g.city.streetLevel(...coretoFrame.world(parkGate.shift+side*1.66,parkGate.from))
+        const platform=g.city.ground(...coretoFrame.world(0,0))
+        for(let v=26;v>6;v-=.0625){
+          const t=Math.min(1,Math.max(0,(v-9)/10))
+          const [x,z]=coretoFrame.world((parkGate.shift+side*1.66)*t,v)
+          const h=g.city.streetLevel(x,z)
+          if(blocked(x,z)||map.obstructed([x,z])||prev!==undefined&&Math.abs(h-prev)>.028)
+            obstacles.push(['park path',side,v])
+          if(v<=parkGate.to&&v>parkGate.to-.1&&Math.abs(h-low-parkGate.rise)>.01)obstacles.push(['park height',h,low])
+          if(v<6.26&&Math.abs(h-platform)>.001)obstacles.push(['stair foundation',v,h,platform])
+          prev=h
+        }
       }
       // Across from the Liceu, leave a walk up the five steps and
       // stop at the front door. Keep both adjoining garage gates shut.

@@ -192,7 +192,7 @@ export class Life {
     walk([107,-19],[106,5],7)
     walk([48,-7],[94,-6],7)
     walk([171.9,-322.2],[172.8,-359],5)
-    walk([166,-337.8],[178,-337.3],3)
+    walk([166.67,-341.625],[178.89,-340.45],3)
     walk([160,-257],[177,-257],3)
     for(const {frame,side,w,d} of this.city.fields){
       walk(frame.world(side*(w/2+2),-22),frame.world(side*(w/2+2),22),5)
