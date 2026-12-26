@@ -70,7 +70,10 @@ try{
   await pick('Neblina')
   assert(!(await capture(p,'fog')).equals(ink))
   await tab('time')
-  for(const [preset,time] of [['Hora de Curvelo','08:16'],['Amanhecer','06:40'],['Entardecer','17:19'],['Noite','20:00']]){
+  for(const [preset,time] of [
+    ['Hora de Curvelo','08:16'],['Meia-noite','00:00'],['Nascer do sol','06:30'],['Amanhecer','06:40'],
+    ['Meio-dia','12:00'],['Entardecer','17:19'],['Pôr do sol','17:30'],['Noite','20:00']
+  ]){
     await pick(preset)
     assert.equal(await p.locator('#photo-clock').innerText(),time)
   }

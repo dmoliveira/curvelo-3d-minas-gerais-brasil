@@ -1,31 +1,11 @@
 import * as T from 'three'
-import {getMoonIllumination,getMoonPosition,getPosition,getTimes} from 'suncalc'
-import {minutes} from './looks'
+import {getMoonIllumination,getMoonPosition,getPosition} from 'suncalc'
+import {lat,lon,localInstant,localClock} from './looks'
 
-const lat=-18.755,lon=-44.43
-const hours:Record<string,number>={'Madrugada':1,'Manhã':8,'Meio-dia':12,'Tarde':16,'Noite':20}
-const clock=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})
 const rad=Math.PI/180
 function direction({azimuth,altitude}:{azimuth:number,altitude:number}) {
   const a=azimuth*rad,h=altitude*rad
   return new T.Vector3(Math.sin(a)*Math.cos(h),Math.sin(h),-Math.cos(a)*Math.cos(h))
-}
-
-// Resolve the local day first, including the hours after UTC midnight.
-// At the two golden hours, keep the sun just above the horizon in every season.
-function localInstant(now:Date,time:string) {
-  if(time==='Hora de Curvelo')return now
-  if(time==='Amanhecer'||time==='Entardecer'){
-    const {sunriseEnd,sunsetStart}=getTimes(now,lat,lon,0,-180)
-    const dawn=time==='Amanhecer'
-    const event=dawn?sunriseEnd:sunsetStart
-    if(event)return new Date(event.getTime()+(dawn?8:-8)*60_000)
-  }
-  const minute=minutes(time)??(hours[time]??16)*60
-  const date=new Date(now)
-  date.setUTCHours(date.getUTCHours()-3)
-  date.setUTCHours(3,minute,0,0)
-  return date
 }
 
 export function lighting(now:Date,choice:string) {
@@ -39,9 +19,9 @@ export function lighting(now:Date,choice:string) {
   const moonlight=moon.altitude>0?getMoonIllumination(date).fraction:0
   const warm=new T.Color(0xffa26a).lerp(new T.Color(0xfff3d9),high)
   const sunColor=new T.Color(0x98bcff).lerp(warm,day)
-  const key=solar.altitude>0?sun.clone():lunar.clone()
+  const key=solar.altitude>-3?sun.clone():lunar.clone()
   key.y=Math.max(.085,key.y);key.normalize()
-  return {live,time:clock.format(date),day,high,key,moonlight,sun,lunar,sunColor}
+  return {live,time:localClock(date),day,high,key,moonlight,sun,lunar,sunColor}
 }
 
 export function skyDome(texture:T.Texture) {

@@ -69,7 +69,8 @@ body.photographing :is(.utilities,footer) {display:none}
 #photo-weather svg {width:29px;height:29px;stroke-width:1.5}
 #photo-weather [data-value=Sol] svg {color:#ffd187}
 #photo-weather [data-value=Chuva] svg,#photo-weather [data-value=Temporal] svg {color:#9ad4f4}
-#photo-time>div {display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#photo-time>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#photo-time [data-value="Hora de Curvelo"] {grid-column:span 2}
 #photo-time button {height:35px}
 .photo-range {display:flex;align-items:center;gap:12px;font-size:12px;font-variant-numeric:tabular-nums}
 #photo-mode input {max-width:none;width:100%;min-width:0;margin:0;height:30px;touch-action:pan-y}
@@ -125,7 +126,7 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-weather button {height:43px;flex-direction:row;gap:6px}
   #photo-weather svg {width:19px;height:19px}
   #photo-zoom {min-height:42px}
-  #photo-time>div {grid-template-columns:repeat(8,1fr);gap:3px}
+  #photo-time>div {grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
   #photo-time button {font-size:11px;height:29px}
   .photo-actions {padding-top:6px}
   .photo-actions button,.photo-actions button:not(.gold) {min-height:36px;flex-direction:row}
@@ -135,6 +136,6 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-style button {flex-direction:column;font-size:11px}
   #photo-style img {width:90%;height:32px}
   #photo-weather button {flex-direction:column;height:53px;gap:3px}
-  #photo-time>div {grid-template-columns:repeat(4,1fr)}
+  #photo-time>div {grid-template-columns:repeat(4,minmax(0,1fr))}
   .photo-actions button:not(.gold) {flex-direction:column}
 }

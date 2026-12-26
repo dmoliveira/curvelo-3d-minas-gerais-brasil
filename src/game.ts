@@ -59,6 +59,7 @@ export class Game {
   nextSky=0
   night=0
   private conditions=weather.Sol
+  private fixedTime='Tarde'
   room?:Room
   lastLamp:Pair=[Infinity,Infinity]
   lightDirection=new T.Vector3()
@@ -206,6 +207,7 @@ export class Game {
     const wet=rain>0,storm=rain>1,mist=look.weather==='Neblina'
     const {key,day,high,sun,lunar,moonlight,live,time,sunColor}=lighting(new Date(),look.time)
     const night=this.night=1-day
+    if(look===prefs&&!live)this.fixedTime=look.time
     this.nextSky=live?Date.now()+10000:Infinity
     el('clock').classList.toggle('live',live)
     el('clock').querySelector('span')!.textContent=time
@@ -366,9 +368,10 @@ export class Game {
     this.updateLanguage()
     el('era').onclick=()=>this.switchEra()
     el('clock').onclick=()=>{
-      prefs.time=prefs.time==='Hora de Curvelo'?'Tarde':'Hora de Curvelo'
+      prefs.time=prefs.time==='Hora de Curvelo'?this.fixedTime:'Hora de Curvelo'
       localStorage.setItem('curvelo-prefs',JSON.stringify(prefs))
-      this.light();this.hint(prefs.time==='Tarde'?'Tarde · 16:00':'Hora de Curvelo · ao vivo')
+      const time=this.light()
+      this.hint(prefs.time==='Hora de Curvelo'?'Hora de Curvelo · ao vivo':prefs.time===time?time:t(prefs.time)+' · '+time)
     }
     const interact=()=>{
       if(!this.active)return
