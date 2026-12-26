@@ -1,16 +1,12 @@
-import type {Building,Use} from './footprints'
-import type {Blocks,Pair} from './places'
+import {roof} from './survey.ts'
+import {miltonRoofs} from './miltonPlan.ts'
+import type {Blocks} from './places'
 
 // Reconcile the two roof surveys before making the map, collision walls
 // and near/distant meshes. Coordinates in this file are east/south metres.
 // Keep the original imported records and their source IDs available to QA.
-function roof(id:number,halfMetres:number,use:Use,fronts:number[],points:Pair[]):Building{
-  const centre=(i:number)=>Math.round(points.reduce((sum,p)=>sum+p[i],0)*100/points.length)
-  const x=centre(0),z=centre(1)
-  return [x,z,id,halfMetres,use,fronts,...points.flatMap(([u,v])=>[Math.round(100*u)-x,Math.round(100*v)-z])]
-}
-
 export const avenueRoofs=[
+  ...miltonRoofs,
   // The two low shutters at 117 occupy the missing west strip of MS 495
   // and OB 472. The three-storey block stops at a steel fence, leaving the
   // small tile roof behind it set back from the pavement.

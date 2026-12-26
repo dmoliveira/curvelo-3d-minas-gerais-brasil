@@ -16,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [10024,5.19],[13118,5.92],[6179,5.25], // single-storey tile roofs at the Santa Cruz fork
+  [15544,3.14],[-19941,3.43],[-5861,4.1],[-4232,3.5],[5256,4.45],
   [1214,5.086],[-9118,3.479],
   [214,6.978],[11836,7.22],[5619,7.847],
   [740,3.574], // one tiled storey below the brick party wall on Rua Uberaba

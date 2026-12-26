@@ -25,6 +25,7 @@ import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
+import {milton,miltonGrade} from './miltonPlan'
 import {Horizon,streetRange,skylineRange} from './horizon'
 import {fazendaCourt} from './fazenda'
 import {santoRoof} from './santoAntonio'
@@ -116,10 +117,10 @@ export function elevation(grid:number[][]):Ground {
   // step foundations and deck level without flattening the whole park.
   const altar=grade(...altarFrame.world(0,deck.start))
   const sanctuaryBase=grade(basilicaFrame.east,basilicaFrame.south)
-  const felicio=grade(140,-189)
+  const felicio=grade(140,-189),forkLevel=grade(milton.east,milton.south)
   const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
-    let h=grade(x,z)
+    let h=miltonGrade(x,z,grade(x,z),forkLevel)
     if(x>124&&x<323&&z> -852&&z< -682)
       h=jkFall(...basilicaFrame.local(x,z),h,sanctuaryBase)
     // The blend south of the Matriz used to put one door of Passo
