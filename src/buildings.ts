@@ -1,4 +1,5 @@
 import {firstCanopy,secondCanopy} from './largoYards'
+import {greenBalcony,greyGate} from './contria'
 import {platesShop} from './largoShops'
 import {palmHouse} from './indaiaHouse'
 import {indaiaCorner} from './indaiaCorner'
@@ -279,6 +280,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Two parts of the ochre facade have separate roof IDs. Render the
 // front wall once and add the second collision ring at its own centroid.
 const sideHouses=new Map([
+  [1654,greenBalcony],[6181,greyGate],
   [11440,platesShop],[8695,firstCanopy],[2227,secondCanopy],[brickId,indaiaCorner],[630,palmHouse],
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
   [-5861,cementHouse],[5256,endHouse],

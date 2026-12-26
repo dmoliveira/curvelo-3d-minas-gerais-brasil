@@ -103,6 +103,8 @@ try{
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
       largo.world(55.143,1.147),largo.world(66.692,1.052),largo.world(75.989,.874)])
+    testPath([largo.world(75.71,.794),largo.world(76.527,.391),largo.world(77.548,-.555),
+      largo.world(77.583,-11.492),largo.world(78.94,-15.916),largo.world(78.984,-24.314),largo.world(79.113,-36.894)])
     // Walk round the island on its parking side, past the cab
     // and through the gap between the trees and the long box.
     testPath([largoView.entry,largo.world(41.443,11.263),largo.world(78.222,11.255)])

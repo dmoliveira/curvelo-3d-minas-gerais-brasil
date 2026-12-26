@@ -53,7 +53,7 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   if(x<339||x>680||z< -1081||z> -738)return raw
   const [u,v]=milton.local(x,z)
   const fade=Math.max(0,(-60-u)/36,(u-43)/48,(v-13)/36,(-24-v)/36)
-  if(fade>=1&&u<18)return raw
+  if(fade>=1&&u<18&&(v<15||v>115||u< -137))return raw
   const slope=u< -37?-2.64+.049*(u+37):u< -6?-.284+.076*(u+6):
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
@@ -63,6 +63,20 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
     // frame runs uphill on Davi. Keep the long shop sills level.
     if(u<4&&v>2){
       const [a,c]=davi.local(x,z)
+      // Contria gains nearly three metres by the green balcony. Keep
+      // both sides of its mouth at the lower level of the parking lanes.
+      if(a< -58&&a> -144&&c> -8&&c<76){
+        const s=-a,d=12.552-c
+        const fall=Math.max(0,(70-s)/12,(s-117)/27,(d-9.539)/10.731,(-31-d)/32)
+        if(fall<1){
+          const along=level-3.848+.029*Math.max(0,78-s)-.0049*(s-78)
+          const slope=Math.max(0,-d-1.56)
+          const hill=(Math.min(24,slope)*.128+Math.max(0,slope-24)*.083)*
+            Math.min(1,Math.max(0,(114-s)/26))
+          const corner=along+hill+.006*(3.631-d)
+          main=corner+(main-corner)*fall*fall*(3-2*fall)
+        }
+      }
       const blend=Math.max(0,(a+25)/11,(-a-74)/19,(4-c)/7,(c-13)/15,(3-v)/1.4)
       if(blend<1){
         const h=level-.343+.074*(a+20)+.012*(c-6)-Math.min(0,a+62)*.043

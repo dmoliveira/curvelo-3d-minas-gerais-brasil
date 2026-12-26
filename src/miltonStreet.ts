@@ -1,4 +1,5 @@
 import {Matrix4} from 'three'
+import {contriaStreet} from './contria'
 import {largoStreet} from './largoStreet'
 import {oddStreet} from './largoYards'
 import {artPole,largo,shopPole,stopPole} from './largoPlan'
@@ -85,6 +86,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   indaiaStreet(b,ground,road,cement,earth,lawn,detail)
   oddStreet(b,ground,cement,lawn,detail)
   largoStreet(b,ground,road,earth,detail)
+  contriaStreet(b,ground,road,cement,lawn,detail)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
@@ -110,6 +112,9 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12]])
   const [px,pz]=largo.world(...shopPole)
   b.add('post',0x2861a6,px,ground(px,pz)+1.187,pz,.319,2.387,.319)
+  const [tx,tz]=largo.world(...artPole)
+  const sign=b.at(tx,ground(tx,tz)+.062,tz,largo.yaw+pi)
+  stop(sign.at(0,0,.15))
   const [dx,dz]=largo.world(...stopPole)
   stop(b.at(dx,ground(dx,dz)+.121,dz,largo.yaw+pi/2))
   for(const [i,[x,z,yaw]] of poles.entries()){

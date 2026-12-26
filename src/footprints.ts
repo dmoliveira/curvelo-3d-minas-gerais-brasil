@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate
   [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
   [1000001,11.75],[630,6.9], // exposed brick above the corner shop and the stepped roof on Indaiá
   [10024,5.19],[13118,5.92],[6179,5.25], // single-storey tile roofs at the Santa Cruz fork

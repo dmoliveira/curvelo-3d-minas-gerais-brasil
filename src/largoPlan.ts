@@ -13,18 +13,18 @@ export const frontTree:Pair=[22.321,1.937]
 export const bin:Pair=[21.708,1.886]
 export const stopPole:Pair=[15.482,2.218]
 export const shopPole:Pair=[43.531,1.943]
-export const artPole:Pair=[75.472,1.936]
-export const endTrees:Pair[]=[[70.923,1.683],[74.348,2.442]]
+export const artPole:Pair=[78.464,.607]
+export const endTrees:Pair[]=[[70.923,1.683],[77.207,1.327]]
 export const palmWall:Pair[]=[corner,[16.817,0],[29.947,0],[33.885,0]]
-export const wallTurn:Pair[]=[[45.435,0],[48.97,0],[56.148,0],[71.431,0],[75.856,.06],[76.116,-9.338]]
+export const wallTurn:Pair[]=[[45.435,0],[48.97,0],[56.148,0],[71.431,0],[75.856,.06],[76.116,-14.325]]
 export const orangeGate:Pair[]=[[38.148,0],[38.148,-4.573],[40.316,-4.573],[40.316,0]]
 export const oddKerb:Pair[]=[[13.77,2.64],[15.82,2.434],[20.66,2.372],[25.648,2.328],
   [29.72,2.312],[33.907,2.279],[41.674,2.29],[45.69,2.38],[49.11,2.47],
   [56.476,2.443],[70.693,2.4],[74.093,2.38],[75.788,2.324],[76.839,2.093],
   [77.942,1.547],[78.74,.808],[79.11,-.122],[79.31,-1.331],[79.32,-4.531]]
-export const oddWalk=[...oddKerb.slice().reverse(),...palmWall,...orangeGate,...wallTurn.slice(0,4),[76.108,-4.531] as Pair].map(xy)
+export const oddWalk=[...oddKerb.slice().reverse(),...palmWall,...orangeGate,...wallTurn.slice(0,5),[75.939,-4.531] as Pair].map(xy)
 export const plateLot:Pair[]=[[29.947,0],[33.885,0],[33.885,-12.348],[30.187,-12.348]]
-export const autoLot:Pair[]=[...wallTurn,[76.116,-14.325],[45.435,-14.325]]
+export const autoLot:Pair[]=[...wallTurn,[45.435,-14.325]]
 export const oddLots=[
   {ring:[...palmWall.slice(0,3),[29.947,-14.002] as Pair,[13.218,-14.002] as Pair].map(xy),safe:largo.world(24.734,1.141)},
   {ring:plateLot.map(xy),safe:largo.world(31.814,1.014)},
