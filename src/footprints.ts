@@ -22,6 +22,8 @@ export const reviewedHeights=new Map([
   [569,5.928],[1000003,5.012],[9015,9.127],[1125,5.217], // three façades at 201, 187 and 177 and the side awnings
   [17680,7.324],[14779,7.963],[13310,6.486], // 239 and the adjacent stepped roof at 229
   [17857,4.126],[1298,4.458],[4632,4.697], // grey gate at 210 and low return to Contria
+  [-11570,4.812],[5071,4.239],[-24989,13.721],[2130,10.358],[-20962,4.708],[16388,4.069],
+  [16468,5.119],[839,6.268],[4535,4.172],[12021,8.277], // houses and balconies on Dr. Márcio
   [1000002,4.5], // wings of the municipal creche above the worksite fence
   [13393,7.043], // open metal canopy behind the blue gate
   [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu

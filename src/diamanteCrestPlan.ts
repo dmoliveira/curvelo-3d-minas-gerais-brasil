@@ -65,7 +65,7 @@ export function crestSolids(solid:Solid){
 }
 
 export const onCrest=(a:number,c:number)=>a> -95.893&&a< -58.657&&c>109.583&&c<130.31||
-  a> -96.119&&a< -92.28&&c>128.19&&c<160.375
+  a> -96.119&&a< -92.28&&c>128.19&&c<=159.72
 
 const cap=(v:number)=>Math.max(0,Math.min(1,v))
 // The stepped kerb below the grey gate separates two driveways.
@@ -90,8 +90,7 @@ export function crestRise(a:number,c:number){
   const pavement=apron*(1-grey)+sill*grey
   const entrance=.154+.164*ramp-.122*recess-.071*garage*(1-ramp)
   const face=cap((129.924-c)/.709)*lip*(pavement*(1-high)+entrance*high)
-  const end=cap((160.48-c)/1.206)
-  const flank=side*end*.136*cap((c-127.822)/1.121)
+  const flank=side*.136*cap((c-127.822)/1.121)
   const west=Math.max(face*corner*cap((a+95.751)/.49),flank)
   const raised=west*skirt+Math.max(flank,face*cap((a+93.926)/1.084))*(1-skirt)
   return raised*(1-blend)+westRise(a,c)*blend

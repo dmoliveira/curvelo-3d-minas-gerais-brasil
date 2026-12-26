@@ -93,6 +93,17 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
       main=target+(main-target)*edge*edge*(3-2*edge)
     }
   }
+  // The signed dead end above 229 has a slight crest between the
+  // garage doors. Carry the carriageway grade through the tree line.
+  if(x>263&&x<391&&z> -1024&&z< -964){
+    const [a,c]=davi.local(x,z)
+    const edge=Math.max(0,(158-c)/12,(c-237)/14,(-109-a)/15,(a+88)/15)
+    if(edge<1){
+      const slope=.014*Math.min(0,c-163)-.013*Math.min(41,Math.max(0,c-163))+.007*Math.max(0,c-207)
+      const target=level+3.247+slope+.009*(a+98.482)
+      main=target+(main-target)*edge*edge*(3-2*edge)
+    }
+  }
   if(x<230||x>435||z> -826||z< -985)return main
   const [a,c]=davi.local(x,z)
   // Through the second T the fall along Diamante gives way to a

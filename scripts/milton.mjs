@@ -179,6 +179,21 @@ try{
     testPath([[-70.536,127.436],[-70.316,128.746],[-69.331,128.774],[-68.738,127.46]].map(upper))
     for(const p of [[-86.422,127.91],[-78.188,127.92],[-70.185,129.34],[-92.859,139.284]].map(upper))
       if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Open garage at Diamante',p)
+    // Continue past the stepped gates to the end of Dr. Márcio.
+    // The tree pits and bins pinch the opposite walks at different points.
+    testPath([[-94.536,150.256],[-93.749,152.231],[-93.627,153.766],[-93.921,155.264],
+      [-94.073,160.313],[-94.115,166.719],[-93.876,169.748],[-93.817,173.205],
+      [-93.82,176.254],[-93.879,179.093],[-94.171,187.462],[-94.051,194.811],
+      [-93.875,204.217],[-93.077,208.214],[-93.071,210.842],[-93.814,214.019],
+      [-93.433,221.612],[-93.285,232.19]].map(upper))
+    testPath([[-104.661,149.794],[-104.485,160.816],[-104.771,162.362],[-104.706,164.475],
+      [-104.634,168.251],[-104.678,171.728],[-104.813,173.966],[-104.931,175.071],
+      [-104.217,178.292],[-103.67,185.637],[-103.74,188.291],[-103.817,191.734],
+      [-104.156,199.352],[-104.414,201.248],[-103.807,204.229],[-103.845,210.127],
+      [-103.799,213.447],[-103.681,222.517],[-104.078,224.217],[-104.076,225.452]].map(upper))
+    testPath([[-99.416,126.553],[-99.13,162.818],[-98.878,190.367],[-98.46,213.461],[-98.331,232.463]].map(upper),false)
+    const {marcioLots}=await import('/src/marcioPlan.ts')
+    for(const lot of marcioLots)if(!clear(lot.safe))fail('Dr. Márcio recovery',lot.safe)
     // The wall on Contria has a narrow door and two pole bases.
     // Cross the road between the parked vehicles, then make the
     // turn around the planting at the corner of the stone garden.
@@ -339,6 +354,8 @@ try{
     g.travel(playView)
     for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow','diamanteCrest','contriaGarden'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
+    g.travel({name:'Rua Doutor Márcio de Carvalho Lopes',spawn:davi.world(-98.26,203.154),entry:davi.world(-98,229.38),pitch:0,custom:true})
+    if(!paving('marcio')?.children.length)fail('Missing paving on Dr. Márcio',g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)
     g.travel(playView)

@@ -25,7 +25,7 @@ function endSign(p:Batch){
     sign.letters(line,0x252321,0,.142-i*.139,.067,i===2?.295:.216,.108)
 }
 
-function basket(p:Batch,light:boolean){
+export function basket(p:Batch,light:boolean){
   const tint=light?0xc1c2bf:0x434844
   p.add('post',tint,0,.501,0,.077,1.074,.078)
   for(let j=0;j<4;j++){

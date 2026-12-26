@@ -1,6 +1,7 @@
 import {type Group,Matrix4} from 'three'
 import type {FixedGround} from './fixedGround'
 import {contriaGardenStreet} from './contriaGardenStreet'
+import {marcioStreet} from './marcioStreet'
 import {diamanteCrest} from './diamanteCrestStreet'
 import {deadEndSign} from './diamanteCrestPlan'
 import {diamanteRowStreet} from './diamanteRowStreet'
@@ -143,6 +144,11 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround
     })
     const [x,z]=upper(contriaStop)
     stop(b.at(x,ground(x,z)+.128,z,davi.yaw+pi))
+  }
+  if(near(...davi.world(-98,194),212)){
+    fixed.draw(group,'marcio',({road,cement,earth})=>{
+      marcioStreet(b,walls,ground,road,cement,earth,lights,near(...davi.world(-98,194),128))
+    })
   }
   if(near(...davi.world(-83,91),213)){
     fixed.draw(group,'contriaGarden',({road,cement})=>{

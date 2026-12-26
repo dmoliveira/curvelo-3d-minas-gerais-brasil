@@ -1,5 +1,6 @@
 import {onGarden,gardenSolids,gardenRise,gardenLot,shedLot,yardLot,loadingLot,gardenWalk,shedWalk} from './contriaGardenPlan.ts'
 import {onCrest,crestSolids,crestRise,crestLot,crestWalk} from './diamanteCrestPlan.ts'
+import {onMarcio,marcioSolids,marcioRise,marcioLots,marcioWalks} from './marcioPlan.ts'
 import {onSteps,stepSolids,stepRise,stepLots,lowerPaths} from './diamanteRowPlan.ts'
 import {onSchool,schoolLot,schoolRise,schoolSolids,northPaths} from './crechePlan.ts'
 import {westLots,westSolids,westRise,onWest,westPaths} from './indaiaWestPlan.ts'
@@ -59,7 +60,7 @@ export const forkApron:Pair[]=[
 ]
 export const forkWalk=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),
   davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587),...homeKerb.map(toWorld).reverse()]
-export const fencedLots=[...indaiaLots,...upperLots,...westLots,schoolLot,...stepLots,crestLot,gardenLot,shedLot,yardLot,loadingLot,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
+export const fencedLots=[...indaiaLots,...upperLots,...westLots,schoolLot,...stepLots,crestLot,...marcioLots,gardenLot,shedLot,yardLot,loadingLot,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
 
 function insideRing(ring:Pair[],x:number,z:number){
   let inside=false
@@ -90,7 +91,7 @@ export const onMilton=(x:number,z:number)=>{
   if(a< -12&&a> -81&&c>1&&c<26.81)return true
   if(a< -74&&a> -92&&c>10&&c<50.405||a< -87&&a> -119&&c>8&&c<40)return true
   if(nearLargo(u,v,-a,12.552-c)||a< -116&&a> -203&&c<72&&c> -53)return true
-  if(onGarden(a,c)||onCrest(a,c)||onSteps(a,c)||onSchool(a,c)||onWest(a,c)||onUpper(a,c)||a>2.76&&a<20&&c>17&&c<74.71)return true
+  if(onGarden(a,c)||onCrest(a,c)||onMarcio(a,c)||onSteps(a,c)||onSchool(a,c)||onWest(a,c)||onUpper(a,c)||a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
 
@@ -118,6 +119,10 @@ export function homeRise(x:number,z:number){
   }
   if(x<427&&z< -955){
     const [a,c]=davi.local(x,z)
+    if(onMarcio(a,c)&&(a< -99||c>159.72)){
+      const join=cap((c-150.421)/1.113)
+      return (1-join)*stepRise(a,c)+join*marcioRise(a,c)
+    }
     if(onSteps(a,c)&&(a>=-118.963||c>125.01)){
       const join=c<121&&a< -117.96?schoolRise(a,c):0
       return stepRise(a,c)+join
@@ -204,6 +209,7 @@ export function onMiltonPath(x:number,z:number){
   const [a,c]=davi.local(x,z)
   if(onGarden(a,c)&&(insideRing(gardenWalk,x,z)||insideRing(shedWalk,x,z)))return true
   if(onCrest(a,c)&&insideRing(crestWalk,x,z))return true
+  if(onMarcio(a,c)&&marcioWalks.some(ring=>insideRing(ring,x,z)))return true
   if(onSteps(a,c)&&lowerPaths.some(ring=>insideRing(ring,x,z)))return true
   if(onSchool(a,c)&&northPaths.some(ring=>insideRing(ring,x,z)))return true
   if(onWest(a,c))return westPaths.some(ring=>insideRing(ring,x,z))||onUpper(a,c)&&upperPaths.some(ring=>insideRing(ring,x,z))
@@ -220,6 +226,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   westSolids(solid)
   schoolSolids(solid)
   stepSolids(solid)
+  marcioSolids(solid)
   crestSolids(solid)
   gardenSolids(solid)
   oddSolids(solid)
