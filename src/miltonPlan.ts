@@ -23,6 +23,7 @@ function site(id:number,h:number,ring:Pair[],faces=[0],use:Use='h'){
 // The slim door of 130 precedes its own garage. At 94 a second entrance
 // rounds the bend. The next tiled veranda belongs to the side street.
 const edge=(u:number):Pair=>[u,wallLine(u)]
+const side=(u:number,c=0):Pair=>milton.local(...davi.world(u,c))
 export const miltonRoofs=[
   site(5256,4.45,[edge(-50.86),edge(-39.15),[-39.94,-37.58],[-45.28,-37.4],[-45.18,-33.48],[-51.13,-33.13]]),
   site(-5861,4.1,[edge(-39.15),edge(-27.32),[-27.52,-14.67],[-39.31,-14.03]]),
@@ -32,7 +33,16 @@ export const miltonRoofs=[
   site(10024,5.19,[edge(wall130.left),edge(wall130.right),[-3.63,-36.91],[-8.92,-36.54],[-9.12,-39.7],[-14.41,-39.1],
     [-13.64,-33.55],[-13.29,-21.82],[-14.96,-21.73]]),
   site(13118,5.92,[edge(wall130.right),edge(.8),bend,[21.06,-14.42],[15.21,-31.56],[6.91,-30.9],[6.7,-32.99],[-1.93,-32.21]],[0,1,2]),
-  site(6179,5.25,[[21.06,-14.42],[41.28,-22.82],[35.74,-39.45],[18.89,-32.7],[23.2,-22.4]]),
+  site(6179,5.25,[[21.06,-14.42],side(34.07),side(34.07,-17.583),[18.89,-32.7],[23.2,-22.4]]),
+  // The two high openings at 56 sit under the same parapet. Next is
+  // the low tiled overhang at 44, an open forecourt, then the balcony at 18.
+  site(14371,8.29,[side(34.07),side(45.89),side(45.89,-4.14),side(45.89,-34.88),side(40.47,-34.79),
+    side(40.47,-29.83),side(34.07,-29.83),side(34.07,-17.583)]),
+  site(484,5.1,[side(45.89),side(59.42),side(59.42,-18.75),side(59.42,-21.15),side(47.72,-20.58),
+    side(47.72,-4.14),side(45.89,-4.14)]),
+  site(9661,4.46,[side(59.42),side(63.34),side(63.34,-3.85),side(70.09,-3.85),
+    side(70.09,-12.22),side(70.09,-14.22),side(65.32,-14.22),side(65.32,-18.75),side(59.42,-18.75)],[0,2]),
+  site(5876,6.47,[side(70.09),side(77.734),side(77.734,-12.22),side(70.09,-12.22),side(70.09,-3.85)]),
 ]
 
 // The coarse elevation grid tilts the whole fork across the road.
@@ -42,12 +52,20 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   if(x<339||x>680||z< -1081||z> -738)return raw
   const [u,v]=milton.local(x,z)
   const fade=Math.max(0,(-60-u)/36,(u-43)/48,(v-13)/36,(-24-v)/36)
-  if(fade>=1)return raw
+  if(fade>=1&&u<18)return raw
   const slope=u< -37?-2.64+.049*(u+37):u< -6?-.284+.076*(u+6):
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
-  const t=fade*fade*(3-2*fade)
-  return (level+rise)*(1-t)+raw*t
+  const main=fade>=1?raw:level+rise+(raw-level-rise)*fade*fade*(3-2*fade)
+  if(u<18)return main
+  // Uphill to JK. Door sills stay level across the short driveways.
+  // The yard on the far side rises separately toward the avenue.
+  const [a,c]=davi.local(x,z)
+  const f=Math.max(0,(31-a)/14,(a-91)/25,(c-11)/18,(-4-c)/19)
+  if(f>=1)return main
+  const side=level+.448+a*.0416+Math.max(0,a-47)*.017+Math.max(0,a-73)*.018+
+    c*.012+Math.max(0,c-11)*.048
+  return side+(main-side)*f*f*(3-2*f)
 }
 
 // Both arrivals are on the public side. The entrance marker is offset

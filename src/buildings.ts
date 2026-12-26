@@ -1,3 +1,4 @@
+import {workshop,goldenGarage,roseVeranda,blueBalcony} from './daviHouses'
 import {cementHouse,endHouse,ochreHouse,gardenHouse} from './miltonHouses'
 import {avenue130,forkHouse} from './miltonCorner'
 import {jkBlock} from './jkBlock'
@@ -271,7 +272,8 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // front wall once and add the second collision ring at its own centroid.
 const sideHouses=new Map([
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
-  [-5861,cementHouse],[5256,endHouse]
+  [-5861,cementHouse],[5256,endHouse],
+  [14371,workshop],[484,goldenGarage],[9661,roseVeranda],[5876,blueBalcony]
 ])
 
 // Use one shell for the map, collision edges, pitched eaves and street bays.

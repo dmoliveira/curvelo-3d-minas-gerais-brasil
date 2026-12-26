@@ -131,10 +131,10 @@ export function gardenHouse(batch:Batch,ground:Ground,detail:boolean){
   const butter=0xfff4dc,ink=0x303333
   wall(b,10.931,11.523,2.409,butter)
   wall(b,14.472,27.629,2.653,butter)
-  wall(b,31.065,32.895,2.653,butter)
+  wall(b,31.065,34.07,2.653,butter)
   wall(b,27.629,31.065,2.653,butter,2.369,.757)
   b.box(0xfff5dc,11.238,2.38,-.146,.741,.118,.488)
-  b.box(0xfff4d5,23.679,2.661,-.145,18.59,.152,.439)
+  b.box(0xfff4d5,24.267,2.661,-.145,19.765,.152,.439)
   wall(b.at(0,0,-.697),11.451,14.51,2.034,ink)
   for(const x of [11.491,14.48])b.add('wall',butter,x,.242,-.429,.136,4.088,.923)
   b.box(ink,12.986,.663,-.596,2.897,2.899,.133)

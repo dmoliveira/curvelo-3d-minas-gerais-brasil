@@ -32,11 +32,13 @@ export function stopPaint(b:Batch,ground:Ground,[x,z]:Pair,yaw:number,w=3.221){
 function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:boolean){
   const line=homeKerb.map(toWorld)
   const foot:Ground=(x,z)=>ground(x,z)+homeRise(x,z)
-  const back=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),davi.world(0,-.171),davi.world(32.864,-.171)]
+  const back=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587)]
   cement.patch([...back,...line.slice().reverse()].map(centimetres),foot,.002,.64)
   // Both turning movements share the same apron. Keep tar below the
   // concrete, including the narrow wedge in front of the rounded trees.
-  const edge:Pair[]=[[-60,-10],[-53.17,-9.5],...homeKerb,[47,-22.7],[46,-14.65],
+  const edge:Pair[]=[[-60,-10],[-53.17,-9.5],...homeKerb,
+    ...[[94.28,-2.511],[98.826,13.775],[91.95,13.494],[90.13,10.619],[89.506,10.142],
+      [87.291,9.736],[42.218,9.931],[29.77,9.684]].map(([a,c])=>milton.local(...davi.world(a,c))),
     [30,-8.52],[29,-3.16],[12,1.21],[1,3.1],[-14,7.54],[-17,3.137],[-56,4.353]]
   road.patch(edge.map(toWorld).map(centimetres),ground,.024,1.32)
   if(!detail)return
@@ -49,7 +51,8 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
       const [a,c]=at(j+.5),k=ground(a,c)
       const slope=ground(...at(j+1))-ground(...at(j))
       const [p]=homes.local(a,c),[r]=davi.local(a,c)
-      const cut=p> -45&&p< -41||p> -31.16&&p< -24||p> -6.803&&p< -2.96||p> -2.463&&p<1.025||r>11.06&&r<14.71
+      const cut=p> -45&&p< -41||p> -31.16&&p< -24||p> -6.803&&p< -2.96||p> -2.463&&p<1.025||r>11.06&&r<14.71||
+        r>34.55&&r<37.31||r>40.64&&r<45.4||r>56.08&&r<63.346
       const w=Math.hypot(l/n,slope),roll=Math.atan2(slope,l/n),part=b.at(a,k,c,yaw)
       part.box(j%3?0xd6d1c1:0xebe4db,0,cut?-.018:.047,0,w-.013,.172,.168,0,roll)
       part.box(0x877e74,0,.024,.223,w+.01,.031,.314,0,roll)
@@ -57,15 +60,17 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
     }
   }
   for(let x=-49.5;x<5.1;x+=1.41)joint(...homes.world(x,.072),...homes.world(x,3.242+x*.017),.013,0x807669,.007)
-  for(let u=0;u<32;u+=1.61)joint(...davi.world(u,.06),...davi.world(u,1.908),.014,0x776e65,.01)
+  for(let u=0;u<84;u+=1.61)joint(...davi.world(u,.06),...davi.world(u,Math.min(1.857,2.1-u*.007)),.014,0x776e65,.01)
   for(const v of [-1,1]){
     const line=(x:number)=>milton.world(x,-.894-x*.027+v*.141)
     stripe(...line(-51.23),...line(-16.93),.112,yellow,.047)
     for(let u=-15.97;u<23;u+=2.95)stripe(...line(u),...line(u+1.118),.117,yellow,.049)
-    stripe(...davi.world(8.22,5.778+.145*v),...davi.world(39.46,5.778+.145*v),.118,yellow,.05)
+    stripe(...davi.world(8.22,5.778+.145*v),...davi.world(89.303,5.778+.145*v),.118,yellow,.05)
   }
   stripe(...davi.world(8.22,2.156),...davi.world(8.22,5.534),.224,chalk,.05)
   stopPaint(b,ground,davi.world(9.867,3.875),davi.yaw+pi/2,3.145)
+  stripe(...davi.world(89.31,5.844),...davi.world(89.75,9.684),.217,chalk,.051)
+  stopPaint(b,ground,davi.world(87.177,7.698),davi.yaw-pi/2,3.164)
 }
 
 export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,lights:Pair[],detail:boolean){
@@ -98,7 +103,8 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   }
   for(const [u,v,angle,tint] of homeCars){
     const [x,z]=milton.world(u,v),p=b.at(x,ground(x,z)+.052,z,milton.yaw+angle-pi/2)
-    const h=ground(...milton.world(u+1.3,v))-ground(...milton.world(u-1.3,v))
+    const du=1.3*Math.cos(angle),dv=-1.3*Math.sin(angle)
+    const h=ground(...milton.world(u+du,v+dv))-ground(...milton.world(u-du,v-dv))
     p.transform.multiply(new Matrix4().makeRotationX(Math.atan2(h,2.6)))
     car(p,tint,false)
   }

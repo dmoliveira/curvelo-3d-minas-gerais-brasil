@@ -88,7 +88,8 @@ try{
     }
     testPath([homes.world(-50.447,1.23),homes.world(-15.121,1.22),homes.world(-10.04,1.34),
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
-      davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873)])
+      davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),
+      davi.world(55.673,1.023),davi.world(67.197,.768),davi.world(79.538,.764),davi.world(85.888,.773)])
     return {samples,legs}
   })
   assert.deepEqual(errors,[])
