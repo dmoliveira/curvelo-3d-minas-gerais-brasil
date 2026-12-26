@@ -1,3 +1,11 @@
+import {schoolView} from './crechePlan.ts'
+import {playView} from './playPlan.ts'
+import {fieldView} from './fieldPlan.ts'
+import {somView} from './somPlan.ts'
+import {largoView} from './largoParking.ts'
+import {arenaView} from './arenaPlan.ts'
+import {miltonViews} from './miltonPlan.ts'
+import {frontage} from './survey.ts'
 import {inCourtyard,northCurb,northPath,shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
 import {halfNave,incline,rampDoor,rampName,stairDoor,stair,stairName} from './basilicaPlan.ts'
 import {arcade,oldTree,deck,lane,squareJunction,platformName,rampName as plazaRamp} from './plazaPlan.ts'
@@ -8,18 +16,7 @@ import {avenueRoofs} from './avenuePlan.ts'
 import {outline} from './footprints.ts'
 import type {Pair,Streets,Viewpoint} from './places'
 
-// Ground control in local metres from the supplied ways.geojson. Two points
-// on the front edge, left to right as seen from the street, fix the heading.
-// Depth is the distance from that edge to the model's local origin.
-export function frontage([x,z]:Pair,[u,v]:Pair,depth:number,center=.5){
-  const yaw=Math.atan2(z-v,u-x),c=Math.cos(yaw),s=Math.sin(yaw)
-  const east=x+(u-x)*center-depth*s,south=z+(v-z)*center-depth*c
-  return {
-    east,south,yaw,
-    world:(a:number,b:number):Pair=>[east+a*c+b*s,south-a*s+b*c],
-    local:(a:number,b:number):Pair=>[(a-east)*c-(b-south)*s,(a-east)*s+(b-south)*c]
-  }
-}
+export {frontage}
 // East side of Praça Voluntários da Pátria. A present-day gate encloses
 // the two front gardens. Map pins and arrivals must stay on the public side.
 export const basilicaFrame=frontage([109.63,-722.44],[131.7,-727.19],21) // w550186474
@@ -569,7 +566,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,...basilicaEntries,
-    ...(modern?[taxiView,...gardenViews,...plazaViews]:[]),
+    ...(modern?[taxiView,...gardenViews,...plazaViews,...miltonViews,arenaView,largoView,somView,fieldView,playView,schoolView]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({

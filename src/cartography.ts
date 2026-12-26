@@ -1,3 +1,23 @@
+import {bankTrees,pastureTrees} from './policenaLots'
+import {villaWalk,courtWalk,policenaRoad,villaTrees,brickTrees,yardTrees} from './policenaPlan'
+import {gymTrees,gymWalk,playMat} from './playPlan'
+import {apronTrees,rimWalk,upperLane,vergeTrees} from './largoApron'
+import {bridgeRoad,bridgeWalks,palms as creekPalms,streamTrees} from './bridgePlan'
+import {pitch,pitchOutline,pitchLines,fieldRoad,fieldWalk,fieldTrees,fieldBack} from './fieldPlan'
+import {daviWalk,daviDrive} from './daviEndPlan'
+import {somId,chapel,court as somCourt,churchWalk,gasTree,lowTree,shadeRow} from './somPlan'
+import {along,contriaWalk,contriaRoad} from './contriaPlan'
+import {lowerAvenue,truckPlaza,islandRing,daviLane,tipApron,islandTrees,saplings} from './largoParking'
+import {largo,oddWalk,endTrees,frontTree} from './largoPlan'
+import {westPaths,westStreet,westTrees,brushTrees} from './indaiaWestPlan'
+import {diamanteRoad,upper,upperPaths,smallPalms,upperTrees} from './diamantePlan'
+import {schoolId,schoolTrees,northPaths,northPaving} from './crechePlan'
+import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
+import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
+import {lowerStreet,lowerPaths,cornerPalms} from './diamanteRowPlan'
+import {milton,davi} from './miltonPlan'
+import {drive,triangle,washTrees} from './washPlan'
+import {fencedLots,forkWalk,forkApron,toWorld,homeSolids,onMiltonPath,onMilton,homeTrees} from './miltonWalk'
 import {altarPark,deck,stageBarriers,parkObstacles,court,walks,grove} from './plazaPlan'
 import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
@@ -42,6 +62,19 @@ export class Cartography {
   footpaths=new Path2D()
   palms=new Path2D()
   pitches=new Path2D()
+  campo=new Path2D()
+  coveredPitch=new Path2D()
+  somHall=new Path2D()
+  coveredLines=new Path2D()
+  serviceDrive=new Path2D()
+  forkTrees=new Path2D()
+  forkRoad=new Path2D()
+  forkPaths=new Path2D()
+  playArea=new Path2D()
+  largoPaving=new Path2D()
+  largoIsland=new Path2D()
+  forkLots=new Path2D()
+  newRoofs=new Path2D()
   recreation=new Path2D()
   markings=new Path2D()
   parking=new Path2D()
@@ -72,6 +105,51 @@ export class Cartography {
       p.rect(-w/2,-d/2,w,d)
       this.furniture.addPath(p,new DOMMatrix().translate(x,z).rotate(-yaw*180/Math.PI))
     }
+    homeSolids(solid)
+    const append=(area:Path2D,ring:Pair[])=>{
+      area.moveTo(...ring[0])
+      for(const p of ring.slice(1))area.lineTo(...p)
+      area.closePath()
+    }
+    for(const {ring} of fencedLots)append(this.forkLots,ring)
+    append(this.playArea,playMat)
+    append(this.largoPaving,truckPlaza)
+    append(this.largoPaving,upperLane)
+    append(this.somHall,chapel.map(along))
+    append(this.largoIsland,islandRing)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,northPaving,lowerStreet,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,...northPaths,...lowerPaths,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
+    for(const [[x,z],r] of [...brushTrees.map(([a,c,,w])=>[davi.world(a,c),w*.45] as const),...westTrees.map((p,i)=>[upper(p),i?3.3:1.454] as const),...cornerPalms.map(p=>[upper(p),1.159] as const),...smallPalms.map(p=>[upper(p),.867] as const),...upperTrees.map((p,i)=>[upper(p),i<2?4:2.113] as const),[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
+      this.forkTrees.moveTo(x+r,z)
+      this.forkTrees.arc(x,z,r,0,Math.PI*2)
+    }
+    append(this.campo,pitchOutline)
+    for(const path of pitchLines){
+      this.coveredLines.moveTo(...path[0])
+      for(const p of path.slice(1))this.coveredLines.lineTo(...p)
+    }
+    this.coveredLines.moveTo(pitch.east+9.15,pitch.south)
+    this.coveredLines.arc(pitch.east,pitch.south,9.15,0,2*Math.PI)
+    for(const p of envelope)this.coveredPitch.lineTo(...arena.world(...p))
+    this.coveredPitch.closePath()
+    this.coveredLines.moveTo(...arena.world(...pitchCorners[0]))
+    for(const p of pitchCorners.slice(1))this.coveredLines.lineTo(...arena.world(...p))
+    this.coveredLines.closePath()
+    this.coveredLines.moveTo(...arena.world(-9.39,0))
+    this.coveredLines.lineTo(...arena.world(9.39,0))
+    this.coveredLines.moveTo(arena.east+2.84,arena.south)
+    this.coveredLines.arc(arena.east,arena.south,2.84,0,Math.PI*2)
+    for(const p of triangle)this.grass.lineTo(...davi.world(...p))
+    this.grass.closePath()
+    for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
+    this.serviceDrive.closePath()
+    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[davi,schoolTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],[milton,creekPalms],[milton,streamTrees],[milton,apronTrees],[milton,vergeTrees],[milton,gymTrees],
+      [milton,villaTrees],[milton,brickTrees],[milton,yardTrees],[milton,bankTrees],[milton,pastureTrees]] as const)
+      for(const [u,v,,d] of row){
+        const [x,z]=frame.world(u,v)
+        this.forkTrees.moveTo(x+d/2,z)
+        this.forkTrees.arc(x,z,d/2,0,Math.PI*2)
+      }
     for(const [a,c,w,d] of parkObstacles)solid(...diagonal.world(a,c),diagonal.yaw,w,d)
     const courtPath=new Path2D()
     for(const [a,c] of court)courtPath.lineTo(...diagonal.world(a,c))
@@ -148,7 +226,8 @@ export class Cartography {
       this.memorials.addPath(block,new DOMMatrix().translate(...at).rotate(-yaw*180/Math.PI))
     }
     for(const p of island)this.median.lineTo(...p)
-    for(const p of border)this.grass.lineTo(...p)
+    this.grass.moveTo(...border[0])
+    for(const p of border.slice(1))this.grass.lineTo(...p)
     this.median.closePath()
     this.grass.closePath()
     this.footpaths.moveTo(...crossPath[0])
@@ -173,7 +252,7 @@ export class Cartography {
     for(const [cell,crowns] of Object.entries(blocks.canopy)){
       const tile=new Path2D()
       for(const [x,z,,d] of crowns){
-        if(inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5)||jkGarden(...basilicaFrame.local(x+.5,z+.5))||jkFrontage(...basilicaFrame.local(x+.5,z+.5)))continue
+        if(onMilton(x+.5,z+.5)||inSquare(x+.5,z+.5)||inGrove(x+.5,z+.5)||jkGarden(...basilicaFrame.local(x+.5,z+.5))||jkFrontage(...basilicaFrame.local(x+.5,z+.5)))continue
         tile.moveTo(x+.5+d/20,z+.5)
         tile.arc(x+.5,z+.5,d/20,0,2*Math.PI)
       }
@@ -287,7 +366,7 @@ export class Cartography {
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
-        if(canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
+        if(record[2]===arenaId||record[2]===somId||canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
         if(record[2]===2408){
           // The upper storey covers the parking and the pedestrian
           // approach. Keep the tiled walk available for a map pin.
@@ -304,7 +383,7 @@ export class Cartography {
           this.sites.closePath()
           continue
         }
-        const p=modelRoofs.has(record[2])?this.sites:tile
+        const p=record[2]===brickId||record[2]===schoolId?this.newRoofs:modelRoofs.has(record[2])?this.sites:tile
         const points=outline(record)
         p.moveTo(points[0].x,points[0].y)
         for(let i=1;i<points.length;i++)p.lineTo(points[i].x,points[i].y)
@@ -318,6 +397,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
+    if(prefs.era==='Hoje'?(inside(this.forkLots)||inside(this.newRoofs)):(inside(this.coveredPitch)||inside(this.somHall)))return true
     if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||inside(this.furniture)||outsideGate(x,z)))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
@@ -327,7 +407,7 @@ export class Cartography {
     return false
   }
   openSpace([x,z]:Pair){
-    if(prefs.era==='Hoje'&&eastPavement(x,z))return true
+    if(prefs.era==='Hoje'&&(onMiltonPath(x,z)||this.probe.isPointInPath(this.largoPaving,x,z)||this.probe.isPointInPath(this.largoIsland,x,z)||this.probe.isPointInPath(this.serviceDrive,x,z)||eastPavement(x,z)))return true
     return [this.parks,this.plaza,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
   }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){
@@ -357,6 +437,17 @@ export class Cartography {
         if(tile)ctx.fill(tile)
       }
     }
+    if(prefs.era==='Hoje'){
+      ctx.fillStyle=mini?'#566c5d':'#40554b';ctx.fill(this.newRoofs)
+      ctx.fillStyle='#7b8754';ctx.fill(this.campo)
+      ctx.fillStyle='#3b795a';ctx.fill(this.coveredPitch)
+      ctx.fillStyle='#977c59';ctx.fill(this.somHall)
+      if(scale>.55)stroke(this.somHall,'#e6cb92',.91/scale)
+      if(scale>=.55)stroke(this.coveredLines,'#ccdeaf',.84/scale)
+    }else{
+      ctx.fillStyle=mini?'#566c5d':'#40554b'
+      ctx.fill(this.coveredPitch);ctx.fill(this.somHall)
+    }
     stroke(this.grounds,'#a0936e',.85/scale)
     ctx.fillStyle='#386d52';ctx.fill(this.pitches)
     stroke(this.pitches,'#80ac8e',.8/scale)
@@ -376,8 +467,16 @@ export class Cartography {
     // Several mapped grass islands are narrower than the estimated road width.
     ctx.fillStyle='#477b53';ctx.fill(this.lawns)
     if(prefs.era==='Hoje'){
+      ctx.fillStyle='#a0a991';ctx.fill(this.forkRoad)
+      ctx.fillStyle='#72796f';ctx.fill(this.largoPaving)
+      ctx.fillStyle='#566765';ctx.fill(this.playArea)
+      stroke(this.playArea,'#e9ce98',Math.max(.198,.776/scale))
+      ctx.fillStyle='#b6b099';ctx.fill(this.largoIsland)
+      if(scale>=.55){ctx.fillStyle='#b2a990';ctx.fill(this.forkPaths)}
       ctx.fillStyle='#bda984';ctx.fill(this.median)
       ctx.fillStyle='#558357';ctx.fill(this.grass)
+      ctx.fillStyle='#7e806d';ctx.fill(this.serviceDrive)
+      if(scale>=.55){ctx.fillStyle='#397457';ctx.fill(this.forkTrees)}
       stroke(this.footpaths,'#bda984',1.02)
       ctx.beginPath()
       ctx.arc(...centenary.at,centenary.radius,0,2*Math.PI)

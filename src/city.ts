@@ -1,3 +1,5 @@
+import {Surface} from './surface'
+import {FixedGround} from './fixedGround'
 import {lowerPavement} from './jkBlock'
 import {jkCafe} from './jkRestaurants'
 import {courtyard} from './jkCourtyard'
@@ -25,6 +27,11 @@ import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
+import {campo} from './field'
+import {channelDepth} from './bridgePlan'
+import {miltonStreet} from './miltonStreet'
+import {homeRise,onMilton} from './miltonWalk'
+import {milton,miltonGrade} from './miltonPlan'
 import {Horizon,streetRange,skylineRange} from './horizon'
 import {fazendaCourt} from './fazenda'
 import {santoRoof} from './santoAntonio'
@@ -53,7 +60,7 @@ import {inGarden} from './centenaryPlan'
 import {domPedroStreet,retailWalk,retailKerb,retailTrees} from './domPedroStreet'
 import {sicaStreet,clinicTree,sicaFootway} from './sicaStreet'
 import {squareLane,storefrontTrees} from './squareLane'
-import {streetTree} from './streetTree'
+import {palm,streetTree} from './streetTree'
 import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
 import {parishRank} from './matrizRank'
 import {matrizGarden,parishTrees,gardenCorner} from './matrizGarden'
@@ -77,6 +84,8 @@ import {coach,car} from './motor'
 import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
+
+export {Surface} from './surface'
 
 const foundations=[
   [-21,1248,12,21],
@@ -103,10 +112,23 @@ export function elevation(grid:number[][]):Ground {
   }
   // Match the level of City Hall at the foot of the longer steps.
   const hallBase=sample(157,-270)
-  const flats=foundations.map(([x,z,w,d,north=d])=>[x,z,w,d,sample(x,z),north])
+  // Only nearby foundations can contribute to the 56 m blend. Preserve
+  // their original order where two terraces have overlapping slopes.
+  const sector=(x:number)=>Math.floor(x/128)
+  const flats=new Map<number,number[][]>()
+  for(const [x,z,w,d,north=d] of foundations){
+    const foundation=[x,z,w,d,sample(x,z),north]
+    for(let a=sector(x-w-56);a<=sector(x+w+56);a++)for(let b=sector(z-north-56);b<=sector(z+d+56);b++){
+      const key=a+b*65536
+      const list=flats.get(key)
+      if(list)list.push(foundation)
+      else flats.set(key,[foundation])
+    }
+  }
   const grade:Ground=(x,z)=>{
     let h=sample(x,z)
-    for(const [u,v,w,d,target,north] of flats) {
+    const nearby=flats.get(sector(x)+sector(z)*65536)
+    if(nearby)for(const [u,v,w,d,target,north] of nearby) {
       const dist=Math.max(Math.abs(x-u)-w,z-v-d,v-z-north)
       if(dist<56)h=T.MathUtils.lerp(target,h,T.MathUtils.smoothstep(dist,0,56))
     }
@@ -116,10 +138,10 @@ export function elevation(grid:number[][]):Ground {
   // step foundations and deck level without flattening the whole park.
   const altar=grade(...altarFrame.world(0,deck.start))
   const sanctuaryBase=grade(basilicaFrame.east,basilicaFrame.south)
-  const felicio=grade(140,-189)
+  const felicio=grade(140,-189),forkLevel=grade(milton.east,milton.south)
   const bandstand=grade(...coretoCentre),gate=grade(165.827,-340.682)
   return (x,z)=>{
-    let h=grade(x,z)
+    let h=miltonGrade(x,z,grade(x,z),forkLevel)
     if(x>124&&x<323&&z> -852&&z< -682)
       h=jkFall(...basilicaFrame.local(x,z),h,sanctuaryBase)
     // The blend south of the Matriz used to put one door of Passo
@@ -146,20 +168,6 @@ export function elevation(grid:number[][]):Ground {
   }
 }
 const sides=[-1,1]
-function palm(b:Batch,h:number){
-  for(let i=0;i<14;i++) {
-    b.add('post',i%2?0x95816a:0x897359,0,h*(i+.5)/14,0,.36-i*.005,h/14+.01,.36-i*.005)
-    b.add('post',0x5d5844,0,h*i/14,0,.392-i*.005,.037,.392-i*.005)
-  }
-  const top=b.at(0,h,0)
-  const scale=clamp(.55+h*.074,.72,1.18)
-  top.add('ball',0x666837,0,-.11,0,.52,.77,.52)
-  for(let i=0;i<18;i++){
-    const angle=(i/17)**1.5*1.56+.03
-    const green=[0x446837,0x668647,0x869c43][Math.floor(i/6)]
-    top.add('frond',green,0,.02,0,scale*(.95+.06*Math.cos(i*8)),scale,scale,i*2.4+h,angle,.19*Math.sin(i*7))
-  }
-}
 // Height is the top of the crown. Keep trunks, forks and the layered
 // foliage on the same axes at both levels of detail.
 function tree(b:Batch,h:number,flower:boolean,seed:number,d=h*1.03,near=true,clearance=0){
@@ -248,7 +256,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
-    if(northWalk(px,pz)||inSquare(px,pz)||retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
+    if(onMilton(px,pz)||northWalk(px,pz)||inSquare(px,pz)||retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
@@ -542,60 +550,12 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,z,1.3,1.3)
   }
 }
-export class Surface {
-  vertices:number[]=[]
-  uv:number[]=[]
-  indices:number[]=[]
-  // Sample inside the actual park/lake boundary. Split long triangular faces
-  // until their interiors follow the same terrain grid as the nearby streets.
-  patch(points:Pair[],ground:Ground,offset:number,step=8) {
-    const ring=points.map(([x,z])=>new T.Vector2(x/100,z/100))
-    const tri=(a:T.Vector2,b:T.Vector2,c:T.Vector2)=>{
-      const ab=a.distanceToSquared(b),ac=a.distanceToSquared(c),bc=b.distanceToSquared(c)
-      if(Math.max(ab,ac,bc)>step*step) {
-        if(bc>ab&&bc>=ac)return tri(b,c,a)
-        if(ac>ab)return tri(c,a,b)
-        const m=a.clone().lerp(b,.5)
-        tri(a,m,c);tri(m,b,c)
-      }else{
-        const index=this.vertices.length/3
-        for(const p of [a,b,c]){
-          this.vertices.push(p.x,ground(p.x,p.y)+offset,p.y)
-          this.uv.push(p.x,-p.y)
-        }
-        this.indices.push(index+2,index+1,index)
-      }
-    }
-    for(const [a,b,c] of T.ShapeUtils.triangulateShape(ring,[]))tri(ring[a],ring[b],ring[c])
-  }
-  // All slabs sample the same height field, including at tile boundaries.
-  grid(x:number,z:number,w:number,d:number,angle:number,offset:number,ground:Ground,step=4) {
-    const n=Math.ceil(w/step),m=Math.ceil(d/step)
-    const cos=Math.cos(angle),sin=Math.sin(angle)
-    for(let j=0;j<=m;j++)for(let i=0;i<=n;i++) {
-      const a=w*(i/n-.5),b=d*(j/m-.5)
-      const px=x+cos*a+sin*b,pz=z-sin*a+cos*b
-      const k=this.vertices.length/3
-      this.vertices.push(px,ground(px,pz)+offset,pz)
-      this.uv.push(px,-pz)
-      if(i&&j)this.indices.push(k-n-2,k-1,k,k-n-2,k,k-n-1)
-    }
-  }
-  mesh(mat:T.Material) {
-    const geo=new T.BufferGeometry()
-    geo.setAttribute('position',new T.Float32BufferAttribute(this.vertices,3))
-    geo.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-    geo.setIndex(this.indices);geo.computeVertexNormals()
-    const mesh=new T.Mesh(geo,mat)
-    mesh.receiveShadow=true
-    return mesh
-  }
-}
 export class City {
   links:Link[]=[]
   near:Link[]=[]
   scenery=new T.Group()
   private horizon=new Horizon()
+  private fixed:FixedGround
   private doorMotion?: (x:number,z:number)=>void
   private meadow:Meadow
   walls=new Walls()
@@ -610,6 +570,7 @@ export class City {
   ground:Ground
   lakes:ReturnType<typeof basin>[]
   constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,sample:Ground) {
+    this.fixed=new FixedGround(m)
     grassyBanks(m.cover,atlas)
     this.meadow=new Meadow(m.land,m.waterTime)
     this.lakes=atlas.parks.filter(([wet])=>wet).map(([,ring])=>basin(ring,sample))
@@ -646,7 +607,7 @@ export class City {
       if(height>0)return this.ground(x,z)-stageFall(c)+height
     }
     if(this.era==='Hoje'&&inBooth(x,z))return this.ground(x,z)+.117
-    return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0))
+    return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z)+homeRise(x,z):0))
   }
   street(x:number,z:number) {
     let name='Curvelo',best=60
@@ -662,6 +623,7 @@ export class City {
     if(Math.hypot(x-this.last[0],z-this.last[1])<48&&this.era===prefs.era)return
     this.last=[x,z]
     this.era=prefs.era
+    this.fixed.detach()
     this.scene.remove(this.scenery)
     this.scenery.traverse(obj=>{
       if(obj instanceof T.InstancedMesh)obj.dispose()
@@ -672,6 +634,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const hex=new Surface(),blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
+    const cement=new Surface()
     const table=new Surface(),plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
@@ -802,8 +765,19 @@ export class City {
       }
     }
     // Extend the 20 m elevation grid beneath the low-detail skyline.
-    floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
-    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,(x,z)=>ground(x,z)-parkRise(x,z))
+    const stream=this.era==='Hoje'&&near(...milton.world(-224,3),379)
+    const bed:Ground=stream?(a,c)=>ground(a,c)-channelDepth(a,c):ground
+    // A 4 m cell can span both banks of a narrow stream. Sink the two
+    // coarse layers and sample the bed locally below the bridge deck.
+    const low:Ground=stream?(a,c)=>ground(a,c)-(Math.abs(a-614)<41&&Math.abs(c+1083)<41?3:0):ground
+    floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,low,20)
+    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,(a,c)=>{
+      const h=ground(a,c)-parkRise(a,c)
+      if(!stream||Math.abs(a-614)>34||Math.abs(c+1083)>32)return h
+      const [u,v]=milton.local(a,c)
+      return h-(Math.abs(u+224)<15&&Math.abs(v-1)<30?3:0)
+    })
+    if(stream)floor.grid(...milton.world(-224,1),44,74,milton.yaw,-.084,bed,.762)
     this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     for(const lake of this.lakes){
@@ -824,7 +798,7 @@ export class City {
       const mx=(u+a)/200,mz=(v+c)/200
       if(length===0||!near(mx,mz,248+length/2))continue
       const angle=Math.atan2(a-u,c-v)
-      water.grid(mx,mz,1.89,length+.86,angle,-.061,ground,2)
+      water.grid(mx,mz,1.89,length+.86,angle,-.061,bed,stream?1.3:2)
     }
     for(const [wet,ring] of this.atlas.parks) {
       if(wet)continue
@@ -1075,6 +1049,14 @@ export class City {
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
+    if(this.era==='Hoje'&&near(...milton.world(-144,-19),234)){
+      this.fixed.draw(group,'campo',({road,cement,grass})=>{
+        campo(b,ground,road,cement,grass,near(...milton.world(-144,-19),156))
+      })
+    }
+    if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)||near(...milton.world(46,153),163)||
+      near(...milton.world(-102,158),169)))
+      miltonStreet(b,walls,ground,this.fixed,group,this.lights,near)
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
@@ -1127,6 +1109,7 @@ export class City {
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
           const px=a+u*n/l,pz=c+v*n/l
+          if(onMilton(px,pz))continue
           if(link.name==='Avenida Juscelino Kubitschek'&&px<284)continue
           if(link.name==='Rua Joaquim Felício'&&px>77.309&&px<148)continue
           const rise=ground(px+u/l,pz+v/l)-ground(px-u/l,pz-v/l)
@@ -1159,7 +1142,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046,2.33)
     }
-    for(const [geom,mat] of [[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[cement,this.m.cement],[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
@@ -1195,7 +1178,7 @@ export class City {
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       if(link.name==='Avenida Juscelino Kubitschek'&&link.x<241)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!jkFrontage(...basilicaFrame.local(u,v))&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!onMilton(u,v)&&!jkFrontage(...basilicaFrame.local(u,v))&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1347,7 +1330,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(jkFrontage(...basilicaFrame.local(px,pz))||inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(onMilton(px,pz)||jkFrontage(...basilicaFrame.local(px,pz))||inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue
@@ -1363,7 +1346,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(dist>234||this.era==='Hoje'&&(idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
+        if(dist>234||this.era==='Hoje'&&(onMilton(u,v)||idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39
@@ -1373,7 +1356,7 @@ export class City {
       }
     }
     if(prefs.quality==='Alta')this.meadow.add(group,x,z,ground,(u,v)=>
-      !inPark(u,v)&&!onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
+      !(this.era==='Hoje'&&onMilton(u,v))&&!inPark(u,v)&&!onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
     group.add(b.build(this.m))
   }
 }

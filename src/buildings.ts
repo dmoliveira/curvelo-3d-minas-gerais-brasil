@@ -1,3 +1,30 @@
+import {stripedHouse,silverHouse} from './policenaEven'
+import {whiteHouse,department,greenRow,paleEnd,brickLoft} from './policenaOdd'
+import {firstCanopy,secondCanopy} from './largoYards'
+import {somId} from './somPlan'
+import {openShed} from './daviEnd'
+import {somChurch} from './somChurch'
+import {gasShop,backShed} from './somStreet'
+import {greenBalcony,greyGate} from './contria'
+import {platesShop} from './largoShops'
+import {indaiaFlats} from './indaiaFlats'
+import {redReturn,fanHouse,steppedHouse,hibiscusHouse} from './indaiaGardens'
+import {palmPavilion,terracottaGarage,terracottaHouse,blockHouse} from './diamanteHouses'
+import {clayAnnex} from './indaiaHill'
+import {palmHouse} from './indaiaHouse'
+import {indaiaCorner} from './indaiaCorner'
+import {gate210,shed210,contriaReturn} from './diamanteSteps'
+import {balconyHouse,balconyReturn} from './diamanteBalcony'
+import {curvedHouse} from './diamanteLouvers'
+import {schoolId} from './crechePlan'
+import {creche} from './creche'
+import {brickId} from './indaiaPlan'
+import {arenaPitch} from './arenaPitch'
+import {arenaId} from './arenaPlan'
+import {clubhouse} from './arenaClub'
+import {workshop,goldenGarage,roseVeranda,blueBalcony} from './daviHouses'
+import {cementHouse,endHouse,ochreHouse,gardenHouse} from './miltonHouses'
+import {avenue130,forkHouse} from './miltonCorner'
 import {jkBlock} from './jkBlock'
 import {jkHome} from './jkCourtyard'
 import {verandaHouse} from './jkVerandas'
@@ -265,22 +292,52 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
   }
 }
 
+// Two parts of the ochre facade have separate roof IDs. Render the
+// front wall once and add the second collision ring at its own centroid.
+const sideHouses=new Map([
+  [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
+  [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
+  [17857,gate210],[1298,shed210],[4632,contriaReturn],
+  [17680,curvedHouse],[14779,balconyHouse],[13310,balconyReturn],
+  [schoolId,creche],[13393,openShed],[10458,gasShop],[17217,backShed],
+  [1654,greenBalcony],[6181,greyGate],
+  [6804,hibiscusHouse],[15760,indaiaFlats],[17687,steppedHouse],[17026,redReturn],[12267,fanHouse],
+  [4025,clayAnnex],[17681,palmPavilion],[5437,terracottaGarage],[14473,terracottaHouse],[17685,blockHouse],
+  [11440,platesShop],[8695,firstCanopy],[2227,secondCanopy],[brickId,indaiaCorner],[630,palmHouse],
+  [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
+  [-5861,cementHouse],[5256,endHouse],
+  [14371,workshop],[484,goldenGarage],[9661,roseVeranda],[5876,blueBalcony],[399,clubhouse]
+])
+
 // Use one shell for the map, collision edges, pitched eaves and street bays.
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
                          ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[],homes?:HomeFront[]) {
+  if(!modern&&(record[2]===brickId||record[2]===schoolId))return
   if(modern&&record[2]===12411&&record[5].includes(14)){
     for(const part of aguaBoa(record))building(batch,barriers,tiles,slabs,part,ground,true,distance)
     return
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
-  if(modern&&(id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
+  // The pitch is open. Its fence and goals have their own barriers.
+  if(modern&&id===somId){
+    somChurch(batch,ground,distance<91)
+    return
+  }
+  if(modern&&id===arenaId){
+    arenaPitch(batch,ground,distance<105)
+    return
+  }
+  const house=sideHouses.get(id)
+  if(modern&&(house||id===15544||id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
     for(let i=0;i<points.length;i++){
       const a=points[i],b=points[(i+1)%points.length]
       barriers.add((a.x+b.x)/2,(a.y+b.y)/2,a.distanceTo(b),.21,Math.atan2(a.y-b.y,b.x-a.x))
     }
-    if(id===-472||id===495)jkBlock(batch,ground,id,distance<86)
+    if(id===15544)return
+    if(house)house(batch,ground,distance<108)
+    else if(id===-472||id===495)jkBlock(batch,ground,id,distance<86)
     else if(id===10379||id===16927)jkHome(batch,ground,id,distance<91)
     else verandaHouse(batch,ground,id,distance<91)
     return

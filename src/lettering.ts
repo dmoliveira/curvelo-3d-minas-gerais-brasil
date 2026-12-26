@@ -4,6 +4,14 @@ import * as T from 'three'
 // Each cell is a mask. Ink colour comes from the vertices and the width
 // of the panel is set in metres by the individual frontage.
 const lines=[
+  'ARENA FILHO DO VENTO','ARENA','ESCOLA','SESI','Educação','para a vida','CURVELO 3D','MINAS GERAIS','LAVA RÁPIDO','PÉ DE CANA','Bandeirantes','Santa Cruz','Praça Santa Rita',
+  'ACADEMIA AO AR LIVRE',
+  'SECRETARIA MUNICIPAL DE EDUCAÇÃO','Creche Municipal Santa Cruz','PRAÇA LARGO PADRE RENATO','817,58 m²','14','15',
+  '80','90','115','129','38','51','165','210','229','239',
+  '48','57','55 G','77','87','DEPARTAMENTO','FISCALIZAÇÃO',
+  '94','130','166','66','56','44','137','149','REAL','AUTOMOTIVO','LANTERNAGEM E PINTURA EM GERAL',
+  'QUADRANGULAR','Som do Céu','215','193','Central Gás','NACIONALGÁS',
+  'ESTAMPADORA DE PLACAS','AUTOMOTIVAS','Largo Padre Renato Van Gessel','C.Ss.R.','INÍCIO','FIM',
   '117','123','ESTAMPADORA','DE PLACAS','VEICULARES','CREDENCIADA','PELO DETRAN-MG',
   '89','97','107','HAMBURGUERIA','PÃO DE QUEIJO',
   'ÁGUA DE COCO','GELADA','TEMOS','PÃO','DE','QUEIJO','COM','SUCO','DE LARANJA',
@@ -74,10 +82,10 @@ export function letteringSheet(){
   cells.forEach(([column,row],text)=>{
     ctx.save()
     if(text==='RC')ctx.font='56px serif'
-    if(text==='MEGA BEEF'||text==='Monfarma')ctx.font='bold 56px serif'
+    if(text==='MEGA BEEF'||text==='Monfarma'||text==='130'||text==='94')ctx.font='bold 56px serif'
     if(text==='Casa dos Idosos'||text==='Cabocla'||text==='Modas'||text==='BSW'||text==='H fashion')ctx.font='italic bold 56px serif'
     if(text==='HOTEL'||text==='Cristina'||text==='A Ideal')ctx.font='italic bold 56px sans-serif'
-    if(['Cooperativa','Dedo','de','Gente'].includes(text))ctx.font='italic 57px cursive, serif'
+    if(['Cooperativa','Dedo','de','Gente','Som do Céu'].includes(text))ctx.font='italic 57px cursive, serif'
     ctx.translate(width*(column+.5),height*(row+.525))
     ctx.scale((width-36)/ctx.measureText(text).width,1)
     ctx.fillText(text,0,0)

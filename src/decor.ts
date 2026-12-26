@@ -296,3 +296,33 @@ export function strapLeaves(){
   geo.computeVertexNormals()
   return geo
 }
+
+// Pleated, almost circular blades of a fan palm. The ribs share
+// a continuous centre and divide into individual hanging tips.
+export function palmFan(){
+  const vertices:number[]=[],colors:number[]=[]
+  const leaf=(i:number,r:number,ridge:number,shade:number)=>{
+    const t=(i/25-.5)*4.475
+    vertices.push(Math.sin(t)*r,Math.cos(t)*r,(.085*ridge-.19*r*r)*r)
+    colors.push(.97*shade,shade,.984*shade)
+  }
+  for(let i=0;i<25;i++){
+    const end=1+.072*Math.cos(i*3.43)
+    const tone=.952+.089*Math.sin(i*4.19)
+    for(const side of [-1,1]){
+      const tip=i+.5,edge=tip+.5*side
+      const dark=tone*(side>0?.79:1)
+      leaf(tip,0,0,.511)
+      leaf(side<0?edge:tip,.714,side<0?0:1,dark*.927)
+      leaf(side<0?tip:edge,.714,side<0?1:0,dark)
+      leaf(side<0?tip:edge,.714,side<0?1:0,dark)
+      leaf(side<0?edge:tip,.714,side<0?0:1,dark)
+      leaf(tip,end,1,dark*1.142)
+    }
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  geo.computeVertexNormals()
+  return geo
+}

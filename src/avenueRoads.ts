@@ -51,6 +51,24 @@ export function avenueRoads(atlas:Streets):Streets{
       // Keep the two legs on one node. The old turning path brushed the
       // north kerb in front of number 97 on the way back to the church.
       roads.push([width,line.map(p=>p[0]===23803&&p[1]===-74326?[23835,-74180]:p),row[2],id,surface,dir])
+    }else if(id==='w403564052'){
+      // The branch at 239 runs onto the unsealed clearing beside
+      // the trees. Preserve both shared nodes at the parking apron.
+      roads.push([width,line,row[2],id,'unpaved',dir])
+    }else if(id==='w901852033'){
+      // The service way is behind the mesh gates of 38. Treat it as
+      // parking under the flats, not a street or a through route.
+      continue
+    }else if(id==='w342203740'||id==='w342203744'||id==='w342203783'){
+      // The two Indaiá junctions are staggered. Move the shared nodes
+      // and the point beside the garage together. Keep the raw survey.
+      const centre=line.map(([x,z]):[number,number]=>{
+        if(x===38857&&z===-87172)return [38934,-87308]
+        if(x===39242&&z===-90905)return [39295,-90616]
+        if(x===35048&&z===-91332)return [35021,-91113]
+        return [x,z]
+      })
+      roads.push([width,centre,row[2],id,surface,dir])
     }else roads.push(row)
   }
   roads.push(alley)

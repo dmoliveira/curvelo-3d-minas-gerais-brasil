@@ -16,6 +16,22 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [7966,5.849],[16734,3.38],[16063,4.186],[18264,3.76],[18066,3.886],[8909,3.721],
+  [3824,6.627], // exposed upper brickwork visible beyond the wall on Milton
+  [17680,7.324],[14779,7.963],[13310,6.486], // 239 and the adjacent stepped roof at 229
+  [17857,4.126],[1298,4.458],[4632,4.697], // grey gate at 210 and low return to Contria
+  [1000002,4.5], // wings of the municipal creche above the worksite fence
+  [13393,7.043], // open metal canopy behind the blue gate
+  [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu
+  [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate
+  [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
+  [6804,4.321],[15760,11.497],[17687,5.378],[17026,4.765],[12267,7.353], // parking, low gable, red eaves and fan palm house on Indaiá
+  [4025,4.78],[17681,5.03], // tiled gable after the court and the hip behind number 80
+  [17685,4.633],[5437,3.797],[14473,7.727], // Diamante 65, the garage and 115's taller stair enclosure
+  [1000001,11.75],[630,6.9], // exposed brick above the corner shop and the stepped roof on Indaiá
+  [10024,5.19],[13118,5.92],[6179,6.691], // single-storey tile roofs at the Santa Cruz fork
+  [15544,3.14],[-19941,3.43],[-5861,4.1],[-4232,3.5],[5256,4.45],
+  [14371,13.637],[484,5.1],[9661,4.46],[5876,6.47],[399,8.15],[17394,10.17],
   [1214,5.086],[-9118,3.479],
   [214,6.978],[11836,7.22],[5619,7.847],
   [740,3.574], // one tiled storey below the brick party wall on Rua Uberaba

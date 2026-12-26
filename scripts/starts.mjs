@@ -81,6 +81,15 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual,street=false] of [
+      ['Creche Santa Cruz','Creche Municipal Irany Augusta Menezes'],['Largo Padre Renato, 175','Creche Municipal Irany Augusta Menezes'],
+      ['Santa Cruz daycare','Creche Municipal Irany Augusta Menezes'],['Guardería Santa Cruz','Creche Municipal Irany Augusta Menezes'],
+      ['Parquinho de Santa Cruz','Parquinho do Largo'],['Outdoor gym','Parquinho do Largo'],['Gimnasio al aire libre','Parquinho do Largo'],
+      ['Campo dos Romeiros','Campo Santa Cruz'],['Santa Cruz football field','Campo Santa Cruz'],['Cancha Santa Cruz','Campo Santa Cruz'],
+      ['Som do Céu','Igreja Quadrangular Som do Céu'],['Davi Pereira da Silva, 215','Igreja Quadrangular Som do Céu'],
+      ['Largo de Santa Cruz','Largo Padre Renato Van Gessel'],['Van Gessel','Largo Padre Renato Van Gessel'],
+      ['Arena Santa Cruz','Arena Filho do Vento'],['Milton Joaquim Diniz, 89','Arena Filho do Vento'],
+      ['Santa Cruz','Santa Cruz · Esquina das três árvores'],['Milton Joauim Diniz #130','Milton Joaquim Diniz, 130'],
+      ['Avenida Milton Joaquim Diniz, 94','Santa Cruz · Esquina das três árvores'],['Av. Milton Joaquim Diniz, 130','Milton Joaquim Diniz, 130'],
       ['Av. JK, 89','Casa das grades da JK'],['Av. JK, 117','Sacadas do 123'],
       ['Av. JK, 123','Sacadas do 123'],['Balcones del 123','Sacadas do 123'],['Balconies at 123','Sacadas do 123'],
       ['Av. JK, 97','Sucos & Salgados São Geraldo'],['Av. JK, 107','Churrasquinho JK'],

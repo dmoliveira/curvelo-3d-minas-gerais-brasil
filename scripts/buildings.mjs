@@ -64,7 +64,16 @@ assert(parts.every(r=>area(r)<0))
 assert(Math.abs(area(block)-parts.reduce((sum,r)=>sum+area(r),0))<.2)
 assert.deepEqual([1108,12609,6635,12293].map(id=>profile(records.find(r=>r[2]===id),true).floors),[2,2,1,1])
 const updated=avenueRoads(streets)
-assert.equal(updated.roads.length,streets.roads.length+2)
+assert.equal(updated.roads.length,streets.roads.length+1)
+const [west,east,diamante]=['w342203740','w342203744','w342203783']
+  .map(id=>updated.roads.find(row=>row[3]===id)[1])
+const clearing=updated.roads.find(row=>row[3]==='w403564052')
+assert.equal(clearing[4],'unpaved')
+assert.deepEqual(clearing[1][0],diamante.at(-2))
+assert.deepEqual(east[0],diamante[1])
+assert.deepEqual(west.at(-1),diamante[2])
+assert(!updated.roads.some(row=>row[3]==='w901852033'))
+assert(streets.roads.some(row=>row[3]==='w901852033'))
 const [inbound,outbound,diagonal]=['w261080653','w261080652','w261081386']
   .map(id=>updated.roads.find(row=>row[3]===id))
 assert.deepEqual(inbound[1].at(-1),outbound[1][0])
@@ -266,7 +275,12 @@ for(const [key,rows] of Object.entries(blocks.cells))for(const row of rows){
     assert(points[index].distanceTo(points[(index+1)%points.length])>=2.49)
   }
   const today=profile(row,true),past=profile(row,false)
-  if(!h)assert(today.floors===1)
+  // The unmeasured return of 229 has a visible upper gallery above
+  // the gate. Every unreviewed roof without a height stays low.
+  if(!h&&id===13310){
+    assert.equal(today.floors,2)
+    assert.equal(today.height,6.486)
+  }else if(!h)assert.equal(today.floors,1,'unmeasured roof '+id)
   if(h>=7)assert.equal(today.height,sitesByRoof.get(id)?.height??reviewedHeights.get(id)??h*.5)
   assert.equal(past.floors,1)
   assert.equal(past.use,'')

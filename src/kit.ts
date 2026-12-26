@@ -9,11 +9,14 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood,streetWood,splitWood} from './aerialRoots'
+import {playParts} from './playArt'
+import {wornGrass} from './fieldArt'
+import {pantiles,rainMarks,diamondMesh,cloth} from './miltonArt'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
 import {basilicaArt} from './basilicaArt'
-import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
+import {bellGeometry,decor,palmFrond,palmFan,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -76,6 +79,11 @@ export async function materials() {
   const panes=glazing(),rain=asphalt(tar)
   plaster.normalScale.setScalar(.32)
   plaster.aoMapIntensity=.64
+  const stucco=plaster.clone()
+  stucco.normalScale.setScalar(.14)
+  stucco.aoMapIntensity=.296
+  stucco.color.setScalar(1.657)
+  stucco.customProgramCacheKey=()=> 'smoothStucco'
   plaster.customProgramCacheKey=()=> 'limewash'
   plaster.color.setScalar(1.94)
   tar.normalScale.setScalar(.76)
@@ -86,7 +94,7 @@ export async function materials() {
   paving.color.setScalar(1.39)
   sky.mapping=T.EquirectangularReflectionMapping
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
-  for(const mat of [plaster,tile,brick,wood,marble,terracotta]) {
+  for(const mat of [plaster,stucco,tile,brick,wood,marble,terracotta]) {
     mat.onBeforeCompile=shader=>{
       let uv=`
         #include <uv_vertex>
@@ -97,7 +105,7 @@ export async function materials() {
         vAoMapUv *= uvScale;
         vRoughnessMapUv *= uvScale;
       `
-      if(mat===plaster){
+      if(mat===plaster||mat===stucco){
         // Offset the plaster grain per wall. Heights are in metres, so
         // a shallow eave shadow stays narrow even on a two-storey front.
         const varying='varying vec2 wallHeight;\n'
@@ -112,7 +120,7 @@ export async function materials() {
         `
         shader.fragmentShader=varying+shader.fragmentShader.replace('#include <map_fragment>',`
           vec3 grain=texture2D(map,vMapUv).rgb;
-          vec3 wash=vec3(.206,.2,.188)+.51*grain;
+          vec3 wash=${mat===stucco?'vec3(.476,.479,.474)+.189*grain':'vec3(.206,.2,.188)+.51*grain'};
           float base=1.-smoothstep(.37,1.28,wallHeight.x+grain.r*.42);
           float eave=1.-smoothstep(0.,.49,wallHeight.y);
           diffuseColor.rgb*=wash*mix(vec3(1.),vec3(.78,.64,.56),base)*(1.-.25*eave);
@@ -152,6 +160,7 @@ export async function materials() {
     return ['venue'+id,[quad,lettering(label,6,.72,pale?'#1e4778':'#fffefa',pale?'#fffefa':paint)]]
   })) as Record<`venue${number}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const relief=reliefs()
+  let field:T.MeshLambertMaterial|undefined
   const types=Object.assign({
     ...names,
     veterinaria:[quad,lettering('Clínica veterinária',6,.76,'#fff5dd','#ca6036')],
@@ -165,18 +174,19 @@ export async function materials() {
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
     jkCrown:[steppedCoping(),plaster],
+    pantiles:pantiles(),rainMarks:[quad,rainMarks()],diamondMesh:[quad,diamondMesh()],cloth:cloth(),
     snackBoard:[quad,jkBoard()],grillBoard:[quad,jkBoard(true)],
     paintedHome:[quad,paintWall()],flowers:[quad,paintFlowerbed()],
     pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     curl:[relief.curl,flat],architrave:[relief.architrave,flat],
-    ...decor(),...basilicaArt(),
+    ...decor(),...basilicaArt(),...playParts(random(172)),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
     brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],flagstone:[cube,fieldstone(true)],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
-    window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
+    window:[cube,panes.material],stucco:[cube,stucco],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
     parapet:[piercedGable(),flat],
     balcony:[cube,new T.MeshStandardMaterial({roughness:.26,metalness:.13,transparent:true,opacity:.47,depthWrite:false})],
     apseTiles:[new T.ConeGeometry(.5,1,32,1,false,pi/2,pi),tile],
@@ -190,6 +200,7 @@ export async function materials() {
     blade:[new T.OctahedronGeometry(.5),flat],
     tuft:[strapLeaves(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trailing:[palmFrond(true),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
+    fanFrond:[palmFan(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     rootWood:[rootWood(),new T.MeshLambertMaterial({vertexColors:true})],
     splitWood:[splitWood(),new T.MeshLambertMaterial({vertexColors:true})],
@@ -198,10 +209,14 @@ export async function materials() {
     trunk:[new T.CylinderGeometry(.29,.5,1,9),flat],
     lightPane:[new T.CircleGeometry(.5,8,0,pi/3),lamp],
     fanlight:[new T.CircleGeometry(.5,32,0,pi),flat],disk:[new T.CircleGeometry(.5,32),flat],ring:[new T.TorusGeometry(.46,.04,8,32),flat],
+    wireLoop:[new T.TorusGeometry(.481,.012,5,21),metal],
     arch:[new T.TorusGeometry(.46,.04,6,24,pi),flat],
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]
   } as const, publicSigns)
   const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
+  const cement=plaster.clone()
+  cement.color.setRGB(.976,.905,.805)
+  cement.normalScale.setScalar(.72)
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
@@ -209,7 +224,8 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {get pitchGrass(){return field??=wornGrass(random(188),turf)},
+    types,letters:letteringSheet(),cover,land,illustrate,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']
@@ -249,7 +265,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
+      mesh.castShadow=!['rainMarks','diamondMesh','disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

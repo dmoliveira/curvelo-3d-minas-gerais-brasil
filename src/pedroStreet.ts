@@ -45,15 +45,19 @@ export function powerLine(b:Batch,walls:Walls,ground:Ground,points:Pole[],spans:
     for(const [delta,h,dia] of [[-.93,9.179,.029],[0,9.179,.029],[.93,9.179,.029],[-.22,6.76,.057],[.22,7.08,.038]]){
       if(cross&&h>8)continue
       const ax=x+delta*Math.cos(r),az=z-delta*Math.sin(r)
-      const dx=u+delta*Math.cos(s)-ax,dz=v-delta*Math.sin(s)-az
-      const span=Math.hypot(dx,dz),n=Math.ceil(span/3),step=span/n,angle=Math.atan2(dx,dz)
-      const sag=Math.min(span/39,1.1)*(h>8?.57:1)
-      const y=(t:number)=>a+(c-a)*t+h-4*t*(1-t)*sag
-      for(let j=0;j<n;j++){
-        const p=y(j/n),q=y((j+1)/n),t=(j+.5)/n
-        b.box(0x312d2b,ax+dx*t,(p+q)/2,az+dz*t,dia,dia,Math.hypot(step,p-q)+.007,angle,0,Math.atan2(p-q,step))
-      }
+      cable(b,[ax,az],a+h,[u+delta*Math.cos(s),v-delta*Math.sin(s)],c+h,dia,h>8?.57:1)
     }
+  }
+}
+
+export function cable(b:Batch,[ax,az]:[number,number],a:number,[u,v]:[number,number],c:number,dia:number,drop=1){
+  const dx=u-ax,dz=v-az
+  const span=Math.hypot(dx,dz),n=Math.ceil(span/3),step=span/n,angle=Math.atan2(dx,dz)
+  const sag=Math.min(span/39,1.1)*drop
+  const y=(t:number)=>a+(c-a)*t-4*t*(1-t)*sag
+  for(let j=0;j<n;j++){
+    const p=y(j/n),q=y((j+1)/n),t=(j+.5)/n
+    b.box(0x312d2b,ax+dx*t,(p+q)/2,az+dz*t,dia,dia,Math.hypot(step,p-q)+.007,angle,0,Math.atan2(p-q,step))
   }
 }
 

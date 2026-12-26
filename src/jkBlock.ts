@@ -88,6 +88,10 @@ function workshop(p:Batch,close:boolean){
   const sign=p.at(-.861,2.929,.798)
   // Compress the print vertically to clear both the awning and soffit.
   sign.transform.elements[5]*=.874
+  platesPanel(sign)
+}
+
+export function platesPanel(sign:Batch){
   sign.box(0x332e2c,0,0,0,1.296,1.038,.088)
   sign.box(linen,0,-.307,.052,1.251,.389,.031)
   sign.letters('ESTAMPADORA',ivory,0,.394,.054,.978,.138)

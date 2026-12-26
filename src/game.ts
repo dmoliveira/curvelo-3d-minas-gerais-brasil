@@ -22,7 +22,15 @@ import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
+import {schoolName} from './crechePlan'
+import {inPlay,playView} from './playPlan'
+import {inField,fieldView} from './fieldPlan'
+import {milton} from './miltonPlan'
+import {inChapel,somView} from './somPlan'
+import {somLights} from './somChurch'
+import {arenaView,inArena} from './arenaPlan'
 import {plazaViews,outsideGate,basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {escapeNewLot} from './miltonWalk'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -141,11 +149,13 @@ export class Game {
       this.destination={name:previous.square,entry:previous.entry}
     const shop=!present&&insideEntry(...this.position)
     if(shop)this.position=shop.frame.world(0,1.49)
+    if(!present&&inChapel(...this.position))this.position=[...somView.entry]
+    if(!present&&inArena(...this.position))this.position=[...arenaView.entry]
     if(!present&&inBooth(...this.position))this.position=taxiBooth.world(0,1.917)
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }
-    if(present)this.position=outsideGate(...this.position)??this.position
+    if(present)this.position=outsideGate(...this.position)??escapeNewLot(this.position)
     // A modern exercise station or swing may appear under a walker returning
     // from 1963. Resolve the overlap before the next movement step.
     this.city.update(...this.position)
@@ -281,6 +291,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
+    if(place.name===schoolName){this.hint('Obra em janeiro de 2026 · Vista da calçada',5200);return}
     if(place.name==='Pátio da Secretaria'){
       this.hint('Entre pelo arco e vire à esquerda para a loja.',5500)
       return
@@ -293,7 +304,7 @@ export class Game {
       this.hint(mobile?'Suba a rampa e vire à direita para entrar.':'Suba a rampa com W e entre pela direita com D.',5500)
       return
     }
-    const open=place.name===basilicaEntries[1].name||this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView
+    const open=place.name===basilicaEntries[1].name||this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView||place.name===somView.name||place.name===fieldView.name||place.name===playView.name
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
@@ -492,6 +503,21 @@ export class Game {
       return
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)
+    if(this.era==='Hoje'&&inPlay(x,z)){
+      el('street').textContent=t(playView.name)
+      el('region').textContent=t('Academia ao ar livre ao lado das árvores')
+      return
+    }
+    if(this.era==='Hoje'&&inField(...milton.local(x,z))){
+      el('street').textContent=fieldView.name
+      el('region').textContent=t('Saída pela lateral, perto da trave de cima')
+      return
+    }
+    if(this.era==='Hoje'&&inChapel(x,z)){
+      el('street').textContent=somView.name
+      el('region').textContent=t('Interior aproximado · Saia pelo portão da frente')
+      return
+    }
     if(this.era==='Hoje'&&inBooth(x,z)){
       el('street').textContent=taxiView.name
       el('region').textContent=t('Interior imaginado · Saia pela entrada')
@@ -505,9 +531,10 @@ export class Game {
       return
     }
     // A sheltered entrance can be more than 34 m from its viewpoint.
-    // Name a selected place from the start of its own approach.
+    // Nearby gates use a shorter radius so the label changes as you
+    // pass the next door. Always include the selected camera position.
     const local=this.sights.find(p=>p.name===this.destination.name&&
-      distance(this.position,p.entry)<Math.max(34,distance(p.spawn,p.entry)+.5))
+      distance(this.position,p.entry)<Math.max(p.labelRadius??34,distance(p.spawn,p.entry)+.5))
       ??(this.target<0?this.sights.find(p=>distance(p.entry,this.position)<Math.min(16,nearest)):undefined)
     el('street').textContent=local?t(local.name):(nearest<45?name:this.city.street(...this.position))
     el('region').textContent=local?.square.replace('Reconstrução aproximada',t('Reconstrução aproximada'))??(nearest<45?places[id].square:'Curvelo · Minas Gerais')
@@ -532,7 +559,8 @@ export class Game {
       this.lastLamp=[Infinity,Infinity];this.lastHUD=0
       this.room=room
     }
-    const indoors=!!room||!!shop||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
+    const chapel=this.era==='Hoje'&&inChapel(x,z)
+    const indoors=!!room||!!shop||chapel||this.era==='Hoje'&&inArena(x,z)||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
     this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
     this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
@@ -547,6 +575,9 @@ export class Game {
     this.dome.position.copy(this.camera.position)
     if(room){
       furnishLights(room,this.lamps,ground)
+    }else if(this.era==='Hoje'&&distance(this.position,somView.entry)<30){
+      somLights(this.lamps,this.city.ground,this.night)
+      this.lastLamp=[Infinity,Infinity]
     }else if(distance(this.position,this.lastLamp)>6){
       this.lastLamp=[x,z]
       const nearest=this.city.lights.slice().sort((a,b)=>distance(a,this.position)-distance(b,this.position))
