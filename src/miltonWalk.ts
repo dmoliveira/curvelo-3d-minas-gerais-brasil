@@ -74,7 +74,7 @@ export function escapeNewLot(point:Pair):Pair{
 }
 
 export const onMilton=(x:number,z:number)=>{
-  if(x<304||x>709||z< -1126||z> -774)return false
+  if(x<260||x>709||z< -1126||z> -774)return false
   const [u,v]=milton.local(x,z)
   if(u< -142&&u> -216&&v>7&&v<Math.min(95,(-u-145)*4+79))return true
   if(u< -208&&u> -253&&v> -22&&v<28)return true
@@ -105,7 +105,7 @@ function kerbWidth(u:number){
 }
 const offKerb=(gap:number)=>cap(1-gap/.43)
 export function homeRise(x:number,z:number){
-  if(x<304||x>671||z< -1126||z> -774)return 0
+  if(x<260||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
   if(x<431&&z< -891&&t>92){
     const [a,c]=davi.local(x,z)

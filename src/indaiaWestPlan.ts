@@ -28,11 +28,18 @@ export const westSide:Pair[]=[[-58.657,126.316],[-27.43,126.031],[-26.376,126.25
   [-25.451,126.732],[-24.779,127.46],[-24.531,128.796],[-24.491,158.565],
   [-24.438,173.574],[-24.512,189.434],[-24.623,194.032]]
 export const greySide:Pair[]=[[-58.657,117.956],[-29.962,117.747],[-15.2,117.598]]
-export const westStreet=line([...greySide,...eastSide,...westSide.slice().reverse()])
+// The first verge gives way to a narrow paved run, then the asphalt
+// pinches out in the trees. There is no intersection at this end.
+export const brushEdge:Pair[]=[eastSide.at(-1)!,[-16.585,212.07],[-16.793,223.055],[-16.15,234.42]]
+export const panelEdge:Pair[]=[westSide.at(-1)!,[-24.982,205.403],[-25.519,218.382],[-25.66,223.84]]
+export const vergeTip:Pair[]=[[-24.11,230.93],[-20.63,232.73],brushEdge.at(-1)!]
+export const westStreet=line([...greySide,...eastSide,...brushEdge.slice(1,3),...vergeTip.slice().reverse(),
+  ...panelEdge.slice(1).reverse(),...westSide.slice().reverse()])
 export const westPaths=[
   line([...greySide,[-15.2,114.58],[-58.657,114.58]]),
   line([...eastSide,[-13.68,194.032],[-13.68,128.48],[-15.2,128.48]]),
-  line([...westSide,[-27.08,194.032],[-27.08,129.237],[-27.853,128.48],[-58.657,128.48]])
+  line([...westSide,[-27.08,194.032],[-27.08,129.237],[-27.853,128.48],[-58.657,128.48]]),
+  line([brushEdge[1],brushEdge[2],[-16.432,229.44],[-13.68,229.44],[-13.68,212.07]])
 ]
 export const westLots=[
   {ring:line([[-13.68,148.71],[-13.68,193.348],[-.544,193.348],[-.544,148.71]]),safe:davi.world(-14.907,162.275)},
@@ -41,6 +48,17 @@ export const westLots=[
 ]
 export const westPoles:Pair[]=[[-15.597,129.38],[-15.63,173.426],[-48.554,126.595]]
 export const westTrees:Pair[]=[[-25.188,168.688],[-35.623,116.866],[-46.651,117.135],[-52.56,117.15]]
+export const lastLamp:Pair=[-16.069,219.49]
+// Stem, height and crown spread. Keep the end of the road legible on
+// the map in between these patches. Positions in the wood are estimates.
+export const brushTrees:[number,number,number,number][]=[
+  [-25.671,199.267,3.94,3.05],[-9.422,212.756,8.837,10.702],[-9.41,217.827,9.651,11.388],
+  [-12.325,222.65,8.646,10.746],[-11.79,229.713,6.852,7.987],[-8.594,234.67,10.643,12.849],
+  [-15.806,235.987,6.956,8.793],[-19.523,235.467,11.951,13.291],[-20.771,239.729,16.963,5.149],
+  [-26.373,229.862,7.359,9.79],[-28.922,225.317,8.113,9.801],[-31.77,216.519,7.94,8.25],
+  [-32.576,205.126,6.258,7.544],[-38.84,224.763,9.498,9.413],[-33.885,234.856,11.063,12.78],
+  [-25.238,240.314,10.373,13.972],[-5.267,247.523,12.178,15.49],[-14.708,244.83,9.068,10.451]
+]
 export const redBin:Pair=[-46.057,126.547]
 export const raisedBin:Pair=[-15.755,178.52]
 export function westSolids(solid:Solid){
@@ -49,6 +67,11 @@ export function westSolids(solid:Solid){
   solid(...upper(redBin),davi.yaw,.862,.401)
   solid(...davi.world(-55.714,128.241),davi.yaw,1.031,.47)
   solid(...upper(raisedBin),davi.yaw,.434,.873)
+  solid(...upper(lastLamp),0,.272,.272)
+  for(const [a,c] of brushTrees)solid(...davi.world(a,c),0,.236,.236)
+  solid(...davi.world(-7.531,193.237),davi.yaw,12.367,.226)
+  for(const [a,l,r] of [[-27.08,187.913,218.382],[-13.68,212.07,229.55],[-13.68,233.32,239.54]])
+    solid(...davi.world(a,(l+r)/2),davi.yaw,.18,r-l)
   for(const [i,count] of [1,3,1].entries()){
     const ring=westLots[i].ring
     for(let j=1;j<=count;j++){
@@ -61,11 +84,20 @@ export function westSolids(solid:Solid){
   solid(...davi.world(-13.866,152.84),davi.yaw,.412,.639)
 }
 export const onWest=(a:number,c:number)=>a> -58.783&&a< -12.991&&c>113.76&&c<130.21||
-  a> -28.21&&a< -12.566&&c>128&&c<194.33
+  a> -28.21&&a< -12.566&&c>128&&c<194.33||
+  a> -41&&a< -4&&c>193.3&&c<246
 const cap=(n:number)=>Math.max(0,Math.min(1,n))
 export function westRise(a:number,c:number){
-  if(a< -59.413||a> -12.64||c<113.51||c>194.64)return 0
-  const edge=cap((a+59.413)/.784)*cap((194.64-c)/1.307)
+  if(a< -59.413||a> -12.64||c<113.51||c>235.23)return 0
+  const edge=cap((a+59.413)/.784)*cap((235.23-c)/3.184)
+  if(c>=194.032){
+    const south=a> -20.43
+    const lip=south?cap((a+16.642+.017*Math.min(29,c-194)-.056*Math.max(0,c-223))/.724):
+      cap((-a-24.168-.034*(c-194))/.683)
+    const ramp=south?cap((a+16.368)/2.44):cap((-a-24.418)/2.561)
+    return edge*lip*(south?cap((-a-12.64)/.941)*(.158+.092*ramp):
+      cap((a+28.14)/.742)*cap((224.448-c)/6)*(.078+.069*ramp))
+  }
   if(c<124)return edge*.144*cap((c-113.51)/1.054)*cap((117.907-.008*(a+15)-c)/.618)
   if(a> -20.43){
     const lip=cap((a+16.642)/.724),corner=cap((c-125.366+.017*(a+15))/.711)

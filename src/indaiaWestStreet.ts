@@ -12,6 +12,7 @@ import {markings,powerLine} from './pedroStreet'
 import {streetTree} from './streetTree'
 import {pollard} from './miltonTrees'
 import {featherPalm} from './miltonCorner'
+import {indaiaVerge} from './indaiaVerge'
 import {fanPalm} from './indaiaGardens'
 
 const pi=Math.PI
@@ -144,6 +145,7 @@ export function indaiaWest(b:Batch,walls:Walls,g:Ground,road:Surface,cement:Surf
   kerb(b,g,eastSide.map(upper),0xf4eee1)
   kerb(b,g,westSide.map(upper),0xe6dfd2)
   kerb(b,g,greySide.map(upper))
+  indaiaVerge(b,g,foot,lawn,lights,detail)
   shoulderWalls(b,g,detail)
   gardens(b,foot,detail)
   const poles:[number,number,number][]=[[...upper(upperPoles[3]),davi.yaw+pi/2],

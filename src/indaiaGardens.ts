@@ -60,6 +60,29 @@ export function fanHouse(b:Batch,g:Ground,detail:boolean){
     for(let j=0;j<=11;j++)deck.box(putty,11.434+j*.105,1.85,-3.175,.041,3.81,.082)
     for(let j=0;j<16;j++)deck.box(0x9c764f,10.331,.142+j*.228,-3.174,2.173,.012,.012)
   }
+  // From the end of the road the glazing turns the corner above a
+  // stepped return of bare blockwork.
+  const flank=p.at(15.633,0,0,pi/2)
+  for(const [l,r,h] of [[0,3.466,3.064],[3.466,7.89,3.472],[7.89,12.413,3.764]]){
+    flank.add('wall',0x999489,(l+r)/2,(h-.971)/2,-.144,r-l+.008,h+.971,.291)
+    flank.box(0xbdb8ac,(l+r)/2,h,-.142,r-l+.032,.117,.349)
+    if(!detail)continue
+    damp(flank,l,r,-.3,1.562,0x766b57)
+    for(let j=0;j<h/.204;j++)flank.box(0x81807a,(l+r)/2,.204*j,.003,r-l,.009,.014)
+  }
+  flank.add('balcony',0xacc8c9,3.529,3.671,-.137,6.773,1.026,.04)
+  for(let j=0;j<=5;j++)flank.add('brass',0xadb5ab,.151+j*1.356,3.536,-.157,.046,.836,.073)
+  const side=flank.at(0,0,-2.961)
+  wall(side,3.452,8.311,7.136,white,3.288,.314)
+  side.add('glass',0x7c9499,5.657,5.505,.039,3.849,2.96,.063)
+  side.box(slate,5.656,5.457,.095,.077,3.051,.089)
+  for(const x of [3.593,7.686])side.box(white,x,5.428,.09,.237,3.529,.375)
+  side.box(white,5.693,7.135,.149,4.95,.281,1.079)
+  side.add('wood',0x987659,9.713,5.474,.012,2.91,2.763,.157)
+  if(detail)for(let i=0;i<19;i++){
+    const x=i<9?3.781+i*.109:6.496+(i-9)*.111
+    side.box(i%2?0xe3ddd0:0xc9c7bf,x,5.472,.074,.112,2.807,.036)
+  }
   fanPalm(p.at(4.284,.194,-1.639),3.812,6.74,detail)
   wall(p,0,.353,2.974,white)
   wall(p.at(0,0,-.363),.334,6.628,2.791,0xb9b8b4)

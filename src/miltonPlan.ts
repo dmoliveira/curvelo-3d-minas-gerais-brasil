@@ -52,15 +52,19 @@ export const miltonRoofs=[
 // Relative heights in metres, tied to the grid at the OSM junction.
 export function miltonGrade(x:number,z:number,raw:number,level:number){
   const main=forkGrade(x,z,raw,level)
-  if(x<277||x>435||z> -881||z< -986)return main
+  if(x<230||x>435||z> -826||z< -985)return main
   const [a,c]=davi.local(x,z)
   // Through the second T the fall along Diamante gives way to a
   // much gentler crown. A crest near the gates separates the two
   // short gradients of the dead end. Level off under the carport.
-  const edge=Math.max(0,(105-c)/9,(c-197)/23,(-58-a)/18,(a+12)/9)
+  // Past the last gate the hillside opens up. Ease out over the
+  // garden behind it so the coarse distant terrain cannot poke
+  // through the walk when its 20 m cell spans both slopes.
+  const garden=Math.min(1,Math.max(0,(c-129)/44))
+  const edge=Math.max(0,(105-c)/9,(c-235)/38,(-58-a)/18,(a+12-23*garden)/(9+26*garden))
   if(edge>=1)return main
   const turn=Math.max(0,Math.min(1,(c-126)/12))
-  const along=.007*Math.min(7.31,c-121.69)+.034*Math.min(32.01,Math.max(0,c-129))-.021*Math.max(0,c-161.01)
+  const along=.007*Math.min(7.31,c-121.69)+.034*Math.min(32.01,Math.max(0,c-129))-.021*Math.max(0,c-161.01)+.005*Math.max(0,c-192)
   const across=(a+20.4)*(.044-.037*turn)
   const h=level+7.283+along+across
   return h+(main-h)*edge*edge*(3-2*edge)
@@ -135,7 +139,11 @@ function forkGrade(x:number,z:number,raw:number,level:number){
   // an entire side of the road to the level of the indoor court.
   if(c>21&&c<154&&a> -42&&a<67){
     const wide=Math.max(0,Math.min(1,(c-78)/30))
-    const blend=Math.max(0,(3-26*wide-a)/(11+8*wide),(a-17.85-30.15*wide)/(6.2+12.8*wide),
+    // Extend the street gradient behind the retaining wall. Without
+    // this shoulder a 4 m terrain face crosses the last pitch portal
+    // and rises through the pavement below the tiled annex.
+    const shoulder=4.642*Math.max(0,Math.min(1,(c-38)/20))*(1-wide)
+    const blend=Math.max(0,(3-26*wide-a)/(11+8*wide),(a-17.85-30.15*wide-shoulder)/(6.2+12.8*wide),
       (32-c)/11,(c-129)/25)
     if(blend<1){
       const cross=Math.max(0,Math.min(1,(c-99)/20))

@@ -58,6 +58,15 @@ try{
     homeSolids((x,z)=>{
       if(!g.city.walls.blocked(x,z)||!atlas.obstructed([x,z]))fail('Missing object',[x,z])
     })
+    // Both terrain layers have a coarser pitch than the slabs above
+    // them. A controller can pass even if a triangle covers the walk.
+    const terrainAt=([x,z],size,drop)=>{
+      const u=Math.floor(x/size)*size,v=Math.floor(z/size)*size
+      const i=(x-u)/size,j=(z-v)/size,gnd=g.city.ground
+      const a=gnd(u,v),d=gnd(u+size,v+size)
+      return a*(1-Math.max(i,j))+d*Math.min(i,j)+Math.abs(i-j)*
+        (i>j?gnd(u+size,v):gnd(u,v+size))-drop
+    }
     let samples=0,legs=0
     const testPath=(points,checkPath=true)=>{
       for(let i=1;i<points.length;i++){
@@ -65,6 +74,10 @@ try{
         let h=g.city.streetLevel(...a)
         for(let j=0;j<=n;j++){
           const p=a.map((x,k)=>x+(b[k]-x)*j/n),level=g.city.streetLevel(...p)
+          for(const [pitch,offset] of [[4,.105],[20,.77]]){
+            const through=terrainAt(p,pitch,offset)-level
+            if(through>.018)fail(pitch+' m terrain above paving by '+through,p)
+          }
           if(!clear(p))fail('Closed path',p)
           if(checkPath&&!atlas.openSpace(p))fail('Pin off pavement',p)
           if(Math.abs(level-h)>.063)fail('Pavement step '+(level-h),p)
@@ -129,9 +142,10 @@ try{
     testPath([[-48.884,127.414],[-40.043,127.186],[-33.334,127.293],[-27.594,127.241],
       [-26.029,128.811],[-25.898,150.615],[-25.973,168.699],[-25.84,188.395]].map(upper))
     testPath([[-14.623,116.449],[-29.38,116.266],[-35.237,115.958],[-46.848,116.017]].map(upper))
-    testPath([[14.084,121.494],[-20.336,121.502],[-20.401,165.37],[-20.45,193.311]].map(upper),false)
+    testPath([[14.084,121.494],[-20.336,121.502],[-20.401,165.37],[-20.45,193.311],[-21.045,222.937],[-20.823,230.28]].map(upper),false)
+    testPath([[-14.85,212.941],[-14.95,228.987]].map(upper))
     for(const lot of westLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Indaiá recovery',lot.safe)
-    for(const p of [[-27.08,161.2],[-27.08,163.063],[-27.08,168.2],[-13.68,185.163]].map(upper))
+    for(const p of [[-27.08,161.2],[-27.08,163.063],[-27.08,168.2],[-13.68,185.163],[-27.08,199.97],[-27.08,215.28],[-13.68,226.44]].map(upper))
       if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Gated drive misread as road',p)
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
@@ -254,7 +268,7 @@ try{
     // era switch. A cached object must not be disposed or left visible.
     const paving=key=>g.city.scenery.getObjectByName('paving-'+key)
     const fork=paving('fork')
-    if(!fork?.children.length||!paving('diamante')?.children.length)fail('Fork paving absent',g.position)
+    if(!fork?.children.length||!paving('diamante')?.children.length||!paving('indaiaWest')?.children.length)fail('Fork paving absent',g.position)
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
