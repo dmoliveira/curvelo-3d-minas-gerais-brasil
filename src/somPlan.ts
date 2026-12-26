@@ -12,7 +12,7 @@ export const somId=5062
 export const frontDoor=[109.49,113.645] as const
 export const churchGate=[110.326,113.312] as const
 export const somPole:Pair=[111.136,1.56]
-export const shadeRow:Pair[]=[[123.104,1.117],[129.568,1.364],[135.618,1.319]]
+export const shadeRow:Pair[]=[[123.188,.878],[131.16,1.07],[139.402,1.183]]
 export const lowTree:Pair=[106.956,1.197]
 export const gasTree:Pair=[98.984,1.24]
 export const scooter:Pair=[99.139,2.893]
@@ -57,7 +57,7 @@ export function churchPath(s:number,d:number){
 const cap=(a:number)=>Math.min(1,Math.max(0,a))
 export function chapelRise(s:number,d:number){
   if(s<87.683||s>119.52||d< -26.31||d>2.32)return 0
-  const transition=cap((119.52-s)/1.07)
+  const transition=cap((119.653-s)/.654)
   const kerb=.148*cap((1.972-d-.014*(s-104))/.506)*cap((s-87.694)/.522)*
     cap((s-d-87.779)/1.84)*(1-.66*cap((3.477-Math.abs(s-94.639))/.994))
   if(s<=104.54)return kerb*cap((d+22)/1.263)

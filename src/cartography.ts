@@ -1,3 +1,4 @@
+import {daviWalk,daviDrive} from './daviEndPlan'
 import {somId,chapel,court as somCourt,churchWalk,gasTree,lowTree,shadeRow} from './somPlan'
 import {along,contriaWalk,contriaRoad} from './contriaPlan'
 import {lowerAvenue,truckPlaza,islandRing,daviLane,tipApron,islandTrees,saplings} from './largoParking'
@@ -102,8 +103,8 @@ export class Cartography {
     append(this.largoPaving,truckPlaza)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
-    for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,somCourt.map(along)])append(this.forkPaths,ring)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,daviWalk,somCourt.map(along)])append(this.forkPaths,ring)
     for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)

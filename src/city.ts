@@ -1079,8 +1079,8 @@ export class City {
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
-    if(this.era==='Hoje'&&near(milton.east,milton.south,289))
-      miltonStreet(b,walls,ground,road,cement,earth,lawn,this.lights,near(milton.east,milton.south,172))
+    if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)))
+      miltonStreet(b,walls,ground,road,cement,earth,lawn,this.lights,near)
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link

@@ -122,6 +122,9 @@ try{
       largo.world(107.216,.449),somView.entry,largo.world(118.04,.32)])
     // Normal movement from the arrival needs to clear the pole and
     // the slid grille. Walk along both outside aisles as well.
+    testPath([largo.world(118.14,.316),largo.world(121.842,.162),largo.world(134,.114),
+      largo.world(145,.144),largo.world(150,.011),largo.world(168,.017),largo.world(175,.087)])
+    testPath([largo.world(148,.202),largo.world(147.846,-1.579),largo.world(148.461,-16.589)])
     const back=largo.world(111.721,-4.524),front=largo.world(111.721,-19.66)
     testPath([somView.spawn,largo.world(112.275,-.833)],false)
     testPath([somView.entry,back,front,largo.world(107.298,-19.114),largo.world(107.298,-4.929),

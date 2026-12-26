@@ -3,12 +3,11 @@ import type {Ground} from './landmarks'
 import type {Surface} from './city'
 import {largo} from './largoPlan'
 import {along} from './contriaPlan'
-import {churchWalk,cornerKerb,gasLot,gasTree,junction,lowTree,scooter,somPole,shadeRow} from './somPlan'
+import {churchWalk,cornerKerb,gasLot,gasTree,junction,lowTree,scooter,somPole} from './somPlan'
 import {centimetres,homeRise} from './miltonWalk'
 import {number,wall} from './miltonDetails'
 import {pollard} from './miltonTrees'
 import {motorcycle} from './motor'
-import {streetTree} from './streetTree'
 import {markings} from './pedroStreet'
 import {kerb,span} from './streetEdge'
 
@@ -90,8 +89,6 @@ export function churchStreet(b:Batch,g:Ground,road:Surface,cement:Surface,earth:
   const crown=tree.at(0,0,0,.72)
   crown.transform.elements[5]*=.701
   pollard(crown,4.008,1.846,35,detail)
-  for(const [s,d] of shadeRow)
-    streetTree(b.at(...treeBase(s,d,g)),6.855,6.291,s,true,detail)
   if(!detail)return
   kerb(b,g,cornerKerb.slice(0,7).map(along))
   kerb(b,g,cornerKerb.slice(8).map(along))

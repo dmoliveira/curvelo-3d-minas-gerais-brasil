@@ -1,4 +1,6 @@
 import {Matrix4} from 'three'
+import {endStreet} from './daviEnd'
+import {endPoles} from './daviEndPlan'
 import {churchStreet} from './somStreet'
 import {somPole} from './somPlan'
 import {contriaStreet} from './contria'
@@ -81,15 +83,21 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
   stopPaint(b,ground,davi.world(87.177,7.698),davi.yaw-pi/2,3.164)
 }
 
-export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,earth:Surface,lawn:Surface,lights:Pair[],detail:boolean){
+export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,earth:Surface,lawn:Surface,lights:Pair[],near:(x:number,z:number,r:number)=>boolean){
+  // Rebuilds are 48 m apart. Pick separate detail centres so the
+  // northern footway keeps its fittings as the fork drops out of view.
+  const detail=near(...milton.world(19,1),154)
+  const park=near(...milton.world(-77.5,26),163)
+  const north=near(...largo.world(134,3),134)
   homeFront(b,ground,road,cement,detail)
   carWash(b,ground,earth,cement,lawn,detail)
   arenaStreet(b,ground,cement,detail)
   indaiaStreet(b,ground,road,cement,earth,lawn,detail)
-  oddStreet(b,ground,cement,lawn,detail)
-  largoStreet(b,ground,road,earth,detail)
-  contriaStreet(b,ground,road,cement,lawn,detail)
-  churchStreet(b,ground,road,cement,earth,detail)
+  oddStreet(b,ground,cement,lawn,park)
+  largoStreet(b,ground,road,earth,park)
+  contriaStreet(b,ground,road,cement,lawn,park||north)
+  churchStreet(b,ground,road,cement,earth,north)
+  endStreet(b,ground,road,cement,earth,lawn,north)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
@@ -102,7 +110,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
       if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
     }
   }
-  if(!detail)return
+  if(!detail&&!north&&!park)return
   const poles:[number,number,number][]=[
     [...milton.world(-66.41,-5.213),milton.yaw+pi/2],
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
@@ -111,9 +119,10 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     [...brickPole,milton.yaw-pi/2],
     [...largo.world(...shopPole),largo.yaw+pi/2],
     [...largo.world(...artPole),largo.yaw+pi/2],
-    [...largo.world(...somPole),largo.yaw+pi/2]
+    [...largo.world(...somPole),largo.yaw+pi/2],
+    ...endPoles.map((p):[number,number,number]=>[...largo.world(...p),largo.yaw+pi/2])
   ]
-  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13]])
+  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15]])
   const [px,pz]=largo.world(...shopPole)
   b.add('post',0x2861a6,px,ground(px,pz)+1.187,pz,.319,2.387,.319)
   const [tx,tz]=largo.world(...artPole)
@@ -130,6 +139,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     post.add('light',0xffedcf,0,8.427,2.348,.243,.035,.588)
     lights.push([x,z])
   }
+  if(!detail)return
   for(const [u,v,angle,tint] of homeCars){
     const [x,z]=milton.world(u,v),p=b.at(x,ground(x,z)+.052,z,milton.yaw+angle-pi/2)
     const du=1.3*Math.cos(angle),dv=-1.3*Math.sin(angle)

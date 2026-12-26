@@ -1,5 +1,6 @@
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
 import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
+import {endBarriers,endRise,onDaviEnd} from './daviEndPlan.ts'
 import {chapelRise,churchPath,churchBarriers,gasLot,serviceLots} from './somPlan.ts'
 import {contriaLot,contriaRise} from './contriaPlan.ts'
 import {nearLargo,parkingRise,parkingSolids} from './largoParking.ts'
@@ -69,7 +70,7 @@ export const onMilton=(x:number,z:number)=>{
   const [a,c]=davi.local(x,z)
   if(a< -12&&a> -81&&c>1&&c<26.81)return true
   if(a< -74&&a> -92&&c>10&&c<50.117||a< -87&&a> -119&&c>8&&c<40)return true
-  if(nearLargo(u,v,-a,12.552-c))return true
+  if(nearLargo(u,v,-a,12.552-c)||a< -116&&a> -203&&c<72&&c> -53)return true
   if(a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
@@ -86,7 +87,8 @@ export function homeRise(x:number,z:number){
   }
   if(s<3&&t>3){
     const [a,c]=largo.local(x,z)
-    if(a>87.67&&a<120&&c<2.32)return chapelRise(a,c)
+    if(a>87.67&&a<119.001&&c<2.32)return chapelRise(a,c)
+    if(a>=119&&a<178&&c<2.32)return endRise(a,c)
     if(a>75.934&&a<81&&c<-.113)return Math.max(contriaRise(a,c),oddRise(a,c))
     if(a>13&&a<81&&c<3.54)return oddRise(a,c)
     if(a>27)return parkingRise(a,c,s,t)
@@ -117,7 +119,7 @@ export function onMiltonPath(x:number,z:number){
   if(onClubWalk(s,t)||onIndaiaWalk(x,z,s,t)||onOddWalk(...largo.local(x,z)))return true
   if(s< -21&&t>16){
     const [p,q]=largo.local(x,z)
-    if(churchPath(p,q))return true
+    if(churchPath(p,q)||onDaviEnd(p,q))return true
     if(p>76.556&&p<79.02&&q<1.297&&q> -16.761||p>78.46&&p<79.799&&q<= -16.76&&q> -37.253)return true
   }
   const [l,r]=arena.local(x,z)
@@ -137,6 +139,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   oddSolids(solid)
   parkingSolids(solid)
   churchBarriers(solid)
+  endBarriers(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)
