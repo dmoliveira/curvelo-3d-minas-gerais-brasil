@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.42.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.42.0) · Santa Cruz, da Rua Diamante ao jardim de pedra
+
+- Em **Hoje**, procure [Rua Diamante, 177](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-diamante-esquina-das-palmeiras), [Rua Contria, 20](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-contria-jardim-de-pedra) ou [Rua Dr. Márcio de Carvalho Lopes, 59](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-dr-marcio-sacadas-do-59) no mapa. Os três pontos de partida têm nomes em português, inglês e espanhol.
+- Na **Rua Diamante**, as casas 201, 187 e 177 têm portões, telhados e entradas próprios. A calçada sobe até a esquina com a Rua Indaiá. O jogo mostra a placa de rua sem saída e o sinal de parada na volta.
+- Na **Rua Contria**, siga pelas palmeiras até a entrada de pedra. A caminho da Rua Davi Pereira da Silva, passe pela área de carga do 79 e pelo recuo da porta do 88.
+- Na **Rua Doutor Márcio de Carvalho Lopes**, caminhe até a cerca viva no fim da rua. Procure os três andares de sacadas do 59, os portões em diagonal do 65 e a varanda sob o telhado de telhas vermelhas do 90.
+- A reconstrução com ajuda de IA continua experimental. As alturas, os fundos das casas e os trechos encobertos pelas árvores são estimativas. Veja [quatro vistas do jogo](docs/images/diamante-contria.jpg) e [as referências de Santa Cruz](SOURCES.md#diamante-contria-and-dr-márcio).
+
 ## [0.41.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.41.0) · Santa Cruz, da esquina das três árvores ao campo
 
 - Em **Hoje**, procure **Santa Cruz** no mapa. Na bifurcação da Avenida Milton Joaquim Diniz, a casa branca tem telhas claras, porta recuada e três árvores de copa arredondada. A fachada mostra 94 na referência de janeiro de 2026. A busca por **Milton Joaquim Diniz, 130** leva ao portão vizinho, sob o telhado vermelho.

@@ -14,6 +14,9 @@ import {diamanteRoad,upper,upperPaths,smallPalms,upperTrees} from './diamantePla
 import {schoolId,schoolTrees,northPaths,northPaving} from './crechePlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
 import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
+import {gardenRoad,gardenWalk,shedWalk,gardenTrees,datePalms} from './contriaGardenPlan'
+import {marcioRoad,marcioWalks,marcioTrees} from './marcioPlan'
+import {crestStreet,crestWalk} from './diamanteCrestPlan'
 import {lowerStreet,lowerPaths,cornerPalms} from './diamanteRowPlan'
 import {milton,davi} from './miltonPlan'
 import {drive,triangle,washTrees} from './washPlan'
@@ -117,8 +120,8 @@ export class Cartography {
     append(this.largoPaving,upperLane)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
-    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,northPaving,lowerStreet,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,...northPaths,...lowerPaths,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,northPaving,lowerStreet,crestStreet,marcioRoad,gardenRoad,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,...northPaths,...lowerPaths,crestWalk,...marcioWalks,gardenWalk,shedWalk,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
     for(const [[x,z],r] of [...brushTrees.map(([a,c,,w])=>[davi.world(a,c),w*.45] as const),...westTrees.map((p,i)=>[upper(p),i?3.3:1.454] as const),...cornerPalms.map(p=>[upper(p),1.159] as const),...smallPalms.map(p=>[upper(p),.867] as const),...upperTrees.map((p,i)=>[upper(p),i<2?4:2.113] as const),[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
@@ -143,13 +146,18 @@ export class Cartography {
     this.grass.closePath()
     for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
     this.serviceDrive.closePath()
-    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[davi,schoolTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],[milton,creekPalms],[milton,streamTrees],[milton,apronTrees],[milton,vergeTrees],[milton,gymTrees],
+    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[davi,schoolTrees],[davi,gardenTrees],[davi,marcioTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],[milton,creekPalms],[milton,streamTrees],[milton,apronTrees],[milton,vergeTrees],[milton,gymTrees],
       [milton,villaTrees],[milton,brickTrees],[milton,yardTrees],[milton,bankTrees],[milton,pastureTrees]] as const)
       for(const [u,v,,d] of row){
         const [x,z]=frame.world(u,v)
         this.forkTrees.moveTo(x+d/2,z)
         this.forkTrees.arc(x,z,d/2,0,Math.PI*2)
       }
+    for(const [a,c] of datePalms){
+      const [x,z]=davi.world(a,c)
+      this.forkTrees.moveTo(x+.972,z)
+      this.forkTrees.arc(x,z,.972,0,Math.PI*2)
+    }
     for(const [a,c,w,d] of parkObstacles)solid(...diagonal.world(a,c),diagonal.yaw,w,d)
     const courtPath=new Path2D()
     for(const [a,c] of court)courtPath.lineTo(...diagonal.world(a,c))

@@ -4,6 +4,14 @@ Open the map and select the grid counter. North is up. Columns run west to east,
 
 Follow the [street-by-street comparison from São Geraldo to the Matriz](avenida.md) through C2 and C3. The [residential review](#entrances-and-building-heights-in-v0110) covers all 25 areas.
 
+### C2 and D2 · Santa Cruz in v0.42.0
+
+Start at [number 177 on Rua Diamante](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rua-diamante-esquina-das-palmeiras). Look uphill past 187 and 201. The staggered junctions at the top of the hill lie in D2. Turn down Rua Contria to the [stone garden at 20](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rua-contria-jardim-de-pedra). Follow the palms past the open loading bay to the recessed door at 88, then continue towards Rua Davi Pereira da Silva.
+
+On the other branch of Diamante, the house with two awnings gives way to a row of garages. Walk west into C2 to see the [three balcony levels at 59](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/?vista=rua-dr-marcio-sacadas-do-59) on Rua Doutor Márcio de Carvalho Lopes. The last pavement ends at the hedge by 91. Compare the views with [the street and roof references](../SOURCES.md#diamante-contria-and-dr-márcio).
+
+![Diamante 177, the garden at Contria 20, the balconies at 59 and the end of Rua Dr. Márcio near 90](images/diamante-contria.jpg)
+
 ### C2 · The north side of JK in v0.40.0
 
 [From the grille at 89 to the balconies at 123](avenida.md#c2--sucos-e-salgados). The two openings at 97 lead to one room. The grill at 107 has a separate entrance. At 117 a low frontage replaces part of an oversized apartment block. Walk the north pavement through the gap between the coconut cart and the menu board.

@@ -1,5 +1,9 @@
 import {type Group,Matrix4} from 'three'
 import type {FixedGround} from './fixedGround'
+import {contriaGardenStreet} from './contriaGardenStreet'
+import {marcioStreet} from './marcioStreet'
+import {diamanteCrest} from './diamanteCrestStreet'
+import {deadEndSign} from './diamanteCrestPlan'
 import {diamanteRowStreet} from './diamanteRowStreet'
 import {contriaStop} from './diamanteRowPlan'
 import {crecheStreet} from './crecheStreet'
@@ -140,6 +144,23 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround
     })
     const [x,z]=upper(contriaStop)
     stop(b.at(x,ground(x,z)+.128,z,davi.yaw+pi))
+  }
+  if(near(...davi.world(-98,194),212)){
+    fixed.draw(group,'marcio',({road,cement,earth})=>{
+      marcioStreet(b,walls,ground,road,cement,earth,lights,near(...davi.world(-98,194),128))
+    })
+  }
+  if(near(...davi.world(-83,91),213)){
+    fixed.draw(group,'contriaGarden',({road,cement})=>{
+      contriaGardenStreet(b,walls,ground,road,cement,lights,near(...davi.world(-83,91),121))
+    })
+  }
+  if(near(...davi.world(-80,126),221)){
+    fixed.draw(group,'diamanteCrest',({road,cement,lawn})=>{
+      diamanteCrest(b,walls,ground,road,cement,lawn,lights,near(...davi.world(-80,126),128))
+    })
+    const [x,z]=upper(deadEndSign)
+    stop(b.at(x,ground(x,z)+homeRise(x,z)+.034,z,davi.yaw))
   }
   if(near(...davi.world(-153,89),197)){
     fixed.draw(group,'creche',({road,cement,earth})=>{

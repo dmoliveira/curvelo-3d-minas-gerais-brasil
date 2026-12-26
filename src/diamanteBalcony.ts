@@ -97,8 +97,11 @@ function entry(b:Batch,g:Ground,detail:boolean){
   damp(side,-19.973,0,-.157,.675,0x70644d)
   coil(side.at(-9.959,0,-.148),19.882,2.988,detail)
   if(detail){
-    side.box(0x203d63,-.622,2.694,.022,.718,.239,.043)
-    for(let j=0;j<2;j++)side.box(0xc5d4e7,-.622,2.667+j*.061,.053,.302+j*.183,.027,.015)
+    const plate=side.at(-1.627,2.733,.031)
+    plate.box(0x233857,0,0,0,.445,.318,.045)
+    plate.letters('RUA',0xe3e9f1,0,.092,.026,.123,.056)
+    plate.letters('DR. MÁRCIO DE',0xf0f0ee,0,.009,.026,.376,.075)
+    plate.letters('CARVALHO LOPES',0xf0f0ee,0,-.089,.026,.386,.074)
   }
 }
 

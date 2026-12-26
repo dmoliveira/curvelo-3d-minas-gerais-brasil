@@ -18,12 +18,17 @@ export function outline(row:Building) {
 export const reviewedHeights=new Map([
   [7966,5.849],[16734,3.38],[16063,4.186],[18264,3.76],[18066,3.886],[8909,3.721],
   [3824,6.627], // exposed upper brickwork visible beyond the wall on Milton
+  [15254,7.586], // two tile pitches and the stone pier at the top of Contria
+  [569,5.928],[1000003,5.012],[9015,9.127],[1125,5.217], // three façades at 201, 187 and 177 and the side awnings
   [17680,7.324],[14779,7.963],[13310,6.486], // 239 and the adjacent stepped roof at 229
   [17857,4.126],[1298,4.458],[4632,4.697], // grey gate at 210 and low return to Contria
+  [-11570,4.812],[5071,4.239],[-24989,13.721],[2130,10.358],[-20962,4.708],[16388,4.069],
+  [16468,5.119],[839,6.268],[4535,4.172],[12021,8.277], // houses and balconies on Dr. Márcio
   [1000002,4.5], // wings of the municipal creche above the worksite fence
   [13393,7.043], // open metal canopy behind the blue gate
   [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu
-  [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate
+  [1654,11.786],[6181,4.146], // high return above Contria and adjoining grey gate
+  [6893,6.868],[10751,3.671], // loading bay and low roof behind the green wall
   [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
   [6804,4.321],[15760,11.497],[17687,5.378],[17026,4.765],[12267,7.353], // parking, low gable, red eaves and fan palm house on Indaiá
   [4025,4.78],[17681,5.03], // tiled gable after the court and the hip behind number 80
@@ -116,7 +121,7 @@ export function profile(row:Building,modern:boolean) {
   const site=modern?sitesByRoof.get(row[2]):undefined
   const use=site?site.kind==='supermarket'?'market':site.kind==='workshop'?'w':'p':modern?kind:''
   const shop=use==='b'||use==='market'||use==='pharmacy'||use==='bakery'
-  const shed=use==='w'||modern&&[11830,18081,1308,1397].includes(row[2])
+  const shed=use==='w'||modern&&[11830,18081,1308,1397,6893].includes(row[2])
   // Satellite height describes the whole roof, not an eaves or floor survey.
   // Unknown heights stay low. Do not project modern towers back into 1963.
   const estimate=modern&&halfMetres?Math.max(3.4,halfMetres/2):shed?5.5:shop||use==='p'?4.6:4.2

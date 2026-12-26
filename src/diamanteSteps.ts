@@ -3,6 +3,7 @@ import type {Batch} from './kit'
 import {davi} from './miltonPlan'
 import {damp,gate,ivory,number,painted as wall,tiles} from './miltonDetails'
 import {eastFace} from './diamanteRowPlan'
+import {span} from './streetEdge'
 
 const chalk=0xbec5c5,ash=0x9c9d98,pi=Math.PI
 const base210=(g:Ground)=>g(...davi.world(-117.931,122.56))
@@ -63,7 +64,7 @@ export function contriaReturn(b:Batch,g:Ground,detail:boolean){
   const w=12.388,h=5.939,d=44.972
   p.add('wall',chalk,w/2,1.088,-.123,w+.055,8.391,.248,0,.084)
   p.box(0xcecfc7,w/2,h-.645,-.081,w+.192,.075,.454,0,.084)
-  p.add('wall',0xdcded9,w-.113,.422,-d*.5,.227,7.412,d+.033,0,0,-.087)
+  warehouseSide(b,g,detail)
   p.add('wall',0xc4c0b8,.117,.312,-d*.5,.229,7.106,d+.008,0,0,-.093)
   p.add('wall',ash,w/2,-.269,-d+.084,w,3.974,.197)
   p.add('wall',ash,-8.254,-.145,-d+14.357,16.534,3.981,.201)
@@ -78,5 +79,49 @@ export function contriaReturn(b:Batch,g:Ground,detail:boolean){
     const u=.862+2.198*i
     p.box(0xbabbb5,u,4.978+.084*u,.062,.184,.286,.124)
     damp(p,u-.782,u+1.316,1.631+.106*u,.82,0x898771)
+  }
+}
+
+// The side of the warehouse is plainer than its stepped front.
+// The charcoal band has three changes in height and stops at a
+// narrow pedestrian door before the drive into the yard.
+function warehouseSide(b:Batch,g:Ground,detail:boolean){
+  const face=(c:number)=>davi.world(-89.852,c)
+  const base=0x44484f,top=0xcdd0d3
+  for(const [from,to,h,band] of [[63.315,67.511,4.034,1.531],[68.394,75.154,4.191,1.329],
+    [75.154,81.233,4.109,1.671],[81.233,89.613,3.891,1.419],
+    [89.613,109.342,3.423,1.195],[109.342,114.945,3.489,1.434]]){
+    span(b,g,face(to),face(from),4.875,(p,w,r)=>{
+      p.add('stucco',top,0,(h+band)/2,-.139,w+.027,h-band+.056,.238,0,r)
+      p.add('stucco',base,0,(band-.582)/2,-.139,w+.022,band+.642,.256,0,r)
+      p.box(0xbebeb8,0,h,-.128,w+.046,.091,.321,0,r)
+      if(detail)damp(p.at(0,0,.015),-w/2,w/2,-.063,.541,0x645d58)
+    })
+  }
+  const [x,z]=face(67.957)
+  const door=b.at(x,g(x,z)+.144,z,davi.yaw+pi/2)
+  wall(door,-.46,.461,4.089,top,2.103)
+  gate(door,0,.063,.877,2.117,0x8a9292,detail)
+  door.letters('51',0x494b49,-.917,1.679,.031,.266,.147)
+  for(const c of [68.158,82.514]){
+    const [u,v]=face(c)
+    const sign=b.at(u,g(u,v)+3.123,v,davi.yaw+pi/2)
+    sign.add('disk',0x375976,0,0,.027,.297,.284,1)
+    sign.add('ring',0x8d9ca4,0,0,.038,.243,.244,.068)
+    sign.box(0x303c4a,0,.008,.045,.126,.052,.016)
+  }
+  // The ventilators clear the parapet at the crest.
+  for(const c of [83.697,106.331]){
+    const [u,v]=davi.world(-91.298,c),vent=b.at(u,g(u,v)+3.343,v)
+    vent.add('post',0x909396,0,.351,0,.563,.877,.564)
+    vent.add('ball',0xb7b9bc,0,.721,0,.911,.714,.944)
+    if(detail)for(let i=0;i<14;i++)vent.add('post',0x919597,.436*Math.sin(2*pi*i/14),.704,.436*Math.cos(2*pi*i/14),.035,.463,.036,0,0,.07)
+  }
+  if(!detail)return
+  for(const c of [73.172,81.179]){
+    const [u,v]=face(c),meter=b.at(u,g(u,v),v,davi.yaw+pi/2)
+    meter.box(0xb9bcb5,0,1.548,.053,.301,.466,.089)
+    meter.box(0x4b5052,0,1.647,.109,.222,.183,.038)
+    meter.box(0x8c8f8e,0,2.846,.037,.031,2.332,.033)
   }
 }

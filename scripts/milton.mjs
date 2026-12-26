@@ -22,6 +22,9 @@ try{
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
     const {schoolView}=await import('/src/crechePlan.ts')
+    const {diamanteView}=await import('/src/diamanteCrestPlan.ts')
+    const {stoneView}=await import('/src/contriaGardenPlan.ts')
+    const {balconyView}=await import('/src/marcioPlan.ts')
     const {play,playView,equipment}=await import('/src/playPlan.ts')
     const {longBay,bankEdge,apronPoles,cones}=await import('/src/largoApron.ts')
     const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
@@ -38,7 +41,8 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView,playView,schoolView]){
+    const starts=[...miltonViews,diamanteView,stoneView,balconyView]
+    for(const view of [...starts,arenaView,largoView,somView,fieldView,playView,schoolView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -111,7 +115,7 @@ try{
     // Walk straight across from each named arrival to its own doorstep.
     // A parked car, branch or sign must not separate the spawn from
     // the pedestrian strip. The middle of this path is on the asphalt.
-    for(const {spawn,entry} of miltonViews)testPath([spawn,entry],false)
+    for(const {spawn,entry} of starts)testPath([spawn,entry],false)
     testPath([homes.world(-50.447,1.23),homes.world(-15.121,1.22),homes.world(-10.04,1.34),
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
       davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),
@@ -168,6 +172,58 @@ try{
       [-99.684,123.272],[-90.435,122.692]].map(upper),false)
     const {stepLots}=await import('/src/diamanteRowPlan.ts')
     for(const lot of stepLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Lower Diamante recovery',lot.safe)
+    // The two stepped driveways and the recessed door are on the
+    // same pavement. Go around the sign into the side street.
+    testPath([[-96.72,121.77],[-91,121.79],[-83.17,121.85],[-70.481,121.935],[-59.247,122.103],[-44.162,122.081]].map(upper),false)
+    testPath([[-94.536,150.256],[-94.271,145.26],[-94.332,130.361],[-94.081,129.045],
+      [-93.578,128.627],[-93.352,128.157],[-93.338,127.341],[-92.653,127.155],[-92.188,127.146],[-91.239,127.142],[-87.298,127.135],
+      [-84.363,127.395],[-82.893,127.401],[-81.822,127.24],[-81.067,127.249],[-80.223,127.223],
+      [-78.983,127.104],[-76.048,127.165],[-72.86,127.143],[-71.114,127.394],[-68.249,127.426],[-66.399,127.257],
+      [-64.285,127.438],[-60.859,127.394],[-58.412,127.452],[-51.873,127.438]].map(upper))
+    testPath([[-70.536,127.436],[-70.316,128.746],[-69.331,128.774],[-68.738,127.46]].map(upper))
+    for(const p of [[-86.422,127.91],[-78.188,127.92],[-70.185,129.34],[-92.859,139.284]].map(upper))
+      if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Open garage at Diamante',p)
+    // Continue past the stepped gates to the end of Dr. Márcio.
+    // The tree pits and bins pinch the opposite walks at different points.
+    testPath([[-94.536,150.256],[-93.749,152.231],[-93.627,153.766],[-93.921,155.264],
+      [-94.073,160.313],[-94.115,166.719],[-93.876,169.748],[-93.817,173.205],
+      [-93.82,176.254],[-93.879,179.093],[-94.171,187.462],[-94.051,194.811],
+      [-93.875,204.217],[-93.077,208.214],[-93.071,210.842],[-93.814,214.019],
+      [-93.433,221.612],[-93.285,232.19]].map(upper))
+    testPath([[-104.661,149.794],[-104.485,160.816],[-104.771,162.362],[-104.706,164.475],
+      [-104.634,168.251],[-104.678,171.728],[-104.813,173.966],[-104.931,175.071],
+      [-104.217,178.292],[-103.67,185.637],[-103.74,188.291],[-103.817,191.734],
+      [-104.156,199.352],[-104.414,201.248],[-103.807,204.229],[-103.845,210.127],
+      [-103.799,213.447],[-103.681,222.517],[-104.078,224.217],[-104.076,225.452]].map(upper))
+    testPath([[-99.416,126.553],[-99.13,162.818],[-98.878,190.367],[-98.46,213.461],[-98.331,232.463]].map(upper),false)
+    const {marcioLots}=await import('/src/marcioPlan.ts')
+    for(const lot of marcioLots)if(!clear(lot.safe))fail('Dr. Márcio recovery',lot.safe)
+    // The wall on Contria has a narrow door and two pole bases.
+    // Cross the road between the parked vehicles, then make the
+    // turn around the planting at the corner of the stone garden.
+    testPath([[-88.582,32.91],[-88.67,37.761],[-88.911,43.16],[-88.924,47.217],
+      [-88.674,52.629],[-88.617,56.339],[-88.692,62.423],[-88.574,64.252],
+      [-88.661,72.54],[-88.635,84.046],[-88.601,100.014],[-88.63,110.811]].map(upper))
+    testPath([[-79.12,35.163],[-79.091,38.682],[-78.956,40.146],[-78.909,42.275],
+      [-79.236,44.637],[-79.183,47.219],[-79.107,50.669],[-79.36,54.194],
+      [-79.372,58.842],[-79.496,61.1],[-79.761,64.913]].map(upper))
+    testPath([[-79.228,44.625],[-77.876,44.607],[-77.213,44.563],[-77.038,44.947]].map(upper))
+    testPath([[-88.661,57.921],[-84.113,57.718],[-79.322,57.685]].map(upper),false)
+    testPath([[-88.849,45.817],[-89.541,45.951],[-89.526,43.771]].map(upper))
+    for(const p of [[-76.459,44.997],[-78.244,55.35],[-90.721,46.517],[-90.414,59.332]].map(upper))
+      if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Open gate on Contria',p)
+    testPath([[-84.116,62.151],[-84.285,81.91],[-84.581,94.377],[-84.983,109.89],[-84.898,121.36]].map(upper),false)
+    testPath([[-79.761,64.913],[-80.075,67.481],[-80.138,71.089],[-79.921,73.013],[-79.083,73.532],
+      [-79.091,75.312],[-79.663,76.189],[-80.005,78.158],[-80.001,79.176],[-79.178,80.252],[-79.115,82.349],
+      [-79.884,83.969],[-79.827,84.985],[-79.408,85.333],[-79.569,86.496],[-79.887,86.779],[-79.894,87.138],[-79.883,89.587],
+      [-80.086,92.394],[-80.101,94.328],[-79.063,96.362],[-79.071,97.895],[-79.42,100.11],[-79.334,104.462],
+      [-79.736,105.383],[-80.235,106.466],[-80.475,109.171],[-79.722,110.133],[-79.541,111.614],
+      [-79.9,113.645],[-80.561,114.37],[-80.474,115.978],[-79.369,116.374],[-77.285,116.843],
+      [-75.586,116.825],[-74.376,116.349],[-73.354,116.108],[-72.439,116.106],[-72.401,116.789],
+      [-70.634,116.944],[-68.65,116.954],[-66.554,116.571],[-65.903,116.181],[-65.214,116.086],
+      [-64.383,116.093],[-64.275,116.524],[-62.798,117.011],[-60.941,116.835],[-58.659,116.737],[-57.329,116.456],
+      [-54.01,116.199]].map(upper))
+    testPath([[-79.476,100.076],[-78.372,100.12],[-77.493,100.124]].map(upper))
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -300,8 +356,10 @@ try{
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
-    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow'])
+    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow','diamanteCrest','contriaGarden'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
+    g.travel({name:'Rua Doutor Márcio de Carvalho Lopes',spawn:davi.world(-98.26,203.154),entry:davi.world(-98,229.38),pitch:0,custom:true})
+    if(!paving('marcio')?.children.length)fail('Missing paving on Dr. Márcio',g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)
     g.travel(playView)
