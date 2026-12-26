@@ -5,12 +5,12 @@ import {clay,coping,damp,gate,gable,ivory,lime,number,oxide,pearl,tiles,wall} fr
 
 const pi=Math.PI
 
-function featherPalm(b:Batch,h:number,seed:number){
+export function featherPalm(b:Batch,h:number,seed:number){
   const thin=h>6
-  const scale=thin?1.08:.681
-  b.add('trunk',0x746751,0,h/2,0,thin?.329:.367,h,thin?.329:.367)
+  const scale=thin?1.08:Math.min(.681,h*.183),diameter=thin?.329:Math.min(.367,h*.081)
+  b.add('trunk',0x746751,0,h/2,0,diameter,h,diameter)
   for(let i=1;i<=h*3;i++){
-    const d=thin?.328-.125*i/(h*3):.327
+    const d=thin?.328-.125*i/(h*3):diameter*(1-.31*i/(h*3))
     b.add('post',0x827462,0,i/3,0,d,.056,d)
   }
   for(let i=0;i<20;i++)

@@ -1,3 +1,6 @@
+import {palmHouse} from './indaiaHouse'
+import {indaiaCorner} from './indaiaCorner'
+import {brickId} from './indaiaPlan'
 import {arenaPitch} from './arenaPitch'
 import {arenaId} from './arenaPlan'
 import {clubhouse} from './arenaClub'
@@ -274,6 +277,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Two parts of the ochre facade have separate roof IDs. Render the
 // front wall once and add the second collision ring at its own centroid.
 const sideHouses=new Map([
+  [brickId,indaiaCorner],[630,palmHouse],
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
   [-5861,cementHouse],[5256,endHouse],
   [14371,workshop],[484,goldenGarage],[9661,roseVeranda],[5876,blueBalcony],[399,clubhouse]
@@ -283,6 +287,7 @@ const sideHouses=new Map([
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
                          ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[],homes?:HomeFront[]) {
+  if(!modern&&record[2]===brickId)return
   if(modern&&record[2]===12411&&record[5].includes(14)){
     for(const part of aguaBoa(record))building(batch,barriers,tiles,slabs,part,ground,true,distance)
     return

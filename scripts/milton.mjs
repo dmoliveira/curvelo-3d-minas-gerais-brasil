@@ -91,6 +91,12 @@ try{
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
       davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),
       davi.world(55.673,1.023),davi.world(67.197,.768),davi.world(79.538,.764),davi.world(85.888,.773)])
+    // Opposite edge from the shop to the bend up Indaiá. Stay
+    // inside the kerb and pass behind the poles, palms and tree pits.
+    testPath([milton.world(3.364,4.814),milton.world(12.321,4.366),milton.world(23.846,4.369),
+      milton.world(25.475,4.841),davi.world(7.657,20.314),davi.world(7.791,35.881),
+      davi.world(7.118,46.386),davi.world(7.134,49.046),davi.world(7.036,61.71),davi.world(7.214,64.92)])
+    testPath([davi.world(17.481,27.878),davi.world(17.519,35.53),davi.world(18.715,40.431),davi.world(18.825,72.416)])
     // Driveway from Davi under the shade cloth to JK. The avenue
     // edge is fenced even where the yard looks open from the road.
     testPath([[49,6],[49,13.42],[54.5,14.22],[63.28,14.575],[70.288,19.279],
@@ -106,6 +112,14 @@ try{
     if(!atlas.obstructed(centre)||!clear(g.position)||dist(g.position,arenaView.entry)>.01)fail('1963 roof at switch',g.position)
     g.switchEra()
     if(atlas.obstructed(centre)||!clear(g.position))fail('Reopened pitch',g.position)
+    const {indaiaLots}=await import('/src/indaiaPlan.ts')
+    const brickSite=milton.world(17.748,9.128)
+    if(clear(brickSite)||!atlas.obstructed(brickSite))fail('Fence ignored',brickSite)
+    g.switchEra()
+    g.travel({name:'Indaiá',spawn:brickSite,entry:indaiaLots[0].safe,pitch:0,custom:true})
+    if(!clear(brickSite)||dist(g.position,brickSite)>.001)fail('Construction in 1963',brickSite)
+    g.switchEra()
+    if(!clear(g.position)||dist(g.position,indaiaLots[0].safe)>.01)fail('Construction at switch',g.position)
     return {samples,legs}
   })
   assert.deepEqual(errors,[])

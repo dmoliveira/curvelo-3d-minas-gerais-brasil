@@ -24,6 +24,7 @@ import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
 import {arenaView,inArena} from './arenaPlan'
 import {plazaViews,outsideGate,basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
+import {escapeNewLot} from './miltonWalk'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
 const el=(id:string)=>document.getElementById(id)!
@@ -147,7 +148,7 @@ export class Game {
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
     }
-    if(present)this.position=outsideGate(...this.position)??this.position
+    if(present)this.position=outsideGate(...this.position)??escapeNewLot(this.position)
     // A modern exercise station or swing may appear under a walker returning
     // from 1963. Resolve the overlap before the next movement step.
     this.city.update(...this.position)

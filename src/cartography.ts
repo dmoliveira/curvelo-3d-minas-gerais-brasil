@@ -1,7 +1,8 @@
-import {arena,arenaId,envelope,pitchCorners} from './arenaPlan'
+import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
+import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
 import {milton,davi} from './miltonPlan'
 import {drive,triangle,washTrees} from './washPlan'
-import {homeSolids,onMiltonPath,onMilton,homeTrees} from './miltonWalk'
+import {fencedLots,forkWalk,forkApron,toWorld,homeSolids,onMiltonPath,onMilton,homeTrees} from './miltonWalk'
 import {altarPark,deck,stageBarriers,parkObstacles,court,walks,grove} from './plazaPlan'
 import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
@@ -50,6 +51,10 @@ export class Cartography {
   coveredLines=new Path2D()
   serviceDrive=new Path2D()
   forkTrees=new Path2D()
+  forkRoad=new Path2D()
+  forkPaths=new Path2D()
+  forkLots=new Path2D()
+  newRoofs=new Path2D()
   recreation=new Path2D()
   markings=new Path2D()
   parking=new Path2D()
@@ -81,6 +86,18 @@ export class Cartography {
       this.furniture.addPath(p,new DOMMatrix().translate(x,z).rotate(-yaw*180/Math.PI))
     }
     homeSolids(solid)
+    const append=(area:Path2D,ring:Pair[])=>{
+      area.moveTo(...ring[0])
+      for(const p of ring.slice(1))area.lineTo(...p)
+      area.closePath()
+    }
+    for(const {ring} of fencedLots)append(this.forkLots,ring)
+    for(const ring of [forkApron.map(toWorld),cornerPavement])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide])append(this.forkPaths,ring)
+    for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546]] as const){
+      this.forkTrees.moveTo(x+r,z)
+      this.forkTrees.arc(x,z,r,0,Math.PI*2)
+    }
     for(const p of envelope)this.coveredPitch.lineTo(...arena.world(...p))
     this.coveredPitch.closePath()
     this.coveredLines.moveTo(...arena.world(...pitchCorners[0]))
@@ -333,7 +350,7 @@ export class Cartography {
           this.sites.closePath()
           continue
         }
-        const p=modelRoofs.has(record[2])?this.sites:tile
+        const p=record[2]===brickId?this.newRoofs:modelRoofs.has(record[2])?this.sites:tile
         const points=outline(record)
         p.moveTo(points[0].x,points[0].y)
         for(let i=1;i<points.length;i++)p.lineTo(points[i].x,points[i].y)
@@ -347,7 +364,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
-    if(prefs.era!=='Hoje'&&inside(this.coveredPitch))return true
+    if(prefs.era==='Hoje'?(inside(this.forkLots)||inside(this.newRoofs)):inside(this.coveredPitch))return true
     if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||inside(this.furniture)||outsideGate(x,z)))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
@@ -388,6 +405,7 @@ export class Cartography {
       }
     }
     if(prefs.era==='Hoje'){
+      ctx.fillStyle=mini?'#566c5d':'#40554b';ctx.fill(this.newRoofs)
       ctx.fillStyle='#3b795a';ctx.fill(this.coveredPitch)
       if(scale>=.55)stroke(this.coveredLines,'#ccdeaf',.84/scale)
     }else{
@@ -413,6 +431,8 @@ export class Cartography {
     // Several mapped grass islands are narrower than the estimated road width.
     ctx.fillStyle='#477b53';ctx.fill(this.lawns)
     if(prefs.era==='Hoje'){
+      ctx.fillStyle='#a0a991';ctx.fill(this.forkRoad)
+      if(scale>=.55){ctx.fillStyle='#b2a990';ctx.fill(this.forkPaths)}
       ctx.fillStyle='#bda984';ctx.fill(this.median)
       ctx.fillStyle='#558357';ctx.fill(this.grass)
       ctx.fillStyle='#7e806d';ctx.fill(this.serviceDrive)

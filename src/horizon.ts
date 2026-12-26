@@ -1,3 +1,4 @@
+import {brickId} from './indaiaPlan'
 import {canopyIds} from './forecourts'
 import * as T from 'three'
 import {aguaBoa,outline,profile,type Building} from './footprints'
@@ -36,6 +37,7 @@ export class Horizon {
       for(const row of blocks.cells[i+':'+j]??[]){
         const d2=(row[0]/100-x)**2+(row[1]/100-z)**2
         if(d2<streetRange**2||d2>=skylineRange**2||modelRoofs.has(row[2])||canopyIds.has(row[2]))continue
+        if(!modern&&row[2]===brickId)continue
         if(modern&&row[2]===12411){
           for(const part of aguaBoa(row)){
             visible.push(part)

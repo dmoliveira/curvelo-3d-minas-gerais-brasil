@@ -71,6 +71,13 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
     if(u>hump-1.99&&u<hump+1.99&&v> -8.45&&v<3.39)
       main+=.059*(1+Math.cos((u-hump)*Math.PI/1.99))*Math.min(1,(v+8.45)*1.26,(3.39-v)*1.26)
   }
+  // Indaiá climbs to the palm court. Keep the first return and the
+  // retaining wall distinct from the level indoor pitch beside it.
+  if(a> -8&&a<22&&c>21&&c<93){
+    const blend=Math.max(0,(3-a)/11,(a-15.8)/6.2,(32-c)/11,(c-66)/27)
+    const street=level+1.768+(c-21)*.091+Math.max(0,c-52)*.024+.011*(a-13)
+    main=street+(main-street)*blend*blend*(3-2*blend)
+  }
   if(c>25.5&&a>15&&a<53){
     const gateFade=Math.max(0,(19.77-a)/4.1,(a-40.53)/11.3,(35.55-c)/Math.max(3.118,9.54-(a-20)*.334),(c-75)/5.51)
     if(gateFade<1){
@@ -91,7 +98,7 @@ export const forkName='Santa Cruz · Esquina das três árvores'
 export const redRoofName='Milton Joaquim Diniz, 130'
 export const miltonViews=[
   {name:forkName,labelRadius:15,square:'Avenida Milton Joaquim Diniz, 94',translateLabel:true,
-    at:davi.world(2.425,0),entry:davi.world(2.425,.866),spawn:milton.world(14.425,3.172),
+    at:davi.world(2.425,0),entry:davi.world(2.425,.866),spawn:milton.world(14.425,4.204),
     look:davi.world(1.947,0),pitch:.064},
   {name:redRoofName,labelRadius:15,square:'Santa Cruz',at:homes.world(wall130.door,0),
     entry:homes.world(wall130.door,1.34),spawn:milton.world(-15.341,3.41),
