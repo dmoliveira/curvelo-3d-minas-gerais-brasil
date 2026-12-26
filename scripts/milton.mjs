@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {largoView}=await import('/src/largoParking.ts')
     const {largo}=await import('/src/largoPlan.ts')
     const {arena,arenaView}=await import('/src/arenaPlan.ts')
     const {homeSolids}=await import('/src/miltonWalk.ts')
@@ -31,7 +32,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView]){
+    for(const view of [...miltonViews,arenaView,largoView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -102,6 +103,12 @@ try{
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
       largo.world(55.143,1.147),largo.world(66.692,1.052),largo.world(75.989,.874)])
+    // Walk round the island on its parking side, past the cab
+    // and through the gap between the trees and the long box.
+    testPath([largoView.entry,largo.world(41.443,11.263),largo.world(78.222,11.255)])
+    testPath([largo.world(60.134,12.74),milton.world(-43.211,9.139),
+      milton.world(-50.335,9.747),milton.world(-55.043,8.289),
+      milton.world(-69.072,6.881),milton.world(-73.142,11.37)])
     // Driveway from Davi under the shade cloth to JK. The avenue
     // edge is fenced even where the yard looks open from the road.
     testPath([[49,6],[49,13.42],[54.5,14.22],[63.28,14.575],[70.288,19.279],

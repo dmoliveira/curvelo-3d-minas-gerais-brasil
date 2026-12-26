@@ -1,3 +1,4 @@
+import {lowerAvenue,truckPlaza,islandRing,daviLane,tipApron,islandTrees,saplings} from './largoParking'
 import {largo,oddWalk,endTrees,frontTree} from './largoPlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
 import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
@@ -54,6 +55,8 @@ export class Cartography {
   forkTrees=new Path2D()
   forkRoad=new Path2D()
   forkPaths=new Path2D()
+  largoPaving=new Path2D()
+  largoIsland=new Path2D()
   forkLots=new Path2D()
   newRoofs=new Path2D()
   recreation=new Path2D()
@@ -93,7 +96,9 @@ export class Cartography {
       area.closePath()
     }
     for(const {ring} of fencedLots)append(this.forkLots,ring)
-    for(const ring of [forkApron.map(toWorld),cornerPavement])append(this.forkRoad,ring)
+    append(this.largoPaving,truckPlaza)
+    append(this.largoIsland,islandRing)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue])append(this.forkRoad,ring)
     for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk])append(this.forkPaths,ring)
     for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[largo.world(...frontTree),1.966],...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
@@ -112,7 +117,7 @@ export class Cartography {
     this.grass.closePath()
     for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
     this.serviceDrive.closePath()
-    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees]] as const)
+    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings]] as const)
       for(const [u,v,,d] of row){
         const [x,z]=frame.world(u,v)
         this.forkTrees.moveTo(x+d/2,z)
@@ -375,7 +380,7 @@ export class Cartography {
     return false
   }
   openSpace([x,z]:Pair){
-    if(prefs.era==='Hoje'&&(onMiltonPath(x,z)||this.probe.isPointInPath(this.serviceDrive,x,z)||eastPavement(x,z)))return true
+    if(prefs.era==='Hoje'&&(onMiltonPath(x,z)||this.probe.isPointInPath(this.largoPaving,x,z)||this.probe.isPointInPath(this.largoIsland,x,z)||this.probe.isPointInPath(this.serviceDrive,x,z)||eastPavement(x,z)))return true
     return [this.parks,this.plaza,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
   }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){
@@ -433,6 +438,8 @@ export class Cartography {
     ctx.fillStyle='#477b53';ctx.fill(this.lawns)
     if(prefs.era==='Hoje'){
       ctx.fillStyle='#a0a991';ctx.fill(this.forkRoad)
+      ctx.fillStyle='#72796f';ctx.fill(this.largoPaving)
+      ctx.fillStyle='#b6b099';ctx.fill(this.largoIsland)
       if(scale>=.55){ctx.fillStyle='#b2a990';ctx.fill(this.forkPaths)}
       ctx.fillStyle='#bda984';ctx.fill(this.median)
       ctx.fillStyle='#558357';ctx.fill(this.grass)

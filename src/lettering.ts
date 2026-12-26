@@ -6,7 +6,7 @@ import * as T from 'three'
 const lines=[
   'ARENA FILHO DO VENTO','ARENA','ESCOLA','SESI','Educação','para a vida','CURVELO 3D','MINAS GERAIS','LAVA RÁPIDO','PÉ DE CANA','Bandeirantes','Santa Cruz','Praça Santa Rita',
   '94','130','166','66','56','44','137','149','REAL','AUTOMOTIVO','LANTERNAGEM E PINTURA EM GERAL',
-  'ESTAMPADORA DE PLACAS','AUTOMOTIVAS','Largo Padre Renato Van Gessel','C.Ss.R.',
+  'ESTAMPADORA DE PLACAS','AUTOMOTIVAS','Largo Padre Renato Van Gessel','C.Ss.R.','INÍCIO','FIM',
   '117','123','ESTAMPADORA','DE PLACAS','VEICULARES','CREDENCIADA','PELO DETRAN-MG',
   '89','97','107','HAMBURGUERIA','PÃO DE QUEIJO',
   'ÁGUA DE COCO','GELADA','TEMOS','PÃO','DE','QUEIJO','COM','SUCO','DE LARANJA',

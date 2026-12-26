@@ -5,6 +5,7 @@ import {favorites} from './favorites'
 import {inCity,nearestStreet,pin} from './arrivals'
 import {t,waypointLabel} from './locale'
 import {cartography} from './cartography'
+import {largoName} from './largoParking'
 import {arenaName} from './arenaPlan'
 import {forkName,redRoofName} from './miltonPlan'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
@@ -96,6 +97,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
     [forkName]:['Santa Cruz','Bifurcação de Santa Cruz','Esquina das três árvores','Milton com Rua David Pereira da Silva','Av. Milton Joaquim Diniz, 94'],
+    [largoName]:['Largo Padre Renato','Padre Renato Van Gessel','Largo de Santa Cruz','Davi Pereira da Silva, 137','Davi Pereira da Silva, 149','Van Gessel Square','Plaza Van Gessel'],
     [arenaName]:['Campo society','Arena Santa Cruz','Av. Milton Joaquim Diniz, 89','Covered football pitch','Cancha cubierta'],
     [redRoofName]:['Avenida Milton Joaquim Diniz, 130','Av. Milton Joaquim Diniz, 130','Milton Diniz, 130','Santa Cruz, 130'],
     'Sucos & Salgados São Geraldo':['Av. JK, 97','JK 97','Sucos e Salgados São Geraldo','Água de coco','Juice bar','Bar de jugos'],

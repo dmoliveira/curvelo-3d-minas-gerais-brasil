@@ -1,5 +1,6 @@
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
 import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
+import {nearLargo,parkingRise,parkingSolids} from './largoParking.ts'
 import {largo,oddSolids,oddRise,onOddWalk,oddLots} from './largoPlan.ts'
 import {indaiaLots,indaiaRise,indaiaSolids,onIndaiaWalk} from './indaiaPlan.ts'
 import {avenueEdge,side,sideEdge,washSolids} from './washPlan.ts'
@@ -59,19 +60,20 @@ export function escapeNewLot(point:Pair):Pair{
 }
 
 export const onMilton=(x:number,z:number)=>{
-  if(x<392||x>635||z< -1010||z> -774)return false
+  if(x<392||x>635||z< -1086||z> -774)return false
   const [u,v]=milton.local(x,z)
   if(u>37&&u<82&&v>4&&v<55&&inArena(x,z))return true
   if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
   const [a,c]=davi.local(x,z)
   if(a< -12&&a> -81&&c>1&&c<26.81)return true
+  if(nearLargo(u,v,-a,12.552-c))return true
   if(a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function homeRise(x:number,z:number){
-  if(x<402||x>589||z< -955||z> -774)return 0
+  if(x<402||x>608||z< -1086||z> -774)return 0
   const [s,t]=milton.local(x,z)
   if(s>35&&s<120&&t>2.91&&(t<8.51||s>=37.6&&inArena(x,z)||s>52&&s<62&&t<11.51)){
     if(s<81&&t>4.71&&inArena(x,z))return .07
@@ -82,6 +84,7 @@ export function homeRise(x:number,z:number){
   if(s<3&&t>3){
     const [a,c]=largo.local(x,z)
     if(a>13&&a<81&&c<3.54)return oddRise(a,c)
+    if(a>27)return parkingRise(a,c,s,t)
   }
   if(s>2&&t>3)return indaiaRise(x,z,s,t)
   const [u,v]=homes.local(x,z)
@@ -122,6 +125,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   arenaBarriers(solid)
   indaiaSolids(solid)
   oddSolids(solid)
+  parkingSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

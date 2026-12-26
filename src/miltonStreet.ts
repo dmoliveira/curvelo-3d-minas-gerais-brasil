@@ -1,4 +1,5 @@
 import {Matrix4} from 'three'
+import {largoStreet} from './largoStreet'
 import {oddStreet} from './largoYards'
 import {artPole,largo,shopPole,stopPole} from './largoPlan'
 import {indaiaStreet} from './indaiaStreet'
@@ -67,7 +68,6 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
   for(let u=0;u<84;u+=1.61)joint(...davi.world(u,.06),...davi.world(u,Math.min(1.857,2.1-u*.007)),.014,0x776e65,.01)
   for(const v of [-1,1]){
     const line=(x:number)=>milton.world(x,-.894-x*.027+v*.141)
-    stripe(...line(-51.23),...line(-16.93),.112,yellow,.047)
     for(let u=-15.97;u<23;u+=2.95)stripe(...line(u),...line(u+1.118),.117,yellow,.049)
     stripe(...milton.world(24.14,-1.568+.146*v),...milton.world(117.08,-2.226+.146*v),.115,yellow,.051)
     stripe(...davi.world(8.22,5.778+.145*v),...davi.world(89.303,5.778+.145*v),.118,yellow,.05)
@@ -84,6 +84,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   arenaStreet(b,ground,cement,detail)
   indaiaStreet(b,ground,road,cement,earth,lawn,detail)
   oddStreet(b,ground,cement,lawn,detail)
+  largoStreet(b,ground,road,earth,detail)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){

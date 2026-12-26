@@ -81,6 +81,7 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual,street=false] of [
+      ['Largo de Santa Cruz','Largo Padre Renato Van Gessel'],['Van Gessel','Largo Padre Renato Van Gessel'],
       ['Arena Santa Cruz','Arena Filho do Vento'],['Milton Joaquim Diniz, 89','Arena Filho do Vento'],
       ['Santa Cruz','Santa Cruz · Esquina das três árvores'],['Milton Joauim Diniz #130','Milton Joaquim Diniz, 130'],
       ['Avenida Milton Joaquim Diniz, 94','Santa Cruz · Esquina das três árvores'],['Av. Milton Joaquim Diniz, 130','Milton Joaquim Diniz, 130'],

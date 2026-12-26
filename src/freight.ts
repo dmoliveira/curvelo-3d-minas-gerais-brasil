@@ -4,11 +4,12 @@ const side=[-1,1],white=0xf9f9ef,silver=0xc4c4be,ivory=0xfff8df,dark=0x25262b
 const iron=0x66686a,red=0xbe4335,glass=0x475965,amber=0xffac35,pi=Math.PI
 
 // Cab-over delivery truck. Local +Z points uphill towards the Matriz.
-export function delivery(b:Batch){
-  b.add('shade',dark,0,.008,0,2.522,1,7.451)
-  b.box(dark,0,.655,0,1.83,.397,6.417)
+export function delivery(b:Batch,long=false){
+  const extra=long?5.499:0,half=extra/2
+  b.add('shade',dark,0,.008,0,2.522,1,7.451+extra)
+  b.box(dark,0,.655,0,1.83,.397,6.417+extra)
   for(const s of side){
-    for(const z of [2.526,-2.107]){
+    for(const z of long?[2.526+half,-2.737,-3.96]:[2.526,-2.107]){
       const wheel=b.at(.962*s,.425,z,s*pi/2)
       wheel.add('post',dark,0,0,0,.856,.302,.856,0,0,pi/2)
       wheel.add('post',silver,0,0,.157,.495,.051,.495,0,0,pi/2)
@@ -21,9 +22,13 @@ export function delivery(b:Batch){
     b.box(iron,.977*s,.606,-.049,.203,.442,2.546)
     b.add('body',silver,.91*s,.607,.198,.374,.527,1.576)
     for(const z of [-.349,.752])b.box(iron,1.099*s,.602,z,.038,.507,.046)
-    for(const z of [-2.631,1.894])b.box(dark,s*.951,.562,z,.397,.742,.076)
+    if(long){
+      for(const y of [.51,.73])b.box(silver,s*1.069,y,1.123,.044,.059,5.604)
+      for(const z of [-1.651,1.491,3.832])b.box(iron,s*1.046,.732,z,.067,.478,.061)
+    }
+    for(const z of long?[-4.501,1.894+half]:[-2.631,1.894])b.box(dark,s*.951,.562,z,.397,.742,.076)
   }
-  const cab=b.at(0,0,2.571)
+  const cab=b.at(0,0,2.571+half)
   cab.add('body',white,0,1.258,0,2.116,1.028,1.974)
   cab.add('body',white,0,2.124,-.062,2.101,1.124,1.786)
   cab.add('glass',glass,0,2.095,.821,1.918,.823,.102,0,0,-.119)
@@ -47,15 +52,23 @@ export function delivery(b:Batch){
     cab.box(dark,.386*s,1.803,.918,.761,.032,.035,0,.146)
   }
   const box=b.at(0,0,-1.061)
-  box.box(white,0,2.158,0,2.223,2.427,5.041)
+  box.box(white,0,2.158,0,2.223,2.427,5.041+extra)
   for(const s of side){
     const panel=box.at(1.109*s,0,0,s*pi/2)
-    for(let j=0;j<33;j++)panel.box(0xe7e6df,0,1.045+j*.07,.018,5.045,.023,.029,0,0,.143)
-    for(const z of side)panel.box(silver,z*2.506,2.142,.027,.092,2.483,.082)
-    for(const y of [.973,3.363])panel.box(silver,0,y,.035,5.079,.095,.09)
-    for(let j=-4;j<=4;j++)panel.box(j%2?red:ivory,j*.566,.959,.089,.324,.052,.017)
+    for(let j=0;j<33;j++)panel.box(0xe7e6df,0,1.045+j*.07,.018,5.045+extra,.023,.029,0,0,.143)
+    for(const z of side)panel.box(silver,z*(2.506+half),2.142,.027,.092,2.483,.082)
+    for(const y of [.973,3.363])panel.box(silver,0,y,.035,5.079+extra,.095,.09)
+    if(long){
+      const x=s*1.105
+      panel.box(0xeceae0,x,1.985,.06,1.153,1.982,.044)
+      for(const a of side)panel.box(iron,x+a*.577,1.994,.084,.037,2.034,.026)
+      panel.box(iron,x,3.009,.075,1.171,.04,.021)
+      panel.box(iron,x-.341,1.587,.114,.173,.037,.063)
+    }
+    const count=long?9:4
+    for(let j=-count;j<=count;j++)panel.box(j%2?red:ivory,j*.566,.959,.089,.324,.052,.017)
   }
-  const rear=box.at(0,0,-2.553,pi)
+  const rear=box.at(0,0,-2.553-half,pi)
   rear.box(iron,0,2.159,0,2.305,2.473,.055)
   rear.box(iron,0,.388,0,2.121,.136,.135)
   for(let i=-9;i<=9;i++)rear.box(i%2?red:ivory,i*.108,.391,.078,.077,.147,.012,0,-.487)
