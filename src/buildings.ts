@@ -13,6 +13,7 @@ import {palmPavilion,terracottaGarage,terracottaHouse,blockHouse} from './diaman
 import {clayAnnex} from './indaiaHill'
 import {palmHouse} from './indaiaHouse'
 import {indaiaCorner} from './indaiaCorner'
+import {paleGate,slateGate,towerGate,awningSide} from './diamanteCrestHouses'
 import {gate210,shed210,contriaReturn} from './diamanteSteps'
 import {balconyHouse,balconyReturn} from './diamanteBalcony'
 import {curvedHouse} from './diamanteLouvers'
@@ -297,6 +298,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 const sideHouses=new Map([
   [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
   [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
+  [569,paleGate],[1000003,slateGate],[9015,towerGate],[1125,awningSide],
   [17857,gate210],[1298,shed210],[4632,contriaReturn],
   [17680,curvedHouse],[14779,balconyHouse],[13310,balconyReturn],
   [schoolId,creche],[13393,openShed],[10458,gasShop],[17217,backShed],

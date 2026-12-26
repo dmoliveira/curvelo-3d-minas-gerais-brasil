@@ -168,6 +168,17 @@ try{
       [-99.684,123.272],[-90.435,122.692]].map(upper),false)
     const {stepLots}=await import('/src/diamanteRowPlan.ts')
     for(const lot of stepLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Lower Diamante recovery',lot.safe)
+    // The two stepped driveways and the recessed door are on the
+    // same pavement. Go around the sign into the side street.
+    testPath([[-96.72,121.77],[-91,121.79],[-83.17,121.85],[-70.481,121.935],[-59.247,122.103],[-44.162,122.081]].map(upper),false)
+    testPath([[-94.536,150.256],[-94.271,145.26],[-94.332,130.361],[-94.081,129.045],
+      [-93.578,128.627],[-93.352,128.157],[-93.338,127.341],[-92.653,127.155],[-92.188,127.146],[-91.239,127.142],[-87.298,127.135],
+      [-84.363,127.395],[-82.893,127.401],[-81.822,127.24],[-81.067,127.249],[-80.223,127.223],
+      [-78.983,127.104],[-76.048,127.165],[-72.86,127.143],[-71.114,127.394],[-68.249,127.426],[-66.399,127.257],
+      [-64.285,127.438],[-60.859,127.394],[-58.412,127.452],[-51.873,127.438]].map(upper))
+    testPath([[-70.536,127.436],[-70.316,128.746],[-69.331,128.774],[-68.738,127.46]].map(upper))
+    for(const p of [[-86.422,127.91],[-78.188,127.92],[-70.185,129.34],[-92.859,139.284]].map(upper))
+      if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Open garage at Diamante',p)
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -300,7 +311,7 @@ try{
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
-    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow'])
+    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow','diamanteCrest'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)

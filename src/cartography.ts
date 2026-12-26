@@ -14,6 +14,7 @@ import {diamanteRoad,upper,upperPaths,smallPalms,upperTrees} from './diamantePla
 import {schoolId,schoolTrees,northPaths,northPaving} from './crechePlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
 import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
+import {crestStreet,crestWalk} from './diamanteCrestPlan'
 import {lowerStreet,lowerPaths,cornerPalms} from './diamanteRowPlan'
 import {milton,davi} from './miltonPlan'
 import {drive,triangle,washTrees} from './washPlan'
@@ -117,8 +118,8 @@ export class Cartography {
     append(this.largoPaving,upperLane)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
-    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,northPaving,lowerStreet,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,...northPaths,...lowerPaths,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,northPaving,lowerStreet,crestStreet,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,...northPaths,...lowerPaths,crestWalk,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
     for(const [[x,z],r] of [...brushTrees.map(([a,c,,w])=>[davi.world(a,c),w*.45] as const),...westTrees.map((p,i)=>[upper(p),i?3.3:1.454] as const),...cornerPalms.map(p=>[upper(p),1.159] as const),...smallPalms.map(p=>[upper(p),.867] as const),...upperTrees.map((p,i)=>[upper(p),i<2?4:2.113] as const),[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)

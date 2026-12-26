@@ -18,6 +18,7 @@ export function outline(row:Building) {
 export const reviewedHeights=new Map([
   [7966,5.849],[16734,3.38],[16063,4.186],[18264,3.76],[18066,3.886],[8909,3.721],
   [3824,6.627], // exposed upper brickwork visible beyond the wall on Milton
+  [569,5.928],[1000003,5.012],[9015,9.127],[1125,5.217], // three façades at 201, 187 and 177 and the side awnings
   [17680,7.324],[14779,7.963],[13310,6.486], // 239 and the adjacent stepped roof at 229
   [17857,4.126],[1298,4.458],[4632,4.697], // grey gate at 210 and low return to Contria
   [1000002,4.5], // wings of the municipal creche above the worksite fence
