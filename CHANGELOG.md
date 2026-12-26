@@ -1,5 +1,13 @@
 # Release notes
 
+## [0.41.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.41.0) · Santa Cruz, da esquina das três árvores ao campo
+
+- Em **Hoje**, procure **Santa Cruz** no mapa. Na bifurcação da Avenida Milton Joaquim Diniz, a casa branca tem telhas claras, porta recuada e três árvores de copa arredondada. A fachada mostra 94 na referência de janeiro de 2026. A busca por **Milton Joaquim Diniz, 130** leva ao portão vizinho, sob o telhado vermelho.
+- Entre na **Arena Filho do Vento**, atravesse o **Campo Santa Cruz** ou suba os degraus da **Igreja Quadrangular Som do Céu**. Os oito novos pontos de partida também incluem o Largo Padre Renato Van Gessel, o parquinho e a obra da creche municipal.
+- Caminhe pela Rua Policena Barbosa Mascarenhas ou passe pela ponte. As ruas Davi Pereira da Silva, Indaiá e Diamante ganharam trechos com calçadas, portões e telhados revistos. O jogo reaproveita o piso desses trechos quando você volta a eles.
+- A reconstrução com ajuda de IA é experimental. As alturas, os fundos das casas e o interior da igreja são aproximações. A subida da Rua Diamante a partir do número 201 ainda está em revisão.
+- Veja [quatro cenas do jogo](docs/images/santa-cruz.jpg) e [as referências de Santa Cruz](SOURCES.md#santa-cruz).
+
 ## [0.40.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.40.0) · Do carrinho de coco às sacadas da JK
 
 - Procure a [casa das grades na JK, 89](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=casa-das-grades-da-jk). A varanda fica entre duas garagens. A calçada segue até o carrinho de água de coco.

@@ -16,6 +16,10 @@
 
 ## Pelos bairros de Curvelo
 
+Em **Hoje**, busque **Santa Cruz** para começar na esquina das três árvores. Para ver a casa vizinha de telhado vermelho, procure **Milton Joaquim Diniz, 130**. Siga até o parquinho do Largo Padre Renato Van Gessel ou entre na Igreja Quadrangular Som do Céu.
+
+[![A casa branca na bifurcação, o número 130, o parquinho e a igreja em Santa Cruz](docs/images/santa-cruz.jpg)](SOURCES.md#santa-cruz)
+
 Em **Hoje**, abra o mapa e procure **Casa de Deus**, **El Shadday** ou **Assembleia de Deus**. Entre pela porta da frente. Recriamos as fachadas com referências da rua e imaginamos os interiores.
 
 [![Três igrejas de Curvelo vistas da rua e por dentro](docs/images/templos.jpg)](docs/grid.md#entrances-and-building-heights-in-v0110)
