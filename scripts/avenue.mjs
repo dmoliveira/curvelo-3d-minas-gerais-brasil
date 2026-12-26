@@ -76,6 +76,7 @@ try{
     ['jardim-da-sete-de-setembro','Jardim da Sete de Setembro'],
     ['casa-das-grades-da-jk','Casa das grades da JK'],
     ['santa-cruz-esquina-das-tres-arvores','Santa Cruz · Esquina das três árvores'],
+    ['igreja-quadrangular-som-do-ceu','Igreja Quadrangular Som do Céu'],
     ['largo-padre-renato-van-gessel','Largo Padre Renato Van Gessel'],
     ['arena-filho-do-vento','Arena Filho do Vento'],
     ['milton-joaquim-diniz-130','Milton Joaquim Diniz, 130'],

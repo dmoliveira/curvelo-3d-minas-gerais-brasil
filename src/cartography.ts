@@ -1,4 +1,5 @@
-import {contriaWalk,contriaRoad} from './contriaPlan'
+import {somId,chapel,court as somCourt,churchWalk,gasTree,lowTree,shadeRow} from './somPlan'
+import {along,contriaWalk,contriaRoad} from './contriaPlan'
 import {lowerAvenue,truckPlaza,islandRing,daviLane,tipApron,islandTrees,saplings} from './largoParking'
 import {largo,oddWalk,endTrees,frontTree} from './largoPlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
@@ -51,6 +52,7 @@ export class Cartography {
   palms=new Path2D()
   pitches=new Path2D()
   coveredPitch=new Path2D()
+  somHall=new Path2D()
   coveredLines=new Path2D()
   serviceDrive=new Path2D()
   forkTrees=new Path2D()
@@ -98,10 +100,11 @@ export class Cartography {
     }
     for(const {ring} of fencedLots)append(this.forkLots,ring)
     append(this.largoPaving,truckPlaza)
+    append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
     for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk])append(this.forkPaths,ring)
-    for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[largo.world(...frontTree),1.966],...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,somCourt.map(along)])append(this.forkPaths,ring)
+    for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
     }
@@ -340,7 +343,7 @@ export class Cartography {
     for(const [cell,records] of Object.entries(blocks.cells)){
       const tile=new Path2D()
       for(const record of records){
-        if(record[2]===arenaId||canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
+        if(record[2]===arenaId||record[2]===somId||canopyIds.has(record[2])||reservoirRoofs.has(record[2])||palmsRoofs.has(record[2]))continue
         if(record[2]===2408){
           // The upper storey covers the parking and the pedestrian
           // approach. Keep the tiled walk available for a map pin.
@@ -371,7 +374,7 @@ export class Cartography {
   // map zoom, device pixel ratio or whether the minimap is visible.
   obstructed([x,z]:Pair){
     const inside=(p:Path2D)=>this.probe.isPointInPath(p,x,z)
-    if(prefs.era==='Hoje'?(inside(this.forkLots)||inside(this.newRoofs)):inside(this.coveredPitch))return true
+    if(prefs.era==='Hoje'?(inside(this.forkLots)||inside(this.newRoofs)):(inside(this.coveredPitch)||inside(this.somHall)))return true
     if(inside(this.water)||inside(this.sites)||prefs.era==='Hoje'&&(inside(this.memorials)||inside(this.furniture)||outsideGate(x,z)))return true
     const cx=Math.floor(x/128),cz=Math.floor(z/128)
     for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
@@ -414,10 +417,12 @@ export class Cartography {
     if(prefs.era==='Hoje'){
       ctx.fillStyle=mini?'#566c5d':'#40554b';ctx.fill(this.newRoofs)
       ctx.fillStyle='#3b795a';ctx.fill(this.coveredPitch)
+      ctx.fillStyle='#977c59';ctx.fill(this.somHall)
+      if(scale>.55)stroke(this.somHall,'#e6cb92',.91/scale)
       if(scale>=.55)stroke(this.coveredLines,'#ccdeaf',.84/scale)
     }else{
       ctx.fillStyle=mini?'#566c5d':'#40554b'
-      ctx.fill(this.coveredPitch)
+      ctx.fill(this.coveredPitch);ctx.fill(this.somHall)
     }
     stroke(this.grounds,'#a0936e',.85/scale)
     ctx.fillStyle='#386d52';ctx.fill(this.pitches)

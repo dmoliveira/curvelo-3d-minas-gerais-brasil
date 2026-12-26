@@ -1,4 +1,7 @@
 import {firstCanopy,secondCanopy} from './largoYards'
+import {somId} from './somPlan'
+import {somChurch} from './somChurch'
+import {gasShop,backShed} from './somStreet'
 import {greenBalcony,greyGate} from './contria'
 import {platesShop} from './largoShops'
 import {palmHouse} from './indaiaHouse'
@@ -280,6 +283,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Two parts of the ochre facade have separate roof IDs. Render the
 // front wall once and add the second collision ring at its own centroid.
 const sideHouses=new Map([
+  [10458,gasShop],[17217,backShed],
   [1654,greenBalcony],[6181,greyGate],
   [11440,platesShop],[8695,firstCanopy],[2227,secondCanopy],[brickId,indaiaCorner],[630,palmHouse],
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
@@ -299,6 +303,10 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
   // The pitch is open. Its fence and goals have their own barriers.
+  if(modern&&id===somId){
+    somChurch(batch,ground,distance<91)
+    return
+  }
   if(modern&&id===arenaId){
     arenaPitch(batch,ground,distance<105)
     return

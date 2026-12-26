@@ -75,6 +75,8 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
             Math.min(1,Math.max(0,(114-s)/26))
           const corner=along+hill+.006*(3.631-d)
           main=corner+(main-corner)*fall*fall*(3-2*fall)
+          const wing=Math.max(0,(104.51-s)/8,(s-119.11)/7,(d-.251)/7,(-d-26.22)/7)
+          if(wing<1)main=level-3.961+(main-level+3.961)*wing*wing*(3-2*wing)
         }
       }
       const blend=Math.max(0,(a+25)/11,(-a-74)/19,(4-c)/7,(c-13)/15,(3-v)/1.4)

@@ -81,6 +81,7 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual,street=false] of [
+      ['Som do Céu','Igreja Quadrangular Som do Céu'],['Davi Pereira da Silva, 215','Igreja Quadrangular Som do Céu'],
       ['Largo de Santa Cruz','Largo Padre Renato Van Gessel'],['Van Gessel','Largo Padre Renato Van Gessel'],
       ['Arena Santa Cruz','Arena Filho do Vento'],['Milton Joaquim Diniz, 89','Arena Filho do Vento'],
       ['Santa Cruz','Santa Cruz · Esquina das três árvores'],['Milton Joauim Diniz #130','Milton Joaquim Diniz, 130'],

@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {somView}=await import('/src/somPlan.ts')
     const {largoView}=await import('/src/largoParking.ts')
     const {largo}=await import('/src/largoPlan.ts')
     const {arena,arenaView}=await import('/src/arenaPlan.ts')
@@ -32,7 +33,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView]){
+    for(const view of [...miltonViews,arenaView,largoView,somView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -117,6 +118,22 @@ try{
       [81.49,20.736],[88.23,24.218],[94.274,25.131],[100.17,24.11]].map(p=>davi.world(...p)),false)
     testPath([milton.world(38.3,4.075),arenaView.entry,arena.world(-6.21,18.251),
       arena.world(-6.21,12.952),arena.world(0,0),arena.world(4.279,-16.588)])
+    testPath([largo.world(94.259,.816),largo.world(98.661,.546),largo.world(102.222,.617),
+      largo.world(107.216,.449),somView.entry,largo.world(118.04,.32)])
+    // Normal movement from the arrival needs to clear the pole and
+    // the slid grille. Walk along both outside aisles as well.
+    const back=largo.world(111.721,-4.524),front=largo.world(111.721,-19.66)
+    testPath([somView.spawn,largo.world(112.275,-.833)],false)
+    testPath([somView.entry,back,front,largo.world(107.298,-19.114),largo.world(107.298,-4.929),
+      back,largo.world(116.156,-5.041),largo.world(116.156,-19.245)])
+    g.travel({...somView,spawn:front,custom:true})
+    g.hud()
+    if(dist(g.position,front)>.002||document.querySelector('#street').textContent!==somView.name)
+      fail('Map missed the central aisle',g.position)
+    g.switchEra()
+    if(!atlas.obstructed(front)||!clear(g.position)||dist(g.position,somView.entry)>.01)fail('1963 chapel',g.position)
+    g.switchEra()
+    if(atlas.obstructed(front)||!clear(g.position))fail('Reopened chapel',g.position)
     // A roof with an open court accepts a map pin and the era switch
     // brings us back to the pavement before the old enclosed shell appears.
     const centre=arena.world(0,0)
