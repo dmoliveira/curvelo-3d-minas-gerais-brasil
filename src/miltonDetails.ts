@@ -12,6 +12,12 @@ export function wall(b:Batch,left:number,right:number,top:number,tint:number,bas
   b.add('wall',tint,(left+right)/2,(top+base)/2,-depth/2,right-left,top-base,depth)
 }
 
+// Recently painted fronts catch light with less mottling. Keep the
+// wall dimensions and origin identical to the older limewash.
+export function painted(b:Batch,left:number,right:number,top:number,tint:number,base=-1.7,depth=.22){
+  b.add('stucco',tint,(left+right)/2,(top+base)/2,-depth/2,right-left,top-base,depth)
+}
+
 export function damp(b:Batch,left:number,right:number,bottom:number,high:number,colour=0xc2bfb4){
   b.add('rainMarks',colour,(left+right)/2,bottom+high/2,.009,right-left,high,1)
 }

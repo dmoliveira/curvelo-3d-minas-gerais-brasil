@@ -9,6 +9,7 @@ import {somId,chapel,court as somCourt,churchWalk,gasTree,lowTree,shadeRow} from
 import {along,contriaWalk,contriaRoad} from './contriaPlan'
 import {lowerAvenue,truckPlaza,islandRing,daviLane,tipApron,islandTrees,saplings} from './largoParking'
 import {largo,oddWalk,endTrees,frontTree} from './largoPlan'
+import {westPaths,westStreet,westTrees} from './indaiaWestPlan'
 import {diamanteRoad,upper,upperPaths,smallPalms,upperTrees} from './diamantePlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
 import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
@@ -114,9 +115,9 @@ export class Cartography {
     append(this.largoPaving,upperLane)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
-    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
-    for(const [[x,z],r] of [...smallPalms.map(p=>[upper(p),.867] as const),...upperTrees.map((p,i)=>[upper(p),i<2?4:2.113] as const),[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
+    for(const ring of [forkApron.map(toWorld),cornerPavement,diamanteRoad,westStreet,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,...upperPaths,...westPaths,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,gymWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
+    for(const [[x,z],r] of [...westTrees.map((p,i)=>[upper(p),i?3.3:1.454] as const),...smallPalms.map(p=>[upper(p),.867] as const),...upperTrees.map((p,i)=>[upper(p),i<2?4:2.113] as const),[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
     }

@@ -16,7 +16,7 @@ import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
 import {basilicaArt} from './basilicaArt'
-import {bellGeometry,decor,palmFrond,strapLeaves,piercedGable,reliefs} from './decor'
+import {bellGeometry,decor,palmFrond,palmFan,strapLeaves,piercedGable,reliefs} from './decor'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {coachwork} from './motor'
@@ -79,6 +79,11 @@ export async function materials() {
   const panes=glazing(),rain=asphalt(tar)
   plaster.normalScale.setScalar(.32)
   plaster.aoMapIntensity=.64
+  const stucco=plaster.clone()
+  stucco.normalScale.setScalar(.14)
+  stucco.aoMapIntensity=.296
+  stucco.color.setScalar(1.657)
+  stucco.customProgramCacheKey=()=> 'smoothStucco'
   plaster.customProgramCacheKey=()=> 'limewash'
   plaster.color.setScalar(1.94)
   tar.normalScale.setScalar(.76)
@@ -89,7 +94,7 @@ export async function materials() {
   paving.color.setScalar(1.39)
   sky.mapping=T.EquirectangularReflectionMapping
   // Scale tiled material UVs by the dimensions of each instanced wall or roof.
-  for(const mat of [plaster,tile,brick,wood,marble,terracotta]) {
+  for(const mat of [plaster,stucco,tile,brick,wood,marble,terracotta]) {
     mat.onBeforeCompile=shader=>{
       let uv=`
         #include <uv_vertex>
@@ -100,7 +105,7 @@ export async function materials() {
         vAoMapUv *= uvScale;
         vRoughnessMapUv *= uvScale;
       `
-      if(mat===plaster){
+      if(mat===plaster||mat===stucco){
         // Offset the plaster grain per wall. Heights are in metres, so
         // a shallow eave shadow stays narrow even on a two-storey front.
         const varying='varying vec2 wallHeight;\n'
@@ -115,7 +120,7 @@ export async function materials() {
         `
         shader.fragmentShader=varying+shader.fragmentShader.replace('#include <map_fragment>',`
           vec3 grain=texture2D(map,vMapUv).rgb;
-          vec3 wash=vec3(.206,.2,.188)+.51*grain;
+          vec3 wash=${mat===stucco?'vec3(.476,.479,.474)+.189*grain':'vec3(.206,.2,.188)+.51*grain'};
           float base=1.-smoothstep(.37,1.28,wallHeight.x+grain.r*.42);
           float eave=1.-smoothstep(0.,.49,wallHeight.y);
           diffuseColor.rgb*=wash*mix(vec3(1.),vec3(.78,.64,.56),base)*(1.-.25*eave);
@@ -181,7 +186,7 @@ export async function materials() {
     brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],flagstone:[cube,fieldstone(true)],
     ...categories,
     box:[cube,flat],body:[new RoundedBoxGeometry(1,1,1,2,.18),new T.MeshStandardMaterial({roughness:.28,metalness:.28})],
-    window:[cube,panes.material],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
+    window:[cube,panes.material],stucco:[cube,stucco],wall:[cube,plaster],roof:[cube,tile],glass:[cube,glass],brass:[cube,metal],light:[cube,lamp],
     parapet:[piercedGable(),flat],
     balcony:[cube,new T.MeshStandardMaterial({roughness:.26,metalness:.13,transparent:true,opacity:.47,depthWrite:false})],
     apseTiles:[new T.ConeGeometry(.5,1,32,1,false,pi/2,pi),tile],
@@ -195,6 +200,7 @@ export async function materials() {
     blade:[new T.OctahedronGeometry(.5),flat],
     tuft:[strapLeaves(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     trailing:[palmFrond(true),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
+    fanFrond:[palmFan(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     frond:[palmFrond(),new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})],
     rootWood:[rootWood(),new T.MeshLambertMaterial({vertexColors:true})],
     splitWood:[splitWood(),new T.MeshLambertMaterial({vertexColors:true})],

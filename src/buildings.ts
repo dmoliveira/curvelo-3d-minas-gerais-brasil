@@ -7,6 +7,8 @@ import {somChurch} from './somChurch'
 import {gasShop,backShed} from './somStreet'
 import {greenBalcony,greyGate} from './contria'
 import {platesShop} from './largoShops'
+import {indaiaFlats} from './indaiaFlats'
+import {redReturn,fanHouse,steppedHouse,hibiscusHouse} from './indaiaGardens'
 import {palmPavilion,terracottaGarage,terracottaHouse,blockHouse} from './diamanteHouses'
 import {clayAnnex} from './indaiaHill'
 import {palmHouse} from './indaiaHouse'
@@ -292,6 +294,7 @@ const sideHouses=new Map([
   [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
   [13393,openShed],[10458,gasShop],[17217,backShed],
   [1654,greenBalcony],[6181,greyGate],
+  [6804,hibiscusHouse],[15760,indaiaFlats],[17687,steppedHouse],[17026,redReturn],[12267,fanHouse],
   [4025,clayAnnex],[17681,palmPavilion],[5437,terracottaGarage],[14473,terracottaHouse],[17685,blockHouse],
   [11440,platesShop],[8695,firstCanopy],[2227,secondCanopy],[brickId,indaiaCorner],[630,palmHouse],
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],

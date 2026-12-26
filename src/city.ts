@@ -1054,7 +1054,7 @@ export class City {
         campo(b,ground,road,cement,grass,near(...milton.world(-144,-19),156))
       })
     }
-    if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)))
+    if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)||near(...milton.world(46,153),163)))
       miltonStreet(b,walls,ground,this.fixed,group,this.lights,near)
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {

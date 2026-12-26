@@ -186,10 +186,10 @@ export function terracottaHouse(b:Batch,g:Ground,detail:boolean){
   gate(t,16.583,.061,3.766,2.131,white,detail)
   for(let j=0;j<4;j++){
     const left=18.466+j*3.384
-    const h=3.05-j*.233
-    wall(t,left,left+3.384,h,0xcbbbaa)
+    const h=3.05-j*.129,w=j===3?1.952:3.384
+    wall(t,left,left+w,h,0xb0adab)
     t.box(0xa08b75,left+.031,h/2-.19,.033,.111,h+.422,.089)
-    t.box(0x8b7a66,left+1.694,h+.023,0,3.401,.047,.262)
+    t.box(0x8b7a66,left+w/2,h+.023,0,w+.017,.047,.262)
   }
   t.letters('129',0xfffff5,19.147,2.241,.048,.494,.257)
   t.box(0xcdd0ca,19.192,1.536,.024,.406,.159,.096)
@@ -202,5 +202,5 @@ export function terracottaHouse(b:Batch,g:Ground,detail:boolean){
   for(let j=0;j<4;j++)p.box(0x7b6454,8.418,2.73+j*.217,.008,5.312,.012,.012)
   for(let i=0;i<25;i++)t.box(white,14.837+i*.146,2.264,-.033,.039,.472,.066)
   t.box(white,16.584,2.512,-.047,3.79,.067,.082)
-  damp(t,18.466,31.778,-.126,.552)
+  damp(t,18.466,30.563,-.126,.552)
 }

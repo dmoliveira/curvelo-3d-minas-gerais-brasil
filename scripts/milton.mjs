@@ -121,6 +121,18 @@ try{
     testPath([[13.561,17.479],[13.744,53.176],[13.376,91.61],[12.37,112.099],
       [12.634,120.773],[10.975,127.334]].map(upper),false)
     for(const lot of upperLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Diamante recovery',lot.safe)
+    // The other leg of Indaiá opens on the opposite side of
+    // Diamante. Follow both walls to the last pair of gates.
+    const {westLots}=await import('/src/indaiaWestPlan.ts')
+    testPath([[-14.512,127.477],[-14.515,130.862],[-14.866,150.818],
+      [-15.096,152.843],[-14.906,154.92],[-14.648,174.632],[-14.759,188.113],[-14.536,192.64]].map(upper))
+    testPath([[-48.884,127.414],[-40.043,127.186],[-33.334,127.293],[-27.594,127.241],
+      [-26.029,128.811],[-25.898,150.615],[-25.973,168.699],[-25.84,188.395]].map(upper))
+    testPath([[-14.623,116.449],[-29.38,116.266],[-35.237,115.958],[-46.848,116.017]].map(upper))
+    testPath([[14.084,121.494],[-20.336,121.502],[-20.401,165.37],[-20.45,193.311]].map(upper),false)
+    for(const lot of westLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Indaiá recovery',lot.safe)
+    for(const p of [[-27.08,161.2],[-27.08,163.063],[-27.08,168.2],[-13.68,185.163]].map(upper))
+      if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Gated drive misread as road',p)
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),

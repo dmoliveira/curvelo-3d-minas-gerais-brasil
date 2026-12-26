@@ -51,6 +51,22 @@ export const miltonRoofs=[
 // Keep the crossfall small between the kerbs and the run of gates.
 // Relative heights in metres, tied to the grid at the OSM junction.
 export function miltonGrade(x:number,z:number,raw:number,level:number){
+  const main=forkGrade(x,z,raw,level)
+  if(x<277||x>435||z> -881||z< -986)return main
+  const [a,c]=davi.local(x,z)
+  // Through the second T the fall along Diamante gives way to a
+  // much gentler crown. A crest near the gates separates the two
+  // short gradients of the dead end. Level off under the carport.
+  const edge=Math.max(0,(105-c)/9,(c-197)/23,(-58-a)/18,(a+12)/9)
+  if(edge>=1)return main
+  const turn=Math.max(0,Math.min(1,(c-126)/12))
+  const along=.007*Math.min(7.31,c-121.69)+.034*Math.min(32.01,Math.max(0,c-129))-.021*Math.max(0,c-161.01)
+  const across=(a+20.4)*(.044-.037*turn)
+  const h=level+7.283+along+across
+  return h+(main-h)*edge*edge*(3-2*edge)
+}
+
+function forkGrade(x:number,z:number,raw:number,level:number){
   if(x<339||x>718||z< -1138||z> -738)return raw
   const [u,v]=milton.local(x,z)
   const fade=Math.max(0,(-60-u)/36,(u-43)/48,(v-13)/36,(-24-v)/36)

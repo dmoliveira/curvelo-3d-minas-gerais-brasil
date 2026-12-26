@@ -22,6 +22,7 @@ export const reviewedHeights=new Map([
   [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu
   [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate
   [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
+  [6804,4.321],[15760,11.497],[17687,5.378],[17026,4.765],[12267,7.353], // parking, low gable, red eaves and fan palm house on Indaiá
   [4025,4.78],[17681,5.03], // tiled gable after the court and the hip behind number 80
   [17685,4.633],[5437,3.797],[14473,7.727], // Diamante 65, the garage and 115's taller stair enclosure
   [1000001,11.75],[630,6.9], // exposed brick above the corner shop and the stepped roof on Indaiá

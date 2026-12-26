@@ -43,7 +43,7 @@ export const upperLots=[
   {ring:line([[6.45,65.38],[6.45,109.215],[2.071,114.58],[-15.17,114.58],[-15.17,65.38]]),safe:davi.world(7.169,91.478)},
   {ring:line([[19.752,74.616],[19.752,114.442],[22.771,114.442],[23.039,113.73],
     [24.732,113.73],[25.007,114.442],[47.306,114.442],[47.306,74.616]]),safe:davi.world(23.883,115.278)},
-  {ring:line([[29.088,128.48],[-15.115,128.48],[-15.115,148.71],[29.088,148.71]]),safe:davi.world(8.114,127.364)}
+  {ring:line([[29.088,128.48],[-13.68,128.48],[-13.68,148.71],[29.088,148.71]]),safe:davi.world(8.114,127.364)}
 ]
 export const upperPoles:Pair[]=[[18.194,57.293],[17.714,89.635],[15.101,126.465],[-14.025,126.256]]
 export const upperStop:Pair=[7.936,109.586]
@@ -75,7 +75,7 @@ export function onUpper(a:number,c:number){
 }
 export function upperRise(a:number,c:number){
   if(a< -15.72||a>48.36||c>=129.66)return 0
-  const edge=Math.min(1,a+15.72,48.36-a)
+  const edge=Math.min(1,a+16.23,48.36-a)
   if(c>123){
     const lip=cap((c-125.21+.005*a)/.645)
     const ramp=cap((c-125.57)/2.981)
