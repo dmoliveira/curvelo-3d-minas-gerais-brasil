@@ -12,7 +12,7 @@ export const shedWidth=21.311,shedLength=46.342
 export const shedCorners=[[0,0],[shedWidth,0],[shedWidth,-shedLength],[0,-shedLength]].map(([x,z])=>shed.world(x,z))
 export const shedRoof=roof(13393,14,'w',[],shedCorners)
 export const daviEnd:Pair[]=[[118.743,-.747],[144.414,-.594],[145.904,-.633],[149.913,-.86],
-  [152.357,-.925],[171.636,-1.647],[174.381,-1.843],[165.788,-57.128],[118.846,-56.336]]
+  [152.357,-.925],[171.636,-1.647],[174.381,-1.843],[162.311,-56.997],[118.846,-56.336]]
 export const daviPavement:Pair[]=[[118.961,1.296],[125.248,1.631],[137.626,1.583],
   [143.846,1.552],[146.784,1.566],[151.551,1.263],[169.94,.844],[175.381,.73],
   [176.355,.524],[176.966,-.078],[177.083,-.881],[176.775,-3.087]]
@@ -22,7 +22,7 @@ export const daviDrive=[...daviPavement,[184.745,-7.104] as Pair,[194.398,6.317]
 export const endPoles:Pair[]=[[143.93,1.082],[176.244,.729]]
 export const curbCar:Pair=[127.483,3.154]
 export const compound:[number,number,number,number][]=[
-  [122.763,-.417,1.16,.401],[167.836,-32.333,5.594,4.227]
+  [122.763,-.417,1.16,.401]
 ]
 export const endShade:[number,number,number,number][]=[
   [151.494,-41.709,9.148,8.156],[160.728,-34.661,8.437,7.391],[157.25,-8.622,6.033,5.742],

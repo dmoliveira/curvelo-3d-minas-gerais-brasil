@@ -81,6 +81,8 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual,street=false] of [
+      ['Creche Santa Cruz','Creche Municipal Irany Augusta Menezes'],['Largo Padre Renato, 175','Creche Municipal Irany Augusta Menezes'],
+      ['Santa Cruz daycare','Creche Municipal Irany Augusta Menezes'],['Guardería Santa Cruz','Creche Municipal Irany Augusta Menezes'],
       ['Parquinho de Santa Cruz','Parquinho do Largo'],['Outdoor gym','Parquinho do Largo'],['Gimnasio al aire libre','Parquinho do Largo'],
       ['Campo dos Romeiros','Campo Santa Cruz'],['Santa Cruz football field','Campo Santa Cruz'],['Cancha Santa Cruz','Campo Santa Cruz'],
       ['Som do Céu','Igreja Quadrangular Som do Céu'],['Davi Pereira da Silva, 215','Igreja Quadrangular Som do Céu'],

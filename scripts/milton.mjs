@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {schoolView}=await import('/src/crechePlan.ts')
     const {play,playView,equipment}=await import('/src/playPlan.ts')
     const {longBay,bankEdge,apronPoles,cones}=await import('/src/largoApron.ts')
     const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
@@ -37,7 +38,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView,playView]){
+    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView,playView,schoolView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -147,6 +148,12 @@ try{
     for(const lot of westLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Indaiá recovery',lot.safe)
     for(const p of [[-27.08,161.2],[-27.08,163.063],[-27.08,168.2],[-13.68,185.163],[-27.08,199.97],[-27.08,215.28],[-13.68,226.44]].map(upper))
       if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Gated drive misread as road',p)
+    // Walk from the shed to the sign for the new creche and turn
+    // uphill between the trunks and the metal construction fence.
+    testPath([schoolView.spawn,schoolView.entry],false)
+    testPath([[-175.074,15.7],[-170.496,36],[-165.61,59],[-164.156,69.4],[-164.256,71.289],[-163.621,74.082],[-162.404,76.838],[-160.724,84.19],[-156.316,101.628],
+      [-153.776,112.42],[-153.027,115.742],[-152.718,116.104],[-151.4,116.257],[-140.4,116.023],[-119.6,115.542]].map(upper))
+    testPath([[-199.862,28.66],[-196.66,39.82],[-188.55,81.4],[-180.812,113.72]].map(upper))
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -256,6 +263,13 @@ try{
     if(!atlas.obstructed(centre)||!clear(g.position)||dist(g.position,arenaView.entry)>.01)fail('1963 roof at switch',g.position)
     g.switchEra()
     if(atlas.obstructed(centre)||!clear(g.position))fail('Reopened pitch',g.position)
+    const worksite=davi.world(-133.3,90.71)
+    if(clear(worksite)||!atlas.obstructed(worksite))fail('Site fence ignored',worksite)
+    g.switchEra()
+    g.travel({...schoolView,spawn:worksite,custom:true})
+    if(!clear(worksite)||dist(g.position,worksite)>.001)fail('Creche in 1963',worksite)
+    g.switchEra()
+    if(!clear(g.position)||dist(g.position,schoolView.entry)>.01)fail('Site at switch',g.position)
     const {indaiaLots}=await import('/src/indaiaPlan.ts')
     const brickSite=milton.world(17.748,9.128)
     if(clear(brickSite)||!atlas.obstructed(brickSite))fail('Fence ignored',brickSite)
@@ -272,7 +286,7 @@ try{
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
-    for(const key of ['bridge','largo','playground','campo','policena','fork'])
+    for(const key of ['bridge','largo','playground','campo','policena','fork','creche'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)

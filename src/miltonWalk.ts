@@ -1,3 +1,4 @@
+import {onSchool,schoolLot,schoolRise,schoolSolids,northPaths} from './crechePlan.ts'
 import {westLots,westSolids,westRise,onWest,westPaths} from './indaiaWestPlan.ts'
 import {upperLots,upperSolids,upperRise,onUpper,upperPaths} from './diamantePlan.ts'
 import {playRise,playSolids} from './playPlan.ts'
@@ -55,7 +56,7 @@ export const forkApron:Pair[]=[
 ]
 export const forkWalk=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),
   davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587),...homeKerb.map(toWorld).reverse()]
-export const fencedLots=[...indaiaLots,...upperLots,...westLots,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
+export const fencedLots=[...indaiaLots,...upperLots,...westLots,schoolLot,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
 
 function insideRing(ring:Pair[],x:number,z:number){
   let inside=false
@@ -86,7 +87,7 @@ export const onMilton=(x:number,z:number)=>{
   if(a< -12&&a> -81&&c>1&&c<26.81)return true
   if(a< -74&&a> -92&&c>10&&c<50.117||a< -87&&a> -119&&c>8&&c<40)return true
   if(nearLargo(u,v,-a,12.552-c)||a< -116&&a> -203&&c<72&&c> -53)return true
-  if(onWest(a,c)||onUpper(a,c)||a>2.76&&a<20&&c>17&&c<74.71)return true
+  if(onSchool(a,c)||onWest(a,c)||onUpper(a,c)||a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
 
@@ -107,6 +108,13 @@ const offKerb=(gap:number)=>cap(1-gap/.43)
 export function homeRise(x:number,z:number){
   if(x<260||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
+  if(x<524&&z< -963){
+    const [a,c]=davi.local(x,z)
+    if(onSchool(a,c)){
+      const rise=schoolRise(a,c)
+      if(c>31.5||rise>.001)return rise
+    }
+  }
   if(x<431&&z< -891&&t>92){
     const [a,c]=davi.local(x,z)
     if(a< -14.306||c>127.214&&a< -12.64){
@@ -178,6 +186,7 @@ export function onMiltonPath(x:number,z:number){
   const [u,v]=homes.local(x,z)
   if(u> -51.98&&u<=10.95&&v>.435&&v<kerbWidth(u))return true
   const [a,c]=davi.local(x,z)
+  if(onSchool(a,c)&&northPaths.some(ring=>insideRing(ring,x,z)))return true
   if(onWest(a,c))return westPaths.some(ring=>insideRing(ring,x,z))||onUpper(a,c)&&upperPaths.some(ring=>insideRing(ring,x,z))
   return onUpper(a,c)&&upperPaths.some(ring=>insideRing(ring,x,z))||a> -4&&a<86.18&&c>.442&&c<(a<32.81?1.92:daviKerb(a))
 }
@@ -190,6 +199,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   indaiaSolids(solid)
   upperSolids(solid)
   westSolids(solid)
+  schoolSolids(solid)
   oddSolids(solid)
   parkingSolids(solid)
   churchBarriers(solid)

@@ -13,6 +13,8 @@ import {palmPavilion,terracottaGarage,terracottaHouse,blockHouse} from './diaman
 import {clayAnnex} from './indaiaHill'
 import {palmHouse} from './indaiaHouse'
 import {indaiaCorner} from './indaiaCorner'
+import {schoolId} from './crechePlan'
+import {creche} from './creche'
 import {brickId} from './indaiaPlan'
 import {arenaPitch} from './arenaPitch'
 import {arenaId} from './arenaPlan'
@@ -292,7 +294,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 const sideHouses=new Map([
   [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
   [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
-  [13393,openShed],[10458,gasShop],[17217,backShed],
+  [schoolId,creche],[13393,openShed],[10458,gasShop],[17217,backShed],
   [1654,greenBalcony],[6181,greyGate],
   [6804,hibiscusHouse],[15760,indaiaFlats],[17687,steppedHouse],[17026,redReturn],[12267,fanHouse],
   [4025,clayAnnex],[17681,palmPavilion],[5437,terracottaGarage],[14473,terracottaHouse],[17685,blockHouse],
@@ -306,7 +308,7 @@ const sideHouses=new Map([
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
                          ground:Ground,modern:boolean,distance:number,frontsByUse?:Front[],plan?:HipPlan,exposed?:number[],homes?:HomeFront[]) {
-  if(!modern&&record[2]===brickId)return
+  if(!modern&&(record[2]===brickId||record[2]===schoolId))return
   if(modern&&record[2]===12411&&record[5].includes(14)){
     for(const part of aguaBoa(record))building(batch,barriers,tiles,slabs,part,ground,true,distance)
     return

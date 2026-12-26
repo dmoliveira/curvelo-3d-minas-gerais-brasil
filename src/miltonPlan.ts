@@ -51,7 +51,22 @@ export const miltonRoofs=[
 // Keep the crossfall small between the kerbs and the run of gates.
 // Relative heights in metres, tied to the grid at the OSM junction.
 export function miltonGrade(x:number,z:number,raw:number,level:number){
-  const main=forkGrade(x,z,raw,level)
+  let main=forkGrade(x,z,raw,level)
+  if(x>336&&x<531&&z< -953&&z> -1121){
+    const [a,c]=davi.local(x,z)
+    // The truck apron is nearly level along the woods. Carry that
+    // grade past the new walls before starting up Diamante. Keep
+    // most of the change in level on the rising side of the street.
+    const across=a+152.52-.231*(c-116.73)
+    const reach=Math.max(0,(26-c)/15,(c-134)/34,(-192-.207*(116-c)-a)/21,(a+120)/23)
+    if(reach<1){
+      const climb=Math.max(0,a+151.131),turn=Math.max(0,Math.min(1,(c-103)/12))
+      const base=level-2.872+.0023*(c-32)+.005*across
+      const target=base+.044*climb*turn+.029*Math.max(0,climb-14)*turn
+      const edge=Math.max(reach,Math.min(1,(across-5)/23)*Math.max(0,Math.min(1,(103-c)/25)))
+      main=target+(main-target)*edge*edge*(3-2*edge)
+    }
+  }
   if(x<230||x>435||z> -826||z< -985)return main
   const [a,c]=davi.local(x,z)
   // Through the second T the fall along Diamante gives way to a

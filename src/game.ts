@@ -22,6 +22,7 @@ import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
+import {schoolName} from './crechePlan'
 import {inPlay,playView} from './playPlan'
 import {inField,fieldView} from './fieldPlan'
 import {milton} from './miltonPlan'
@@ -290,6 +291,7 @@ export class Game {
     this.height=this.vy=this.stride=0
     this.lastHUD=0
     if(arrival!==spawn){this.hint('Chegada ajustada para um ponto livre.',3200);return}
+    if(place.name===schoolName){this.hint('Obra em janeiro de 2026 · Vista da calçada',5200);return}
     if(place.name==='Pátio da Secretaria'){
       this.hint('Entre pelo arco e vire à esquerda para a loja.',5500)
       return

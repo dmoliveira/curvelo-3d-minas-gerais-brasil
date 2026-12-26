@@ -71,7 +71,33 @@ function yardFence(b:Batch,g:Ground,detail:boolean){
   for(let i=1;i<=daviEnd.length;i++){
     if(i===3)continue
     const a=along(daviEnd[i-1]),c=along(daviEnd[i%daviEnd.length])
-    const gate=i===2||i===4,wall=i>6
+    if(i===7){
+      // The tool yard is visible across the parking apron. A blue
+      // sliding gate interrupts the line of slanted concrete posts.
+      span(b,g,a,c,2.77,(p,w,r,j)=>{
+        const blueGate=j===15||j===16
+        const coat=blueGate?blue:0xa39986
+        p.box(coat,-w/2,1.08,0,.115,2.318,.127)
+        p.box(coat,0,.131,0,w+.047,.201,.14,0,r)
+        wire(p,w,.2,1.963,r,blueGate?blue:0x716e60)
+        if(blueGate){
+          p.box(blue,0,2.195,0,w+.033,.087,.076,0,r)
+          p.box(blue,0,1.082,0,w,.049,.057,0,r)
+          if(j===15){
+            const gate=p.at(-w/2,0,.226)
+            gate.add('post',0xac4c37,0,.61,0,.242,1.221,.242)
+            const arm=gate.at(0,1.106,0)
+            arm.box(0xe3dfd4,.47,2.087,0,.086,4.298,.093,0,-.221)
+            if(detail)for(let n=1;n<9;n++)arm.box(0xb44737,.106*n,.467*n,.009,.093,.223,.098,0,-.221)
+          }
+        }else{
+          p.box(0xb5a993,-w/2,2.361,.124,.115,.489,.127,0,0,.643)
+          if(detail)for(const h of [0,.144,.288])p.box(0x726b5b,0,2.248+h,.047+.757*h,w+.06,.021,.021,0,r)
+        }
+      })
+      continue
+    }
+    const gate=i===2||i===4,wall=i>7
     span(b,g,a,c,gate?3.1:wall?6.6:2.761,(p,w,r,j,n)=>{
       const colour=gate?blue:0x817468
       if(wall){
@@ -123,10 +149,10 @@ export function endStreet(b:Batch,g:Ground,road:Surface,cement:Surface,earth:Sur
   for(const [i,[s,d]] of shadeRow.entries())
     pollard(at(s,d),7.238+.353*i,6.788+.201*i,327+i*27,detail)
   for(const [a,c,h,w] of endShade)streetTree(at(a,c),h,w,a,true,detail)
-  for(const [i,[a,c,w,d]] of compound.entries()){
+  for(const [a,c,w,d] of compound){
     const p=at(a,c)
-    p.add('wall',0xc4b49b,0,i?1.191:.686,0,w,i?3.326:1.476,d)
-    p.box(0x897562,0,i?2.832:1.416,0,w+.216,.114,d+.178)
+    p.add('wall',0xc4b49b,0,.686,0,w,1.476,d)
+    p.box(0x897562,0,1.416,0,w+.216,.114,d+.178)
   }
   if(!detail)return
   kerb(b,g,daviPavement.slice(0,4).map(along))

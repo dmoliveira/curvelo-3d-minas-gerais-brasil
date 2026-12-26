@@ -1,5 +1,7 @@
 import {type Group,Matrix4} from 'three'
 import type {FixedGround} from './fixedGround'
+import {crecheStreet} from './crecheStreet'
+import {schoolPoles} from './crechePlan'
 import {playground} from './playground'
 import {parkingBays} from './largoBays'
 import {apronPoles,exitStop} from './largoApron'
@@ -129,6 +131,13 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround
     })
     const [ax,az]=upper(upperStop)
     stop(b.at(ax,ground(ax,az)+.138,az,davi.yaw+pi+.106))
+  }
+  if(near(...davi.world(-153,89),197)){
+    fixed.draw(group,'creche',({road,cement,earth})=>{
+      crecheStreet(b,walls,ground,road,cement,earth,lights,near(...davi.world(-153,89),131))
+    })
+    const [x,z]=upper(schoolPoles[0])
+    stop(b.at(x,ground(x,z)+.104,z,davi.yaw+pi/2).at(0,0,.164),true)
   }
   if(near(...davi.world(-20.4,158.6),204)){
     fixed.draw(group,'indaiaWest',({road,cement,lawn,earth})=>{
