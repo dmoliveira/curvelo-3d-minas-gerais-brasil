@@ -14,15 +14,23 @@
 
 **[Visita Curvelo en español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/)** · Recorre el centro histórico, entra en la antigua estación de tren y descubre las iglesias de Minas Gerais.
 
-## Modo foto
+## Clima, hora e estilo
 
-Durante o passeio, pressione **F** ou toque na câmera. A cidade pausa enquanto você arrasta a cena para enquadrar a foto. Ajuste o **Zoom**, use **G** para a grade de terços e **H** para esconder os controles. Pressione **Espaço** ou toque em **Salvar PNG** para baixar a imagem só com a cena.
+Toque na faixa abaixo de **Iniciar jornada**. Escolha o clima, a hora e o estilo e comece o passeio pelo próprio painel. Use **Aplicar** para guardar a escolha antes de partir de um ponto do mapa. Durante a caminhada, pressione **C** ou toque no ícone do clima ao lado do relógio para ver as mudanças na rua onde você está.
+
+Combine **Sol**, **Nublado**, **Neblina**, **Chuva** ou **Temporal** com **Nascer do sol**, **Meio-dia**, **Pôr do sol** ou **Meia-noite**. O nascer e o pôr do sol variam com a data em Curvelo. Arraste o controle para escolher qualquer minuto ou toque em **Ao vivo** para seguir a hora local.
 
 | Aquarela | Natural | Filme | Nanquim |
 |---|---|---|---|
 | ![São Geraldo em aquarela](public/art/looks/aquarela.webp) | ![São Geraldo com luz natural](public/art/looks/natural.webp) | ![São Geraldo com luz quente e grão de filme](public/art/looks/filme.webp) | ![São Geraldo em nanquim](public/art/looks/nanquim.webp) |
 
-Toque em uma amostra para ver o resultado na rua onde você está. Combine **Sol**, **Nublado**, **Neblina**, **Chuva** ou **Temporal** com a hora local de Curvelo, um horário fixo ou o minuto escolhido no controle de **Hora**. O nascer e o pôr do sol variam com a data.
+| Realista | Quadrinhos |
+|---|---|
+| ![São Geraldo com luz natural e relevo dos materiais](public/art/looks/realista.webp) | ![São Geraldo com cores vivas e contornos de quadrinhos](public/art/looks/quadrinhos.webp) |
+
+## Modo foto
+
+Durante o passeio, pressione **F** ou toque na câmera. A cidade pausa enquanto você arrasta a cena para enquadrar a foto. Ajuste o **Zoom**, use **G** para a grade de terços e **H** para esconder os controles. Pressione **Espaço** ou toque em **Salvar PNG** para baixar a imagem só com a cena.
 
 Escolha **Aplicar** para continuar o passeio com o estilo, o clima e a hora escolhidos. Use **F**, **Esc** ou o **X** para voltar com as opções anteriores. Você pode salvar a foto antes de decidir.
 
@@ -236,7 +244,7 @@ Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gat
 
 **Explore four more churches.** Open **M**, search for `Imaculada`, `Sagrada Família`, `Capela do ISA` or `Rosário`, then choose **Visitar**. Walk up the centre aisle to the altar. The game has 21 public interiors in both eras. Rosário’s façade and all four interiors are interpretations.
 
-**Visit at local time.** Tap the clock beside **Today** or select **Settings → Time of day → Local time in Curvelo**. The sun and moon follow the current date in Curvelo. Dawn and dusk follow the season. Choose a fixed hour to compare the two eras under the same light.
+**Choose the weather, time and style.** Tap the row below **Start exploring**, or press **C** during a walk. Try fog at sunrise, rain at midday, or clear skies at sunset or midnight. Sunrise and sunset follow Curvelo’s local date. Tap the clock to switch between local time and the last time you chose.
 
 Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/) at the top of the title screen or in settings. Search for `railway station` or `estación de tren` to find Antiga Estação Ferroviária. Place names and signs keep their original Portuguese spelling.
 
@@ -246,7 +254,7 @@ Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-br
 
 **Take a photo.** Press **F** or tap the camera to freeze the scene. Drag to frame the shot and scroll or use **Zoom** to adjust the lens. Pick a style, try fog or heavy rain, then select any minute of the day. **Space** or **Save PNG** downloads the scene alone. **Apply** saves the style, weather and time for your walk. **Esc** restores your previous settings.
 
-**Choose your view.** Try **Film** for warm highlights and grain or **Ink** for crosshatched shadows. Compare **Watercolour** and **Natural** at the station at 08:00 below.
+**Choose your view.** Try **Realistic** for more surface detail and softer shadows on cloudy days, **Comic** for bright colours and ink outlines, **Film** for warm highlights and grain or **Ink** for crosshatched shadows. Compare **Watercolour** and **Natural** at the station at 08:00 below.
 
 | Aquarela | Natural |
 |---|---|
@@ -335,7 +343,8 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 | Inspect a landmark, talk to a resident or call a dog | **E** |
 | Compare today with 1963 | **T** |
 | Map, street search, fast travel and compass destination | **M** or click the minimap |
-| Live local time / afternoon | Click the clock |
+| Weather, time and style | **C** or click the weather icon |
+| Live local time / last chosen time | Click the clock |
 | Photo mode | **F** or tap the camera |
 | Frame the photo | Drag or use the arrow keys. Scroll or press **+** or **−** to zoom. |
 | Composition grid / hide controls | **G** / **H** in photo mode |
