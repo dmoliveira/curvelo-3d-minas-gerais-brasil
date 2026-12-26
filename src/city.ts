@@ -1,3 +1,5 @@
+import {Surface} from './surface'
+import {FixedGround} from './fixedGround'
 import {lowerPavement} from './jkBlock'
 import {jkCafe} from './jkRestaurants'
 import {courtyard} from './jkCourtyard'
@@ -83,6 +85,8 @@ import {centroTraffic} from './traffic'
 import {fitness,pitch,playground,sportsHalls,stadium} from './sports'
 import type {Ground} from './landmarks'
 
+export {Surface} from './surface'
+
 const foundations=[
   [-21,1248,12,21],
   ...[...districtHalls,...chapels].map(({frame,width,depth})=>[...frame.world(0,-depth/2),width*.55,depth*.75]),
@@ -108,10 +112,23 @@ export function elevation(grid:number[][]):Ground {
   }
   // Match the level of City Hall at the foot of the longer steps.
   const hallBase=sample(157,-270)
-  const flats=foundations.map(([x,z,w,d,north=d])=>[x,z,w,d,sample(x,z),north])
+  // Only nearby foundations can contribute to the 56 m blend. Preserve
+  // their original order where two terraces have overlapping slopes.
+  const sector=(x:number)=>Math.floor(x/128)
+  const flats=new Map<number,number[][]>()
+  for(const [x,z,w,d,north=d] of foundations){
+    const foundation=[x,z,w,d,sample(x,z),north]
+    for(let a=sector(x-w-56);a<=sector(x+w+56);a++)for(let b=sector(z-north-56);b<=sector(z+d+56);b++){
+      const key=a+b*65536
+      const list=flats.get(key)
+      if(list)list.push(foundation)
+      else flats.set(key,[foundation])
+    }
+  }
   const grade:Ground=(x,z)=>{
     let h=sample(x,z)
-    for(const [u,v,w,d,target,north] of flats) {
+    const nearby=flats.get(sector(x)+sector(z)*65536)
+    if(nearby)for(const [u,v,w,d,target,north] of nearby) {
       const dist=Math.max(Math.abs(x-u)-w,z-v-d,v-z-north)
       if(dist<56)h=T.MathUtils.lerp(target,h,T.MathUtils.smoothstep(dist,0,56))
     }
@@ -533,60 +550,12 @@ function tiradentes(b:Batch,walls:Walls,walk:Surface,ground:Ground,lights:Pair[]
     walls.add(x,z,1.3,1.3)
   }
 }
-export class Surface {
-  vertices:number[]=[]
-  uv:number[]=[]
-  indices:number[]=[]
-  // Sample inside the actual park/lake boundary. Split long triangular faces
-  // until their interiors follow the same terrain grid as the nearby streets.
-  patch(points:Pair[],ground:Ground,offset:number,step=8) {
-    const ring=points.map(([x,z])=>new T.Vector2(x/100,z/100))
-    const tri=(a:T.Vector2,b:T.Vector2,c:T.Vector2)=>{
-      const ab=a.distanceToSquared(b),ac=a.distanceToSquared(c),bc=b.distanceToSquared(c)
-      if(Math.max(ab,ac,bc)>step*step) {
-        if(bc>ab&&bc>=ac)return tri(b,c,a)
-        if(ac>ab)return tri(c,a,b)
-        const m=a.clone().lerp(b,.5)
-        tri(a,m,c);tri(m,b,c)
-      }else{
-        const index=this.vertices.length/3
-        for(const p of [a,b,c]){
-          this.vertices.push(p.x,ground(p.x,p.y)+offset,p.y)
-          this.uv.push(p.x,-p.y)
-        }
-        this.indices.push(index+2,index+1,index)
-      }
-    }
-    for(const [a,b,c] of T.ShapeUtils.triangulateShape(ring,[]))tri(ring[a],ring[b],ring[c])
-  }
-  // All slabs sample the same height field, including at tile boundaries.
-  grid(x:number,z:number,w:number,d:number,angle:number,offset:number,ground:Ground,step=4) {
-    const n=Math.ceil(w/step),m=Math.ceil(d/step)
-    const cos=Math.cos(angle),sin=Math.sin(angle)
-    for(let j=0;j<=m;j++)for(let i=0;i<=n;i++) {
-      const a=w*(i/n-.5),b=d*(j/m-.5)
-      const px=x+cos*a+sin*b,pz=z-sin*a+cos*b
-      const k=this.vertices.length/3
-      this.vertices.push(px,ground(px,pz)+offset,pz)
-      this.uv.push(px,-pz)
-      if(i&&j)this.indices.push(k-n-2,k-1,k,k-n-2,k,k-n-1)
-    }
-  }
-  mesh(mat:T.Material) {
-    const geo=new T.BufferGeometry()
-    geo.setAttribute('position',new T.Float32BufferAttribute(this.vertices,3))
-    geo.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-    geo.setIndex(this.indices);geo.computeVertexNormals()
-    const mesh=new T.Mesh(geo,mat)
-    mesh.receiveShadow=true
-    return mesh
-  }
-}
 export class City {
   links:Link[]=[]
   near:Link[]=[]
   scenery=new T.Group()
   private horizon=new Horizon()
+  private fixed:FixedGround
   private doorMotion?: (x:number,z:number)=>void
   private meadow:Meadow
   walls=new Walls()
@@ -601,6 +570,7 @@ export class City {
   ground:Ground
   lakes:ReturnType<typeof basin>[]
   constructor(public scene:T.Scene,public m:Materials,public blocks:Blocks,public atlas:Streets,sample:Ground) {
+    this.fixed=new FixedGround(m)
     grassyBanks(m.cover,atlas)
     this.meadow=new Meadow(m.land,m.waterTime)
     this.lakes=atlas.parks.filter(([wet])=>wet).map(([,ring])=>basin(ring,sample))
@@ -653,6 +623,7 @@ export class City {
     if(Math.hypot(x-this.last[0],z-this.last[1])<48&&this.era===prefs.era)return
     this.last=[x,z]
     this.era=prefs.era
+    this.fixed.detach()
     this.scene.remove(this.scenery)
     this.scenery.traverse(obj=>{
       if(obj instanceof T.InstancedMesh)obj.dispose()
@@ -1079,12 +1050,12 @@ export class City {
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
     if(this.era==='Hoje'&&near(...milton.world(-144,-19),234)){
-      const grass=new Surface()
-      campo(b,ground,road,cement,grass,near(...milton.world(-144,-19),156))
-      group.add(grass.mesh(this.m.pitchGrass))
+      this.fixed.draw(group,'campo',({road,cement,grass})=>{
+        campo(b,ground,road,cement,grass,near(...milton.world(-144,-19),156))
+      })
     }
     if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)))
-      miltonStreet(b,walls,ground,road,cement,earth,lawn,this.lights,near)
+      miltonStreet(b,walls,ground,this.fixed,group,this.lights,near)
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link

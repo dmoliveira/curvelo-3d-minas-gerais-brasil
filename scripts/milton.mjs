@@ -225,6 +225,24 @@ try{
     if(!clear(brickSite)||dist(g.position,brickSite)>.001)fail('Construction in 1963',brickSite)
     g.switchEra()
     if(!clear(g.position)||dist(g.position,indaiaLots[0].safe)>.01)fail('Construction at switch',g.position)
+    // Check the shared paving across an out-of-range refresh and an
+    // era switch. A cached object must not be disposed or left visible.
+    const paving=key=>g.city.scenery.getObjectByName('paving-'+key)
+    const fork=paving('fork')
+    if(!fork?.children.length)fail('Fork paving absent',g.position)
+    let disposed=false
+    for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
+    g.travel(playView)
+    for(const key of ['bridge','largo','playground','campo','policena','fork'])
+      if(!paving(key)?.children.length)fail('Missing '+key,g.position)
+    g.travel(past[0])
+    if(paving('fork'))fail('Out-of-range paving',g.position)
+    g.travel(playView)
+    g.switchEra()
+    if(g.city.scenery.children.some(c=>c.name.startsWith('paving-')))fail('Modern paving in 1963',g.position)
+    g.switchEra()
+    g.travel(miltonViews[0])
+    if(fork!==paving('fork')||disposed)fail('Lost fork paving',g.position)
     return {samples,legs}
   })
   assert.deepEqual(errors,[])

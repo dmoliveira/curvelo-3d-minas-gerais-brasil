@@ -1,4 +1,5 @@
-import {Matrix4} from 'three'
+import {type Group,Matrix4} from 'three'
+import type {FixedGround} from './fixedGround'
 import {playground} from './playground'
 import {parkingBays} from './largoBays'
 import {apronPoles,exitStop} from './largoApron'
@@ -92,7 +93,7 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
   stopPaint(b,ground,davi.world(87.177,7.698),davi.yaw-pi/2,3.164)
 }
 
-export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,earth:Surface,lawn:Surface,lights:Pair[],near:(x:number,z:number,r:number)=>boolean){
+export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround,group:Group,lights:Pair[],near:(x:number,z:number,r:number)=>boolean){
   // Rebuilds are 48 m apart. Pick separate detail centres so the
   // northern footway keeps its fittings as the fork drops out of view.
   const detail=near(...milton.world(19,1),154)
@@ -101,25 +102,35 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   const pitch=near(...milton.world(-144,-19),156)
   const bays=near(...milton.world(-158,38),151)
   if(near(...milton.world(-158,38),234)){
-    parkingBays(b,ground,road,cement,bays)
-    playground(b,ground,cement,earth,near(...milton.world(-190.21,15.24),117))
+    fixed.draw(group,'playground',({road,cement,earth})=>{
+      parkingBays(b,ground,road,cement,bays)
+      playground(b,ground,cement,earth,near(...milton.world(-190.21,15.24),117))
+    })
     const [x,z]=toWorld(exitStop)
     stop(b.at(x,ground(x,z)+.042,z,milton.yaw-.071))
   }
   const crossing=near(...milton.world(-222,3),123)
-  if(near(...milton.world(-222,3),238))streamBridge(b,ground,road,cement,crossing)
-  homeFront(b,ground,road,cement,detail)
-  carWash(b,ground,earth,cement,lawn,detail)
-  arenaStreet(b,ground,cement,detail)
-  indaiaStreet(b,ground,road,cement,earth,lawn,detail)
-  oddStreet(b,ground,cement,lawn,park)
-  largoStreet(b,ground,road,earth,park)
-  contriaStreet(b,ground,road,cement,lawn,park||north)
-  churchStreet(b,ground,road,cement,earth,north)
-  endStreet(b,ground,road,cement,earth,lawn,north)
+  if(near(...milton.world(-222,3),238))fixed.draw(group,'bridge',({road,cement})=>{
+    streamBridge(b,ground,road,cement,crossing)
+  })
+  fixed.draw(group,'fork',({road,cement,earth,lawn})=>{
+    homeFront(b,ground,road,cement,detail)
+    carWash(b,ground,earth,cement,lawn,detail)
+    arenaStreet(b,ground,cement,detail)
+    indaiaStreet(b,ground,road,cement,earth,lawn,detail)
+  })
+  fixed.draw(group,'largo',({road,cement,earth,lawn})=>{
+    oddStreet(b,ground,cement,lawn,park)
+    largoStreet(b,ground,road,earth,park)
+    contriaStreet(b,ground,road,cement,lawn,park||north)
+    churchStreet(b,ground,road,cement,earth,north)
+    endStreet(b,ground,road,cement,earth,lawn,north)
+  })
   const side=near(...milton.world(-57,-30),142)
-  policenaStreet(b,ground,road,cement,side)
-  pasture(b,ground,earth,lawn,side)
+  fixed.draw(group,'policena',({road,cement,earth,lawn})=>{
+    policenaStreet(b,ground,road,cement,side)
+    pasture(b,ground,earth,lawn,side)
+  })
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
