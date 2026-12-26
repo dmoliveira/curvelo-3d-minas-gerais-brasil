@@ -1,3 +1,4 @@
+import {axis,bridgeKerb,rail,southEnd} from './bridgePlan.ts'
 import type {Pair} from './places'
 import type {Solid} from './washPlan.ts'
 import {milton} from './miltonPlan.ts'
@@ -37,16 +38,16 @@ export const fieldCurb:Pair[]=[
   [-63.021,-5.003],[-64.188,-4.807],[-84.142,-4.481],[-91.642,-4.573],
   [-104.77,-4.306],[-112.263,-4.316],[-126.143,-4.267],[-134.886,-4.096],
   [-137.979,-4.053],[-143.016,-3.876],[-153.62,-3.412],[-160.639,-3.194],
-  [-174.278,-2.729],[-184.617,-2.583],[-196.881,-2.22],[-206.884,-2.128],[-216.271,-2.131]
+  [-174.278,-2.729],[-184.617,-2.583],[-196.881,-2.22],[-206.884,-2.128],[-211.134,-1.49],[southEnd,bridgeKerb(southEnd,-1)]
 ]
 const worldRing=(points:Pair[])=>points.map(toWorld)
-export const fieldWalk=worldRing([...fieldCurb,[-216.118,-5.336],...wireLine,
+export const fieldWalk=worldRing([...fieldCurb,rail(southEnd,-1),[-213.754,-5.737],...wireLine,
   [-92.237,-7.82],[-89.318,-7.88],[-62.953,-7.818]])
 export const fieldRoad=worldRing([[-169.25,curbAt(-169.25)],...fieldCurb.slice(17),
-  [-216.279,7.579],[-208.223,7.625],[-185.016,8.101],[-169.25,8.334]])
-export const roadCentre=(u:number)=>u>=-167.06?-.079-.033*(u+54):3.652-.0047*(u+167.06)
+  [southEnd,bridgeKerb(southEnd,1)],[-208.223,7.625],[-185.016,8.101],[-169.25,8.334]])
+export const roadCentre=(u:number)=>u>=-167.06?-.079-.033*(u+54):u>=-197?3.652-.0047*(u+167.06):u>=southEnd?3.793+.03839*(u+197):axis(u)
 export const cornerPost:Pair=[-63.633,-5.435]
-export const fieldPoles:Pair[]=[[-96.076,-5.091],[-125.998,-4.811],[-156.193,-4.194],[-184.579,-3.329],[-216.172,-2.917]]
+export const fieldPoles:Pair[]=[[-96.076,-5.091],[-125.998,-4.811],[-156.193,-4.194],[-184.579,-3.329],[-212.363,-2.386]]
 export const fieldTrees:[number,number,number,number][]=[
   [-99.282,-5.487,2.947,1.623],[-105.864,-6.491,6.623,6.293],[-113.676,-6.826,6.772,5.686],
   [-120.844,-6.611,5.601,4.775],[-124.761,-6.729,5.538,3.261],[-128.81,-6.613,5.459,4.754],
@@ -55,7 +56,7 @@ export const fieldTrees:[number,number,number,number][]=[
   [-155.576,-5.712,2.242,1.776],[-160.537,-4.117,6.451,5.613],[-166.586,-5.351,4.956,4.214],
   [-172.076,-5.241,4.583,4.184],[-176.868,-5.039,5.164,4.237],[-181.775,-5.188,7.521,5.377],
   [-187.421,-4.963,5.469,4.663],[-192.557,-4.872,5.48,4.328],[-195.812,-4.813,3.684,2.794],
-  [-196.913,-4.677,6.864,4.489],[-201.195,-4.638,5.42,3.893],[-204.576,-4.437,6.824,4.733]
+  [-196.913,-4.677,6.864,4.489]
 ]
 export const fieldBack:[number,number,number,number][]=[
   [-104.876,-76.731,10.862,10.981],[-113.173,-84.117,9.61,9.652],[-121.537,-83.063,8.364,8.231],
@@ -90,7 +91,7 @@ export function curbAt(s:number){
     const [a,b]=fieldCurb[j-1],[c,d]=fieldCurb[j]
     if(s>=c)return b+(d-b)*cap((s-a)/(c-a))
   }
-  return -2.131
+  return bridgeKerb(s,-1)
 }
 // At the Policena return the kerb is almost perpendicular to Milton.
 // Measure the approach across the kerb rather than along the avenue.
@@ -105,12 +106,12 @@ function cornerRise(u:number,v:number){
 }
 export function fieldRise(u:number,v:number){
   if(u< -217||u> -60.294||v< -11.791||v>5.787)return 0
-  if(v> -1.846)return bump(u,v)
+  if(v>-.773)return bump(u,v)
   const kerb=curbAt(u),gate=cap((4.295-Math.abs(u-crosswalk))/1.584)
   const south=cap((6.684-Math.abs(u+99.831))/1.638)+cap((2.661-Math.abs(u+90.782))/.873)
   const side=cap((u+217)/1.56)*cap((-60.294-u)/.716)
   if(u> -64.188)return cornerRise(u,v)*side*cap((v-fenceAt(u)+1.557)/1.156)
-  return bump(u,v)+.136*cap((kerb+.279-v)/.461)*cap((v-fenceAt(u)+1.557)/1.156)*side*
+  return bump(u,v)+(.136+.082*cap((-208-u)/5.86))*cap((kerb+.279-v)/.461)*cap((v-fenceAt(u)+1.557)/1.156)*side*
     (1-.77*Math.max(gate,south)*cap((v-kerb+3.31)/2.484))
 }
 

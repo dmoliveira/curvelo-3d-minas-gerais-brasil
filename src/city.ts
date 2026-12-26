@@ -26,6 +26,7 @@ import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
 import {campo} from './field'
+import {channelDepth} from './bridgePlan'
 import {miltonStreet} from './miltonStreet'
 import {homeRise,onMilton} from './miltonWalk'
 import {milton,miltonGrade} from './miltonPlan'
@@ -57,7 +58,7 @@ import {inGarden} from './centenaryPlan'
 import {domPedroStreet,retailWalk,retailKerb,retailTrees} from './domPedroStreet'
 import {sicaStreet,clinicTree,sicaFootway} from './sicaStreet'
 import {squareLane,storefrontTrees} from './squareLane'
-import {streetTree} from './streetTree'
+import {palm,streetTree} from './streetTree'
 import {churchPaving,churchCurb,forecourtTrees} from './churchPaving'
 import {parishRank} from './matrizRank'
 import {matrizGarden,parishTrees,gardenCorner} from './matrizGarden'
@@ -150,20 +151,6 @@ export function elevation(grid:number[][]):Ground {
   }
 }
 const sides=[-1,1]
-function palm(b:Batch,h:number){
-  for(let i=0;i<14;i++) {
-    b.add('post',i%2?0x95816a:0x897359,0,h*(i+.5)/14,0,.36-i*.005,h/14+.01,.36-i*.005)
-    b.add('post',0x5d5844,0,h*i/14,0,.392-i*.005,.037,.392-i*.005)
-  }
-  const top=b.at(0,h,0)
-  const scale=clamp(.55+h*.074,.72,1.18)
-  top.add('ball',0x666837,0,-.11,0,.52,.77,.52)
-  for(let i=0;i<18;i++){
-    const angle=(i/17)**1.5*1.56+.03
-    const green=[0x446837,0x668647,0x869c43][Math.floor(i/6)]
-    top.add('frond',green,0,.02,0,scale*(.95+.06*Math.cos(i*8)),scale,scale,i*2.4+h,angle,.19*Math.sin(i*7))
-  }
-}
 // Height is the top of the crown. Keep trunks, forks and the layered
 // foliage on the same axes at both levels of detail.
 function tree(b:Batch,h:number,flower:boolean,seed:number,d=h*1.03,near=true,clearance=0){
@@ -807,8 +794,19 @@ export class City {
       }
     }
     // Extend the 20 m elevation grid beneath the low-detail skyline.
-    floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,ground,20)
-    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,(x,z)=>ground(x,z)-parkRise(x,z))
+    const stream=this.era==='Hoje'&&near(...milton.world(-224,3),379)
+    const bed:Ground=stream?(a,c)=>ground(a,c)-channelDepth(a,c):ground
+    // A 4 m cell can span both banks of a narrow stream. Sink the two
+    // coarse layers and sample the bed locally below the bridge deck.
+    const low:Ground=stream?(a,c)=>ground(a,c)-(Math.abs(a-614)<41&&Math.abs(c+1083)<41?3:0):ground
+    floor.grid(Math.round(x/20)*20,Math.round(z/20)*20,1520,1520,0,-.77,low,20)
+    floor.grid(Math.round(x/4)*4,Math.round(z/4)*4,640,640,0,-.105,(a,c)=>{
+      const h=ground(a,c)-parkRise(a,c)
+      if(!stream||Math.abs(a-614)>34||Math.abs(c+1083)>32)return h
+      const [u,v]=milton.local(a,c)
+      return h-(Math.abs(u+224)<15&&Math.abs(v-1)<30?3:0)
+    })
+    if(stream)floor.grid(...milton.world(-224,1),44,74,milton.yaw,-.084,bed,.762)
     this.near=this.links.filter(p=>distanceTo(p,x,z)<268)
     const onStreet=(u:number,v:number,pad=0)=>this.near.some(p=>distanceTo(p,u,v)<p.w/2+pad)
     for(const lake of this.lakes){
@@ -829,7 +827,7 @@ export class City {
       const mx=(u+a)/200,mz=(v+c)/200
       if(length===0||!near(mx,mz,248+length/2))continue
       const angle=Math.atan2(a-u,c-v)
-      water.grid(mx,mz,1.89,length+.86,angle,-.061,ground,2)
+      water.grid(mx,mz,1.89,length+.86,angle,-.061,bed,stream?1.3:2)
     }
     for(const [wet,ring] of this.atlas.parks) {
       if(wet)continue

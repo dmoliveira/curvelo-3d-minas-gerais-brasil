@@ -82,7 +82,7 @@ function paintFieldRoad(b:Batch,g:Ground,foot:Ground){
   const stripe=markings(b,g)
   for(const side of [-1,1]){
     const centre=(s:number)=>milton.world(s,roadCentre(s)+.139*side)
-    for(const [a,c] of [[-54,-93.628],[-98.044,-138.654],[-144.621,-166.681],[-179.168,-216.748]])
+    for(const [a,c] of [[-54,-93.628],[-98.044,-138.654],[-144.621,-166.681],[-179.168,-197],[-197,-213.86]])
       stripe(...centre(a),...centre(c),.113,0xdabe76,.048)
     for(let u=-168;u> -178.5;u-=3.627)
       stripe(...centre(u),...centre(u-1.623),.104,0xcfb77b,.048)

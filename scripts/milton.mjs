@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
     const {fieldView,pitch,fieldPoles,curbAt}=await import('/src/fieldPlan.ts')
     const {somView}=await import('/src/somPlan.ts')
     const {largoView}=await import('/src/largoParking.ts')
@@ -152,6 +153,22 @@ try{
       milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
       milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),
       lane(-179.33),milton.world(-184.592,-4.25),lane(-189.841),lane(-203.413)])
+    // Approach along the field, pass the last pole, and cross each
+    // pavement in both directions. A map pin cannot go through a rail.
+    const bridge=(u,side)=>milton.world(u,axis(u)+side*4.961)
+    testPath([lane(-203.413),lane(-206.673),lane(-210.416),milton.world(-212.156,-1.681),
+      bridge(-213.86,-1),bridge(-224,-1),bridge(-230.98,-1),milton.world(-233.246,-2.048),
+      milton.world(-240.411,-2.264),milton.world(-245.218,-2.223)])
+    testPath([bridge(-213.86,1),bridge(-224,1),bridge(-230.98,1),milton.world(-231.933,8.452),milton.world(-233.697,10.224),milton.world(-235.137,11.958)])
+    for(const side of [-1,1]){
+      const p=milton.world(...rail(-222,side))
+      if(clear(p)||!atlas.obstructed(p))fail('Missing bridge rail',p)
+      const deck=bridge(-224,side)
+      if(channelDepth(...deck)<2||g.city.streetLevel(...deck)-g.city.ground(...deck)<.19)
+        fail('Walk not raised above channel',deck)
+    }
+    for(const p of [...seats,...bankSigns])
+      if(clear(milton.world(...p)))fail('Missing bridge furniture',milton.world(...p))
     testPath([milton.world(-91.728,.115),milton.world(-100.479,.316)],false)
     const back=largo.world(111.721,-4.524),front=largo.world(111.721,-19.66)
     testPath([somView.spawn,largo.world(112.275,-.833)],false)

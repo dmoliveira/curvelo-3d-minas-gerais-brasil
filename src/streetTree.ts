@@ -1,4 +1,4 @@
-import {random,type Batch} from './kit'
+import {clamp,random,type Batch} from './kit'
 
 type Tip=[number,number,number]
 // An open crown for streets with a view through the fork. Split each
@@ -39,5 +39,20 @@ export function streetTree(b:Batch,h:number,d:number,seed:number,leafy:boolean,n
         if(leafy||detail()>.48)crown(spur,leafy?.157:.084)
       }
     }
+  }
+}
+
+export function palm(b:Batch,h:number){
+  for(let i=0;i<14;i++) {
+    b.add('post',i%2?0x95816a:0x897359,0,h*(i+.5)/14,0,.36-i*.005,h/14+.01,.36-i*.005)
+    b.add('post',0x5d5844,0,h*i/14,0,.392-i*.005,.037,.392-i*.005)
+  }
+  const top=b.at(0,h,0)
+  const scale=clamp(.55+h*.074,.72,1.18)
+  top.add('ball',0x666837,0,-.11,0,.52,.77,.52)
+  for(let i=0;i<18;i++){
+    const angle=(i/17)**1.5*1.56+.03
+    const green=[0x446837,0x668647,0x869c43][Math.floor(i/6)]
+    top.add('frond',green,0,.02,0,scale*(.95+.06*Math.cos(i*8)),scale,scale,i*2.4+h,angle,.19*Math.sin(i*7))
   }
 }
