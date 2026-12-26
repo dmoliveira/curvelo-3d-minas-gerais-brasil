@@ -1,4 +1,5 @@
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
+import {washSolids} from './washPlan.ts'
 import type {Pair} from './places'
 
 export const toWorld=(p:Pair)=>milton.world(...p)
@@ -31,9 +32,9 @@ export const homeKerb:Pair[]=[
 export const onMilton=(x:number,z:number)=>{
   if(x<392||x>635||z< -1010||z> -774)return false
   const [u,v]=milton.local(x,z)
-  if(u>=-59&&u<44&&v>=-25&&v<15)return true
+  if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
   const [a,c]=davi.local(x,z)
-  return a>=30&&a<91.85&&c>=-5&&c<14
+  return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
@@ -69,6 +70,7 @@ export function onMiltonPath(x:number,z:number){
 // Keep the pedestrian strip open behind the trees. These dimensions
 // also drive map hit testing, camera arrivals and the parked car bounds.
 export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number)=>void){
+  washSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

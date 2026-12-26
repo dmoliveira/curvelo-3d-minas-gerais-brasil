@@ -9,7 +9,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood,streetWood,splitWood} from './aerialRoots'
-import {pantiles,rainMarks} from './miltonArt'
+import {pantiles,rainMarks,diamondMesh,cloth} from './miltonArt'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
@@ -166,7 +166,7 @@ export async function materials() {
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
     jkCrown:[steppedCoping(),plaster],
-    pantiles:pantiles(),rainMarks:[quad,rainMarks()],
+    pantiles:pantiles(),rainMarks:[quad,rainMarks()],diamondMesh:[quad,diamondMesh()],cloth:cloth(),
     snackBoard:[quad,jkBoard()],grillBoard:[quad,jkBoard(true)],
     paintedHome:[quad,paintWall()],flowers:[quad,paintFlowerbed()],
     pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
@@ -254,7 +254,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['rainMarks','disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
+      mesh.castShadow=!['rainMarks','diamondMesh','disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

@@ -90,6 +90,10 @@ try{
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
       davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),
       davi.world(55.673,1.023),davi.world(67.197,.768),davi.world(79.538,.764),davi.world(85.888,.773)])
+    // Driveway from Davi under the shade cloth to JK. The avenue
+    // edge is fenced even where the yard looks open from the road.
+    testPath([[49,6],[49,13.42],[54.5,14.22],[63.28,14.575],[70.288,19.279],
+      [81.49,20.736],[88.23,24.218],[94.274,25.131],[100.17,24.11]].map(p=>davi.world(...p)),false)
     return {samples,legs}
   })
   assert.deepEqual(errors,[])

@@ -1080,7 +1080,7 @@ export class City {
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
     if(this.era==='Hoje'&&near(milton.east,milton.south,289))
-      miltonStreet(b,walls,ground,road,cement,this.lights,near(milton.east,milton.south,172))
+      miltonStreet(b,walls,ground,road,cement,earth,lawn,this.lights,near(milton.east,milton.south,172))
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
@@ -1370,7 +1370,7 @@ export class City {
     for(let i=cx-2;i<=cx+2;i++)for(let j=cz-2;j<=cz+2;j++){
       for(const [a,c,h,d] of this.blocks.canopy[`${i}:${j}`]??[]){
         const u=a+.5,v=c+.5,dist=Math.hypot(x-u,z-v)
-        if(dist>234||this.era==='Hoje'&&(idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
+        if(dist>234||this.era==='Hoje'&&(onMilton(u,v)||idealWalk(u,v)||felicioWalk(u,v)||dinizWalk(u,v)||inGarden(u,v))||nearNave(u,v)||reserved(u,v,1.35)||this.lakes.some(lake=>lake.bank(u,v)<1))continue
         if(this.clearViews.some(([px,pz])=>Math.hypot(px-u,pz-v)<6))continue
         if(dist<155&&walls.blocked(u,v))continue
         const seed=a*419+c*39
@@ -1380,7 +1380,7 @@ export class City {
       }
     }
     if(prefs.quality==='Alta')this.meadow.add(group,x,z,ground,(u,v)=>
-      !inPark(u,v)&&!onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
+      !(this.era==='Hoje'&&onMilton(u,v))&&!inPark(u,v)&&!onStreet(u,v,2.7)&&!reserved(u,v,.9)&&!walls.blocked(u,v)&&!this.lakes.some(lake=>lake.bank(u,v)<2))
     group.add(b.build(this.m))
   }
 }

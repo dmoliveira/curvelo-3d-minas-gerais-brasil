@@ -1,4 +1,6 @@
 import {Matrix4} from 'three'
+import {carWash} from './carWash'
+import {avenueEdge,sideEdge,side,washPoles,washSign} from './washPlan'
 import type {Batch,Walls} from './kit'
 import type {Surface} from './city'
 import type {Ground} from './landmarks'
@@ -37,9 +39,9 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
   // Both turning movements share the same apron. Keep tar below the
   // concrete, including the narrow wedge in front of the rounded trees.
   const edge:Pair[]=[[-60,-10],[-53.17,-9.5],...homeKerb,
-    ...[[94.28,-2.511],[98.826,13.775],[91.95,13.494],[90.13,10.619],[89.506,10.142],
-      [87.291,9.736],[42.218,9.931],[29.77,9.684]].map(([a,c])=>milton.local(...davi.world(a,c))),
-    [30,-8.52],[29,-3.16],[12,1.21],[1,3.1],[-14,7.54],[-17,3.137],[-56,4.353]]
+    side(94.28,-2.511),side(98.826,13.775),...sideEdge.map(p=>side(...p)),...avenueEdge,
+    [120.889,-13.43],[130.13,-4.287],[120.762,3.365],[85,3.323],[37.64,3.087],
+    [32.12,3.511],[12,3.886],[1,3.1],[-14,7.54],[-17,3.137],[-56,4.353]]
   road.patch(edge.map(toWorld).map(centimetres),ground,.024,1.32)
   if(!detail)return
   const stripe=markings(b,ground),joint=markings(b,foot)
@@ -65,6 +67,7 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
     const line=(x:number)=>milton.world(x,-.894-x*.027+v*.141)
     stripe(...line(-51.23),...line(-16.93),.112,yellow,.047)
     for(let u=-15.97;u<23;u+=2.95)stripe(...line(u),...line(u+1.118),.117,yellow,.049)
+    stripe(...milton.world(24.14,-1.568+.146*v),...milton.world(117.08,-2.226+.146*v),.115,yellow,.051)
     stripe(...davi.world(8.22,5.778+.145*v),...davi.world(89.303,5.778+.145*v),.118,yellow,.05)
   }
   stripe(...davi.world(8.22,2.156),...davi.world(8.22,5.534),.224,chalk,.05)
@@ -73,8 +76,9 @@ function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:bool
   stopPaint(b,ground,davi.world(87.177,7.698),davi.yaw-pi/2,3.164)
 }
 
-export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,lights:Pair[],detail:boolean){
+export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,earth:Surface,lawn:Surface,lights:Pair[],detail:boolean){
   homeFront(b,ground,road,cement,detail)
+  carWash(b,ground,earth,cement,lawn,detail)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
     const [x,z]=milton.world(u,v)
@@ -90,10 +94,11 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   const poles:[number,number,number][]=[
     [...milton.world(-66.41,-5.213),milton.yaw+pi/2],
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
-    [...davi.world(34.151,9.217),davi.yaw+pi/2]
+    ...washPoles.map((p,i):[number,number,number]=>[...davi.world(...p),(i>3?milton.yaw+pi:davi.yaw)+pi/2])
   ]
-  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3]])
-  for(const [x,z,yaw] of poles){
+  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3]])
+  for(const [i,[x,z,yaw]] of poles.entries()){
+    if(i===3||i===6)continue
     const post=b.at(x,ground(x,z),z,yaw-pi/2)
     post.box(0x777875,0,7.562,-.015,.311,.203,.209)
     post.add('post',0x737574,0,8.012,1.059,.079,2.356,.079,0,0,1.186)
@@ -108,6 +113,8 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     p.transform.multiply(new Matrix4().makeRotationX(Math.atan2(h,2.6)))
     car(p,tint,false)
   }
+  const [sx,sz]=davi.world(...washSign)
+  stop(b.at(sx,ground(sx,sz),sz,davi.yaw-pi/2))
   for(const [i,p] of homeSigns.entries()){
     const [x,z]=toWorld(p),sign=b.at(x,ground(x,z)+.086,z,davi.yaw+pi/2)
     if(i)stop(sign)

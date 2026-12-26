@@ -56,15 +56,22 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   const slope=u< -37?-2.64+.049*(u+37):u< -6?-.284+.076*(u+6):
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
-  const main=fade>=1?raw:level+rise+(raw-level-rise)*fade*fade*(3-2*fade)
+  let main=fade>=1?raw:level+rise+(raw-level-rise)*fade*fade*(3-2*fade)
   if(u<18)return main
   // Uphill to JK. Door sills stay level across the short driveways.
   // The yard on the far side rises separately toward the avenue.
   const [a,c]=davi.local(x,z)
-  const f=Math.max(0,(31-a)/14,(a-91)/25,(c-11)/18,(-4-c)/19)
+  // The lane and the avenue diverge. The coarse grid otherwise gives
+  // the car wash a 13% crossfall and buries the far end of the court.
+  const edge=Math.max(0,(40-u)/14,(u-119)/25,(-14-v)/17,(v-13)/32)
+  if(edge<1){
+    const uphill=level+1.949+(u-38)*.0745-.027*Math.max(0,u-85)+.013*v
+    main=uphill+(main-uphill)*edge*edge*(3-2*edge)
+  }
+  const f=Math.max(0,(31-a)/14,(a-91)/25,(c-12)/24,(-4-c)/19)
   if(f>=1)return main
   const side=level+.448+a*.0416+Math.max(0,a-47)*.017+Math.max(0,a-73)*.018+
-    c*.012+Math.max(0,c-11)*.048
+    c*.012+Math.max(0,c-11)*.049
   return side+(main-side)*f*f*(3-2*f)
 }
 

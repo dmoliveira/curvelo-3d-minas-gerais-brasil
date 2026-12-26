@@ -75,3 +75,37 @@ export function rainMarks(){
   map.anisotropy=4
   return new T.MeshLambertMaterial({map,transparent:true,depthWrite:false})
 }
+
+// Diamond mesh for the two yards, court and Campo Santa Cruz. The holes
+// are real cut-outs. Generate the strands once and reuse the texture on
+// small panels to keep views through successive fences readable.
+export function diamondMesh(){
+  const sheet=document.createElement('canvas')
+  sheet.width=sheet.height=256
+  const g=sheet.getContext('2d')!
+  g.lineWidth=1.65
+  g.strokeStyle='#fff'
+  g.beginPath()
+  for(let i=-8;i<=8;i++)for(const s of [-1,1]){
+    g.moveTo(i*32+(s<0?256:0),0)
+    g.lineTo(i*32+(s>0?256:0),256)
+  }
+  g.stroke()
+  const map=new T.CanvasTexture(sheet)
+  map.wrapS=map.wrapT=T.RepeatWrapping
+  map.anisotropy=4
+  return new T.MeshLambertMaterial({map,side:T.DoubleSide,alphaTest:.177,transparent:true,depthWrite:false})
+}
+
+// A shade sail sags between four ties. Its underside is also visible
+// from below. Per-panel tilt follows the grade along the wash bays.
+export function cloth(){
+  const geo=new T.PlaneGeometry(1,1,12,10).rotateX(-Math.PI/2)
+  const pos=geo.attributes.position
+  for(let i=0;i<pos.count;i++){
+    const u=pos.getX(i),v=pos.getZ(i)
+    pos.setY(i,(u*u+v*v-.5)*1.779+.063*Math.sin(32*u+6*v))
+  }
+  geo.computeVertexNormals()
+  return [geo,new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.911})] as const
+}
