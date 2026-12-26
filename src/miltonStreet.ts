@@ -1,5 +1,7 @@
 import {type Group,Matrix4} from 'three'
 import type {FixedGround} from './fixedGround'
+import {diamanteRowStreet} from './diamanteRowStreet'
+import {contriaStop} from './diamanteRowPlan'
 import {crecheStreet} from './crecheStreet'
 import {schoolPoles} from './crechePlan'
 import {playground} from './playground'
@@ -131,6 +133,13 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround
     })
     const [ax,az]=upper(upperStop)
     stop(b.at(ax,ground(ax,az)+.138,az,davi.yaw+pi+.106))
+  }
+  if(near(...davi.world(-119,124),201)){
+    fixed.draw(group,'diamanteRow',({road,cement,earth})=>{
+      diamanteRowStreet(b,walls,ground,road,cement,earth,lights,near(...davi.world(-119,124),119))
+    })
+    const [x,z]=upper(contriaStop)
+    stop(b.at(x,ground(x,z)+.128,z,davi.yaw+pi))
   }
   if(near(...davi.world(-153,89),197)){
     fixed.draw(group,'creche',({road,cement,earth})=>{

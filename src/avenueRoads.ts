@@ -51,6 +51,10 @@ export function avenueRoads(atlas:Streets):Streets{
       // Keep the two legs on one node. The old turning path brushed the
       // north kerb in front of number 97 on the way back to the church.
       roads.push([width,line.map(p=>p[0]===23803&&p[1]===-74326?[23835,-74180]:p),row[2],id,surface,dir])
+    }else if(id==='w403564052'){
+      // The branch at 239 runs onto the unsealed clearing beside
+      // the trees. Preserve both shared nodes at the parking apron.
+      roads.push([width,line,row[2],id,'unpaved',dir])
     }else if(id==='w901852033'){
       // The service way is behind the mesh gates of 38. Treat it as
       // parking under the flats, not a street or a through route.

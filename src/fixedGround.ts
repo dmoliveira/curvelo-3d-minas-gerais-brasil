@@ -2,7 +2,7 @@ import {Group} from 'three'
 import {Surface} from './surface.ts'
 import type {Materials} from './kit'
 
-type Area='fork'|'diamante'|'indaiaWest'|'creche'|'largo'|'policena'|'bridge'|'playground'|'campo'
+type Area='fork'|'diamante'|'indaiaWest'|'diamanteRow'|'creche'|'largo'|'policena'|'bridge'|'playground'|'campo'
 type Layers=Record<'road'|'cement'|'earth'|'lawn'|'grass',Surface>
 type Finish=Pick<Materials,'tar'|'cement'|'soil'|'grass'|'pitchGrass'>
 
@@ -18,7 +18,13 @@ const retained:Layers={road:reuse,cement:reuse,earth:reuse,lawn:reuse,grass:reus
 export class FixedGround {
   private blocks=new Map<Area,Group>()
   private m:Finish
-  constructor(m:Finish){this.m=m}
+  private gravel:Materials['soil']
+  constructor(m:Finish){
+    this.m=m
+    this.gravel=m.soil.clone()
+    this.gravel.color.setRGB(.79,1.389,1.762)
+    this.gravel.normalScale.setScalar(.396)
+  }
 
   // Detach from the outgoing scene before it disposes its temporary
   // geometry. A block only rejoins the scene when in range and in era.
@@ -37,7 +43,9 @@ export class FixedGround {
     build(layers)
     const block=new Group()
     block.name='paving-'+key
-    const finish={road:this.m.tar,cement:this.m.cement,earth:this.m.soil,lawn:this.m.grass,grass:this.m.pitchGrass}
+    const finish={road:this.m.tar,cement:this.m.cement,
+      earth:key==='diamanteRow'||key==='creche'?this.gravel:this.m.soil,
+      lawn:this.m.grass,grass:this.m.pitchGrass}
     for(const type of Object.keys(layers) as (keyof Layers)[]){
       const surface=layers[type]
       if(surface.indices.length)block.add(surface.mesh(finish[type]))

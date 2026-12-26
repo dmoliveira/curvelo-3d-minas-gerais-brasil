@@ -154,6 +154,20 @@ try{
     testPath([[-175.074,15.7],[-170.496,36],[-165.61,59],[-164.156,69.4],[-164.256,71.289],[-163.621,74.082],[-162.404,76.838],[-160.724,84.19],[-156.316,101.628],
       [-153.776,112.42],[-153.027,115.742],[-152.718,116.104],[-151.4,116.257],[-140.4,116.023],[-119.6,115.542]].map(upper))
     testPath([[-199.862,28.66],[-196.66,39.82],[-188.55,81.4],[-180.812,113.72]].map(upper))
+    // The school walk changes to a driveway, two steps and a long
+    // blank wall. On the other side go past the curved screen, the
+    // recessed gate of 239 and the palms by the bevel at number 229.
+    testPath([[-119.6,115.542],[-118.616,115.638],[-117.721,116.04],[-113.212,116.089],
+      [-112.359,116.088],[-100.434,116.142],[-90.337,116.011],[-88.452,115.576],
+      [-88.248,114.651],[-88.491,110.791]].map(upper))
+    testPath([[-139.581,148.376],[-139.51,131.161],[-139.591,129.125],[-139.555,127.743],[-138.741,127.44],
+      [-137.895,127.062],[-136.918,126.87],[-131.176,126.859],[-130.671,127.073],[-130.218,127.754],[-129.913,127.102],[-129.149,126.863],
+      [-126.231,126.441],[-123.964,126.422],[-122.673,126.654],[-117.937,126.886],[-108.424,126.857],
+      [-107.338,127.368],[-105.327,129.593],[-104.734,131.469],[-105.047,139.023],[-104.82,147.593]].map(upper))
+    testPath([[-165.67,122.91],[-138.333,123.636],[-128.386,123.016],[-117.931,122.56],
+      [-99.684,123.272],[-90.435,122.692]].map(upper),false)
+    const {stepLots}=await import('/src/diamanteRowPlan.ts')
+    for(const lot of stepLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Lower Diamante recovery',lot.safe)
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -286,7 +300,7 @@ try{
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
-    for(const key of ['bridge','largo','playground','campo','policena','fork','creche'])
+    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)

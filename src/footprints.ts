@@ -18,6 +18,8 @@ export function outline(row:Building) {
 export const reviewedHeights=new Map([
   [7966,5.849],[16734,3.38],[16063,4.186],[18264,3.76],[18066,3.886],[8909,3.721],
   [3824,6.627], // exposed upper brickwork visible beyond the wall on Milton
+  [17680,7.324],[14779,7.963],[13310,6.486], // 239 and the adjacent stepped roof at 229
+  [17857,4.126],[1298,4.458],[4632,4.697], // grey gate at 210 and low return to Contria
   [1000002,4.5], // wings of the municipal creche above the worksite fence
   [13393,7.043], // open metal canopy behind the blue gate
   [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu

@@ -10,10 +10,10 @@ import {streetTree} from './streetTree'
 
 const pi=Math.PI,ash=0x78828c
 // A thin line of loops on the capping, open to the sky.
-function coil(p:Batch,w:number,base:number,detail:boolean){
+export function coil(p:Batch,w:number,base:number,detail:boolean){
   if(!detail)return
   const n=Math.ceil(w/.347)
-  for(let k=0;k<n;k++)p.add('ring',0x898985,w*((k+.5)/n-.5),base+.19,-.048,.483,.483,.009,.88)
+  for(let k=0;k<n;k++)p.add('wireLoop',0xc7c6bd,w*((k+.5)/n-.5),base+.208,-.048,.483,.483,.483,.88)
   p.box(0x686b67,0,base+.262,-.057,w,.013,.017)
 }
 

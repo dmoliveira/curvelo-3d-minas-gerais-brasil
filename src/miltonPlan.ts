@@ -67,6 +67,19 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
       main=target+(main-target)*edge*edge*(3-2*edge)
     }
   }
+  if(x>334&&x<449&&z> -1058&&z< -909){
+    const [a,c]=davi.local(x,z)
+    // Tree line, gate thresholds and utility poles seen from opposite
+    // ends of Diamante. The steepest part lies between 210 and 229.
+    const edge=Math.max(0,(-138-a)/24,(a+66)/25,(111-c)/26,(c-133)/26)
+    if(edge<1){
+      const hill=level-1.948+.073*(a+138)+.017*Math.max(0,a+129)
+        +.025*Math.max(0,a+119)-.018*Math.max(0,a+96)-.051*Math.max(0,a+78)
+      const camber=.008*(c-122)-.013*Math.abs(c-122)
+      const slope=hill+camber+Math.max(0,c-128)*.039
+      main=slope+(main-slope)*edge*edge*(3-2*edge)
+    }
+  }
   if(x<230||x>435||z> -826||z< -985)return main
   const [a,c]=davi.local(x,z)
   // Through the second T the fall along Diamante gives way to a
