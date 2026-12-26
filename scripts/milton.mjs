@@ -140,8 +140,14 @@ try{
       if(!atlas.openSpace(p)||Math.abs(g.city.streetLevel(...p)-level)>.01)fail('Uneven campo',p)
     }
     const lane=u=>milton.world(u,curbAt(u)-.734)
-    testPath([homes.world(-50.447,1.23),milton.world(-51.79,-7.39),milton.world(-51.86,-15.24),milton.world(-52.038,-33.84)])
-    testPath([milton.world(-64.883,-6.454),milton.world(-62.211,-6.561),milton.world(-62.279,-9.77),milton.world(-62.61,-40.44)])
+    testPath([homes.world(-50.447,1.23),milton.world(-51.79,-7.39),milton.world(-51.86,-15.24),milton.world(-52.038,-33.84),
+      milton.world(-52.536,-48.431),milton.world(-52.865,-58.443),milton.world(-52.987,-76.872)])
+    testPath([milton.world(-64.883,-6.454),milton.world(-62.211,-6.561),milton.world(-62.279,-9.77),milton.world(-62.61,-40.44),
+      milton.world(-62.712,-55.25),milton.world(-62.477,-74.722),milton.world(-62.514,-82.38),milton.world(-62.328,-91.42)])
+    testPath([milton.world(-58.64,-91),milton.world(-58.629,-45.27),milton.world(-57.432,-7.891),milton.world(-57.234,1.15)],false)
+    for(const p of [milton.world(-62.021,-46.128),milton.world(-67.773,-75.155),
+      milton.world(-50.573,-50.367),milton.world(-58.899,-92.749)])
+      if(clear(p)||!atlas.obstructed(p))fail('Missing Policena boundary',p)
     testPath([milton.world(-64.883,-6.454),milton.world(-67.548,-6.359),milton.world(-83.58,-6.486),milton.world(-90.94,-6.671),milton.world(-95.974,-6.398),milton.world(-100.977,-6.349),lane(-105.18),lane(-119.51),lane(-123.84),
       milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
       milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),

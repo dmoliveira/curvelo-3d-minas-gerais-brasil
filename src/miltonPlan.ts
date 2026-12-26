@@ -54,7 +54,8 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   if(x<339||x>718||z< -1138||z> -738)return raw
   const [u,v]=milton.local(x,z)
   const fade=Math.max(0,(-60-u)/36,(u-43)/48,(v-13)/36,(-24-v)/36)
-  if(fade>=1&&u<18&&(v<15||v>115||u< -137))return fieldLevel(u,v,raw,level)
+  const onPolicena=u> -77&&u< -39&&v< -6&&v> -107
+  if(fade>=1&&!onPolicena&&u<18&&(v<15||v>115||u< -137))return fieldLevel(u,v,raw,level)
   const slope=u< -37?-2.64+.049*(u+37):u< -6?-.284+.076*(u+6):
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
@@ -93,9 +94,9 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
     }
     // Policena has a crown and level side entrances. Avoid carrying
     // the 5 percent slope of Milton across its entire width.
-    if(u> -77&&u< -39&&v< -6&&v> -62){
-      const fall=Math.max(0,(-64-u)/13,(u+50)/11,(v+12)/6,(-v-39)/23)
-      const road=level-3.556+.0094*Math.max(0,-v-22)+.012*(u+57)-.008*Math.abs(u+57)
+    if(onPolicena){
+      const fall=Math.max(0,(-64-u)/13,(u+50)/11,(v+12)/6,(-v-88)/19)
+      const road=level-3.556+.0094*Math.min(33,Math.max(0,-v-22))-.0138*Math.max(0,-v-55)+.012*(u+57)-.008*Math.abs(u+57)
       main=road+(main-road)*fall*fall*(3-2*fall)
     }
     return fieldLevel(u,v,main,level)

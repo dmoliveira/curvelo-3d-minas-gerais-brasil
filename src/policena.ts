@@ -4,10 +4,10 @@ import type {Ground} from './landmarks'
 import type {Pair} from './places'
 import {milton} from './miltonPlan'
 import {centimetres,homeRise,toWorld} from './miltonWalk'
-import {brickPanels,brickTrees,courtWalk,highCourt,leftEdge,policenaBikes,policenaRoad,
+import {policenaDrive,brickPanels,brickTrees,courtWalk,highCourt,leftEdge,policenaBikes,policenaRoad,
   rightEdge,villaTrees,villaWalk,yardTrees} from './policenaPlan'
 import {cornerPost} from './fieldPlan'
-import {kerb,span} from './streetEdge'
+import {span} from './streetEdge'
 import {gate,wall,damp,tiles} from './miltonDetails'
 import {pollard} from './miltonTrees'
 import {streetTree} from './streetTree'
@@ -106,15 +106,17 @@ export function policenaStreet(b:Batch,g:Ground,road:Surface,cement:Surface,deta
     root.add('post',0x735d48,0,-.009,0,.913,.041,.878)
   }
   if(!detail)return
-  kerb(b,g,rightEdge.map(toWorld))
-  for(let j=1;j<leftEdge.length;j++)span(b,g,toWorld(leftEdge[j-1]),toWorld(leftEdge[j]),1.08,(p,w,r,k,n)=>{
-    const v=leftEdge[j-1][1]+(leftEdge[j][1]-leftEdge[j-1][1])*(k+.5)/n
-    p.box(pier,0,Math.abs(v+32.194)<2.087?-.042:.053,0,w-.011,.157,.154,0,r)
-  })
+  for(const edge of [rightEdge,leftEdge])for(let j=1;j<edge.length;j++){
+    span(b,g,toWorld(edge[j-1]),toWorld(edge[j]),1.08,(p,w,r,k,n)=>{
+      const v=edge[j-1][1]+(edge[j][1]-edge[j-1][1])*(k+.5)/n
+      const low=policenaDrive(edge===leftEdge,v)
+      p.box(edge===leftEdge?pier:0xd4cabc,0,.053-.095*low,0,w-.011,.157,.154,0,r)
+    })
+  }
   const seam=markings(b,foot)
-  for(let v=-10.611;v> -41.31;v-=1.366){
-    seam(...milton.world(-62.952+.01*(v+7),v),...milton.world(-60.903+.017*(v+11),v),.013,0x766b5c,.04)
-    if(v> -35.236)seam(...milton.world(-50.902+.01*(v+8),v),...milton.world(-53.762+.031*(v+20),v),.014,0x82786c,.04)
+  for(let v=-10.611;v> -91.591;v-=1.366){
+    seam(...milton.world(Math.max(-63.334,-62.952+.01*(v+7)),v),...milton.world(-60.903+.017*(v+11),v),.013,0x766b5c,.04)
+    if(v> -77.257)seam(...milton.world(-50.902+.013*(v+8),v),...milton.world(-53.762+.014*(v+20),v),.014,0x82786c,.04)
   }
   furniture(b,g)
   for(const [s,d,yaw,tint] of policenaBikes){

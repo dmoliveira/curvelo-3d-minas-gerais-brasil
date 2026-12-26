@@ -16,6 +16,8 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [7966,5.849],[16734,3.38],[16063,4.186],[18264,3.76],[18066,3.886],[8909,3.721],
+  [3824,6.627], // exposed upper brickwork visible beyond the wall on Milton
   [13393,7.043], // open metal canopy behind the blue gate
   [10458,4.753],[17217,3.548],[5062,6.347],[1121,4.21], // Central Gás and Som do Céu
   [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate

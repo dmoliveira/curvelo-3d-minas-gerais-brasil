@@ -1,3 +1,4 @@
+import {bankTrees,pastureTrees} from './policenaLots'
 import {villaWalk,courtWalk,policenaRoad,villaTrees,brickTrees,yardTrees} from './policenaPlan'
 import {pitch,pitchOutline,pitchLines,fieldRoad,fieldWalk,fieldTrees,fieldBack} from './fieldPlan'
 import {daviWalk,daviDrive} from './daviEndPlan'
@@ -133,7 +134,7 @@ export class Cartography {
     for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
     this.serviceDrive.closePath()
     for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],
-      [milton,villaTrees],[milton,brickTrees],[milton,yardTrees]] as const)
+      [milton,villaTrees],[milton,brickTrees],[milton,yardTrees],[milton,bankTrees],[milton,pastureTrees]] as const)
       for(const [u,v,,d] of row){
         const [x,z]=frame.world(u,v)
         this.forkTrees.moveTo(x+d/2,z)

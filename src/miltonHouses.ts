@@ -128,7 +128,8 @@ function villaSide(batch:Batch,ground:Ground,detail:boolean){
   wall(w,0,1.327,height,pearl)
   wall(w,1.327,2.219,height,pearl,2.128)
   gate(w,1.773,.011,.893,2.118,grey,detail)
-  for(const y of [1.134,1.362])w.box(0x5e5d59,1.77,y,-.023,.81,.043,.019)
+  w.box(0x5e5d59,1.77,1.072,.001,.821,.244,.027)
+  number(w,'48',2.506,1.889,.159,.174,.002)
   wall(w,2.219,villaDepth,height,pearl)
   coping(w,0,villaDepth,height,detail)
   for(const x of [.117,1.231,2.331,5.624,8.773,11.928,15.079,18.215,21.408,24.549,villaDepth-.093])
@@ -146,6 +147,7 @@ function villaSide(batch:Batch,ground:Ground,detail:boolean){
     room.add('arch',0xb7b2a1,x,3.002,.027,1.273,1.281,1.236)
     for(let i=-2;i<=2;i++)room.box(0x524f4a,x+i*.211,2.951,.046,.029,i%2?1.151:1.041,.029)
     room.box(0x484543,x,3.002,.051,1.139,.056,.034)
+    if(x===4.616)for(const s of [-1,1])for(let i=0;i<11;i++)room.box(0xb8b7ac,x+s*.39,3.147-i*.057,.063,.327,.063,.041,0,0,.367)
   }
   for(const x of [7.762,9.344]){
     room.add('disk',ink,x,3.064,.015,.701,.701,1)

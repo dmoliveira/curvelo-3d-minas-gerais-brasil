@@ -1,4 +1,5 @@
 import {Matrix4} from 'three'
+import {pasture} from './pasture'
 import {policenaStreet} from './policena'
 import {policenaPosts} from './policenaPlan'
 import {fieldPoles,cornerPost} from './fieldPlan'
@@ -104,6 +105,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   endStreet(b,ground,road,cement,earth,lawn,north)
   const side=near(...milton.world(-57,-30),142)
   policenaStreet(b,ground,road,cement,side)
+  pasture(b,ground,earth,lawn,side)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
@@ -131,7 +133,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     ...policenaPosts.map((p):[number,number,number]=>[...toWorld(p),milton.yaw])
   ]
   powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15],
-    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22]])
+    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22],[22,23]])
   const [ax,az]=toWorld(policenaPosts[0])
   stop(b.at(ax,ground(ax,az),az,milton.yaw+pi).at(0,0,.159),true)
   const [px,pz]=largo.world(...shopPole)

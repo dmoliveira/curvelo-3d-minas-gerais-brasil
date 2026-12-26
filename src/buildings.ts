@@ -1,3 +1,5 @@
+import {stripedHouse,silverHouse} from './policenaEven'
+import {whiteHouse,department,greenRow,paleEnd,brickLoft} from './policenaOdd'
 import {firstCanopy,secondCanopy} from './largoYards'
 import {somId} from './somPlan'
 import {openShed} from './daviEnd'
@@ -284,6 +286,8 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 // Two parts of the ochre facade have separate roof IDs. Render the
 // front wall once and add the second collision ring at its own centroid.
 const sideHouses=new Map([
+  [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
+  [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
   [13393,openShed],[10458,gasShop],[17217,backShed],
   [1654,greenBalcony],[6181,greyGate],
   [11440,platesShop],[8695,firstCanopy],[2227,secondCanopy],[brickId,indaiaCorner],[630,palmHouse],
