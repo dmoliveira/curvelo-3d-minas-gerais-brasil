@@ -1,0 +1,116 @@
+import {Matrix4} from 'three'
+import type {Batch,Walls} from './kit'
+import type {Surface} from './city'
+import type {Ground} from './landmarks'
+import type {Pair} from './places'
+import {milton,davi,homes} from './miltonPlan'
+import {centimetres,homeCars,homeKerb,homePoles,homeRise,homeSigns,homeSolids,homeTrees,toWorld} from './miltonWalk'
+import {pollard} from './miltonTrees'
+import {streetTree} from './streetTree'
+import {markings,powerLine} from './pedroStreet'
+import {car} from './motor'
+
+const pi=Math.PI,yellow=0xefbc56,chalk=0xefe9d9
+
+export function stop(b:Batch){
+  b.add('post',0x4d4b46,0,1.38,0,.065,2.85,.065)
+  for(const [diameter,colour,z] of [[.738,0x736f6c,-.019],[.726,0xaa2724,.012],[.692,0xfff6df,.021],[.639,0xb52824,.029]])
+    b.add('octagon',colour,0,2.579,z,diameter,.028,diameter,0,0,pi/2)
+  b.letters('PARE',0xfffbef,0,2.571,.049,.488,.196)
+}
+
+export function stopPaint(b:Batch,ground:Ground,[x,z]:Pair,yaw:number,w=3.221){
+  const dx=Math.sin(yaw),dz=Math.cos(yaw)
+  const tilt=Math.atan((ground(x-dx,z-dz)-ground(x+dx,z+dz))*.5)
+  const across=Math.atan((ground(x+dz,z-dx)-ground(x-dz,z+dx))*.5)
+  const p=b.at(x,ground(x,z)+.072,z,yaw)
+  p.transform.multiply(new Matrix4().makeRotationZ(across))
+  p.transform.multiply(new Matrix4().makeRotationX(tilt-pi/2))
+  p.letters('PARE',0xe4dec9,0,0,0,w,1.954)
+}
+
+function homeFront(b:Batch,ground:Ground,road:Surface,cement:Surface,detail:boolean){
+  const line=homeKerb.map(toWorld)
+  const foot:Ground=(x,z)=>ground(x,z)+homeRise(x,z)
+  const back=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),davi.world(0,-.171),davi.world(32.864,-.171)]
+  cement.patch([...back,...line.slice().reverse()].map(centimetres),foot,.002,.64)
+  // Both turning movements share the same apron. Keep tar below the
+  // concrete, including the narrow wedge in front of the rounded trees.
+  const edge:Pair[]=[[-60,-10],[-53.17,-9.5],...homeKerb,[47,-22.7],[46,-14.65],
+    [30,-8.52],[29,-3.16],[12,1.21],[1,3.1],[-14,7.54],[-17,3.137],[-56,4.353]]
+  road.patch(edge.map(toWorld).map(centimetres),ground,.024,1.32)
+  if(!detail)return
+  const stripe=markings(b,ground),joint=markings(b,foot)
+  for(let i=1;i<line.length;i++){
+    const [x,z]=line[i-1],[u,v]=line[i]
+    const l=Math.hypot(u-x,v-z),n=Math.ceil(l/1.125),yaw=Math.atan2(z-v,u-x)
+    const at=(j:number):Pair=>[x+(u-x)*j/n,z+(v-z)*j/n]
+    for(let j=0;j<n;j++){
+      const [a,c]=at(j+.5),k=ground(a,c)
+      const slope=ground(...at(j+1))-ground(...at(j))
+      const [p]=homes.local(a,c),[r]=davi.local(a,c)
+      const cut=p> -45&&p< -41||p> -31.16&&p< -24||p> -6.803&&p< -2.96||p> -2.463&&p<1.025||r>11.06&&r<14.71
+      const w=Math.hypot(l/n,slope),roll=Math.atan2(slope,l/n),part=b.at(a,k,c,yaw)
+      part.box(j%3?0xd6d1c1:0xebe4db,0,cut?-.018:.047,0,w-.013,.172,.168,0,roll)
+      part.box(0x877e74,0,.024,.223,w+.01,.031,.314,0,roll)
+      part.box(0x514943,0,.049,.116,w,.017,.04,0,roll)
+    }
+  }
+  for(let x=-49.5;x<5.1;x+=1.41)joint(...homes.world(x,.072),...homes.world(x,3.242+x*.017),.013,0x807669,.007)
+  for(let u=0;u<32;u+=1.61)joint(...davi.world(u,.06),...davi.world(u,1.908),.014,0x776e65,.01)
+  for(const v of [-1,1]){
+    const line=(x:number)=>milton.world(x,-.894-x*.027+v*.141)
+    stripe(...line(-51.23),...line(-16.93),.112,yellow,.047)
+    for(let u=-15.97;u<23;u+=2.95)stripe(...line(u),...line(u+1.118),.117,yellow,.049)
+    stripe(...davi.world(8.22,5.778+.145*v),...davi.world(39.46,5.778+.145*v),.118,yellow,.05)
+  }
+  stripe(...davi.world(8.22,2.156),...davi.world(8.22,5.534),.224,chalk,.05)
+  stopPaint(b,ground,davi.world(9.867,3.875),davi.yaw+pi/2,3.145)
+}
+
+export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,cement:Surface,lights:Pair[],detail:boolean){
+  homeFront(b,ground,road,cement,detail)
+  homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
+  for(const [i,[u,v,h,d]] of homeTrees.entries()){
+    const [x,z]=milton.world(u,v)
+    const base=b.at(x,ground(x,z)+.113,z)
+    if(i<=1)streetTree(base,h,d,107+i,true,detail)
+    else pollard(base,h,d,i*8+73,detail)
+    if(detail){
+      base.add('post',0x5c4937,0,.014,0,.794,.048,.733)
+      if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
+    }
+  }
+  if(!detail)return
+  const poles:[number,number,number][]=[
+    [...milton.world(-66.41,-5.213),milton.yaw+pi/2],
+    ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
+    [...davi.world(34.151,9.217),davi.yaw+pi/2]
+  ]
+  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3]])
+  for(const [x,z,yaw] of poles){
+    const post=b.at(x,ground(x,z),z,yaw-pi/2)
+    post.box(0x777875,0,7.562,-.015,.311,.203,.209)
+    post.add('post',0x737574,0,8.012,1.059,.079,2.356,.079,0,0,1.186)
+    post.box(0x747575,0,8.488,2.348,.302,.096,.793)
+    post.add('light',0xffedcf,0,8.427,2.348,.243,.035,.588)
+    lights.push([x,z])
+  }
+  for(const [u,v,angle,tint] of homeCars){
+    const [x,z]=milton.world(u,v),p=b.at(x,ground(x,z)+.052,z,milton.yaw+angle-pi/2)
+    const h=ground(...milton.world(u+1.3,v))-ground(...milton.world(u-1.3,v))
+    p.transform.multiply(new Matrix4().makeRotationX(Math.atan2(h,2.6)))
+    car(p,tint,false)
+  }
+  for(const [i,p] of homeSigns.entries()){
+    const [x,z]=toWorld(p),sign=b.at(x,ground(x,z)+.086,z,davi.yaw+pi/2)
+    if(i)stop(sign)
+    else{
+      sign.add('post',0x45433f,0,1.429,0,.057,2.869,.057)
+      sign.box(0x746f69,0,2.621,0,.561,.561,.048,0,pi/4)
+      sign.box(0xe9bd36,0,2.621,-.028,.519,.519,.012,0,pi/4)
+      sign.box(0x373334,0,2.582,-.038,.058,.329,.063)
+      sign.box(0x373334,.072,2.641,-.038,.058,.198,.063,0,-.802)
+    }
+  }
+}

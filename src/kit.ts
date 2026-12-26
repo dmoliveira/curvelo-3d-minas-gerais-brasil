@@ -9,6 +9,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood,streetWood,splitWood} from './aerialRoots'
+import {pantiles,rainMarks} from './miltonArt'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
 import {habit} from './friar'
@@ -165,6 +166,7 @@ export async function materials() {
     stripes:[caboclaStripes(),flat],
     dinizSlab:[balconySlab(),flat],
     jkCrown:[steppedCoping(),plaster],
+    pantiles:pantiles(),rainMarks:[quad,rainMarks()],
     snackBoard:[quad,jkBoard()],grillBoard:[quad,jkBoard(true)],
     paintedHome:[quad,paintWall()],flowers:[quad,paintFlowerbed()],
     pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
@@ -202,6 +204,9 @@ export async function materials() {
     leaf:[quad,foliage(leaves)],ipe:[quad,foliage(flowers)]
   } as const, publicSigns)
   const concrete=new T.MeshStandardMaterial({color:0xafa99f,roughness:.9})
+  const cement=plaster.clone()
+  cement.color.setRGB(.976,.905,.805)
+  cement.normalScale.setScalar(.72)
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
@@ -209,7 +214,7 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']
@@ -249,7 +254,7 @@ export class Batch {
       items.forEach(({matrix,color},i)=>{
         mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,new T.Color(color))
       })
-      mesh.castShadow=!['disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
+      mesh.castShadow=!['rainMarks','disk','plane','shade','mosaic','votive','aisle','lancet','ruby','sapphire','flame','balcony'].includes(type)
       mesh.receiveShadow=true
       mesh.name=type
       root.add(mesh)

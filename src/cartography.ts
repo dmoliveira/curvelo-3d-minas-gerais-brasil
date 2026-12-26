@@ -1,3 +1,4 @@
+import {homeSolids,onMiltonPath} from './miltonWalk'
 import {altarPark,deck,stageBarriers,parkObstacles,court,walks,grove} from './plazaPlan'
 import {altarFrame} from './placement'
 import {courtWall,inGrove,diagonal,inSquare,squareTrees,northPoles,northPlots,imageSeat,portal,seats,seedlings,uberaba} from './plazaRows'
@@ -72,6 +73,7 @@ export class Cartography {
       p.rect(-w/2,-d/2,w,d)
       this.furniture.addPath(p,new DOMMatrix().translate(x,z).rotate(-yaw*180/Math.PI))
     }
+    homeSolids(solid)
     for(const [a,c,w,d] of parkObstacles)solid(...diagonal.world(a,c),diagonal.yaw,w,d)
     const courtPath=new Path2D()
     for(const [a,c] of court)courtPath.lineTo(...diagonal.world(a,c))
@@ -327,7 +329,7 @@ export class Cartography {
     return false
   }
   openSpace([x,z]:Pair){
-    if(prefs.era==='Hoje'&&eastPavement(x,z))return true
+    if(prefs.era==='Hoje'&&(onMiltonPath(x,z)||eastPavement(x,z)))return true
     return [this.parks,this.plaza,this.lawns,this.pitches,this.parking].some(p=>this.probe.isPointInPath(p,x,z))
   }
   draw(ctx:CanvasRenderingContext2D,x:number,z:number,w:number,h:number,scale:number,mini=false,selected?:Waypoint){

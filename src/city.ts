@@ -25,6 +25,8 @@ import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
+import {miltonStreet} from './miltonStreet'
+import {homeRise,onMilton} from './miltonWalk'
 import {milton,miltonGrade} from './miltonPlan'
 import {Horizon,streetRange,skylineRange} from './horizon'
 import {fazendaCourt} from './fazenda'
@@ -249,7 +251,7 @@ function kerbs(b:Batch,link:Link,ground:Ground,links:Link[],x:number,z:number){
     const side=s*(curb+.07+(parking&&s>0&&Math.abs(at-crossing!)<18?2.15:0))
     const px=a+(u*step*(i+.5)+v*side)/l,pz=c+(v*step*(i+.5)-u*side)/l
     if(Math.hypot(x-px,z-pz)>110||neighbours.some(r=>distanceTo(r,px,pz)<r.w/2+.75))continue
-    if(northWalk(px,pz)||inSquare(px,pz)||retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
+    if(onMilton(px,pz)||northWalk(px,pz)||inSquare(px,pz)||retailKerb(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz))continue
     // The angled motorcycle bays have a recessed curb.
     if(link.name==='Avenida Dom Pedro II'&&px>149&&pz> -646.8&&pz< -637.7)continue
     if(px>161.5&&px<169.35&&pz> -418.1&&pz< -402.37)continue
@@ -647,7 +649,7 @@ export class City {
       if(height>0)return this.ground(x,z)-stageFall(c)+height
     }
     if(this.era==='Hoje'&&inBooth(x,z))return this.ground(x,z)+.117
-    return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z):0))
+    return parishWalk(x,z,this.ground)??(this.ground(x,z)+(this.era==='Hoje'?crossingHeight(x,z)+homeRise(x,z):0))
   }
   street(x:number,z:number) {
     let name='Curvelo',best=60
@@ -673,6 +675,7 @@ export class City {
     const b=new Batch(), walls=this.walls=new Walls()
     const near=(u:number,v:number,r=155)=>Math.hypot(x-u,z-v)<r
     const hex=new Surface(),blocksRoad=new Surface(),road=new Surface(),floor=new Surface(),walk=new Surface(),sidewalk=new Surface()
+    const cement=new Surface()
     const table=new Surface(),plaza=new Surface(),lawn=new Surface(),water=new Surface(),earth=new Surface(),parking=new Surface(),pool=new Surface()
     this.lights=[]
     this.bloom=[]
@@ -1076,6 +1079,8 @@ export class City {
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
     }
+    if(this.era==='Hoje'&&near(milton.east,milton.south,289))
+      miltonStreet(b,walls,ground,road,cement,this.lights,near(milton.east,milton.south,172))
     if(this.era==='Hoje')skyline(b,walls,ground,x,z)
     for(const link of this.near) {
       const {x:a,z:c,u,v,l,w,dirt}=link
@@ -1128,6 +1133,7 @@ export class City {
         for(let n=6;n<l-6;n+=7) {
           if(link.crossing!==undefined&&Math.abs(link.crossing-n)<4)continue
           const px=a+u*n/l,pz=c+v*n/l
+          if(onMilton(px,pz))continue
           if(link.name==='Avenida Juscelino Kubitschek'&&px<284)continue
           if(link.name==='Rua Joaquim Felício'&&px>77.309&&px<148)continue
           const rise=ground(px+u/l,pz+v/l)-ground(px-u/l,pz-v/l)
@@ -1160,7 +1166,7 @@ export class City {
       })
       lawn.patch(ring,ground,-.046,2.33)
     }
-    for(const [geom,mat] of [[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
+    for(const [geom,mat] of [[cement,this.m.cement],[table,this.m.table],[plaza,this.m.plaza],[hex,this.m.hex],[blocksRoad,this.m.stone],[lawn,this.m.grass],[water,this.m.water],[pool,this.m.pool],[earth,this.m.soil],[parking,this.era==='Hoje'?this.m.tar:this.m.stone]] as const)
       if(geom.indices.length)group.add(geom.mesh(mat))
     group.add(floor.mesh(this.m.yards),walk.mesh(this.m.pavers),sidewalk.mesh(this.m.paving),road.mesh(this.era==='Hoje'?this.m.tar:this.m.stone))
     const reserved=(u:number,v:number,r:number)=>
@@ -1196,7 +1202,7 @@ export class City {
       if(link.l<35||link.w<6||link.dirt||distanceTo(link,x,z)>135)continue
       if(link.name==='Avenida Juscelino Kubitschek'&&link.x<241)continue
       services(b,link,ground,walls,(u,v)=>
-        near(u,v,148)&&!jkFrontage(...basilicaFrame.local(u,v))&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
+        near(u,v,148)&&!onMilton(u,v)&&!jkFrontage(...basilicaFrame.local(u,v))&&!northWalk(u,v)&&!inSquare(u,v)&&!inGrove(u,v)&&!idealWalk(u,v)&&!felicioWalk(u,v)&&!dinizWalk(u,v)&&!inGarden(u,v)&&!sicaFootway(u,v)&&!retailWalk(u,v)&&!(u>133&&u<170&&v< -370&&v> -701)
         &&!(u>108&&u<223&&v>= -370&&v< -308)
         &&!(u>=170&&u<257&&v< -331&&v> -410)&&!onStreet(u,v,.38)&&!reserved(u,v,1.5)&&!walls.blocked(u,v)
         &&!this.clearViews.some(([a,c])=>Math.hypot(u-a,v-c)<7))
@@ -1348,7 +1354,7 @@ export class City {
         const px=a+(u*n+v*side*(w/2+1.18))/l,pz=c+(v*n-u*side*(w/2+1.18))/l
         if(!near(px,pz,118)||walls.blocked(px,pz)||reserved(px,pz,1)||onStreet(px,pz,.48))continue
         if(link.name==='Avenida Dom Pedro II'&&pz> -701&&pz< -370)continue
-        if(this.era==='Hoje'&&(jkFrontage(...basilicaFrame.local(px,pz))||inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
+        if(this.era==='Hoje'&&(onMilton(px,pz)||jkFrontage(...basilicaFrame.local(px,pz))||inSquare(px,pz)||inGrove(px,pz)||northWalk(px,pz)||sicaFootway(px,pz)||retailWalk(px,pz)||idealWalk(px,pz)||felicioWalk(px,pz)||dinizWalk(px,pz)||inGarden(px,pz)))continue
         if(px>125&&px<154&&pz> -388&&pz< -374)continue
         if(px>108&&px<223&&pz> -370&&pz< -308)continue
         if(px>120&&px<149&&pz> -308&&pz< -233)continue

@@ -4,6 +4,7 @@ import {prefs,distance,type Pair} from './places'
 import type {City} from './city'
 import {car,pickup,van} from './motor'
 import {idealWalk,lot} from './idealPlan'
+import {onMilton} from './miltonWalk'
 import {inGarden} from './centenaryPlan'
 import {inSquare,diagonal,portal} from './plazaRows'
 import {parkingSpots,basilicaFrame as church,gardenWall} from './placement'
@@ -257,6 +258,7 @@ export class Life {
       const mid:Pair=[(a[0]+b[0])/2,(a[1]+b[1])/2]
       const [east,south]=church.local(...mid)
       const byGate=east> -4&&east<115&&south>18&&south<73
+      if(!period&&onMilton(...mid))continue
       if(period||!byGate&&!inSquare(...mid)&&!inGarden(...mid)&&!idealWalk(...mid))walk(a,b,2)
       if(localTraffic&&l>32) {
         // Drive on the right, independent of the chosen pedestrian sidewalk.
