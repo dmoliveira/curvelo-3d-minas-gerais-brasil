@@ -46,6 +46,11 @@ export const crestLot={
   ring:line([...front,[-56.72,159.72]]),
   safe:davi.world(-69.624,127.4)
 }
+export const diamanteView={
+  name:'Rua Diamante · Esquina das palmeiras',square:'Rua Diamante, 177',translateLabel:true,labelRadius:14,
+  at:davi.world(-69.616,129.273),entry:davi.world(-69.618,128.439),
+  spawn:davi.world(-71.166,120.479),look:davi.world(-69.608,129.187),pitch:.097
+}
 export const crestPole:Pair=[-80.27,126.44]
 export const deadEndSign:Pair=[-93.962,127.618]
 export const bin187:Pair=[-81.05,126.542]

@@ -82,6 +82,11 @@ export const shedLot={
   ring:line([[-89.852,63.315],[-89.852,69.973],[-100.867,69.973],[-100.867,63.315]]),
   safe:davi.world(-88.473,66.251)
 }
+export const stoneView={
+  name:'Rua Contria · Jardim de pedra',square:'Rua Contria, 20',translateLabel:true,labelRadius:14,
+  at:davi.world(-76.772,100.332),entry:davi.world(-79.421,100.123),
+  spawn:davi.world(-84.318,104.044),look:davi.world(-78.345,100.342),pitch:.072
+}
 export const gardenLamp:Pair=[-80.652,88.262]
 export const wallPoles:Pair[]=[[-89.618,73.137],[-89.616,81.158]]
 export const gardenVan:Pair=[-82.308,94.396]

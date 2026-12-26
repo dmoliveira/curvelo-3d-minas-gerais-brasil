@@ -22,6 +22,9 @@ try{
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
     const {schoolView}=await import('/src/crechePlan.ts')
+    const {diamanteView}=await import('/src/diamanteCrestPlan.ts')
+    const {stoneView}=await import('/src/contriaGardenPlan.ts')
+    const {balconyView}=await import('/src/marcioPlan.ts')
     const {play,playView,equipment}=await import('/src/playPlan.ts')
     const {longBay,bankEdge,apronPoles,cones}=await import('/src/largoApron.ts')
     const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
@@ -38,7 +41,8 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView,playView,schoolView]){
+    const starts=[...miltonViews,diamanteView,stoneView,balconyView]
+    for(const view of [...starts,arenaView,largoView,somView,fieldView,playView,schoolView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -111,7 +115,7 @@ try{
     // Walk straight across from each named arrival to its own doorstep.
     // A parked car, branch or sign must not separate the spawn from
     // the pedestrian strip. The middle of this path is on the asphalt.
-    for(const {spawn,entry} of miltonViews)testPath([spawn,entry],false)
+    for(const {spawn,entry} of starts)testPath([spawn,entry],false)
     testPath([homes.world(-50.447,1.23),homes.world(-15.121,1.22),homes.world(-10.04,1.34),
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
       davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),

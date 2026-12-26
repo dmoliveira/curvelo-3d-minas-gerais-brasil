@@ -12,6 +12,9 @@ import {somName} from './somPlan'
 import {largoName} from './largoParking'
 import {arenaName} from './arenaPlan'
 import {forkName,redRoofName} from './miltonPlan'
+import {diamanteView} from './diamanteCrestPlan'
+import {stoneView} from './contriaGardenPlan'
+import {balconyView} from './marcioPlan'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
 import {basilicaEntries,matrizEntries,lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
 
@@ -100,6 +103,9 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    [diamanteView.name]:['Diamante, 177','Esquina das palmeiras','Palm corner','Esquina de las palmeras'],
+    [stoneView.name]:['Contria, 20','Jardim de pedra','Stone garden','Jardín de piedra'],
+    [balconyView.name]:['Rua Dr. Márcio de Carvalho Lopes, 59','Rua Márcio de Carvalho Lopes, 59','Sacadas do 59','Balconies at 59','Balcones del 59'],
     [forkName]:['Santa Cruz','Bifurcação de Santa Cruz','Esquina das três árvores','Milton com Rua David Pereira da Silva','Av. Milton Joaquim Diniz, 94'],
     [somName]:['Igreja do Evangelho Quadrangular','Som do Céu','Davi Siqueira, 215','Igreja de Santa Cruz','Foursquare Church','Iglesia Cuadrangular','Som do Céu Church'],
     [largoName]:['Largo Padre Renato','Padre Renato Van Gessel','Largo de Santa Cruz','Davi Pereira da Silva, 137','Davi Pereira da Silva, 149','Van Gessel Square','Plaza Van Gessel'],
