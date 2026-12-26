@@ -121,11 +121,12 @@ export function forkHouse(batch:Batch,ground:Ground,detail:boolean){
   side.box(pearl,8.119,3.538,-.092,5.708,.163,.322)
   whiteDoor(side.at(1.489,.882,0),detail)
   number(side,'94',4.391,3.253,.256,.191,.426)
-  tiles(side,2.217,3.791,.119,4.982,2.415,.733,ivory,detail)
-  side.box(0xb1a692,2.217,3.758,-.991,4.805,.12,2.193)
+  tiles(side,2.217,3.684,.119,4.982,2.415,.557,ivory,detail)
+  side.box(0xb1a692,2.217,3.631,-.991,4.805,.12,2.193)
   // The white gable runs across the terrace. Preserve the gap under it
   // and the square projection that rises above the garage wall.
-  const house=batch.at(milton.east,base,milton.south,milton.yaw).at(14.212,.041,-23.69,pi/2+.103)
+  side.add('wall',0xc3bca2,2.243,3.578,-3.984,4.754,2.317,3.228)
+  const house=batch.at(milton.east,base,milton.south,milton.yaw).at(14.212,.312,-23.69,pi/2+.103)
   wall(house,-6.17,6.24,4.867,0xf5f1e7,-1.982,15.15)
   gable(house,0,4.864,0,12.533,15.243,2.136,ivory,detail)
   b.add('wall',lime,2.663,3.198,-5.404,2.19,7.101,2.858)

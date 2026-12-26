@@ -6,12 +6,12 @@ export const centimetres=([x,z]:Pair):Pair=>[x*100,z*100]
 export const homeTrees:[number,number,number,number][]=[
   // Positions are the trunks. Height and spread are independent.
   [-35.94,-6.29,9.39,6.84],[-31.61,-6.095,8.32,5.14],
-  [-21.26,-5.984,4.52,6.192],[-12.69,-6.34,5.347,4.292],[-8.278,-6.58,6.981,4.196],
-  [3.44,-6.73,4.331,4.802],[9.02,-7.918,4.796,5.122],[18.11,-11.731,4.911,5.489]
+  [-21.834,-6.318,3.864,5.284],[-12.517,-6.412,5.021,3.919],[-8.278,-6.58,6.981,4.196],
+  [3.44,-6.73,4.121,4.204],[9.02,-7.918,4.661,4.849],[18.11,-11.731,4.774,5.041]
 ]
 export const homePoles:Pair[]=[[-33.76,-5.96],[1.32,-6.48]]
 export const homeCars:[number,number,number,number][]=[
-  [-12.475,-4.554,.042,0xf1f3f0],[4.267,-5.015,.062,0xb1b8bb]
+  [-11.621,-4.521,.042,0xf1f3f0],[4.267,-5.015,.062,0xb1b8bb]
 ]
 export const homeSigns:Pair[]=[[10.96,-8.61],[20.78,-12.39]]
 export const homeKerb:Pair[]=[
@@ -53,6 +53,7 @@ export function onMiltonPath(x:number,z:number){
 // Keep the pedestrian strip open behind the trees. These dimensions
 // also drive map hit testing, camera arrivals and the parked car bounds.
 export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number)=>void){
+  solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   for(const [u,v] of homeTrees)solid(...milton.world(u,v),0,.374,.374)
   for(const p of homePoles)solid(...toWorld(p),0,.294,.294)
   for(const p of homeSigns)solid(...toWorld(p),0,.071,.071)

@@ -1,3 +1,4 @@
+import {cementHouse,endHouse,ochreHouse,gardenHouse} from './miltonHouses'
 import {avenue130,forkHouse} from './miltonCorner'
 import {jkBlock} from './jkBlock'
 import {jkHome} from './jkCourtyard'
@@ -266,6 +267,13 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
   }
 }
 
+// Two parts of the ochre facade have separate roof IDs. Render the
+// front wall once and add the second collision ring at its own centroid.
+const sideHouses=new Map([
+  [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
+  [-5861,cementHouse],[5256,endHouse]
+])
+
 // Use one shell for the map, collision edges, pitched eaves and street bays.
 // Side walls may have upper windows. Only a clear street edge gets an entrance.
 export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,record:Building,
@@ -276,13 +284,14 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
-  if(modern&&(id===10024||id===13118||id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
+  const house=sideHouses.get(id)
+  if(modern&&(house||id===15544||id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
     for(let i=0;i<points.length;i++){
       const a=points[i],b=points[(i+1)%points.length]
       barriers.add((a.x+b.x)/2,(a.y+b.y)/2,a.distanceTo(b),.21,Math.atan2(a.y-b.y,b.x-a.x))
     }
-    if(id===10024)avenue130(batch,ground,distance<99)
-    else if(id===13118)forkHouse(batch,ground,distance<108)
+    if(id===15544)return
+    if(house)house(batch,ground,distance<108)
     else if(id===-472||id===495)jkBlock(batch,ground,id,distance<86)
     else if(id===10379||id===16927)jkHome(batch,ground,id,distance<91)
     else verandaHouse(batch,ground,id,distance<91)
