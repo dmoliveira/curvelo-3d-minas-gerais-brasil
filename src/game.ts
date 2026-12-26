@@ -19,6 +19,7 @@ import {landmarks} from './landmarks'
 import {Life} from './life'
 import {Soundscape} from './soundscape'
 import {lighting,skyDome} from './daylight'
+import {weather,type Look} from './looks'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
@@ -57,10 +58,11 @@ export class Game {
   mini:Minimap
   nextSky=0
   night=0
+  private conditions=weather.Sol
   room?:Room
   lastLamp:Pair=[Infinity,Infinity]
   lightDirection=new T.Vector3()
-  rain:T.LineSegments
+  rain:T.LineSegments<T.BufferGeometry,T.LineBasicMaterial>
   city:City
   private reducedMotion=matchMedia('(prefers-reduced-motion:reduce)')
   sights:ReturnType<typeof localSights>
@@ -124,7 +126,7 @@ export class Game {
     this.mini=new Minimap(this.city)
     this.life=new Life(this.city,this.walls)
     const rng=random(14), positions=[]
-    for(let i=0;i<1300;i++){
+    for(let i=0;i<2100;i++){
       const x=rng()*30-15,y=rng()*18-9,z=rng()*30-15
       positions.push(x,y,z,x+.05,y+.45,z)
     }
@@ -199,9 +201,10 @@ export class Game {
     const text=`${destination} · ${d} m`
     if(guide.lastElementChild!.textContent!==text)guide.lastElementChild!.textContent=text
   }
-  light() {
-    const wet=prefs.weather==='Chuva'
-    const {key,day,high,sun,lunar,moonlight,live,time,sunColor}=lighting(new Date())
+  light(look:Look=prefs) {
+    const {cloud,rain,fog}=this.conditions=weather[look.weather]??weather.Sol
+    const wet=rain>0,storm=rain>1,mist=look.weather==='Neblina'
+    const {key,day,high,sun,lunar,moonlight,live,time,sunColor}=lighting(new Date(),look.time)
     const night=this.night=1-day
     this.nextSky=live?Date.now()+10000:Infinity
     el('clock').classList.toggle('live',live)
@@ -209,17 +212,19 @@ export class Game {
     this.sites.setTime(time,night)
     const u=this.dome.material.uniforms
     u.daylight.value=day;u.solar.value.copy(sun);u.moon.value.copy(lunar)
-    u.high.value=high;u.rain.value=Number(wet);u.litMoon.value=moonlight
+    u.high.value=high;u.cover.value=cloud;u.litMoon.value=moonlight
+    u.mist.value=mist?.88:0;u.storm.value=Number(storm)
     this.lightDirection.copy(key)
     this.scene.environmentRotation.y=Math.atan2(-sun.x,-sun.z)
-    this.scene.environmentIntensity=.128+day*(wet?.53:.37)
-    const painted=prefs.style==='Aquarela'
+    this.scene.environmentIntensity=.128+day*(storm?.14:wet?.36:.37-.1*cloud)
+    const painted=look.style==='Aquarela'
     this.m.illustrate(painted)
-    this.sky.intensity=.435+day*(wet?.95:.49)
+    this.sky.intensity=.435+day*(storm?.39:wet?.78:.49+.38*cloud)
     this.sky.color.set(0x8ba6f8).lerp(new T.Color(0xe5efff),day)
     this.sky.groundColor.set(painted?0xffc7a1:0xffd9af)
     if(painted)this.sky.color.lerp(new T.Color(0x91c9ff),.56)
-    this.sun.intensity=(.56+moonlight*.52)*night+day*(wet?.84:3.42+high*1.05)
+    const direct=storm?.18:wet?.84:(3.42+high*1.05)*(1-cloud)
+    this.sun.intensity=(.56+moonlight*.52)*night*(1-.74*cloud)+day*direct
     this.sun.color.copy(sunColor)
     for(const glass of ['lancet','ruby','sapphire'] as const)this.m.types[glass][1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
@@ -228,11 +233,13 @@ export class Game {
     this.m.pavers.roughness=this.m.stone.roughness=wet?.22:.82
     this.m.paving.roughness=wet?.35:1
     this.m.tar.roughness=wet?.5:1
-    this.rain.visible=wet
+    this.rain.geometry.setDrawRange(0,storm?4200:2600)
+    this.rain.material.opacity=storm?.51:.32
     const clear=new T.Color(0xffcf9d).lerp(new T.Color(0xcadcea),high)
-    const haze=new T.Color(0x182843).lerp(wet?new T.Color(0xa1b0b6):clear,day)
+    const overcast=new T.Color(storm?0x68798c:mist?0xdde5e5:0xa1b0b6)
+    const haze=new T.Color(mist?0x35485e:0x182843).lerp(clear.lerp(overcast,cloud),day)
     u.haze.value.copy(haze)
-    this.scene.fog=new T.FogExp2(haze,wet?.012:.00296+.00209*night)
+    this.scene.fog=new T.FogExp2(haze,fog+.00209*night*(1-cloud))
     this.renderer.toneMappingExposure=1.02+night*.16
     const size=prefs.quality==='Leve'?1024:2048
     if(this.sun.shadow.mapSize.x!==size) {
@@ -241,17 +248,23 @@ export class Game {
       this.sun.shadow.mapSize.set(size,size)
     }
     this.lastShadow=this.lastLamp=[Infinity,Infinity]
+    return time
   }
-  resize() {
+  resize(style=prefs.style,photo=false) {
+    this.camera.zoom=1
     this.camera.aspect=innerWidth/innerHeight
     this.camera.fov=this.camera.aspect<1?77:63
     this.camera.updateProjectionMatrix()
     // Bound the extra colour, depth and antialiasing buffers on Retina screens.
     const budget=Math.sqrt(3_200_000/Math.max(1,innerWidth*innerHeight))
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5,budget))
+    const limit=prefs.quality==='Leve'&&!photo?.84:1.5
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,limit,budget))
     this.renderer.setSize(innerWidth,innerHeight,false)
-    const detailed=prefs.quality==='Alta'
-    const enabled=(detailed||prefs.style==='Aquarela')&&this.renderer.extensions.has('EXT_color_buffer_float')
+    this.useOptics(style)
+  }
+  private useOptics(style:string) {
+    const detailed=prefs.quality==='Alta'&&this.renderer.extensions.has('EXT_color_buffer_float')
+    const enabled=detailed||style!=='Natural'
     if(this.optics&&(!enabled||this.optics.detailed!==detailed)){
       this.optics.dispose()
       this.optics=undefined
@@ -551,6 +564,42 @@ export class Game {
     if(this.era==='Hoje')this.sites.updateDoor(x,z)
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
+    this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
+    const {indoors,birds}=this.stage(dt,prefs.style)
+    this.life.update(dt,this.position)
+    if(!this.reducedMotion.matches)this.m.waterTime.value+=dt
+    this.sites.spray(dt,this.night,this.era==='Hoje')
+    if(now-this.lastBell>45000&&[4,5].some(i=>distance(this.position,places[i].entry)<12)){
+      this.fx.bell();this.lastBell=now
+    }
+    const detailed=prefs.quality==='Alta'
+    for(const mesh of this.life.stream.meshes.values())mesh.castShadow=detailed
+    if(detailed&&now>this.nextLight){
+      this.renderer.shadowMap.needsUpdate=true
+      this.nextLight=now+110
+    }
+    this.fx.update(this.life.traffic,indoors,this.stride,this.stride!==stride,this.conditions.rain,birds)
+    this.compass()
+    this.mini.draw(this.position,this.yaw,this.destination)
+    if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
+    this.render(prefs.style)
+    this.frame=requestAnimationFrame(this.draw)
+  }
+
+  // A photo can relight the current frame without advancing the walk,
+  // traffic, clock ticks, discoveries or the ambient soundscape.
+  preview(look:Look) {
+    this.useOptics(look.style)
+    const time=this.light(look)
+    this.stage(0,look.style)
+    return time
+  }
+  render(style:string) {
+    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,style)
+    else this.renderer.render(this.scene,this.camera)
+  }
+  private stage(dt:number,style:string) {
+    const [x,z]=this.position
     const shop=this.era==='Hoje'?insideEntry(x,z):undefined
     const ground=shop?entryFloor(shop,x,z,this.city.ground):this.city.streetLevel(x,z)+(this.era==='Hoje'?terraceHeight(x,z)+porchHeight(x,z,this.city.ground)+salesRise(x,z,this.city.ground):0)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
@@ -561,10 +610,12 @@ export class Game {
     }
     const chapel=this.era==='Hoje'&&inChapel(x,z)
     const indoors=!!room||!!shop||chapel||this.era==='Hoje'&&inArena(x,z)||(cz<3&&cz>-48&&Math.abs(cx)<13*cinemaScale)||(Math.abs(sz)<9&&sx>stationEnds[0]&&sx<stationEnds[1])||underSportsRoof(x,z)
-    this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
+    const {rain,cloud}=this.conditions
+    this.rain.visible=rain>0&&!indoors
+    const birds=!indoors&&this.night<.6&&cloud<.89
+    this.blossoms.update(this.city.bloom,x,z,dt,style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
-    this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
-    this.flock.update(dt,this.camera.position,this.yaw,!indoors&&prefs.weather!=='Chuva'&&this.night<.6)
+    this.flock.update(dt,this.camera.position,this.yaw,birds)
     if(distance(this.position,this.lastShadow)>14){
       this.lastShadow=[x,z]
       this.sun.target.position.set(x,ground,z)
@@ -588,34 +639,17 @@ export class Game {
         if(p)lamp.position.set(p[0],this.city.ground(...p)+4.1,p[1])
       })
     }
-    this.rain.visible=prefs.weather==='Chuva'&&!indoors
     if(this.rain.visible){
       this.rain.position.copy(this.camera.position)
       const attr=this.rain.geometry.getAttribute('position')
-      for(let i=0;i<attr.count;i+=2){
-        const y=(attr.getY(i)+27-dt*18)%18-9
-        attr.setY(i,y);attr.setY(i+1,y+.45)
+      const storm=rain>1
+      for(let i=0;i<this.rain.geometry.drawRange.count;i+=2){
+        const y=(attr.getY(i)+27-dt*(storm?24:18))%18-9
+        attr.setY(i,y);attr.setY(i+1,y+(storm?.67:.45))
+        attr.setX(i+1,attr.getX(i)+(storm?.22:.05))
       }
       attr.needsUpdate=true
     }
-    this.life.update(dt,this.position)
-    if(!this.reducedMotion.matches)this.m.waterTime.value+=dt
-    this.sites.spray(dt,this.night,this.era==='Hoje')
-    if(now-this.lastBell>45000&&[4,5].some(i=>distance(this.position,places[i].entry)<12)){
-      this.fx.bell();this.lastBell=now
-    }
-    const detailed=prefs.quality==='Alta'
-    for(const mesh of this.life.stream.meshes.values())mesh.castShadow=detailed
-    if(detailed&&now>this.nextLight){
-      this.renderer.shadowMap.needsUpdate=true
-      this.nextLight=now+110
-    }
-    this.fx.update(this.life.traffic,indoors,this.stride,this.stride!==stride)
-    this.compass()
-    this.mini.draw(this.position,this.yaw,this.destination)
-    if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
-    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,prefs.style==='Aquarela')
-    else this.renderer.render(this.scene,this.camera)
-    this.frame=requestAnimationFrame(this.draw)
+    return {indoors,birds}
   }
 }

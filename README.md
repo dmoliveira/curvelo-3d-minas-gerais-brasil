@@ -14,6 +14,18 @@
 
 **[Visita Curvelo en español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/)** · Recorre el centro histórico, entra en la antigua estación de tren y descubre las iglesias de Minas Gerais.
 
+## Modo foto
+
+Durante o passeio, pressione **F** ou toque na câmera. A cidade pausa enquanto você arrasta a cena para enquadrar a foto. Ajuste o **Zoom**, use **G** para a grade de terços e **H** para esconder os controles. Pressione **Espaço** ou toque em **Salvar PNG** para baixar a imagem só com a cena.
+
+| Aquarela | Natural | Filme | Nanquim |
+|---|---|---|---|
+| ![São Geraldo em aquarela](public/art/looks/aquarela.webp) | ![São Geraldo com luz natural](public/art/looks/natural.webp) | ![São Geraldo com luz quente e grão de filme](public/art/looks/filme.webp) | ![São Geraldo em nanquim](public/art/looks/nanquim.webp) |
+
+Toque em uma amostra para ver o resultado na rua onde você está. Combine **Sol**, **Nublado**, **Neblina**, **Chuva** ou **Temporal** com a hora local de Curvelo, um horário fixo ou o minuto escolhido no controle de **Hora**. O nascer e o pôr do sol variam com a data.
+
+Escolha **Aplicar** para continuar o passeio com o estilo, o clima e a hora escolhidos. Use **F**, **Esc** ou o **X** para voltar com as opções anteriores. Você pode salvar a foto antes de decidir.
+
 ## Pelos bairros de Curvelo
 
 Em **Hoje**, busque **Santa Cruz** para começar na esquina das três árvores. Para ver a casa vizinha de telhado vermelho, procure **Milton Joaquim Diniz, 130**. Siga até o parquinho do Largo Padre Renato Van Gessel ou entre na Igreja Quadrangular Som do Céu.
@@ -224,7 +236,7 @@ Cross the veranda at **Antigo Liceu Mineiro** or enter through the open side gat
 
 **Explore four more churches.** Open **M**, search for `Imaculada`, `Sagrada Família`, `Capela do ISA` or `Rosário`, then choose **Visitar**. Walk up the centre aisle to the altar. The game has 21 public interiors in both eras. Rosário’s façade and all four interiors are interpretations.
 
-**Visit at local time.** Tap the clock beside **Hoje**, or choose **Configurações → Horário → Hora de Curvelo**. The sun and moon follow the current date in Curvelo. Choose a fixed hour to compare the two eras under the same light.
+**Visit at local time.** Tap the clock beside **Today** or select **Settings → Time of day → Local time in Curvelo**. The sun and moon follow the current date in Curvelo. Dawn and dusk follow the season. Choose a fixed hour to compare the two eras under the same light.
 
 Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/), [English](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/en/) or [Español](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/es/) at the top of the title screen or in settings. Search for `railway station` or `estación de tren` to find Antiga Estação Ferroviária. Place names and signs keep their original Portuguese spelling.
 
@@ -232,7 +244,9 @@ Choose [Português (BR)](https://dmoliveira.github.io/curvelo-3d-minas-gerais-br
 
 ![First-person view of the Basílica de São Geraldo with the compass pointing to its doors](docs/images/basilica.jpg)
 
-**Choose your view.** Pause and open **Configurações → Estilo visual**. **Aquarela** starts with painted foliage, fine outlines and a light paper texture. Select **Natural** for the original photographic lighting and leaves. Both use the same streets, buildings and clock. Compare the station at 08:00 below.
+**Take a photo.** Press **F** or tap the camera to freeze the scene. Drag to frame the shot and scroll or use **Zoom** to adjust the lens. Pick a style, try fog or heavy rain, then select any minute of the day. **Space** or **Save PNG** downloads the scene alone. **Apply** saves the style, weather and time for your walk. **Esc** restores your previous settings.
+
+**Choose your view.** Try **Film** for warm highlights and grain or **Ink** for crosshatched shadows. Compare **Watercolour** and **Natural** at the station at 08:00 below.
 
 | Aquarela | Natural |
 |---|---|
@@ -322,6 +336,10 @@ Compare the side bell tower, the adjoining tiled roofs and the junction with the
 | Compare today with 1963 | **T** |
 | Map, street search, fast travel and compass destination | **M** or click the minimap |
 | Live local time / afternoon | Click the clock |
+| Photo mode | **F** or tap the camera |
+| Frame the photo | Drag or use the arrow keys. Scroll or press **+** or **−** to zoom. |
+| Composition grid / hide controls | **G** / **H** in photo mode |
+| Save a PNG | **Space** in photo mode |
 | Show or close the controls | **H** or **Controles** |
 | Pause / release mouse | **P** / **Esc** |
 
@@ -361,6 +379,7 @@ node scripts/capture.mjs
 # Simulate intermittent and sustained file failures during startup.
 node scripts/loading.mjs
 node scripts/play.mjs
+node scripts/photo.mjs
 node scripts/languages.mjs
 node scripts/favorites.mjs
 node scripts/avenue.mjs http://127.0.0.1:46039/curvelo-3d-minas-gerais-brasil/
