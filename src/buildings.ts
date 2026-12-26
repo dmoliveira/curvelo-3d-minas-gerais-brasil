@@ -15,6 +15,7 @@ import {palmHouse} from './indaiaHouse'
 import {indaiaCorner} from './indaiaCorner'
 import {stoneGarden} from './contriaGarden'
 import {house41,house55,house44,house50,house68} from './marcioHouses'
+import {flats59,flats65,ochre73,house91,veranda90} from './marcioFlats'
 import {oliveYard,warehouse79} from './contriaMiddle'
 import {paleGate,slateGate,towerGate,awningSide} from './diamanteCrestHouses'
 import {gate210,shed210,contriaReturn} from './diamanteSteps'
@@ -302,6 +303,7 @@ const sideHouses=new Map([
   [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
   [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
   [-11570,house41],[5071,house55],[16468,house44],[839,house50],[4535,house68],
+  [-24989,flats59],[2130,flats65],[-20962,ochre73],[16388,house91],[12021,veranda90],
   [15254,stoneGarden],[10751,oliveYard],[6893,warehouse79],
   [569,paleGate],[1000003,slateGate],[9015,towerGate],[1125,awningSide],
   [17857,gate210],[1298,shed210],[4632,contriaReturn],

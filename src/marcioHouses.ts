@@ -10,12 +10,12 @@ const pi=Math.PI,white=0xf2f0e9,iron=0x646566
 
 // Local x runs from left to right on the street face. On the opposite
 // side of the road the sequence of entrances runs downhill.
-function front(b:Batch,g:Ground,a:number,c:number,side=1){
+export function front(b:Batch,g:Ground,a:number,c:number,side=1){
   const [x,z]=davi.world(a,c)
   return b.at(x,g(x,z)+.174,z,davi.yaw-side*pi/2)
 }
 
-function grille(p:Batch,x:number,w:number,h:number,tint:number,detail:boolean){
+export function grille(p:Batch,x:number,w:number,h:number,tint:number,detail:boolean){
   for(const j of [-1,1])p.box(tint,x+j*(w/2-.037),h/2,-.023,.072,h,.114)
   for(const y of [.042,h-.041])p.box(tint,x,y,-.023,w,.076,.123)
   const n=Math.round(h/(detail?.052:.151))
@@ -26,7 +26,7 @@ function grille(p:Batch,x:number,w:number,h:number,tint:number,detail:boolean){
 
 // Beside the gates the walls carry a small electricity enclosure and
 // a low vent. Their positions also distinguish the two white houses.
-function meter(p:Batch,x:number,h:number,detail:boolean){
+export function meter(p:Batch,x:number,h:number,detail:boolean){
   p.box(0xdbd6cb,x,h,.034,.322,.439,.074)
   p.box(0x505259,x,h+.043,.092,.149,.151,.059)
   p.box(0x5b5854,x,.298,.032,.371,.328,.045)

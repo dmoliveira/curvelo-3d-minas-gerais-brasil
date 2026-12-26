@@ -70,13 +70,26 @@ function planting(b:Batch,g:Ground,foot:Ground,detail:boolean){
   for(let j=1;j<hedge.length;j++)span(b,g,upper(hedge[j-1]),upper(hedge[j]),3.114,(p,w,r)=>{
     p.box(0x534b3d,0,.421,-.048,w+.014,.966,.131,0,r)
     p.box(0x948879,0,.137,.091,w+.028,.348,.213,0,r)
-    p.box(0x4c5a32,0,1.472,-.297,w+.071,2.988,.621)
+    const count=Math.ceil(w/.683)
+    for(let i=0;i<count;i++){
+      const x=(i+.5)*w/count-w/2
+      p.add('trunk',0x534838,x,1.598,-.231,.086,3.272,.087)
+      p.add('ball',0x445727,x,1.672,.197,1.239,3.103+.411*Math.sin(i),.962)
+      const rng=random(831+i*1029+w*17)
+      const leaves=detail?23:9
+      for(let k=0;k<leaves;k++){
+        const y=.368+2.991*(k+.5)/leaves+.711*(rng()-.5)
+        const tint=[0x78a648,0x698f3f,0x587b33,0x618932][Math.floor(rng()*4)]
+        p.add('leaf',tint,x+.813*(rng()-.5),y,-.519-.471*rng(),1.274+.371*rng(),
+          1.117+.537*rng(),1.181*(rng()-.5),.701*(rng()-.5),1.73*(rng()-.5))
+      }
+    }
   })
   const rng=random(897)
   for(const [i,pt] of marcioHedge.entries()){
     const p=at(pt)
     const height=i===5?2.897:4.702+.717*rng()
-    p.add('ball',0x4b6930,0,height*.44,0,2.977,height*.931,2.135)
+    p.add('ball',0x3f632d,0,height*.44,0,2.683,height*.931,1.974)
     const count=detail?43:14
     for(let j=0;j<count;j++){
       const a=j*2.37,t=(j+.5)/count
@@ -84,6 +97,11 @@ function planting(b:Batch,g:Ground,foot:Ground,detail:boolean){
       p.add('leaf',[0x668539,0x658337,0x476627,0x789439][j%4],side*Math.sin(a),
         height*(.211+.768*t),.928*Math.cos(a),w,w*.885,1,a,.601*rng(),.312*Math.cos(a))
     }
+  }
+  for(const [a,c,h,d] of [[-109.968,241.276,5.511,5.818],[-114.432,248.221,8.088,7.694],
+    [-120.482,245.429,7.627,8.128],[-127.437,244.123,6.833,9.003]]){
+    const [x,z]=davi.world(a,c)
+    pollard(b.at(x,g(x,z),z),h,d,553+c,false)
   }
   for(const pt of marcioBins)basket(at(pt),true)
   const [x,z]=upper(marcioBike)
@@ -124,6 +142,12 @@ export function marcioStreet(b:Batch,walls:Walls,g:Ground,road:Surface,cement:Su
   planting(b,g,foot,detail)
   poles(b,walls,g,lights)
   if(!detail)return
+  const rng=random(327)
+  for(let i=0;i<63;i++){
+    const a=-104.311-2.835*rng(),c=226.772+8.878*rng()
+    const [x,z]=davi.world(a,c)
+    b.add('tuft',i%3?0x869549:0x63833c,x,g(x,z)+.037,z,.678,.447+rng()*.659,.726,i*2.471)
+  }
   const joint=markings(b,foot)
   for(let c=151.892;c<225.983;c+=1.574)
     joint(...davi.world(-105.717+.011*(c-151.892),c),...davi.world(-103.427+.017*(c-151.892),c),.019,0x8e8171,.046)
