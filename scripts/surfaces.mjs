@@ -1,7 +1,7 @@
 // Run directly with Node, without WebGL. Exercise a concave, closed
 // outline on sloping ground, with another slab already in the buffer.
 import assert from 'node:assert/strict'
-import {Group,MeshBasicMaterial} from 'three'
+import {Group,MeshStandardMaterial} from 'three'
 import {Surface} from '../src/surface.ts'
 import {FixedGround} from '../src/fixedGround.ts'
 
@@ -18,7 +18,7 @@ assert.ok(n<count/4,'Expected shared midpoints')
 s.patch(outline,ground,.18,1.1)
 assert.equal(s.indices.length,start+count*2)
 assert.equal(calls,4+2*n)
-const mesh=s.mesh(new MeshBasicMaterial())
+const mesh=s.mesh(new MeshStandardMaterial())
 let area=0
 for(let i=start;i<start+count;i+=3){
   const [a,b,c]=s.indices.slice(i,i+3)
@@ -36,8 +36,8 @@ for(let i=start;i<start+count;i+=3){
 }
 assert.equal(area,62)
 const parent=new Group(),other=new Group()
-const mat=new MeshBasicMaterial()
-const fixed=new FixedGround({tar:mat,cement:mat})
+const mat=new MeshStandardMaterial()
+const fixed=new FixedGround({tar:mat,cement:mat,soil:mat,grass:mat,pitchGrass:mat})
 let props=0
 const build=({road,cement})=>{
   road.patch(outline,ground,.03,1.1)
@@ -56,6 +56,11 @@ assert.equal(props,2)
 fixed.draw(other,'bridge',build)
 assert.notEqual(other.children[1],block)
 assert.equal(calls,before+n+4)
+fixed.draw(other,'diamanteRow',({earth})=>earth.grid(1,1,2,1,0,0,ground))
+const gravel=other.children[2].children[0].material
+assert.notEqual(gravel,mat)
+assert.equal(mat.normalScale.x,1)
+assert.ok(gravel.normalScale.x<mat.normalScale.x)
 fixed.detach()
 assert.equal(other.children.length,0)
 console.log('Paving · area, slope, normals, UVs, shared samples and reuse', {faces:count/3,samples:n})
