@@ -1,4 +1,6 @@
 import {aquarela} from './aquarela'
+import {filters} from './filters'
+import {styles} from './looks'
 import * as T from 'three'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 
@@ -9,7 +11,7 @@ const fragmentShader=`
   uniform sampler2D depthBuffer, image;
   uniform vec2 pixel, scale, clip;
   uniform vec3 up;
-  uniform float night, wet, painted, fog;
+  uniform float night, wet, style, fog;
   float distanceAt(vec2 uv){
     float depth=texture2D(depthBuffer,uv).r;
     return (clip.x*clip.y)/(clip.y-depth*(clip.y-clip.x));
@@ -66,13 +68,14 @@ const fragmentShader=`
     return color;
   }
   ${aquarela}
+  ${filters}
   void main(){
     vec4 source=texture2D(image,vUv);
     vec3 p=point(vUv);
     vec3 col=source.rgb;
     #ifdef DETAIL
     vec3 n=normalize(cross(dFdx(p),dFdy(p)));
-    if(painted>.5){
+    if(style==${styles.Aquarela}.){
       // Mix a little of the surrounding wash into low-contrast areas.
       vec3 soft=textureLod(image,vUv,1.7).rgb;
       col=mix(col,soft,.43*(1.-smoothstep(.046,.31,length(soft-col))));
@@ -95,7 +98,9 @@ const fragmentShader=`
     gl_FragColor=vec4(col,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-    if(painted>.5)gl_FragColor.rgb=paint(gl_FragColor.rgb,-p.z);
+    if(style==${styles.Aquarela}.)gl_FragColor.rgb=paint(gl_FragColor.rgb,-p.z);
+    if(style==${styles.Filme}.)gl_FragColor.rgb=film(gl_FragColor.rgb);
+    if(style==${styles.Nanquim}.)gl_FragColor.rgb=inkPrint(gl_FragColor.rgb,-p.z);
   }
 `
 
@@ -106,13 +111,14 @@ export class Optics {
   private u={
     image:{value:null as T.Texture|null},depthBuffer:{value:null as T.DepthTexture|null},
     pixel:{value:new T.Vector2()},scale:{value:new T.Vector2()},clip:{value:new T.Vector2()},
-    up:{value:new T.Vector3()},night:{value:0},wet:{value:0},painted:{value:0},fog:{value:0}
+    up:{value:new T.Vector3()},night:{value:0},wet:{value:0},style:{value:0},fog:{value:0}
   }
   constructor(renderer:T.WebGLRenderer,readonly detailed:boolean){
     const gl=renderer.getContext() as WebGL2RenderingContext
-    const modes=gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES) as Int32Array
+    const hdr=renderer.extensions.has('EXT_color_buffer_float')
+    const modes=detailed?gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES) as Int32Array:null
     this.target=new T.WebGLRenderTarget(1,1,{
-      type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),
+      type:hdr?T.HalfFloatType:T.UnsignedByteType,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),
       minFilter:detailed?T.LinearMipmapLinearFilter:T.LinearFilter,generateMipmaps:detailed,
       samples:!detailed?0:modes?.includes(2)?2:modes?.includes(4)?4:0
     })
@@ -129,7 +135,7 @@ export class Optics {
     this.quad.material.dispose()
     this.quad.dispose()
   }
-  render(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,night:number,wet:boolean,painted:boolean){
+  render(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,night:number,wet:boolean,style:string){
     const {x,y}=renderer.getDrawingBufferSize(this.size)
     this.target.setSize(x,y)
     this.u.pixel.value.set(1/x,1/y)
@@ -138,7 +144,7 @@ export class Optics {
     this.u.night.value=night
     this.u.fog.value=scene.fog instanceof T.FogExp2?scene.fog.density:0
     this.u.wet.value=Number(wet)
-    this.u.painted.value=Number(painted)
+    this.u.style.value=styles[style]??styles.Natural
     renderer.setRenderTarget(this.target)
     renderer.render(scene,camera)
     this.u.up.value.set(0,1,0).transformDirection(camera.matrixWorldInverse)

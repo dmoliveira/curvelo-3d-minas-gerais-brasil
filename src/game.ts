@@ -250,7 +250,7 @@ export class Game {
     this.lastShadow=this.lastLamp=[Infinity,Infinity]
     return time
   }
-  resize() {
+  resize(style=prefs.style) {
     this.camera.aspect=innerWidth/innerHeight
     this.camera.fov=this.camera.aspect<1?77:63
     this.camera.updateProjectionMatrix()
@@ -258,8 +258,8 @@ export class Game {
     const budget=Math.sqrt(3_200_000/Math.max(1,innerWidth*innerHeight))
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5,budget))
     this.renderer.setSize(innerWidth,innerHeight,false)
-    const detailed=prefs.quality==='Alta'
-    const enabled=(detailed||prefs.style==='Aquarela')&&this.renderer.extensions.has('EXT_color_buffer_float')
+    const detailed=prefs.quality==='Alta'&&this.renderer.extensions.has('EXT_color_buffer_float')
+    const enabled=detailed||style!=='Natural'
     if(this.optics&&(!enabled||this.optics.detailed!==detailed)){
       this.optics.dispose()
       this.optics=undefined
@@ -626,7 +626,7 @@ export class Game {
     this.compass()
     this.mini.draw(this.position,this.yaw,this.destination)
     if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
-    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,prefs.style==='Aquarela')
+    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,prefs.style)
     else this.renderer.render(this.scene,this.camera)
     this.frame=requestAnimationFrame(this.draw)
   }

@@ -2,6 +2,8 @@ import type {Preferences} from './places'
 
 export type Look=Pick<Preferences,'style'|'weather'|'time'>
 
+export const styles:Record<string,number>={Aquarela:1,Natural:0,Filme:2,Nanquim:3}
+
 export const weather:Record<string,{cloud:number,rain:number,fog:number}>={
   Sol:{cloud:0,rain:0,fog:.00296},
   Nublado:{cloud:.78,rain:0,fog:.005},

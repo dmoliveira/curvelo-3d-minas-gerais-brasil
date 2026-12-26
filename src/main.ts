@@ -5,7 +5,7 @@ import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Cloc
   Grid2X2,LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
 import {savedPanel} from './favorites'
-import {minutes,timePresets,weather} from './looks'
+import {minutes,styles,timePresets,weather} from './looks'
 import {drawMap,mapPanel} from './map'
 import type {Game} from './game'
 import {version} from '../package.json'
@@ -155,7 +155,7 @@ function settings() {
   const check=(key:keyof typeof prefs)=>`<input id="${key}" type="checkbox" ${prefs[key]?'checked':''}>`
   show('Configurações',[
     row('Idioma',`<select id="game-language" translate="no">${$('#language').innerHTML}</select>`),
-    row('Estilo visual',select('style',['Aquarela','Natural'])),
+    row('Estilo visual',select('style',Object.keys(styles))),
     row('Qualidade gráfica',select('quality',['Leve','Alta'])),
     row('Época',select('era',['Hoje','1963'])),
     row('Horário',select('time',minutes(prefs.time)===undefined?timePresets:[...timePresets,prefs.time])),

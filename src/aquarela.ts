@@ -51,6 +51,15 @@ export const aquarela=`
     return mix(mix(fleck(i),fleck(i+vec2(1,0)),f.x),
                mix(fleck(i+vec2(0,1)),fleck(i+vec2(1,1)),f.x),f.y);
   }
+  // Mark the foreground side of a depth break. The line recedes into
+  // the same distance fog as the surface it belongs to.
+  float outline(float dist,float width){
+    vec2 nib=pixel*width;
+    float z=max(max(distanceAt(vUv+vec2(nib.x,0)),distanceAt(vUv-vec2(nib.x,0))),
+                max(distanceAt(vUv+vec2(0,nib.y)),distanceAt(vUv-vec2(0,nib.y))));
+    float edge=smoothstep(.046,.28,(z-dist)/max(.7,dist))*(1.-smoothstep(52.,168.,dist));
+    return edge*exp(-fog*fog*dist*dist);
+  }
   vec3 paint(vec3 rgb,float dist){
     vec2 pos=gl_FragCoord.xy;
     float paper=fleck(pos)-.5;
@@ -69,13 +78,8 @@ export const aquarela=`
     c+=vec3(.048,.016,-.044)*light;
     c+=vec3(-.074,.05,.047)*smoothstep(.04,.34,rgb.b-rgb.r)*day;
     c+=pigment*(.77+.23*day);
-    // The nib only marks the foreground side of a depth discontinuity.
     // Vary pressure slightly along long strokes, without shifting any edge.
-    vec2 nib=pixel*clamp(.77+.00034/pixel.y+.19*wash,.91,1.63);
-    float z=max(max(distanceAt(vUv+vec2(nib.x,0)),distanceAt(vUv-vec2(nib.x,0))),
-                max(distanceAt(vUv+vec2(0,nib.y)),distanceAt(vUv-vec2(0,nib.y))));
-    float edge=smoothstep(.046,.28,(z-dist)/max(.7,dist))*(1.-smoothstep(52.,168.,dist));
-    edge*=exp(-fog*fog*dist*dist);
+    float edge=outline(dist,clamp(.77+.00034/pixel.y+.19*wash,.91,1.63));
     float line=clamp(length(vec2(dFdx(lum),dFdy(lum)))-.079,0.,.48);
     vec3 ink=mix(vec3(.07,.097,.18),vec3(.24,.104,.10),smoothstep(-.05,.21,rgb.r-rgb.b));
     c=mix(c,ink,(edge*(.48+.17*wash)+line*.37)*(.67+.33*day)*(1.-sky));
