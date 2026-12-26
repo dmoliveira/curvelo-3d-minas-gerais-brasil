@@ -1,0 +1,96 @@
+// Start at the two distinct, public street views. Exercise the normal
+// controller through the narrow section behind the trunks in both directions.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+  const page=await browser.newPage({viewport:{width:1040,height:640}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.route('**/src/game.ts*',async route=>{
+    const response=await route.fetch()
+    await route.fulfill({response,body:await response.text()+`
+      const travel=Game.prototype.travel
+      Game.prototype.travel=function(p){window.walk=this;travel.call(this,p)}`})
+  })
+  await page.goto(process.argv[2]||'http://127.0.0.1:5173/')
+  await page.locator('#play').click()
+  await page.locator('#world').waitFor()
+  const report=await page.evaluate(async()=>{
+    const g=window.walk
+    g.pause()
+    const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {homeSolids}=await import('/src/miltonWalk.ts')
+    const {cartography}=await import('/src/cartography.ts')
+    const {localSights}=await import('/src/placement.ts')
+    const atlas=cartography(g.city.atlas,g.city.blocks)
+    const fail=(s,p)=>{throw Error(s+' near '+milton.local(...p).map(x=>x.toFixed(3)).join(', '))}
+    const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
+    const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
+    const past=localSights(g.city.atlas,false)
+    for(const view of miltonViews){
+      if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
+      const item=g.sights.find(s=>s.name===view.name)
+      if(!item)fail('Missing arrival '+view.name,view.spawn)
+      g.travel(item)
+      if(!clear(view.spawn)||!clear(view.entry)||dist(g.position,view.spawn)>.001)fail('Blocked start '+view.name,view.spawn)
+      if(!atlas.openSpace(view.entry))fail('Pavement missed by map',view.entry)
+      if(!g.city.walls.blocked(...view.at))fail('Walk through a closed gate',view.at)
+      g.travel({...view,spawn:view.entry,custom:true})
+      if(dist(g.position,view.entry)>.001)fail('Map pin displaced',view.entry)
+    }
+    // An arrival label must give way to the neighbouring entrance.
+    for(const [from,to] of [[0,1],[1,0]]){
+      g.travel(miltonViews[from])
+      g.position=[...miltonViews[to].entry]
+      g.hud()
+      if(document.querySelector('#street').textContent!==miltonViews[to].name)fail('Wrong street label',g.position)
+    }
+    homeSolids((x,z)=>{
+      if(!g.city.walls.blocked(x,z)||!atlas.obstructed([x,z]))fail('Missing object',[x,z])
+    })
+    let samples=0,legs=0
+    const testPath=(points,checkPath=true)=>{
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i],n=Math.ceil(dist(a,b)/.096)
+        let h=g.city.streetLevel(...a)
+        for(let j=0;j<=n;j++){
+          const p=a.map((x,k)=>x+(b[k]-x)*j/n),level=g.city.streetLevel(...p)
+          if(!clear(p))fail('Closed path',p)
+          if(checkPath&&!atlas.openSpace(p))fail('Pin off pavement',p)
+          if(Math.abs(level-h)>.063)fail('Pavement step '+(level-h),p)
+          h=level
+          samples++
+        }
+      }
+      for(const fps of [12,30,60])for(const [pace,speed] of [2.8,8.2,16.5].entries()){
+        for(const path of [points,points.slice().reverse()]){
+          g.travel({name:'Santa Cruz',spawn:path[0],entry:path[1],pitch:0,custom:true})
+          g.pace=pace
+          g.keys.add('KeyW')
+          for(const p of path.slice(1)){
+            const [x,z]=g.position
+            g.yaw=Math.atan2(x-p[0],z-p[1])
+            let t=dist(g.position,p)/speed
+            while(t>1e-7){
+              const dt=Math.min(t,1/fps)
+              g.step(dt)
+              g.city.update(...g.position)
+              t-=dt
+            }
+            if(dist(g.position,p)>.002)fail('Controller caught at '+fps+' fps, pace '+pace,g.position)
+            legs++
+          }
+          g.keys.clear()
+        }
+      }
+    }
+    testPath([homes.world(-50.447,1.23),homes.world(-15.121,1.22),homes.world(-10.04,1.34),
+      homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
+      davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873)])
+    return {samples,legs}
+  })
+  assert.deepEqual(errors,[])
+  console.log('Santa Cruz · public footways, pins, doors and furniture',report)
+}finally{await browser.close()}

@@ -49,3 +49,16 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   const t=fade*fade*(3-2*fade)
   return (level+rise)*(1-t)+raw*t
 }
+
+// Both arrivals are on the public side. The entrance marker is offset
+// from the wall so it can also be used as a walking destination.
+export const forkName='Santa Cruz · Esquina das três árvores'
+export const redRoofName='Milton Joaquim Diniz, 130'
+export const miltonViews=[
+  {name:forkName,labelRadius:15,square:'Avenida Milton Joaquim Diniz, 94',translateLabel:true,
+    at:davi.world(2.425,0),entry:davi.world(2.425,.866),spawn:milton.world(14.425,3.172),
+    look:davi.world(1.947,0),pitch:.064},
+  {name:redRoofName,labelRadius:15,square:'Santa Cruz',at:homes.world(wall130.door,0),
+    entry:homes.world(wall130.door,1.34),spawn:milton.world(-15.341,3.41),
+    look:homes.world(-9.265,0),pitch:.066}
+]

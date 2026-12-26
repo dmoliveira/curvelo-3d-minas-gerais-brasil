@@ -31,7 +31,7 @@ export function homeRise(x:number,z:number){
   if(x<453||x>589||z< -955||z> -818)return 0
   const [u,v]=homes.local(x,z)
   if(u< -52.73||v< -13||v>3.793)return 0
-  if(u<=7.6&&v>=-.45){
+  if(u<=10.95&&v>=-.45){
     const drive=Math.max(cap((1.96-Math.abs(u-wall130.garage))/.58),cap((2.31-Math.abs(u+.77))/.712))
     const ramp=cap((3.443-v)/3.331),lip=cap((3.23-v)/.613)
     return .102+cap((2.7-v)/2.79)*.058+drive*(.224*ramp-.052*(1-lip))
@@ -45,7 +45,7 @@ export function homeRise(x:number,z:number){
 export function onMiltonPath(x:number,z:number){
   if(!onMilton(x,z))return false
   const [u,v]=homes.local(x,z)
-  if(u> -51.98&&u<=7.2&&v>.435&&v<Math.min(3.15,3.41+.018*u))return true
+  if(u> -51.98&&u<=10.95&&v>.435&&v<Math.min(3.14,3.41+.018*u,5.461-.327*u))return true
   const [a,c]=davi.local(x,z)
   return a> -4&&a<32.81&&c>.442&&c<1.92
 }

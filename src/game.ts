@@ -505,9 +505,10 @@ export class Game {
       return
     }
     // A sheltered entrance can be more than 34 m from its viewpoint.
-    // Name a selected place from the start of its own approach.
+    // Nearby gates use a shorter radius so the label changes as you
+    // pass the next door. Always include the selected camera position.
     const local=this.sights.find(p=>p.name===this.destination.name&&
-      distance(this.position,p.entry)<Math.max(34,distance(p.spawn,p.entry)+.5))
+      distance(this.position,p.entry)<Math.max(p.labelRadius??34,distance(p.spawn,p.entry)+.5))
       ??(this.target<0?this.sights.find(p=>distance(p.entry,this.position)<Math.min(16,nearest)):undefined)
     el('street').textContent=local?t(local.name):(nearest<45?name:this.city.street(...this.position))
     el('region').textContent=local?.square.replace('Reconstrução aproximada',t('Reconstrução aproximada'))??(nearest<45?places[id].square:'Curvelo · Minas Gerais')

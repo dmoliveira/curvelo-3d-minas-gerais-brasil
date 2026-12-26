@@ -5,6 +5,7 @@ import {favorites} from './favorites'
 import {inCity,nearestStreet,pin} from './arrivals'
 import {t,waypointLabel} from './locale'
 import {cartography} from './cartography'
+import {forkName,redRoofName} from './miltonPlan'
 import {blocks,distance,places,prefs,seen,streets,type Pair,type Viewpoint,type Waypoint} from './places'
 import {basilicaEntries,matrizEntries,lakeName,chimneyName,localSights,sportsName,squareName} from './placement'
 
@@ -93,6 +94,8 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
   const addresses:[string,Waypoint][]=[[travessa+', 520',places[4]]]
   for(const p of [...places,...sights])if(/, \d/.test(p.square))addresses.push([p.square,p])
   const visitorTerms:Record<string,string[]>={
+    [forkName]:['Santa Cruz','Bifurcação de Santa Cruz','Esquina das três árvores','Milton com Rua David Pereira da Silva','Av. Milton Joaquim Diniz, 94'],
+    [redRoofName]:['Avenida Milton Joaquim Diniz, 130','Av. Milton Joaquim Diniz, 130','Milton Diniz, 130','Santa Cruz, 130'],
     'Sucos & Salgados São Geraldo':['Av. JK, 97','JK 97','Sucos e Salgados São Geraldo','Água de coco','Juice bar','Bar de jugos'],
     'Churrasquinho JK':['Av. JK, 107','JK 107','Churrasquinho','JK grill','Parrilla JK'],
     'Secretaria e Loja da Basílica':['Secretaria da Basílica','Loja da Basílica','Praça do Santuário','Basilica shop','Tienda de la basílica'],
@@ -507,7 +510,7 @@ export async function drawMap(canvas:HTMLCanvasElement,player:Player|undefined,v
     root.scrollIntoView({block:'nearest'})
   }
   search.oninput=()=>{
-    const query=normalize(search.value)
+    const query=normalize(search.value.replace(/(?:#|n[°º])\s*(?=\d)/gi,'')).replace(/\bmilton joauim\b/,'milton joaquim')
     if(!query){clear();overview();return}
     selected=undefined;more.value='';hideActions();redraw()
     // "Salvo Filho" names both a stadium and a street. Offer the visit
