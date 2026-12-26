@@ -1,5 +1,12 @@
 # Release notes
 
+## [0.44.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.44.0) · Clima, hora e estilo para explorar Curvelo
+
+- Toque na faixa abaixo de **Iniciar jornada** para escolher **Sol**, **Nublado**, **Neblina**, **Chuva** ou **Temporal**. Selecione a hora e o estilo e comece o passeio direto pelo painel. **Aplicar** salva as escolhas para qualquer partida pelo mapa.
+- Durante a caminhada, pressione **C** ou toque no ícone do clima ao lado do relógio. Veja as mudanças na rua onde você está. Escolha **Aplicar** para seguir com elas ou **Esc** para voltar às opções anteriores.
+- Escolha **Nascer do sol**, **Meio-dia**, **Pôr do sol** ou **Meia-noite**. Os horários do nascer e do pôr do sol acompanham a data em Curvelo. O relógio alterna entre a hora local e a última hora que você escolheu.
+- Jogue com [Realista](public/art/looks/realista.webp) para ver o relevo do reboco, das telhas e do asfalto com luz mais suave em dias nublados. [Quadrinhos](public/art/looks/quadrinhos.webp) usa contornos escuros, cores vivas e sombras pontilhadas. Os seis estilos também estão disponíveis no modo foto.
+
 ## [0.43.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.43.0) · Modo foto, novos estilos e clima em Curvelo
 
 - Pressione **F** ou toque na câmera durante o passeio. A cidade pausa enquanto você enquadra a cena. Arraste para olhar ao redor, ajuste o **Zoom** e use **G** para mostrar a grade de terços ou **H** para recolher os controles.

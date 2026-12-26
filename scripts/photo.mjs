@@ -70,7 +70,10 @@ try{
   await pick('Neblina')
   assert(!(await capture(p,'fog')).equals(ink))
   await tab('time')
-  for(const [preset,time] of [['Hora de Curvelo','08:16'],['Amanhecer','06:40'],['Entardecer','17:19'],['Noite','20:00']]){
+  for(const [preset,time] of [
+    ['Hora de Curvelo','08:16'],['Meia-noite','00:00'],['Nascer do sol','06:30'],['Amanhecer','06:40'],
+    ['Meio-dia','12:00'],['Entardecer','17:19'],['Pôr do sol','17:30'],['Noite','20:00']
+  ]){
     await pick(preset)
     assert.equal(await p.locator('#photo-clock').innerText(),time)
   }
@@ -105,6 +108,40 @@ try{
   await p.reload()
   await p.locator('nav [data-open=settings]').click()
   for(const [id,value] of Object.entries({style,weather,time}))assert.equal(await p.locator('#'+id).inputValue(),value)
+  // Choose the weather and lighting on the title screen and start directly
+  // from the picker. At 02:21 UTC, Curvelo is still on the previous day.
+  await p.locator('dialog [data-open=close]').click()
+  await p.clock.setFixedTime(new Date('2026-12-21T02:21:00Z'))
+  await p.locator('#walk-setup').click()
+  await pick('Realista')
+  await pick('Nublado')
+  await pick('Nascer do sol')
+  assert.equal(await p.locator('#walk-clock').innerText(),'05:18')
+  await p.locator('#walk-start').click()
+  await p.locator('#clock span:text-is("05:18")').waitFor()
+  const saved=await prefs()
+  assert.equal(await p.locator('#walk-weather span').innerText(),'Nublado')
+  await key('c')
+  await pick('Quadrinhos')
+  await pick('Pôr do sol')
+  assert.equal(await p.locator('#walk-clock').innerText(),'18:33')
+  await key('Escape')
+  assert.equal(await prefs(),saved)
+  assert.equal(await p.locator('#clock span').innerText(),'05:18')
+  await p.locator('#walk-weather').click()
+  await pick('Quadrinhos')
+  await pick('Neblina')
+  await pick('Meia-noite')
+  await p.locator('#walk-apply').click()
+  await p.locator('#clock span:text-is("00:00")').waitFor()
+  await p.locator('#clock').click()
+  assert.equal(await p.locator('#clock span').innerText(),'23:21')
+  await p.locator('#clock').click()
+  assert.equal(await p.locator('#clock span').innerText(),'00:00')
+  await key('f')
+  await p.locator('#photo-mode[open]').waitFor()
+  for(const value of ['Quadrinhos','Neblina','Meia-noite'])
+    assert.equal(await p.locator('#photo-mode [data-value="'+value+'"]').getAttribute('aria-pressed'),'true')
   await p.close()
 
   for(const [lang,title,save] of [['en','Photo mode','Save PNG'],['es','Modo foto','Guardar PNG']]){
@@ -120,8 +157,13 @@ try{
     await capture(phone,lang)
     await phone.locator('#photo-exit').tap()
     await phone.locator('#hud').waitFor()
+    await phone.locator('#walk-weather').tap()
+    await phone.locator('[data-value=Realista]').tap()
+    await phone.locator('[data-value="Meio-dia"]').tap()
+    await phone.locator('#walk-apply').tap()
+    await phone.locator('#clock span:text-is("12:00")').waitFor()
     await phone.close()
   }
   assert.deepEqual(errors,[])
-  console.log('Photo mode · PNG, grid, pointer lock, framing, time, weather, styles, saved preferences and touch in three languages OK')
+  console.log('Walk and photo modes · pre-start choices, live preview, cancel, apply, PNG, clock, weather, styles and touch in three languages OK')
 }finally{await browser.close()}

@@ -1,4 +1,4 @@
-// Both finishes work in display space. Grain is fixed to the image, so
+// These finishes work in display space. Grain is fixed to the image, so
 // a still frame keeps the same texture when the shutter redraws it.
 export const filters=`
   vec3 film(vec3 rgb){
@@ -14,6 +14,24 @@ export const filters=`
     float grain=fleck(gl_FragCoord.xy)-.5;
     c+=grain*(.044+.054*(1.-light));
     return clamp(c,0.,1.);
+  }
+
+  vec3 comic(vec3 rgb,float dist){
+    float lum=dot(rgb,vec3(.24,.65,.11));
+    float sky=step(clip.y*.98,dist);
+    float shade=lum*4.;
+    // Broad blocks of colour with a softer transition on the sky.
+    float bands=(floor(shade)+smoothstep(.32,.7,fract(shade)))/4.;
+    vec3 c=mix(vec3(lum),rgb,1.42)+.92*(bands-lum)*(1.-.7*sky);
+    c+=vec3(.047,.012,-.055)*smoothstep(.55,.95,lum);
+    c+=vec3(-.017,.021,.092)*(1.-smoothstep(.1,.55,lum));
+    float ink=outline(dist,clamp(1.1+.00053/pixel.y,1.12,2.1));
+    float edge=length(vec2(dFdx(lum),dFdy(lum)));
+    ink=max(ink,smoothstep(.056,.26,edge)*.92*(1.-sky));
+    vec2 dots=fract(mat2(.8,.6,-.6,.8)*gl_FragCoord.xy/5.)-.5;
+    float print=1.-smoothstep(.08,.26,length(dots));
+    c*=1.-.24*print*smoothstep(.13,.56,1.-lum)*(1.-sky);
+    return mix(clamp(c,0.,1.),vec3(.043,.082,.125),ink);
   }
 
   vec3 inkPrint(vec3 rgb,float dist){

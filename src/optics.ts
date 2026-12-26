@@ -80,6 +80,11 @@ const fragmentShader=`
       vec3 soft=textureLod(image,vUv,1.7).rgb;
       col=mix(col,soft,.43*(1.-smoothstep(.046,.31,length(soft-col))));
     }
+    if(style==${styles.Realista}.){
+      // Keep small surface details without sharpening across silhouettes.
+      vec3 soft=textureLod(image,vUv,1.4).rgb;
+      col+=.24*(col-soft)*(1.-smoothstep(.08,.5,length(col-soft)));
+    }
     if(wet>.5 && source.a<.99 && dot(n,up)>.93 && p.z> -42.)
       col=puddle(p,n,col,1.-source.a);
     col*=contact(p,n);
@@ -96,11 +101,15 @@ const fragmentShader=`
     col+=haze*(.01+.014*night);
     #endif
     gl_FragColor=vec4(col,1.);
-    #include <tonemapping_fragment>
+    if(style==${styles.Realista}.)gl_FragColor.rgb=mix(AgXToneMapping(col),ACESFilmicToneMapping(col),.23);
+    else {
+      #include <tonemapping_fragment>
+    }
     #include <colorspace_fragment>
     if(style==${styles.Aquarela}.)gl_FragColor.rgb=paint(gl_FragColor.rgb,-p.z);
     if(style==${styles.Filme}.)gl_FragColor.rgb=film(gl_FragColor.rgb);
     if(style==${styles.Nanquim}.)gl_FragColor.rgb=inkPrint(gl_FragColor.rgb,-p.z);
+    if(style==${styles.Quadrinhos}.)gl_FragColor.rgb=comic(gl_FragColor.rgb,-p.z);
   }
 `
 

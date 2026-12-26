@@ -2,11 +2,12 @@ import {t,language,localize,setLanguage} from './locale'
 import './style.css'
 import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
-  Grid2X2,LocateFixed,Minus,Plus,Route,Search,Camera,Palette,Sun,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3} from 'lucide'
+  Grid2X2,LocateFixed,Minus,Plus,Route,Search,Camera,Palette,Sun,Sunrise,Sunset,Moon,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
 import {savedPanel} from './favorites'
 import {photoMode} from './photo'
-import {minutes,styles,timePresets,weather} from './looks'
+import {localClock,localInstant,minutes,styles,timePresets,weather} from './looks'
+import {editWalk,walkPanel} from './lookPicker'
 import {drawMap,mapPanel} from './map'
 import type {Game} from './game'
 import {version} from '../package.json'
@@ -15,7 +16,7 @@ const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.query
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
 const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,Grid2X2,LocateFixed,Minus,Plus,Route,Search,
-  Camera,Palette,Sun,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3}
+  Camera,Palette,Sun,Sunrise,Sunset,Moon,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3}
 let disposeMap:(()=>void)|undefined
 let closePhoto:(()=>void)|undefined
 function dismiss(){
@@ -29,7 +30,17 @@ function renderIcons() {
     el.replaceWith(createElement(icons[el.dataset.i as keyof typeof icons],{'aria-hidden':'true'}))
   })
 }
-renderIcons()
+function updateWalk(){
+  const sky=Object.hasOwn(weather,prefs.weather)?prefs.weather:'Sol'
+  const style=Object.hasOwn(styles,prefs.style)?prefs.style:'Aquarela'
+  const time=localClock(localInstant(new Date(),prefs.time))
+  const climate=`<i data-i="${weather[sky].icon}"></i><span>${t(sky)}</span>`
+  $('#walk-setup').innerHTML=`<span>${climate}</span><span><i data-i="Clock3"></i>${time}</span>
+    <span><i data-i="Palette"></i>${t(style)}</span><i data-i="ChevronRight"></i>`
+  $('#walk-weather').innerHTML=climate
+  renderIcons()
+}
+updateWalk()
 $('#version').textContent=`v${version}`
 let cover=0, playing=false, busy=false, game:Game | undefined
 const images=document.querySelectorAll('#covers img')
@@ -81,6 +92,7 @@ document.onfullscreenchange=()=>{
   $('#full').setAttribute('aria-label',$('#full').title)
 }
 function mode(inGame:boolean) {
+  updateWalk()
   playing=inGame
   document.body.classList.toggle('playing',inGame)
   home.hidden=inGame;canvas.hidden=hud.hidden=!inGame
@@ -122,6 +134,7 @@ function show(title:string, content:string, wide=false) {
 }
 function close() {
   dismiss()
+  updateWalk()
   if(playing) game?.resume()
 }
 $('.close').onclick=close
@@ -193,6 +206,11 @@ function settings() {
 function open(name:string,linkedPlace?:string) {
   if(busy||closePhoto)return
   switch(name) {
+    case 'walk':{
+      show('Clima, hora e estilo',walkPanel(playing))
+      editWalk(panel,playing?game:undefined,close,()=>start(covers[cover]))
+      break
+    }
     case 'photo':{
       if(!playing||!game)return
       dismiss()
@@ -203,6 +221,7 @@ function open(name:string,linkedPlace?:string) {
         closePhoto=undefined
         document.body.classList.remove('photographing')
         hud.hidden=false
+        updateWalk()
         if(!document.hidden)game?.resume()
       })
       renderIcons()
@@ -231,7 +250,7 @@ function open(name:string,linkedPlace?:string) {
     }
     case 'controls':show('Controles',`
       <p class="fine">Pressione uma vez para correr ou dar um sprint. Repita o comando para voltar a caminhar. No celular, toque em Correr ou Sprint.</p>
-      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Modo foto','F'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
+      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Clima, hora e estilo','C'],['Modo foto','F'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
       <p class="fine">No modo foto, arraste para enquadrar. Use a roda do mouse para ajustar o zoom e Espaço para salvar a foto.</p>
       <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. Nos locais com entrada aberta, avance para entrar. Use E para ler a história.</p>
       <button class="gold" data-open="close">Entendi</button>`);break
@@ -248,6 +267,7 @@ function open(name:string,linkedPlace?:string) {
     case 'pause':show('Jornada pausada',`<div class="choices">
       <button class="gold" data-open="close"><i data-i="Play"></i>Continuar</button>
       <button data-open="map">Mapa da cidade</button>
+      <button data-open="walk"><i data-i="CloudSun"></i>Clima, hora e estilo</button>
       <button data-open="photo"><i data-i="Camera"></i>Modo foto</button>
       <button data-open="controls">Controles</button>
       <button data-open="settings">Configurações</button>
@@ -266,9 +286,11 @@ document.addEventListener('keydown',e=>{
   if(e.target instanceof HTMLInputElement)return
   if(dialog.open) {
     if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent===t('Controles')) close()
+    if(e.code==='KeyC'&&$('#walk-settings')&&!e.ctrlKey&&!e.metaKey&&!e.altKey) close()
     return
   }
-  if(e.code==='KeyF'&&playing&&!e.metaKey&&!e.ctrlKey&&!e.altKey)open('photo')
+  if(e.code==='KeyC'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)open('walk')
+  else if(e.code==='KeyF'&&playing&&!e.metaKey&&!e.ctrlKey&&!e.altKey)open('photo')
   else if(e.code==='KeyH'&&playing&&!e.metaKey&&!e.ctrlKey)open('controls')
   else if(e.code==='KeyM') open('map')
   else if(!playing && (e.code==='ArrowLeft'||e.code==='ArrowRight'))switchCover(e.code==='ArrowLeft'?-1:1)

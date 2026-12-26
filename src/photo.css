@@ -52,24 +52,11 @@ body.photographing :is(.utilities,footer) {display:none}
   background:var(--glass);border-radius:20px;padding:9px 16px;text-align:center;
   max-width:100%;white-space:nowrap;font-size:13px;color:var(--gold);pointer-events:none
 }
-.photo-options {display:grid;gap:9px;margin-bottom:12px}
-.photo-options button {
-  border:1px solid #fff3d92e;border-radius:9px;
-  color:var(--paper);background:#ffffff09;min-width:0;
-  font-size:13px;font-weight:650;transition:none
-}
-.photo-options button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#f3d18418}
-.photo-options button:hover,.photo-actions button:not(.gold):hover {background:#fff2}
-#photo-style {grid-template-columns:repeat(4,minmax(0,1fr))}
-#photo-style button {padding:3px 3px 6px;flex-direction:column;gap:5px}
-#photo-style button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--gold)}
-#photo-style img {width:100%;height:auto;aspect-ratio:2.15;object-fit:cover;border-radius:6px}
-#photo-weather {grid-template-columns:repeat(5,minmax(0,1fr))}
-#photo-weather button {height:90px;flex-direction:column}
-#photo-weather svg {width:29px;height:29px;stroke-width:1.5}
-#photo-weather [data-value=Sol] svg {color:#ffd187}
-#photo-weather [data-value=Chuva] svg,#photo-weather [data-value=Temporal] svg {color:#9ad4f4}
-#photo-time>div {display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.photo-options {margin-bottom:12px}
+.photo-actions button:not(.gold):hover {background:#fff2}
+#photo-weather button {height:90px}
+#photo-time>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#photo-time [data-value="Hora de Curvelo"] {grid-column:span 2}
 #photo-time button {height:35px}
 .photo-range {display:flex;align-items:center;gap:12px;font-size:12px;font-variant-numeric:tabular-nums}
 #photo-mode input {max-width:none;width:100%;min-width:0;margin:0;height:30px;touch-action:pan-y}
@@ -93,13 +80,11 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-mode .round {width:39px}
   .photo-title,#photo-apply {padding:0 10px;font-size:12px;gap:6px}
   .photo-dock {padding:9px;border-radius:15px;bottom:max(12px,env(safe-area-inset-bottom))}
-  .photo-options {gap:5px;margin-bottom:8px}
+  .photo-options {margin-bottom:8px}
   .photo-actions {gap:3px;padding-top:8px}
   .photo-actions button:not(.gold) {flex-direction:column;gap:3px;font-size:11px;min-height:49px}
-  .photo-options button {font-size:clamp(10px,2.95vw,13px)}
   #photo-save {font-size:12px;padding:0 11px;gap:5px}
   #photo-save kbd {display:none}
-  #photo-style img {aspect-ratio:1.45}
   #photo-weather button {height:82px}
   #photo-time>div {gap:4px}
   #photo-time button {height:38px}
@@ -120,21 +105,22 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-mode .round {width:36px}
   .photo-dock {width:min(590px,calc(100% - 20px));bottom:max(8px,env(safe-area-inset-bottom));padding:7px}
   .photo-options {margin-bottom:6px;gap:6px}
-  #photo-style button {flex-direction:row;padding:4px;gap:5px;font-size:12px}
-  #photo-style img {width:38%;aspect-ratio:1.55}
+  #photo-style {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #photo-style button {padding:3px;gap:3px;font-size:11px}
+  #photo-style img {height:31px}
   #photo-weather button {height:43px;flex-direction:row;gap:6px}
   #photo-weather svg {width:19px;height:19px}
   #photo-zoom {min-height:42px}
-  #photo-time>div {grid-template-columns:repeat(8,1fr);gap:3px}
+  #photo-time>div {grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
   #photo-time button {font-size:11px;height:29px}
   .photo-actions {padding-top:6px}
   .photo-actions button,.photo-actions button:not(.gold) {min-height:36px;flex-direction:row}
   #photo-save {font-size:13px;padding:0 12px}
 }
 @media(max-width:560px) and (orientation:landscape) {
-  #photo-style button {flex-direction:column;font-size:11px}
-  #photo-style img {width:90%;height:32px}
+  #photo-style {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #photo-style img {height:28px}
   #photo-weather button {flex-direction:column;height:53px;gap:3px}
-  #photo-time>div {grid-template-columns:repeat(4,1fr)}
+  #photo-time>div {grid-template-columns:repeat(4,minmax(0,1fr))}
   .photo-actions button:not(.gold) {flex-direction:column}
 }

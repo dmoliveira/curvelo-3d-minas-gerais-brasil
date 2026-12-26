@@ -1,0 +1,140 @@
+/* The game and photo pickers share the same choices and selected state. */
+.look-options {display:grid;gap:8px}
+.look-options button,.walk-hour button,.walk-actions button:not(.gold) {
+  border:1px solid #fff3d92e;border-radius:9px;
+  color:var(--paper);background:#ffffff09;min-width:0;
+  font-size:13px;font-weight:650;transition:none
+}
+.look-options button[aria-pressed=true],.walk-hour button[aria-pressed=true] {
+  border-color:var(--gold);color:var(--gold);background:#f3d18418
+}
+.look-options button:hover,.walk-hour button:hover,.walk-actions button:not(.gold):hover {background:#fff2}
+.look-style {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.look-style button {padding:3px 3px 6px;flex-direction:column;gap:5px;font-size:12px}
+.look-style button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--gold)}
+.look-style img {width:100%;height:auto;aspect-ratio:2.15;object-fit:cover;border-radius:6px}
+.look-weather {grid-template-columns:repeat(5,minmax(0,1fr))}
+.look-weather button {height:78px;flex-direction:column;gap:7px}
+.look-weather svg {width:27px;height:27px;stroke-width:1.5}
+.look-weather [data-value=Sol] svg {color:#ffd187}
+.look-weather [data-value=Chuva] svg,.look-weather [data-value=Temporal] svg {color:#9ad4f4}
+@media(max-width:610px) {
+  .look-options {gap:5px}
+  .look-options button {font-size:clamp(10px,2.95vw,13px)}
+  .look-style {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .look-style img {aspect-ratio:1.98}
+}
+
+/* Between the start button and the map, show the current choices directly. */
+#walk-setup {
+  height:clamp(38px,4.65vh,52px);padding:0 4.5%;gap:4px;
+  font-size:clamp(12px,1.55vh,15px);letter-spacing:0;
+  justify-content:space-between;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#walk-setup>span {display:flex;align-items:center;gap:6px}
+#walk-setup>span svg {width:1.22em;height:1.22em}
+#walk-setup>svg {width:1em;height:1em;color:var(--paper)}
+#walk-weather {
+  position:absolute;top:calc(4% + 70px);left:calc(var(--edge) + 212px);
+  height:31px;border-radius:6px;gap:7px;background:#071515b8;
+  font-size:13px;padding:6px 11px;font-weight:650
+}
+#walk-weather svg {width:16px;height:16px;color:var(--gold)}
+#walk-weather:hover {background:#365149}
+@media(max-width:790px) {
+  #walk-weather {top:60px;left:auto;right:168px;height:23px;padding:0 7px}
+  #walk-weather span {display:none}
+}
+@media(max-width:380px) {
+  #walk-setup {font-size:11px;padding:0 3%}
+  #walk-weather {right:12px;top:88px}
+  #scale {width:56vw}
+  #walk-setup>span {gap:4px}
+  #walk-setup>svg {display:none}
+}
+@media(max-height:580px) and (orientation:landscape) {
+  #walk-weather {top:86px;left:calc(var(--edge) + 162px);right:auto;height:23px;font-size:11px}
+  #walk-setup {height:8vh;font-size:clamp(10px,2.9vh,13px);padding:0 3%}
+  #walk-setup>span {gap:4px}
+  #walk-setup>svg {display:none}
+}
+@media(max-height:650px) and (orientation:portrait) {
+  #walk-setup {height:35px}
+}
+
+/* The start screen offers a single panel. During play it sits beside the
+   live view on wide screens, with the current scene visible behind it. */
+dialog:has(#walk-settings) {width:min(692px,95vw);padding:27px 29px;max-height:92dvh}
+dialog:has(#walk-settings) h2 {font-size:clamp(18px,3.5vw,25px);margin:0 35px 21px 0}
+#walk-settings {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.walk-times {grid-template-columns:repeat(4,minmax(0,1fr))}
+.walk-times button {
+  display:grid;grid-template-columns:24px auto;grid-template-rows:auto auto;
+  align-content:center;justify-content:center;column-gap:9px;row-gap:2px;
+  height:68px;font-size:12px;text-align:left
+}
+.walk-times svg {grid-row:span 2;color:var(--gold);width:23px;height:23px}
+.walk-times b {font-size:17px;line-height:1.25;font-variant-numeric:tabular-nums;font-weight:700}
+.walk-times span {grid-column:2}
+.walk-hour,.walk-actions {display:flex;align-items:center;gap:13px}
+.walk-hour button {padding:0 12px;height:38px;white-space:nowrap;gap:6px}
+.walk-hour svg {color:var(--gold);width:16px;height:16px}
+#walk-hour {max-width:none;min-width:0;flex:1;height:34px;margin:0}
+#walk-clock {font-size:16px;font-weight:750;color:var(--gold);font-variant-numeric:tabular-nums}
+.walk-actions {margin-top:5px}
+.walk-actions button {height:46px;flex:1;font-size:15px;min-width:0}
+.walk-actions button.gold {margin:0;flex:1.5}
+.walk-actions svg {width:19px;height:19px}
+.playing:has(dialog[open] #walk-settings) :is(#hud,footer,.utilities) {visibility:hidden}
+.playing dialog:has(#walk-settings)::backdrop {background:#0713112e;backdrop-filter:none}
+@media(min-width:980px) {
+  .playing dialog:has(#walk-settings) {width:min(490px,46vw);margin-right:var(--edge);padding:24px}
+  .playing #walk-settings .look-style {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .playing #walk-settings .look-weather button {font-size:12px;height:65px}
+  .playing .walk-times button {grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;gap:3px;height:84px;font-size:11px}
+  .playing .walk-times svg,.playing .walk-times span {grid-column:1;grid-row:auto}
+}
+@media(max-width:650px) {
+  dialog:has(#walk-settings) {padding:20px 14px}
+  dialog:has(#walk-settings) h2 {margin-bottom:18px}
+  dialog:has(#walk-settings) .close {top:13px;right:12px}
+  #walk-settings {gap:10px}
+  .walk-times {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .walk-times button {height:57px;font-size:12px}
+  .look-weather button {height:66px;font-size:clamp(10px,2.9vw,13px)}
+  .walk-actions {gap:7px}
+  .walk-actions button {font-size:13px;gap:6px}
+  .playing dialog:has(#walk-settings) {margin-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(max-height:510px) and (orientation:landscape) {
+  dialog:has(#walk-settings) {padding:13px 16px;width:min(760px,96vw)}
+  dialog:has(#walk-settings) h2 {font-size:18px;margin-bottom:10px}
+  dialog:has(#walk-settings) .close {top:7px;right:10px}
+  #walk-settings {gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #walk-settings .look-style {grid-column:2;grid-row:1 / span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .look-style img {aspect-ratio:2.35}
+  .look-weather button {height:56px;font-size:11px;gap:4px}
+  .look-weather svg {width:21px;height:21px}
+  .walk-times {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .walk-times button {height:48px;font-size:11px}
+  .walk-times b {font-size:14px}
+  .walk-hour button {height:32px;font-size:12px}
+  .walk-actions {grid-column:1 / -1;margin-top:2px}
+  .walk-actions button {height:37px}
+}
+@media(max-width:360px) {
+  dialog:has(#walk-settings) {padding:16px 10px}
+  #walk-settings {gap:7px}
+  #walk-settings .look-weather button {font-size:10px;gap:5px}
+  .walk-times button {font-size:11px;column-gap:6px;height:53px}
+  .walk-hour {gap:8px}
+  .walk-actions button {font-size:12px}
+}
+@media(max-height:340px) and (orientation:landscape) {
+  #walk-settings {gap:5px}
+  .walk-times button {height:42px}
+  .look-weather button {height:48px;font-size:10px;gap:2px}
+  .look-weather svg {height:17px;width:17px}
+  .walk-actions button {height:34px}
+  #walk-settings .look-style img {height:33px}
+}
