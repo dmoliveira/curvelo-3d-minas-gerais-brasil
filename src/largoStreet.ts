@@ -117,7 +117,6 @@ export function largoStreet(b:Batch,ground:Ground,road:Surface,earth:Surface,det
   for(const side of [-1,1]){
     const from=(u:number)=>milton.world(u,-.079-.033*(u+54)+.14*side)
     stripe(...milton.world(-16.93,-.437+side*.141),...from(-54),.116,yellow,.049)
-    stripe(...from(-54),...from(-167.06),.116,yellow,.049)
   }
   for(let s=20.752;s<32;s+=3.441)
     stripe(...largo.world(s,6.105),...largo.world(s+1.126,6.105),.121,yellow,.051)

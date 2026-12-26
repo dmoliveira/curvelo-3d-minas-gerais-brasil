@@ -22,6 +22,8 @@ import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
+import {inField,fieldView} from './fieldPlan'
+import {milton} from './miltonPlan'
 import {inChapel,somView} from './somPlan'
 import {somLights} from './somChurch'
 import {arenaView,inArena} from './arenaPlan'
@@ -299,7 +301,7 @@ export class Game {
       this.hint(mobile?'Suba a rampa e vire à direita para entrar.':'Suba a rampa com W e entre pela direita com D.',5500)
       return
     }
-    const open=place.name===basilicaEntries[1].name||this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView||place.name===somView.name
+    const open=place.name===basilicaEntries[1].name||this.sites.rooms.some(r=>r.name===place.name)||matrizEntries.some(p=>p.name===place.name)||place===taxiView||place.name===somView.name||place.name===fieldView.name
     this.hint(open?(mobile?'Avance para entrar · Arraste para olhar':'W para entrar · Arraste para olhar · H para controles')
       :(mobile?'Arraste para olhar · Toque em Correr ou Sprint':'Arraste para olhar · H mostra todos os comandos'),3200)
   }
@@ -498,6 +500,11 @@ export class Game {
       return
     }
     const shop=this.era==='Hoje'&&insideEntry(x,z)
+    if(this.era==='Hoje'&&inField(...milton.local(x,z))){
+      el('street').textContent=fieldView.name
+      el('region').textContent=t('Saída pela lateral, perto da trave de cima')
+      return
+    }
     if(this.era==='Hoje'&&inChapel(x,z)){
       el('street').textContent=somView.name
       el('region').textContent=t('Interior aproximado · Saia pelo portão da frente')

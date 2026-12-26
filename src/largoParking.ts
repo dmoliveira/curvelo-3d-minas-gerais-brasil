@@ -1,5 +1,6 @@
 import type {Pair} from './places'
 import type {Solid} from './washPlan.ts'
+import {curbAt,fieldCurb} from './fieldPlan.ts'
 import {milton} from './miltonPlan.ts'
 import {largo,oddKerb} from './largoPlan.ts'
 
@@ -42,8 +43,7 @@ export const driveLine=verge.map(f)
 // the whole mouth of Policena open on the opposite side.
 export const lowerAvenue=[...[
   [-22.227,-1.2],[-48.72,-1.617],[-52.429,-6.263],[-53.199,-9.791],
-  [-60.337,-9.822],[-61.288,-5.712],[-64.188,-4.807],[-84.142,-4.151],
-  [-111.401,-3.217],[-135.138,-2.664],[-169.25,-1.586],[-169.25,8.334]
+  [-60.337,-9.822],...fieldCurb.slice(1,17),[-169.25,curbAt(-169.25)],[-169.25,8.334]
 ].map(p=>milton.world(p[0],p[1])),...driveLine.slice().reverse()].reverse()
 export const truckPlaza=[...driveLine,milton.world(-169.212,8.289),milton.world(-168.945,48.344),
   largo.world(190.735,9.562),largo.world(87.926,8.311),...islandRing.slice(4,9),milton.world(-19.687,6.787)]

@@ -1,3 +1,4 @@
+import {fieldLevel} from './fieldLevels.ts'
 import type {Pair} from './places'
 import type {Use} from './footprints'
 import {frontage,roof} from './survey.ts'
@@ -50,10 +51,10 @@ export const miltonRoofs=[
 // Keep the crossfall small between the kerbs and the run of gates.
 // Relative heights in metres, tied to the grid at the OSM junction.
 export function miltonGrade(x:number,z:number,raw:number,level:number){
-  if(x<339||x>680||z< -1081||z> -738)return raw
+  if(x<339||x>718||z< -1138||z> -738)return raw
   const [u,v]=milton.local(x,z)
   const fade=Math.max(0,(-60-u)/36,(u-43)/48,(v-13)/36,(-24-v)/36)
-  if(fade>=1&&u<18&&(v<15||v>115||u< -137))return raw
+  if(fade>=1&&u<18&&(v<15||v>115||u< -137))return fieldLevel(u,v,raw,level)
   const slope=u< -37?-2.64+.049*(u+37):u< -6?-.284+.076*(u+6):
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
@@ -90,7 +91,7 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
         }
       }
     }
-    return main
+    return fieldLevel(u,v,main,level)
   }
   // Uphill to JK. Door sills stay level across the short driveways.
   // The yard on the far side rises separately toward the avenue.

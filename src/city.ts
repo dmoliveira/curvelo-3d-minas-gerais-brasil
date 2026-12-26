@@ -25,6 +25,7 @@ import {beco,travessa} from './avenueRoads'
 import {roadProfile} from './roads'
 import {skyline} from './skyline'
 import {Meadow} from './meadow'
+import {campo} from './field'
 import {miltonStreet} from './miltonStreet'
 import {homeRise,onMilton} from './miltonWalk'
 import {milton,miltonGrade} from './miltonPlan'
@@ -1078,6 +1079,11 @@ export class City {
     for(const {frame,apron,width} of parishes){
       if(!near(frame.east,frame.south,205))continue
       walk.grid(...frame.world(0,apron/2),width,apron+.2,frame.yaw,-.013,ground)
+    }
+    if(this.era==='Hoje'&&near(...milton.world(-144,-19),234)){
+      const grass=new Surface()
+      campo(b,ground,road,cement,grass,near(...milton.world(-144,-19),156))
+      group.add(grass.mesh(this.m.pitchGrass))
     }
     if(this.era==='Hoje'&&(near(milton.east,milton.south,252)||near(...milton.world(-142,0),236)))
       miltonStreet(b,walls,ground,road,cement,earth,lawn,this.lights,near)

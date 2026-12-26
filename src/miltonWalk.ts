@@ -1,3 +1,4 @@
+import {curbAt,fieldRise,fieldSolids,fenceAt,inField} from './fieldPlan.ts'
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
 import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
 import {endBarriers,endRise,onDaviEnd} from './daviEndPlan.ts'
@@ -63,8 +64,9 @@ export function escapeNewLot(point:Pair):Pair{
 }
 
 export const onMilton=(x:number,z:number)=>{
-  if(x<392||x>635||z< -1086||z> -774)return false
+  if(x<392||x>709||z< -1126||z> -774)return false
   const [u,v]=milton.local(x,z)
+  if(u< -60&&u> -217&&v<9&&v>(u< -92?-88:-14))return true
   if(u>37&&u<82&&v>4&&v<55&&inArena(x,z))return true
   if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
   const [a,c]=davi.local(x,z)
@@ -77,8 +79,9 @@ export const onMilton=(x:number,z:number)=>{
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function homeRise(x:number,z:number){
-  if(x<402||x>608||z< -1086||z> -774)return 0
+  if(x<402||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
+  if(s< -60.294&&t<5.787)return fieldRise(s,t)
   if(s>35&&s<120&&t>2.91&&(t<8.51||s>=37.6&&inArena(x,z)||s>52&&s<62&&t<11.51)){
     if(s<81&&t>4.71&&inArena(x,z))return .07
     const ramp=cap((4.833-Math.abs(s-57.126))/1.137)*cap((t-3.853)/2.076)
@@ -116,6 +119,7 @@ export function homeRise(x:number,z:number){
 export function onMiltonPath(x:number,z:number){
   if(!onMilton(x,z))return false
   const [s,t]=milton.local(x,z)
+  if(s< -61.114&&s> -216.16&&(t<curbAt(s)+.171&&t>fenceAt(s)-.181||inField(s,t)))return true
   if(onClubWalk(s,t)||onIndaiaWalk(x,z,s,t)||onOddWalk(...largo.local(x,z)))return true
   if(s< -21&&t>16){
     const [p,q]=largo.local(x,z)
@@ -140,6 +144,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   parkingSolids(solid)
   churchBarriers(solid)
   endBarriers(solid)
+  fieldSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

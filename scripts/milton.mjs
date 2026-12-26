@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {fieldView,pitch,fieldPoles,curbAt}=await import('/src/fieldPlan.ts')
     const {somView}=await import('/src/somPlan.ts')
     const {largoView}=await import('/src/largoParking.ts')
     const {largo}=await import('/src/largoPlan.ts')
@@ -33,7 +34,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView,somView]){
+    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -125,6 +126,25 @@ try{
     testPath([largo.world(118.14,.316),largo.world(121.842,.162),largo.world(134,.114),
       largo.world(145,.144),largo.world(150,.011),largo.world(168,.017),largo.world(175,.087)])
     testPath([largo.world(148,.202),largo.world(147.846,-1.579),largo.world(148.461,-16.589)])
+    // The upper pedestrian gate stays open. The double gate at the
+    // crossing is closed. Walk across the pitch and under both goals.
+    testPath([fieldView.spawn,fieldView.entry],false)
+    testPath([fieldView.entry,milton.world(-103.99,-9.884),pitch.world(46.459,23.518),
+      pitch.world(24.613,6.199),pitch.world(0,0),pitch.world(-42.731,0)])
+    testPath([pitch.world(0,0),pitch.world(43.12,0)])
+    for(const p of [milton.world(-141.813,-6.864),pitch.world(-40.391,-3.66),milton.world(...fieldPoles[2])])
+      if(clear(p)||!atlas.obstructed(p))fail('Missing field barrier',p)
+    const level=g.city.streetLevel(pitch.east,pitch.south)
+    for(let u=-40;u<=40;u+=4)for(let v=-33;v<=33;v+=3){
+      const p=pitch.world(u,v)
+      if(!atlas.openSpace(p)||Math.abs(g.city.streetLevel(...p)-level)>.01)fail('Uneven campo',p)
+    }
+    const lane=u=>milton.world(u,curbAt(u)-.734)
+    testPath([milton.world(-64.883,-6.254),milton.world(-67.548,-6.159),lane(-87),milton.world(-95.974,-6.398),milton.world(-100.977,-6.349),lane(-105.18),lane(-119.51),lane(-123.84),
+      milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
+      milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),
+      lane(-179.33),milton.world(-184.592,-4.25),lane(-189.841),lane(-203.413)])
+    testPath([milton.world(-91.728,.115),milton.world(-100.479,.316)],false)
     const back=largo.world(111.721,-4.524),front=largo.world(111.721,-19.66)
     testPath([somView.spawn,largo.world(112.275,-.833)],false)
     testPath([somView.entry,back,front,largo.world(107.298,-19.114),largo.world(107.298,-4.929),

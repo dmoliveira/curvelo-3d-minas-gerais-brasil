@@ -1,4 +1,5 @@
 import {Matrix4} from 'three'
+import {fieldPoles,cornerPost} from './fieldPlan'
 import {endStreet} from './daviEnd'
 import {endPoles} from './daviEndPlan'
 import {churchStreet} from './somStreet'
@@ -89,6 +90,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   const detail=near(...milton.world(19,1),154)
   const park=near(...milton.world(-77.5,26),163)
   const north=near(...largo.world(134,3),134)
+  const pitch=near(...milton.world(-144,-19),156)
   homeFront(b,ground,road,cement,detail)
   carWash(b,ground,earth,cement,lawn,detail)
   arenaStreet(b,ground,cement,detail)
@@ -110,9 +112,9 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
       if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
     }
   }
-  if(!detail&&!north&&!park)return
+  if(!detail&&!north&&!park&&!pitch)return
   const poles:[number,number,number][]=[
-    [...milton.world(-66.41,-5.213),milton.yaw+pi/2],
+    [...toWorld(cornerPost),milton.yaw+pi/2],
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
     ...washPoles.map((p,i):[number,number,number]=>[...davi.world(...p),(i>3?milton.yaw+pi:davi.yaw)+pi/2]),
     [...toWorld(clubPole),milton.yaw+pi/2],
@@ -120,9 +122,11 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     [...largo.world(...shopPole),largo.yaw+pi/2],
     [...largo.world(...artPole),largo.yaw+pi/2],
     [...largo.world(...somPole),largo.yaw+pi/2],
-    ...endPoles.map((p):[number,number,number]=>[...largo.world(...p),largo.yaw+pi/2])
+    ...endPoles.map((p):[number,number,number]=>[...largo.world(...p),largo.yaw+pi/2]),
+    ...fieldPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2])
   ]
-  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15]])
+  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15],
+    [0,16],[16,17],[17,18],[18,19],[19,20]])
   const [px,pz]=largo.world(...shopPole)
   b.add('post',0x2861a6,px,ground(px,pz)+1.187,pz,.319,2.387,.319)
   const [tx,tz]=largo.world(...artPole)

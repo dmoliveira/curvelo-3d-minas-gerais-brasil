@@ -9,6 +9,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood,streetWood,splitWood} from './aerialRoots'
+import {wornGrass} from './fieldArt'
 import {pantiles,rainMarks,diamondMesh,cloth} from './miltonArt'
 import {paintWall,paintFlowerbed} from './idososArt'
 import {pottery} from './pottery'
@@ -153,6 +154,7 @@ export async function materials() {
     return ['venue'+id,[quad,lettering(label,6,.72,pale?'#1e4778':'#fffefa',pale?'#fffefa':paint)]]
   })) as Record<`venue${number}`,[T.PlaneGeometry,T.MeshBasicMaterial]>
   const relief=reliefs()
+  let field:T.MeshLambertMaterial|undefined
   const types=Object.assign({
     ...names,
     veterinaria:[quad,lettering('Clínica veterinária',6,.76,'#fff5dd','#ca6036')],
@@ -214,7 +216,8 @@ export async function materials() {
     types.leaf[1].map=active?brush[0]:leaves
     types.ipe[1].map=active?brush[1]:flowers
   }
-  return {types,letters:letteringSheet(),cover,land,illustrate,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+  return {get pitchGrass(){return field??=wornGrass(random(188),turf)},
+    types,letters:letteringSheet(),cover,land,illustrate,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']
