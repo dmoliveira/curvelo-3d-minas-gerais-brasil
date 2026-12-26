@@ -1,3 +1,4 @@
+import {upperLots,upperSolids,upperRise,onUpper,upperPaths} from './diamantePlan.ts'
 import {playRise,playSolids} from './playPlan.ts'
 import {apronSolids,rimRise} from './largoApron.ts'
 import {bridgeRise,bridgeSolids,onBridge,southEnd} from './bridgePlan.ts'
@@ -53,25 +54,26 @@ export const forkApron:Pair[]=[
 ]
 export const forkWalk=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),
   davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587),...homeKerb.map(toWorld).reverse()]
-export const fencedLots=[...indaiaLots,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
+export const fencedLots=[...indaiaLots,...upperLots,...oddLots,contriaLot,gasLot,walledYard,...lastLots,...serviceLots]
+
+function insideRing(ring:Pair[],x:number,z:number){
+  let inside=false
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [a,b]=ring[i],[c,d]=ring[j]
+    if((b>z)!==(d>z)&&x<a+(c-a)*(z-b)/(d-b))inside=!inside
+  }
+  return inside
+}
 
 // When switching back from 1963 a private lot may have appeared
 // around the player. Return to the pavement on that very frontage.
 export function escapeNewLot(point:Pair):Pair{
-  const [x,z]=point
-  for(const {ring,safe} of fencedLots){
-    let inLot=false
-    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-      const [a,b]=ring[i],[c,d]=ring[j]
-      if((b>z)!==(d>z)&&x<a+(c-a)*(z-b)/(d-b))inLot=!inLot
-    }
-    if(inLot)return [...safe]
-  }
+  for(const {ring,safe} of fencedLots)if(insideRing(ring,...point))return [...safe]
   return point
 }
 
 export const onMilton=(x:number,z:number)=>{
-  if(x<392||x>709||z< -1126||z> -774)return false
+  if(x<360||x>709||z< -1126||z> -774)return false
   const [u,v]=milton.local(x,z)
   if(u< -142&&u> -216&&v>7&&v<Math.min(95,(-u-145)*4+79))return true
   if(u< -208&&u> -253&&v> -22&&v<28)return true
@@ -83,7 +85,7 @@ export const onMilton=(x:number,z:number)=>{
   if(a< -12&&a> -81&&c>1&&c<26.81)return true
   if(a< -74&&a> -92&&c>10&&c<50.117||a< -87&&a> -119&&c>8&&c<40)return true
   if(nearLargo(u,v,-a,12.552-c)||a< -116&&a> -203&&c<72&&c> -53)return true
-  if(a>2.76&&a<20&&c>17&&c<74.71)return true
+  if(onUpper(a,c)||a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
 
@@ -102,7 +104,7 @@ function kerbWidth(u:number){
 }
 const offKerb=(gap:number)=>cap(1-gap/.43)
 export function homeRise(x:number,z:number){
-  if(x<402||x>671||z< -1126||z> -774)return 0
+  if(x<360||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
   if(s< -162&&t>46.78)return rimRise(s,t)
   if(s<=southEnd&&t<29&&t> -28)return bridgeRise(s,t)
@@ -127,7 +129,11 @@ export function homeRise(x:number,z:number){
     if(a>13&&a<81&&c<3.54)return oddRise(a,c)
     if(a>27)return parkingRise(a,c,s,t)
   }
-  if(s>2&&t>3)return indaiaRise(x,z,s,t)
+  if(s>2&&t>3){
+    const [a,c]=davi.local(x,z)
+    if(c>=(a<13?65.38:74.511))return upperRise(a,c)
+    return indaiaRise(x,z,s,t)
+  }
   const [u,v]=homes.local(x,z)
   if(u< -52.73||v< -37||v>4.08)return 0
   if(u<=10.95&&v>=-.45){
@@ -164,7 +170,7 @@ export function onMiltonPath(x:number,z:number){
   const [u,v]=homes.local(x,z)
   if(u> -51.98&&u<=10.95&&v>.435&&v<kerbWidth(u))return true
   const [a,c]=davi.local(x,z)
-  return a> -4&&a<86.18&&c>.442&&c<(a<32.81?1.92:daviKerb(a))
+  return onUpper(a,c)&&upperPaths.some(ring=>insideRing(ring,x,z))||a> -4&&a<86.18&&c>.442&&c<(a<32.81?1.92:daviKerb(a))
 }
 
 // Keep the pedestrian strip open behind the trees. These dimensions
@@ -173,6 +179,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   washSolids(solid)
   arenaBarriers(solid)
   indaiaSolids(solid)
+  upperSolids(solid)
   oddSolids(solid)
   parkingSolids(solid)
   churchBarriers(solid)

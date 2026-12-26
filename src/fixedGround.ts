@@ -2,7 +2,7 @@ import {Group} from 'three'
 import {Surface} from './surface.ts'
 import type {Materials} from './kit'
 
-type Area='fork'|'largo'|'policena'|'bridge'|'playground'|'campo'
+type Area='fork'|'diamante'|'largo'|'policena'|'bridge'|'playground'|'campo'
 type Layers=Record<'road'|'cement'|'earth'|'lawn'|'grass',Surface>
 type Finish=Pick<Materials,'tar'|'cement'|'soil'|'grass'|'pitchGrass'>
 

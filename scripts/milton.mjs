@@ -108,6 +108,19 @@ try{
       milton.world(25.475,4.841),davi.world(7.657,20.314),davi.world(7.791,35.881),
       davi.world(7.118,46.386),davi.world(7.134,49.046),davi.world(7.036,61.71),davi.world(7.214,64.92)])
     testPath([davi.world(17.481,27.878),davi.world(17.519,35.53),davi.world(18.715,40.431),davi.world(18.825,72.416)])
+    // Both sides of the climb, around the new diagonal gate, behind
+    // the PARE sign and back down the opposite side by the arena.
+    const {upper,upperLots}=await import('/src/diamantePlan.ts')
+    testPath([[7.214,64.92],[7.427,73.111],[7.31,91.56],[7.17,109.622],
+      [6.866,113.362],[5.614,115.918],[1.464,116.394],[-14.521,116.429]].map(upper))
+    testPath([[18.825,72.416],[18.824,79.83],[18.934,89.635],[18.535,106.803],
+      [18.487,114.523],[19.22,116.134],[19.407,116.614],[20.529,116.603],[20.745,115.617],[21.557,115.524],
+      [23.906,115.625],[46.918,115.537]].map(upper))
+    testPath([[46.461,127.361],[29.663,127.28],[19.335,127.362],[16.354,127.235],
+      [13.556,127.532],[2.871,127.433],[-14.512,127.477]].map(upper))
+    testPath([[13.561,17.479],[13.744,53.176],[13.376,91.61],[12.37,112.099],
+      [12.634,120.773],[10.975,127.334]].map(upper),false)
+    for(const lot of upperLots)if(!clear(lot.safe)||!atlas.openSpace(lot.safe))fail('Diamante recovery',lot.safe)
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -229,7 +242,7 @@ try{
     // era switch. A cached object must not be disposed or left visible.
     const paving=key=>g.city.scenery.getObjectByName('paving-'+key)
     const fork=paving('fork')
-    if(!fork?.children.length)fail('Fork paving absent',g.position)
+    if(!fork?.children.length||!paving('diamante')?.children.length)fail('Fork paving absent',g.position)
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)

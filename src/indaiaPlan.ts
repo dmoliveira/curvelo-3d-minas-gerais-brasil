@@ -52,23 +52,23 @@ export const cornerPavement=[brickKerb[2],...brickKerb.slice(3),davi.world(10.53
   milton.world(34.274,5.863),milton.world(35.278,4.056),milton.world(37.069,3.216),milton.world(31,1.144)]
 
 export const clubSide=[milton.world(34.914,8.857),...eastKerb.map(p=>davi.world(...p)),
-  davi.world(19.811,74.511),davi.world(19.811,35.55),milton.world(41.498,15.415),milton.world(38.333,8.298)]
+  davi.world(19.483,74.511),davi.world(19.483,41.216),davi.world(19.811,35.55),milton.world(41.498,15.415),milton.world(38.333,8.298)]
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function indaiaRise(x:number,z:number,u:number,v:number){
   const [a,c]=davi.local(x,z)
   if(a>14&&a<20&&c>=24&&c<75.5)
-    return .136*cap((a-16.254-cap((c-33.62)/8.167)*1.191)/.716)*cap((c-24)/1.636)*cap((75.5-c)/3.1)
+    return .136*cap((a-16.254-cap((c-33.62)/8.167)*1.191)/.716)*cap((c-24)/1.636)
   if(c>20&&c<66.21&&a>5&&a<10.7){
     const h=.097+.043*cap((c-43.7)/1.718)
-    return h*cap((9.249+.004*(c-20)-a)/.668)*cap((66.21-c)/2.611)
+    return h*cap((9.249+.004*(c-20)-a)/.668)
   }
   return .101*cap((v-3.062)/.614)*cap((u-2.079)/1.003)*cap((27.638-u)/1.389)*cap((20.52-c)/.934)
 }
 export function onIndaiaWalk(x:number,z:number,u:number,v:number){
   if(u>2.74&&u<25.745&&v>3.636&&v<5.279)return true
   const [a,c]=davi.local(x,z)
-  return a>6.76&&a<8.784&&c>19.817&&c<65.32||c>26.79&&c<74.3&&a>16.786+cap((c-33.64)/8.16)*1.19&&a<(c<35.6?18.163:19.37)
+  return a>6.76&&a<8.784&&c>19.817&&c<65.41||c>26.79&&c<74.56&&a>16.786+cap((c-33.64)/8.16)*1.19&&a<(c<35.6?18.163:19.37)
 }
 
 export function indaiaSolids(solid:Solid){

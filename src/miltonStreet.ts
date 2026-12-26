@@ -17,6 +17,8 @@ import {contriaStreet} from './contria'
 import {largoStreet} from './largoStreet'
 import {oddStreet} from './largoYards'
 import {artPole,largo,shopPole,stopPole} from './largoPlan'
+import {diamanteStreet} from './diamanteStreet'
+import {upper,upperStop} from './diamantePlan'
 import {indaiaStreet} from './indaiaStreet'
 import {brickPole} from './indaiaPlan'
 import {arenaStreet} from './arenaStreet'
@@ -119,6 +121,13 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,fixed:FixedGround
     arenaStreet(b,ground,cement,detail)
     indaiaStreet(b,ground,road,cement,earth,lawn,detail)
   })
+  if(near(...davi.world(13.6,101.24),232)){
+    fixed.draw(group,'diamante',({road,cement,lawn})=>{
+      diamanteStreet(b,walls,ground,road,cement,lawn,lights,near(...davi.world(13,101),139))
+    })
+    const [ax,az]=upper(upperStop)
+    stop(b.at(ax,ground(ax,az)+.138,az,davi.yaw+pi+.106))
+  }
   fixed.draw(group,'largo',({road,cement,earth,lawn})=>{
     oddStreet(b,ground,cement,lawn,park)
     largoStreet(b,ground,road,earth,park)

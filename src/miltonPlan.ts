@@ -113,15 +113,23 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
     if(u>hump-1.99&&u<hump+1.99&&v> -8.45&&v<3.39)
       main+=.059*(1+Math.cos((u-hump)*Math.PI/1.99))*Math.min(1,(v+8.45)*1.26,(3.39-v)*1.26)
   }
-  // Indaiá climbs to the palm court. Keep the first return and the
-  // retaining wall distinct from the level indoor pitch beside it.
-  if(a> -8&&a<22&&c>21&&c<93){
-    const blend=Math.max(0,(3-a)/11,(a-15.8)/6.2,(32-c)/11,(c-66)/27)
-    const street=level+1.768+(c-21)*.091+Math.max(0,c-52)*.024+.011*(a-13)
-    main=street+(main-street)*blend*blend*(3-2*blend)
+  // The climb flattens past 20. Lines of sight back from Diamante
+  // place the foot of the stop sign about half a metre below the T.
+  // Blend the two gradients through the corner instead of dropping
+  // an entire side of the road to the level of the indoor court.
+  if(c>21&&c<154&&a> -42&&a<67){
+    const wide=Math.max(0,Math.min(1,(c-78)/30))
+    const blend=Math.max(0,(3-26*wide-a)/(11+8*wide),(a-17.85-30.15*wide)/(6.2+12.8*wide),
+      (32-c)/11,(c-129)/25)
+    if(blend<1){
+      const cross=Math.max(0,Math.min(1,(c-99)/20))
+      const street=level+1.768+(c-21)*.091-Math.max(0,c-52)*.015-Math.max(0,c-71)*.014
+        -Math.max(0,c-94)*.015-Math.max(0,c-121)*.011+(.011+.033*cross)*(a-13)
+      main=street+(main-street)*blend*blend*(3-2*blend)
+    }
   }
   if(c>25.5&&a>15&&a<53){
-    const gateFade=Math.max(0,(19.77-a)/4.1,(a-40.53)/11.3,(35.55-c)/Math.max(3.118,9.54-(a-20)*.334),(c-75)/5.51)
+    const gateFade=Math.max(0,(19.77-a)/(4.1-Math.min(3.824,Math.max(0,c-43)*.163)),(a-40.53)/11.3,(35.55-c)/Math.max(3.118,9.54-(a-20)*.334),(c-74.616)/2.784)
     if(gateFade<1){
       const pitch=level+4.369
       main=pitch+(main-pitch)*gateFade*gateFade*(3-2*gateFade)
