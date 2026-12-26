@@ -220,12 +220,21 @@ export async function materials() {
   const roof=tile.clone()
   roof.side=T.DoubleSide
   roof.vertexColors=true
-  function illustrate(active:boolean){
-    types.leaf[1].map=active?brush[0]:leaves
-    types.ipe[1].map=active?brush[1]:flowers
+  function finish(style:string){
+    const painted=style==='Aquarela',real=style==='Realista'
+    types.leaf[1].map=painted?brush[0]:leaves
+    types.ipe[1].map=painted?brush[1]:flowers
+    // Let grazing light pick out the plaster, roof tiles and paving joints.
+    plaster.normalScale.setScalar(real?.61:.32)
+    stucco.normalScale.setScalar(real?.29:.14)
+    stucco.aoMapIntensity=real?.5:.296
+    roof.normalScale.setScalar(real?1.28:1)
+    tar.normalScale.setScalar(real?1.04:.76)
+    panes.material.roughness=real?.19:.135
+    panes.material.metalness=real?.31:.43
   }
   return {get pitchGrass(){return field??=wornGrass(random(188),turf)},
-    types,letters:letteringSheet(),cover,land,illustrate,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
+    types,letters:letteringSheet(),cover,land,finish,concrete,cement,stone,yards:gardenFloor(stone,turf,cover,land),paving,pavers,plaza,table:redPavers(pavers),hex:hexBlocks(paving),sky,tar,rain,panes,lamp,glass,roof,grass,water,waterTime,pool,soil}
 }
 export type Materials=Awaited<ReturnType<typeof materials>>
 export type Part=keyof Materials['types']

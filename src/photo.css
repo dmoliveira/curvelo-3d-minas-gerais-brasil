@@ -60,8 +60,8 @@ body.photographing :is(.utilities,footer) {display:none}
 }
 .photo-options button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#f3d18418}
 .photo-options button:hover,.photo-actions button:not(.gold):hover {background:#fff2}
-#photo-style {grid-template-columns:repeat(4,minmax(0,1fr))}
-#photo-style button {padding:3px 3px 6px;flex-direction:column;gap:5px}
+#photo-style {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#photo-style button {padding:3px 3px 6px;flex-direction:column;gap:5px;font-size:12px}
 #photo-style button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--gold)}
 #photo-style img {width:100%;height:auto;aspect-ratio:2.15;object-fit:cover;border-radius:6px}
 #photo-weather {grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -100,7 +100,8 @@ body.photographing :is(.utilities,footer) {display:none}
   .photo-options button {font-size:clamp(10px,2.95vw,13px)}
   #photo-save {font-size:12px;padding:0 11px;gap:5px}
   #photo-save kbd {display:none}
-  #photo-style img {aspect-ratio:1.45}
+  #photo-style {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #photo-style img {aspect-ratio:1.98}
   #photo-weather button {height:82px}
   #photo-time>div {gap:4px}
   #photo-time button {height:38px}
@@ -121,8 +122,9 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-mode .round {width:36px}
   .photo-dock {width:min(590px,calc(100% - 20px));bottom:max(8px,env(safe-area-inset-bottom));padding:7px}
   .photo-options {margin-bottom:6px;gap:6px}
-  #photo-style button {flex-direction:row;padding:4px;gap:5px;font-size:12px}
-  #photo-style img {width:38%;aspect-ratio:1.55}
+  #photo-style {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #photo-style button {padding:3px;gap:3px;font-size:11px}
+  #photo-style img {height:31px}
   #photo-weather button {height:43px;flex-direction:row;gap:6px}
   #photo-weather svg {width:19px;height:19px}
   #photo-zoom {min-height:42px}
@@ -133,8 +135,8 @@ body.photographing :is(.utilities,footer) {display:none}
   #photo-save {font-size:13px;padding:0 12px}
 }
 @media(max-width:560px) and (orientation:landscape) {
-  #photo-style button {flex-direction:column;font-size:11px}
-  #photo-style img {width:90%;height:32px}
+  #photo-style {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #photo-style img {height:28px}
   #photo-weather button {flex-direction:column;height:53px;gap:3px}
   #photo-time>div {grid-template-columns:repeat(4,minmax(0,1fr))}
   .photo-actions button:not(.gold) {flex-direction:column}

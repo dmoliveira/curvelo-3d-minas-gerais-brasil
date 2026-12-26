@@ -219,14 +219,17 @@ export class Game {
     this.lightDirection.copy(key)
     this.scene.environmentRotation.y=Math.atan2(-sun.x,-sun.z)
     this.scene.environmentIntensity=.128+day*(storm?.14:wet?.36:.37-.1*cloud)
-    const painted=look.style==='Aquarela'
-    this.m.illustrate(painted)
+    const painted=look.style==='Aquarela',real=look.style==='Realista'
+    this.m.finish(look.style)
+    u.realistic.value=Number(real)
+    this.sun.shadow.radius=real?1.65+cloud*4.2:3.05
     this.sky.intensity=.435+day*(storm?.39:wet?.78:.49+.38*cloud)
     this.sky.color.set(0x8ba6f8).lerp(new T.Color(0xe5efff),day)
-    this.sky.groundColor.set(painted?0xffc7a1:0xffd9af)
+    this.sky.groundColor.set(painted?0xffc7a1:real?0xdac7ad:0xffd9af)
     if(painted)this.sky.color.lerp(new T.Color(0x91c9ff),.56)
+    if(real)this.sky.color.lerp(new T.Color(0xa6c9ef),.38*day)
     const direct=storm?.18:wet?.84:(3.42+high*1.05)*(1-cloud)
-    this.sun.intensity=(.56+moonlight*.52)*night*(1-.74*cloud)+day*direct
+    this.sun.intensity=(.56+moonlight*.52)*night*(1-.74*cloud)+day*direct*(real?1.14:1)
     this.sun.color.copy(sunColor)
     for(const glass of ['lancet','ruby','sapphire'] as const)this.m.types[glass][1].color.setScalar(.19+day*1.5)
     this.m.lamp.emissiveIntensity=.36+night*5
@@ -242,7 +245,7 @@ export class Game {
     const haze=new T.Color(mist?0x35485e:0x182843).lerp(clear.lerp(overcast,cloud),day)
     u.haze.value.copy(haze)
     this.scene.fog=new T.FogExp2(haze,fog+.00209*night*(1-cloud))
-    this.renderer.toneMappingExposure=1.02+night*.16
+    this.renderer.toneMappingExposure=real?1.08+night*.18:1.02+night*.16
     const size=prefs.quality==='Leve'?1024:2048
     if(this.sun.shadow.mapSize.x!==size) {
       this.sun.shadow.map?.dispose()

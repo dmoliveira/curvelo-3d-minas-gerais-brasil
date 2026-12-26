@@ -27,7 +27,7 @@ export function lighting(now:Date,choice:string) {
 export function skyDome(texture:T.Texture) {
   const uniforms={
     sky:{value:texture},haze:{value:new T.Color()},solar:{value:new T.Vector3()},moon:{value:new T.Vector3()},
-    daylight:{value:1},cover:{value:0},mist:{value:0},storm:{value:0},high:{value:1},litMoon:{value:0}
+    daylight:{value:1},cover:{value:0},mist:{value:0},storm:{value:0},high:{value:1},litMoon:{value:0},realistic:{value:0}
   }
   const material=new T.ShaderMaterial({
     uniforms,side:T.BackSide,depthWrite:false,
@@ -39,7 +39,15 @@ export function skyDome(texture:T.Texture) {
     fragmentShader:`varying vec3 ray;
       uniform sampler2D sky;
       uniform vec3 solar,moon,haze;
-      uniform float daylight,high,cover,mist,storm,litMoon;
+      uniform float daylight,high,cover,mist,storm,litMoon,realistic;
+      float starlight(vec2 uv){
+        vec2 grid=uv*vec2(224.,64.);
+        vec3 seed=fract(floor(grid).xyx*vec3(.1031,.11369,.13787));
+        seed+=dot(seed,seed.yzx+19.19);
+        vec3 star=fract((seed.xxy+seed.yzz)*seed.zyx);
+        float distance=length(fract(grid)-(.15+.7*star.xy));
+        return (1.-smoothstep(.006,.056,distance))*smoothstep(.978,.999,star.z);
+      }
       void main(){
         vec3 v=normalize(ray);
         float a=atan(v.z,v.x)-atan(solar.z,solar.x);
@@ -56,7 +64,18 @@ export function skyDome(texture:T.Texture) {
         vec3 afternoon=clouds*mix(warm,vec3(1.),smoothstep(.06,.55,v.y));
         afternoon+=warm*(.47*pow(max(0.,r),16.)+.037/max(.006,sunDistance));
         afternoon+=warm*6.*(1.-smoothstep(.007,.011,sunDistance));
+        if(realistic>.5){
+          // Low-angle light scatters through more air than the zenith.
+          float horizon=exp(-max(0.,v.y)*5.5);
+          vec3 scatter=mix(vec3(.84,.41,.19),vec3(.48,.63,.76),high);
+          afternoon=mix(afternoon,scatter,horizon*.37);
+          afternoon+=warm*(.19*pow(max(0.,r),48.)+.014/max(.006,sunDistance));
+        }
         vec3 night=clouds*.023+vec3(.003,.008,.025);
+        if(daylight<.25&&cover<.7){
+          vec2 skyPos=vec2(fract(a/6.2831853),asin(clamp(v.y,-1.,1.))/1.5708);
+          night+=vec3(.75,.86,1.)*starlight(skyPos)*smoothstep(.08,.4,v.y)*(1.-.7*litMoon);
+        }
         float m=length(v-moon);
         night+=vec3(.6,.75,1.)*litMoon*(.003/max(.006,m)+2.*(1.-smoothstep(.009,.012,m)));
         vec3 color=mix(night,afternoon,daylight);
