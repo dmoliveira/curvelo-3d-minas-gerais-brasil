@@ -1,3 +1,4 @@
+import {playView} from './playPlan.ts'
 import {fieldView} from './fieldPlan.ts'
 import {somView} from './somPlan.ts'
 import {largoView} from './largoParking.ts'
@@ -564,7 +565,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,...basilicaEntries,
-    ...(modern?[taxiView,...gardenViews,...plazaViews,...miltonViews,arenaView,largoView,somView,fieldView]:[]),
+    ...(modern?[taxiView,...gardenViews,...plazaViews,...miltonViews,arenaView,largoView,somView,fieldView,playView]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({

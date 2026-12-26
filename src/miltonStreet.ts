@@ -1,4 +1,5 @@
 import {Matrix4} from 'three'
+import {playground} from './playground'
 import {parkingBays} from './largoBays'
 import {apronPoles,exitStop} from './largoApron'
 import {bridgePole} from './bridgePlan'
@@ -101,6 +102,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   const bays=near(...milton.world(-158,38),151)
   if(near(...milton.world(-158,38),234)){
     parkingBays(b,ground,road,cement,bays)
+    playground(b,ground,cement,earth,near(...milton.world(-190.21,15.24),117))
     const [x,z]=toWorld(exitStop)
     stop(b.at(x,ground(x,z)+.042,z,milton.yaw-.071))
   }
@@ -147,7 +149,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     ...apronPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw])
   ]
   powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15],
-    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22],[22,23],[20,24],[15,25],[25,26],[26,27],[27,28],[28,19]])
+    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22],[22,23],[20,24],[15,25],[25,26],[26,27],[28,19]])
   const [ax,az]=toWorld(policenaPosts[0])
   stop(b.at(ax,ground(ax,az),az,milton.yaw+pi).at(0,0,.159),true)
   const [px,pz]=largo.world(...shopPole)

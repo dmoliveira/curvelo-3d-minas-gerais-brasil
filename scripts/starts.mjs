@@ -81,6 +81,7 @@ try{
     await press('#mini')
     await ready()
     for(const [name,actual,street=false] of [
+      ['Parquinho de Santa Cruz','Parquinho do Largo'],['Outdoor gym','Parquinho do Largo'],['Gimnasio al aire libre','Parquinho do Largo'],
       ['Campo dos Romeiros','Campo Santa Cruz'],['Santa Cruz football field','Campo Santa Cruz'],['Cancha Santa Cruz','Campo Santa Cruz'],
       ['Som do Céu','Igreja Quadrangular Som do Céu'],['Davi Pereira da Silva, 215','Igreja Quadrangular Som do Céu'],
       ['Largo de Santa Cruz','Largo Padre Renato Van Gessel'],['Van Gessel','Largo Padre Renato Van Gessel'],

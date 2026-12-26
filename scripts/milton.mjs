@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {play,playView,equipment}=await import('/src/playPlan.ts')
     const {longBay,bankEdge,apronPoles,cones}=await import('/src/largoApron.ts')
     const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
     const {fieldView,pitch,fieldPoles,curbAt}=await import('/src/fieldPlan.ts')
@@ -36,7 +37,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView]){
+    for(const view of [...miltonViews,arenaView,largoView,somView,fieldView,playView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -154,6 +155,16 @@ try{
       milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
       milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),
       lane(-179.33),milton.world(-184.592,-4.25),lane(-189.841),lane(-203.413)])
+    // The playground is open on all four sides. Walk in from the
+    // parking lane, go around the spiral and come out along the swings.
+    testPath([[-214.48,8.13],[-208.22,8.609],[-200.628,8.522],[-193.414,8.894],
+      [-189.86,9.806],[-187.069,9.294],[-182.007,8.983],[-180.507,9.618],
+      [-180.239,14.499],[-179.033,16.234]].map(p=>milton.world(...p)))
+    testPath([playView.spawn,playView.entry,play.world(-1.472,3.813),
+      play.world(-4.151,3.735),play.world(-4.117,9.564),play.world(-13.839,9.571),
+      play.world(-13.912,5.416)])
+    testPath([play.world(-1.473,3.813),play.world(-1.444,.646),play.world(-14.236,.606)])
+    for(const [s,d] of equipment)if(clear(milton.world(s,d)))fail('Exercise machine',milton.world(s,d))
     // Turn from Davi into the same open forecourt as the zebra crossing.
     // Cross the wall's former position and follow both sides of the bays.
     testPath([milton.world(-154.37,68.586),milton.world(-156.559,69.138)],false)

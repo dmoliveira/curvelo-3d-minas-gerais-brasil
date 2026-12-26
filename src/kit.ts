@@ -9,6 +9,7 @@ import {fabric} from './tent'
 import {caboclaStripes} from './felicioStores'
 import {balconySlab} from './dinizTower'
 import {rootWood,streetWood,splitWood} from './aerialRoots'
+import {playParts} from './playArt'
 import {wornGrass} from './fieldArt'
 import {pantiles,rainMarks,diamondMesh,cloth} from './miltonArt'
 import {paintWall,paintFlowerbed} from './idososArt'
@@ -174,7 +175,7 @@ export async function materials() {
     pot:[pottery(),flat],bell:[bellGeometry(),metal],habit:[habit(),flat],
     fronton:[relief.fronton,flat],ogive:[relief.arch,flat],ramp:[relief.rise,flat],crown:[relief.crown,metal],
     curl:[relief.curl,flat],architrave:[relief.architrave,flat],
-    ...decor(),...basilicaArt(),
+    ...decor(),...basilicaArt(),...playParts(random(172)),
     wood:[cube,wood],marble:[cube,marble],terracotta:[cube,terracotta],
     ...coachwork(),
     brick:[cube,brick],azulejo:[cube,azulejo()],lozenge:[cube,azulejo(true)],fieldstone:[cube,fieldstone()],flagstone:[cube,fieldstone(true)],

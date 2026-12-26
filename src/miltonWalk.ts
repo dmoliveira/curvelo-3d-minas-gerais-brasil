@@ -1,3 +1,4 @@
+import {playRise,playSolids} from './playPlan.ts'
 import {apronSolids,rimRise} from './largoApron.ts'
 import {bridgeRise,bridgeSolids,onBridge,southEnd} from './bridgePlan.ts'
 import {lastLots} from './policenaLots.ts'
@@ -90,6 +91,7 @@ export function homeRise(x:number,z:number){
   const [s,t]=milton.local(x,z)
   if(s< -162&&t>46.78)return rimRise(s,t)
   if(s<=southEnd&&t<29&&t> -28)return bridgeRise(s,t)
+  if(s< -178.22&&s>southEnd&&t>6&&t<27.8)return playRise(x,z,s,t)
   if(s> -65&&s< -49.641&&t< -8.076&&t> -93){
     if(s>=-60.294||t< -10.776)return policenaRise(s,t)
     const k=cap((-8.141-t)/2.635)
@@ -163,6 +165,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   fieldSolids(solid)
   bridgeSolids(solid)
   apronSolids(solid)
+  playSolids(solid)
   policenaSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)

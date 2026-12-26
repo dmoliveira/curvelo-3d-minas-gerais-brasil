@@ -5,6 +5,7 @@ import * as T from 'three'
 // of the panel is set in metres by the individual frontage.
 const lines=[
   'ARENA FILHO DO VENTO','ARENA','ESCOLA','SESI','Educação','para a vida','CURVELO 3D','MINAS GERAIS','LAVA RÁPIDO','PÉ DE CANA','Bandeirantes','Santa Cruz','Praça Santa Rita',
+  'ACADEMIA AO AR LIVRE',
   '48','57','55 G','77','87','DEPARTAMENTO','FISCALIZAÇÃO',
   '94','130','166','66','56','44','137','149','REAL','AUTOMOTIVO','LANTERNAGEM E PINTURA EM GERAL',
   'QUADRANGULAR','Som do Céu','215','193','Central Gás','NACIONALGÁS',

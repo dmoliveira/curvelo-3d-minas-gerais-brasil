@@ -16,6 +16,11 @@ export function fieldLevel(s:number,d:number,height:number,origin:number){
     const apron=origin-2.867-.0064*(s+160)+.0023*(Math.min(24,d)-9)
     if(fade<1)height=apron+(height-apron)*fade*fade*(3-2*fade)
   }
+  if(s< -176&&s> -203&&d>10&&d<32){
+    const fade=Math.max(0,(s+180.79)/4.79,(-197.18-s)/5.82,(d-26.83)/5.17,(14.894-d)/4.894)
+    const pad=origin-2.633
+    height=pad+(height-pad)*fade*fade*(3-2*fade)
+  }
   if(d>32)return height
   const u=s-halfway,v=d-midfield
   const along=u*cos-v*sin,across=u*sin+v*cos
