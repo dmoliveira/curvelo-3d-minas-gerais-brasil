@@ -1,3 +1,4 @@
+import {arenaView} from './arenaPlan.ts'
 import {miltonViews} from './miltonPlan.ts'
 import {frontage} from './survey.ts'
 import {inCourtyard,northCurb,northPath,shelter,lotCorner,jkGarage,frontPath,jkSouth,gateCurb,jobSite,inVerandas} from './jkPlan.ts'
@@ -560,7 +561,7 @@ export const avenueStops=[
 export function localSights(atlas:Streets,modern:boolean):(Viewpoint & {at:Pair,square:string})[]{
   return [
     ...matrizEntries,...basilicaEntries,
-    ...(modern?[taxiView,...gardenViews,...plazaViews,...miltonViews]:[]),
+    ...(modern?[taxiView,...gardenViews,...plazaViews,...miltonViews,arenaView]:[]),
     {name:coretoName,square:'Praça Tiradentes',at:coretoCentre,look:coretoCentre,entry:coretoFrame.world(0,6.75),spawn:coretoFrame.world(0,16.7),pitch:.11},
     {name:'Fonte Luminosa · Leque',square:'Praça Benedito Valadares',at:fountainCentre,look:fountainCentre,entry:[48,fountainCentre[1]],spawn:[53,-4.8],pitch:.018},
     ...stationRooms.map(({name,x})=>({

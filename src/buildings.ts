@@ -1,3 +1,6 @@
+import {arenaPitch} from './arenaPitch'
+import {arenaId} from './arenaPlan'
+import {clubhouse} from './arenaClub'
 import {workshop,goldenGarage,roseVeranda,blueBalcony} from './daviHouses'
 import {cementHouse,endHouse,ochreHouse,gardenHouse} from './miltonHouses'
 import {avenue130,forkHouse} from './miltonCorner'
@@ -273,7 +276,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 const sideHouses=new Map([
   [10024,avenue130],[13118,forkHouse],[6179,gardenHouse],[-19941,ochreHouse],
   [-5861,cementHouse],[5256,endHouse],
-  [14371,workshop],[484,goldenGarage],[9661,roseVeranda],[5876,blueBalcony]
+  [14371,workshop],[484,goldenGarage],[9661,roseVeranda],[5876,blueBalcony],[399,clubhouse]
 ])
 
 // Use one shell for the map, collision edges, pitched eaves and street bays.
@@ -286,6 +289,11 @@ export function building(batch:Batch,barriers:Walls,tiles:Roofs,slabs:Roofs,reco
   }
   const [x,z,id,,,fronts]=record
   const points=outline(record),seed=Math.abs(id)
+  // The pitch is open. Its fence and goals have their own barriers.
+  if(modern&&id===arenaId){
+    arenaPitch(batch,ground,distance<105)
+    return
+  }
   const house=sideHouses.get(id)
   if(modern&&(house||id===15544||id===6722||id===14987||id===9570||id===10379||id===16927||id===-472||id===495)){
     for(let i=0;i<points.length;i++){

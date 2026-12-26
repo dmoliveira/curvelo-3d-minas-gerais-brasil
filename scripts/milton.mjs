@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {arena,arenaView}=await import('/src/arenaPlan.ts')
     const {homeSolids}=await import('/src/miltonWalk.ts')
     const {cartography}=await import('/src/cartography.ts')
     const {localSights}=await import('/src/placement.ts')
@@ -29,7 +30,7 @@ try{
     const clear=p=>!g.walls.blocked(...p)&&!g.city.walls.blocked(...p)&&!atlas.obstructed(p)
     const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v)
     const past=localSights(g.city.atlas,false)
-    for(const view of miltonViews){
+    for(const view of [...miltonViews,arenaView]){
       if(past.some(v=>v.name===view.name))fail('Modern destination in 1963',view.entry)
       const item=g.sights.find(s=>s.name===view.name)
       if(!item)fail('Missing arrival '+view.name,view.spawn)
@@ -94,6 +95,17 @@ try{
     // edge is fenced even where the yard looks open from the road.
     testPath([[49,6],[49,13.42],[54.5,14.22],[63.28,14.575],[70.288,19.279],
       [81.49,20.736],[88.23,24.218],[94.274,25.131],[100.17,24.11]].map(p=>davi.world(...p)),false)
+    testPath([milton.world(38.3,4.075),arenaView.entry,arena.world(-6.21,18.251),
+      arena.world(-6.21,12.952),arena.world(0,0),arena.world(4.279,-16.588)])
+    // A roof with an open court accepts a map pin and the era switch
+    // brings us back to the pavement before the old enclosed shell appears.
+    const centre=arena.world(0,0)
+    g.travel({...arenaView,spawn:centre,custom:true})
+    if(dist(g.position,centre)>.001)fail('Map missed the covered court',g.position)
+    g.switchEra()
+    if(!atlas.obstructed(centre)||!clear(g.position)||dist(g.position,arenaView.entry)>.01)fail('1963 roof at switch',g.position)
+    g.switchEra()
+    if(atlas.obstructed(centre)||!clear(g.position))fail('Reopened pitch',g.position)
     return {samples,legs}
   })
   assert.deepEqual(errors,[])

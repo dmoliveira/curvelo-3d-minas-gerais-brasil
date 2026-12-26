@@ -7,6 +7,7 @@ import {frontage,roof} from './survey.ts'
 // negative offsets. These metres describe the street, not parcel titles.
 export const milton=frontage([507.9,-886.45],[480.25,-836.89],0,0)
 export const towardField=-56.75
+export const hump=75.89
 export const wallLine=(u:number)=>-9.69-u*.04
 export const homes=frontage(milton.world(0,wallLine(0)),milton.world(1,wallLine(1)),0,0)
 const bend:Pair=[10.95,-10.22]
@@ -67,6 +68,15 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
   if(edge<1){
     const uphill=level+1.949+(u-38)*.0745-.027*Math.max(0,u-85)+.013*v
     main=uphill+(main-uphill)*edge*edge*(3-2*edge)
+    if(u>hump-1.99&&u<hump+1.99&&v> -8.45&&v<3.39)
+      main+=.059*(1+Math.cos((u-hump)*Math.PI/1.99))*Math.min(1,(v+8.45)*1.26,(3.39-v)*1.26)
+  }
+  if(c>25.5&&a>15&&a<53){
+    const gateFade=Math.max(0,(19.77-a)/4.1,(a-40.53)/11.3,(35.55-c)/Math.max(3.118,9.54-(a-20)*.334),(c-75)/5.51)
+    if(gateFade<1){
+      const pitch=level+4.369
+      main=pitch+(main-pitch)*gateFade*gateFade*(3-2*gateFade)
+    }
   }
   const f=Math.max(0,(31-a)/14,(a-91)/25,(c-12)/24,(-4-c)/19)
   if(f>=1)return main

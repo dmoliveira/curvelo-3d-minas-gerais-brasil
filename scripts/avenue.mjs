@@ -76,6 +76,7 @@ try{
     ['jardim-da-sete-de-setembro','Jardim da Sete de Setembro'],
     ['casa-das-grades-da-jk','Casa das grades da JK'],
     ['santa-cruz-esquina-das-tres-arvores','Santa Cruz · Esquina das três árvores'],
+    ['arena-filho-do-vento','Arena Filho do Vento'],
     ['milton-joaquim-diniz-130','Milton Joaquim Diniz, 130'],
     ['sacadas-do-123','Sacadas do 123'],
     ['travessia-da-avenida-jk','Travessia da Avenida JK'],

@@ -1,4 +1,5 @@
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
+import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
 import {washSolids} from './washPlan.ts'
 import type {Pair} from './places'
 
@@ -32,6 +33,7 @@ export const homeKerb:Pair[]=[
 export const onMilton=(x:number,z:number)=>{
   if(x<392||x>635||z< -1010||z> -774)return false
   const [u,v]=milton.local(x,z)
+  if(u>37&&u<82&&v>4&&v<55&&inArena(x,z))return true
   if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
   const [a,c]=davi.local(x,z)
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
@@ -39,7 +41,15 @@ export const onMilton=(x:number,z:number)=>{
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function homeRise(x:number,z:number){
-  if(x<448||x>589||z< -955||z> -780)return 0
+  if(x<402||x>589||z< -955||z> -774)return 0
+  const [s,t]=milton.local(x,z)
+  if(s>35&&s<120&&t>2.91){
+    if(s<81&&t>4.71&&inArena(x,z))return .07
+    if(s<37.6&&t>8.51)return 0
+    const ramp=cap((4.833-Math.abs(s-57.126))/1.137)*cap((t-3.853)/2.076)
+    return cap((t-2.956)/.552)*cap((s-35)/1.744)*cap((119.56-s)/2.733)*
+      cap((s>52&&s<62?11.5-t:6.493-t)/1.107)*(.142-.074*ramp)
+  }
   const [u,v]=homes.local(x,z)
   if(u< -52.73||v< -37||v>3.793)return 0
   if(u<=10.95&&v>=-.45){
@@ -61,6 +71,9 @@ export function homeRise(x:number,z:number){
 
 export function onMiltonPath(x:number,z:number){
   if(!onMilton(x,z))return false
+  if(onClubWalk(...milton.local(x,z)))return true
+  const [l,r]=arena.local(x,z)
+  if(inArena(x,z)||l>frontGap[0]-1&&l<frontGap[1]+2.2&&r>19&&r<24.3)return true
   const [u,v]=homes.local(x,z)
   if(u> -51.98&&u<=10.95&&v>.435&&v<Math.min(3.14,3.41+.018*u,5.461-.327*u))return true
   const [a,c]=davi.local(x,z)
@@ -71,6 +84,7 @@ export function onMiltonPath(x:number,z:number){
 // also drive map hit testing, camera arrivals and the parked car bounds.
 export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number)=>void){
   washSolids(solid)
+  arenaBarriers(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

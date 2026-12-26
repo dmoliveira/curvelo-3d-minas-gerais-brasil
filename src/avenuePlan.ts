@@ -1,4 +1,5 @@
 import {roof} from './survey.ts'
+import {arenaRoofs} from './arenaPlan.ts'
 import {miltonRoofs} from './miltonPlan.ts'
 import type {Blocks} from './places'
 
@@ -6,7 +7,7 @@ import type {Blocks} from './places'
 // and near/distant meshes. Coordinates in this file are east/south metres.
 // Keep the original imported records and their source IDs available to QA.
 export const avenueRoofs=[
-  ...miltonRoofs,
+  ...miltonRoofs,...arenaRoofs,
   // The two low shutters at 117 occupy the missing west strip of MS 495
   // and OB 472. The three-storey block stops at a steel fence, leaving the
   // small tile roof behind it set back from the pavement.

@@ -22,6 +22,7 @@ import {lighting,skyDome} from './daylight'
 import {Minimap} from './minimap'
 import {underSportsRoof} from './sports'
 import {onLanding} from './basilicaPlan'
+import {arenaView,inArena} from './arenaPlan'
 import {plazaViews,outsideGate,basilicaEntries,basilicaFrame,avenueStops,taxiView,taxiBooth,inBooth,matrizFrame,matrizEntries,cinemaFrame,cinemaScale,stationFrame,stationEnds,localSights} from './placement'
 import {blocks,distance,places,prefs,streets,type Blocks,type Pair,type Streets,type Waypoint,type Viewpoint} from './places'
 
@@ -141,6 +142,7 @@ export class Game {
       this.destination={name:previous.square,entry:previous.entry}
     const shop=!present&&insideEntry(...this.position)
     if(shop)this.position=shop.frame.world(0,1.49)
+    if(!present&&inArena(...this.position))this.position=[...arenaView.entry]
     if(!present&&inBooth(...this.position))this.position=taxiBooth.world(0,1.917)
     if(!present&&this.sites.coaches.blocked(...this.position)){
       this.position=stationFrame.world(stationFrame.local(...this.position)[0],-8.5)
