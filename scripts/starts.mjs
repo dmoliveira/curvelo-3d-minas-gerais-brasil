@@ -85,6 +85,8 @@ try{
       ['Santa Cruz daycare','Creche Municipal Irany Augusta Menezes'],['Guardería Santa Cruz','Creche Municipal Irany Augusta Menezes'],
       ['Parquinho de Santa Cruz','Parquinho do Largo'],['Outdoor gym','Parquinho do Largo'],['Gimnasio al aire libre','Parquinho do Largo'],
       ['Campo dos Romeiros','Campo Santa Cruz'],['Santa Cruz football field','Campo Santa Cruz'],['Cancha Santa Cruz','Campo Santa Cruz'],
+      ['Rua Dr. Márcio de Carvalho Lopes','Rua Doutor Márcio de Carvalho Lopes',true],
+      ['Rua Contria','Rua Contria',true],['Rua Davi Siqueira','Rua Davi Pereira da Silva',true],
       ['Som do Céu','Igreja Quadrangular Som do Céu'],['Davi Pereira da Silva, 215','Igreja Quadrangular Som do Céu'],
       ['Largo de Santa Cruz','Largo Padre Renato Van Gessel'],['Van Gessel','Largo Padre Renato Van Gessel'],
       ['Arena Santa Cruz','Arena Filho do Vento'],['Milton Joaquim Diniz, 89','Arena Filho do Vento'],

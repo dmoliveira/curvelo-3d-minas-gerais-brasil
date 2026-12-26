@@ -2,7 +2,7 @@ import {belfry,halfNave,westEnd} from '../src/basilicaPlan.ts'
 import {piercedGable} from '../src/decor.ts'
 import {avenueStops,sharedShops,squareShops,streetFrame} from '../src/placement.ts'
 import {Mesh,Raycaster,Vector3} from 'three'
-import {alley,avenueRoads,barata,levindo,raimunda,travessa,viriato} from '../src/avenueRoads.ts'
+import {alley,avenueRoads,barata,levindo,marcio,raimunda,travessa,viriato} from '../src/avenueRoads.ts'
 import {avenuePlan,avenueRoofs} from '../src/avenuePlan.ts'
 import {sitesByRoof,visits} from '../src/venues.ts'
 import assert from 'node:assert/strict'
@@ -72,6 +72,14 @@ assert.equal(clearing[4],'unpaved')
 assert.deepEqual(clearing[1][0],diamante.at(-2))
 assert.deepEqual(east[0],diamante[1])
 assert.deepEqual(west.at(-1),diamante[2])
+const gardenSide=updated.roads.find(row=>row[3]==='w342203730')
+const deadEnd=updated.roads.find(row=>row[3]==='w342203746')
+const daviStreet=updated.roads.find(row=>row[3]==='w342203749')
+assert.equal(gardenSide[2],'Rua Contria')
+assert.equal(deadEnd[2],marcio)
+assert.deepEqual(gardenSide[1][0],diamante[3])
+assert.deepEqual(deadEnd[1].at(-1),diamante[4])
+assert.deepEqual(gardenSide[1].at(-1),daviStreet[1][4])
 assert(!updated.roads.some(row=>row[3]==='w901852033'))
 assert(streets.roads.some(row=>row[3]==='w901852033'))
 const [inbound,outbound,diagonal]=['w261080653','w261080652','w261081386']
@@ -100,7 +108,7 @@ const [barataStart,barataEnd]=['w261098679','w159181357'].map(id=>updated.roads.
 assert(barataStart[2]===barata&&barataEnd[2]===barata)
 assert.deepEqual(barataStart[1][1],[22682,-37815])
 assert.deepEqual(barataStart[1][0],barataEnd[1][0])
-assert.equal(new Set(updated.roads.map(row=>row[2]).filter(Boolean)).size,492)
+assert.equal(new Set(updated.roads.map(row=>row[2]).filter(Boolean)).size,493)
 assert.equal(updated.roads.filter(row=>row[2]===viriato).length,2)
 assert.equal(streets.roads.filter(row=>row[2]==='Rua Silveira Lobo').length,2)
 for(const [end,way] of [[0,'w1502712073'],[1,'w261080651']]){
