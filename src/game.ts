@@ -250,14 +250,19 @@ export class Game {
     this.lastShadow=this.lastLamp=[Infinity,Infinity]
     return time
   }
-  resize(style=prefs.style) {
+  resize(style=prefs.style,photo=false) {
+    this.camera.zoom=1
     this.camera.aspect=innerWidth/innerHeight
     this.camera.fov=this.camera.aspect<1?77:63
     this.camera.updateProjectionMatrix()
     // Bound the extra colour, depth and antialiasing buffers on Retina screens.
     const budget=Math.sqrt(3_200_000/Math.max(1,innerWidth*innerHeight))
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,prefs.quality==='Leve'?.84:1.5,budget))
+    const limit=prefs.quality==='Leve'&&!photo?.84:1.5
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,limit,budget))
     this.renderer.setSize(innerWidth,innerHeight,false)
+    this.useOptics(style)
+  }
+  private useOptics(style:string) {
     const detailed=prefs.quality==='Alta'&&this.renderer.extensions.has('EXT_color_buffer_float')
     const enabled=detailed||style!=='Natural'
     if(this.optics&&(!enabled||this.optics.detailed!==detailed)){
@@ -559,6 +564,42 @@ export class Game {
     if(this.era==='Hoje')this.sites.updateDoor(x,z)
     visitSector(x,z)
     if(Date.now()>=this.nextSky)this.light()
+    this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
+    const {indoors,birds}=this.stage(dt,prefs.style)
+    this.life.update(dt,this.position)
+    if(!this.reducedMotion.matches)this.m.waterTime.value+=dt
+    this.sites.spray(dt,this.night,this.era==='Hoje')
+    if(now-this.lastBell>45000&&[4,5].some(i=>distance(this.position,places[i].entry)<12)){
+      this.fx.bell();this.lastBell=now
+    }
+    const detailed=prefs.quality==='Alta'
+    for(const mesh of this.life.stream.meshes.values())mesh.castShadow=detailed
+    if(detailed&&now>this.nextLight){
+      this.renderer.shadowMap.needsUpdate=true
+      this.nextLight=now+110
+    }
+    this.fx.update(this.life.traffic,indoors,this.stride,this.stride!==stride,this.conditions.rain,birds)
+    this.compass()
+    this.mini.draw(this.position,this.yaw,this.destination)
+    if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
+    this.render(prefs.style)
+    this.frame=requestAnimationFrame(this.draw)
+  }
+
+  // A photo can relight the current frame without advancing the walk,
+  // traffic, clock ticks, discoveries or the ambient soundscape.
+  preview(look:Look) {
+    this.useOptics(look.style)
+    const time=this.light(look)
+    this.stage(0,look.style)
+    return time
+  }
+  render(style:string) {
+    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,style)
+    else this.renderer.render(this.scene,this.camera)
+  }
+  private stage(dt:number,style:string) {
+    const [x,z]=this.position
     const shop=this.era==='Hoje'?insideEntry(x,z):undefined
     const ground=shop?entryFloor(shop,x,z,this.city.ground):this.city.streetLevel(x,z)+(this.era==='Hoje'?terraceHeight(x,z)+porchHeight(x,z,this.city.ground)+salesRise(x,z,this.city.ground):0)
     const [cx,cz]=cinemaFrame.local(x,z),[sx,sz]=stationFrame.local(x,z)
@@ -572,9 +613,8 @@ export class Game {
     const {rain,cloud}=this.conditions
     this.rain.visible=rain>0&&!indoors
     const birds=!indoors&&this.night<.6&&cloud<.89
-    this.blossoms.update(this.city.bloom,x,z,dt,prefs.style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
+    this.blossoms.update(this.city.bloom,x,z,dt,style==='Aquarela'&&!indoors&&!this.rain.visible&&this.night<.6)
     this.camera.position.set(x,ground+1.62+this.height+(room?roomFloor(room,x,z):approach(this.sites.rooms,x,z))+(prefs.bob?Math.sin(this.stride)*.032:0),z)
-    this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')
     this.flock.update(dt,this.camera.position,this.yaw,birds)
     if(distance(this.position,this.lastShadow)>14){
       this.lastShadow=[x,z]
@@ -610,24 +650,6 @@ export class Game {
       }
       attr.needsUpdate=true
     }
-    this.life.update(dt,this.position)
-    if(!this.reducedMotion.matches)this.m.waterTime.value+=dt
-    this.sites.spray(dt,this.night,this.era==='Hoje')
-    if(now-this.lastBell>45000&&[4,5].some(i=>distance(this.position,places[i].entry)<12)){
-      this.fx.bell();this.lastBell=now
-    }
-    const detailed=prefs.quality==='Alta'
-    for(const mesh of this.life.stream.meshes.values())mesh.castShadow=detailed
-    if(detailed&&now>this.nextLight){
-      this.renderer.shadowMap.needsUpdate=true
-      this.nextLight=now+110
-    }
-    this.fx.update(this.life.traffic,indoors,this.stride,this.stride!==stride,rain,birds)
-    this.compass()
-    this.mini.draw(this.position,this.yaw,this.destination)
-    if(now-this.lastHUD>100||!this.lastHUD){this.hud();this.lastHUD=now}
-    if(this.optics)this.optics.render(this.renderer,this.scene,this.camera,this.night,this.rain.visible,prefs.style)
-    else this.renderer.render(this.scene,this.camera)
-    this.frame=requestAnimationFrame(this.draw)
+    return {indoors,birds}
   }
 }

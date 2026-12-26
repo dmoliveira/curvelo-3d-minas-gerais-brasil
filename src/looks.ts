@@ -17,3 +17,8 @@ export function minutes(time:string){
   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return undefined
   return Number(time.slice(0,2))*60+Number(time.slice(3))
 }
+
+export function clockText(minute:number){
+  const pad=(n:number)=>String(n).padStart(2,'0')
+  return pad(Math.floor(minute/60))+':'+pad(minute%60)
+}

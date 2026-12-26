@@ -2,9 +2,10 @@ import {t,language,localize,setLanguage} from './locale'
 import './style.css'
 import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Clock3, createElement, Footprints, Gamepad2,History,Navigation2,
   Map, MapPin, Maximize, Minimize, Pause, Play, Settings, Volume2, VolumeX, X,
-  Grid2X2,LocateFixed,Minus,Plus,Route,Search} from 'lucide'
+  Grid2X2,LocateFixed,Minus,Plus,Route,Search,Camera,Palette,Sun,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
 import {savedPanel} from './favorites'
+import {photoMode} from './photo'
 import {minutes,styles,timePresets,weather} from './looks'
 import {drawMap,mapPanel} from './map'
 import type {Game} from './game'
@@ -13,8 +14,10 @@ import {version} from '../package.json'
 const $ = <T extends HTMLElement=HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const home=$('#home'), hud=$('#hud'), canvas=$<HTMLCanvasElement>('#world')
 const panel=$('#panel'), dialog=$<HTMLDialogElement>('dialog')
-const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,Grid2X2,LocateFixed,Minus,Plus,Route,Search}
+const icons={Star,Languages,ArrowUp,Check,ChevronLeft,ChevronRight,ChevronsUp,Clock3,Footprints,Gamepad2,History,Navigation2,Map,MapPin,Maximize,Pause,Play,Settings,X,Grid2X2,LocateFixed,Minus,Plus,Route,Search,
+  Camera,Palette,Sun,Cloud,CloudSun,CloudFog,CloudRain,CloudRainWind,ZoomIn,Eye,EyeOff,Grid3x3}
 let disposeMap:(()=>void)|undefined
+let closePhoto:(()=>void)|undefined
 function dismiss(){
   // A dialog's native close event may arrive after the next map has opened.
   disposeMap?.()
@@ -188,8 +191,23 @@ function settings() {
   })
 }
 function open(name:string,linkedPlace?:string) {
-  if(busy)return
+  if(busy||closePhoto)return
   switch(name) {
+    case 'photo':{
+      if(!playing||!game)return
+      dismiss()
+      game.pause()
+      hud.hidden=true
+      document.body.classList.add('photographing')
+      closePhoto=photoMode(game,()=>{
+        closePhoto=undefined
+        document.body.classList.remove('photographing')
+        hud.hidden=false
+        if(!document.hidden)game?.resume()
+      })
+      renderIcons()
+      break
+    }
     case 'map': {
       show('Mapa da cidade',`<div class="map-layout">
         ${mapPanel}<div class="itinerary">
@@ -213,7 +231,8 @@ function open(name:string,linkedPlace?:string) {
     }
     case 'controls':show('Controles',`
       <p class="fine">Pressione uma vez para correr ou dar um sprint. Repita o comando para voltar a caminhar. No celular, toque em Correr ou Sprint.</p>
-      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
+      ${[['Caminhar','W A S D'],['Olhar ao redor','Mouse / setas'],['Alternar corrida','Shift'],['Alternar sprint','R ou Ctrl'],['Pular','Espaço'],['Interagir','E'],['Mapa e bússola','M'],['Modo foto','F'],['Hoje / 1963','T'],['Pausar','Esc / P']].map(([a,b])=>`<div class="row">${a}<kbd>${b}</kbd></div>`).join('')}
+      <p class="fine">No modo foto, arraste para enquadrar. Use a roda do mouse para ajustar o zoom e Espaço para salvar a foto.</p>
       <p class="fine">Clique na cena para capturar o mouse ou arraste para olhar. Nos locais com entrada aberta, avance para entrar. Use E para ler a história.</p>
       <button class="gold" data-open="close">Entendi</button>`);break
     case 'settings':settings();break
@@ -229,6 +248,7 @@ function open(name:string,linkedPlace?:string) {
     case 'pause':show('Jornada pausada',`<div class="choices">
       <button class="gold" data-open="close"><i data-i="Play"></i>Continuar</button>
       <button data-open="map">Mapa da cidade</button>
+      <button data-open="photo"><i data-i="Camera"></i>Modo foto</button>
       <button data-open="controls">Controles</button>
       <button data-open="settings">Configurações</button>
       <button data-open="home">Menu principal</button></div>`);break
@@ -241,20 +261,22 @@ document.addEventListener('click',e=>{
   if(button)open(button.dataset.open!)
 })
 document.addEventListener('keydown',e=>{
-  if(busy||e.repeat)return
+  if(busy||closePhoto||e.repeat)return
   if(e.target instanceof HTMLSelectElement)return
   if(e.target instanceof HTMLInputElement)return
   if(dialog.open) {
     if(e.code==='KeyM'&&$('#map')||e.code==='KeyH'&&$('#heading')?.textContent===t('Controles')) close()
     return
   }
-  if(e.code==='KeyH'&&playing&&!e.metaKey&&!e.ctrlKey)open('controls')
+  if(e.code==='KeyF'&&playing&&!e.metaKey&&!e.ctrlKey&&!e.altKey)open('photo')
+  else if(e.code==='KeyH'&&playing&&!e.metaKey&&!e.ctrlKey)open('controls')
   else if(e.code==='KeyM') open('map')
   else if(!playing && (e.code==='ArrowLeft'||e.code==='ArrowRight'))switchCover(e.code==='ArrowLeft'?-1:1)
   else if(!playing && e.code==='Enter' && document.activeElement===document.body)start(covers[cover])
 })
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
+    closePhoto?.()
     if(playing&&!dialog.open)open('pause')
     music.pause()
   } else unlock()
