@@ -1,5 +1,14 @@
 # Release notes
 
+## [0.43.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.43.0) · Modo foto, novos estilos e clima em Curvelo
+
+- Pressione **F** ou toque na câmera durante o passeio. A cidade pausa enquanto você enquadra a cena. Arraste para olhar ao redor, ajuste o **Zoom** e use **G** para mostrar a grade de terços ou **H** para recolher os controles.
+- Escolha **Salvar PNG** ou pressione **Espaço** para baixar a foto. A imagem inclui só a cena, mesmo com a grade na tela.
+- Compare as quatro amostras de **Estilo**. [Filme](public/art/looks/filme.webp) dá à luz um tom quente e adiciona grão. [Nanquim](public/art/looks/nanquim.webp) desenha os contornos e as sombras com hachuras. **Aquarela** e **Natural** continuam disponíveis.
+- Em **Clima**, experimente **Nublado**, **Neblina** e **Temporal** além de **Sol** e **Chuva**. A neblina encobre os prédios à distância e o temporal traz chuva mais densa sobre o asfalto molhado.
+- Em **Hora**, escolha a hora local de Curvelo, um dos sete períodos do dia ou qualquer minuto entre 00:00 e 23:59. **Amanhecer** e **Entardecer** acompanham o nascer e o pôr do sol na data atual.
+- **Aplicar** salva o estilo, o clima e a hora neste navegador e volta ao passeio. Para voltar com as opções anteriores, use **F**, **Esc** ou o **X**. O modo foto está disponível em português, inglês e espanhol.
+
 ## [0.42.0](https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil/releases/tag/v0.42.0) · Santa Cruz, da Rua Diamante ao jardim de pedra
 
 - Em **Hoje**, procure [Rua Diamante, 177](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-diamante-esquina-das-palmeiras), [Rua Contria, 20](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-contria-jardim-de-pedra) ou [Rua Dr. Márcio de Carvalho Lopes, 59](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/?vista=rua-dr-marcio-sacadas-do-59) no mapa. Os três pontos de partida têm nomes em português, inglês e espanhol.
