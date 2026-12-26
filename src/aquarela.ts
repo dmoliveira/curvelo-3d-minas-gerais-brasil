@@ -75,6 +75,7 @@ export const aquarela=`
     float z=max(max(distanceAt(vUv+vec2(nib.x,0)),distanceAt(vUv-vec2(nib.x,0))),
                 max(distanceAt(vUv+vec2(0,nib.y)),distanceAt(vUv-vec2(0,nib.y))));
     float edge=smoothstep(.046,.28,(z-dist)/max(.7,dist))*(1.-smoothstep(52.,168.,dist));
+    edge*=exp(-fog*fog*dist*dist);
     float line=clamp(length(vec2(dFdx(lum),dFdy(lum)))-.079,0.,.48);
     vec3 ink=mix(vec3(.07,.097,.18),vec3(.24,.104,.10),smoothstep(-.05,.21,rgb.r-rgb.b));
     c=mix(c,ink,(edge*(.48+.17*wash)+line*.37)*(.67+.33*day)*(1.-sky));

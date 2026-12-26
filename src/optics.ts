@@ -9,7 +9,7 @@ const fragmentShader=`
   uniform sampler2D depthBuffer, image;
   uniform vec2 pixel, scale, clip;
   uniform vec3 up;
-  uniform float night, wet, painted;
+  uniform float night, wet, painted, fog;
   float distanceAt(vec2 uv){
     float depth=texture2D(depthBuffer,uv).r;
     return (clip.x*clip.y)/(clip.y-depth*(clip.y-clip.x));
@@ -106,7 +106,7 @@ export class Optics {
   private u={
     image:{value:null as T.Texture|null},depthBuffer:{value:null as T.DepthTexture|null},
     pixel:{value:new T.Vector2()},scale:{value:new T.Vector2()},clip:{value:new T.Vector2()},
-    up:{value:new T.Vector3()},night:{value:0},wet:{value:0},painted:{value:0}
+    up:{value:new T.Vector3()},night:{value:0},wet:{value:0},painted:{value:0},fog:{value:0}
   }
   constructor(renderer:T.WebGLRenderer,readonly detailed:boolean){
     const gl=renderer.getContext() as WebGL2RenderingContext
@@ -136,6 +136,7 @@ export class Optics {
     this.u.scale.value.set(1/camera.projectionMatrix.elements[0],1/camera.projectionMatrix.elements[5])
     this.u.clip.value.set(camera.near,camera.far)
     this.u.night.value=night
+    this.u.fog.value=scene.fog instanceof T.FogExp2?scene.fog.density:0
     this.u.wet.value=Number(wet)
     this.u.painted.value=Number(painted)
     renderer.setRenderTarget(this.target)

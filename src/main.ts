@@ -5,6 +5,7 @@ import {Star,Languages,ArrowUp, Check, ChevronLeft, ChevronRight,ChevronsUp,Cloc
   Grid2X2,LocateFixed,Minus,Plus,Route,Search} from 'lucide'
 import {places,covers,prefs,seen,inventory,plan,streets,type Viewpoint} from './places'
 import {savedPanel} from './favorites'
+import {minutes,timePresets,weather} from './looks'
 import {drawMap,mapPanel} from './map'
 import type {Game} from './game'
 import {version} from '../package.json'
@@ -149,7 +150,7 @@ function discover(i:number) {
 }
 function settings() {
   const row=(label:string,content:string)=>`<label class="row">${label}${content}</label>`
-  const select=(key:keyof typeof prefs,options:string[])=>`<select id="${key}">${options.map(o=>`<option value="${o}" ${prefs[key]===o?'selected':''}>${o}</option>`).join('')}</select>`
+  const select=(key:keyof typeof prefs,options:readonly string[])=>`<select id="${key}">${options.map(o=>`<option value="${o}" ${prefs[key]===o?'selected':''}>${o}</option>`).join('')}</select>`
   const range=(key:keyof typeof prefs,min=0,max=1)=>`<input id="${key}" type="range" min="${min}" max="${max}" value="${prefs[key]}" step=".01">`
   const check=(key:keyof typeof prefs)=>`<input id="${key}" type="checkbox" ${prefs[key]?'checked':''}>`
   show('Configurações',[
@@ -157,8 +158,8 @@ function settings() {
     row('Estilo visual',select('style',['Aquarela','Natural'])),
     row('Qualidade gráfica',select('quality',['Leve','Alta'])),
     row('Época',select('era',['Hoje','1963'])),
-    row('Horário',select('time',['Hora de Curvelo','Manhã','Meio-dia','Tarde','Noite'])),
-    row('Clima',select('weather',['Sol','Chuva'])),
+    row('Horário',select('time',minutes(prefs.time)===undefined?timePresets:[...timePresets,prefs.time])),
+    row('Clima',select('weather',Object.keys(weather))),
     row('Volume',range('volume')),
     row('Sensibilidade',range('sensitivity',.25,2)),
     row('Balanço ao caminhar',check('bob')),

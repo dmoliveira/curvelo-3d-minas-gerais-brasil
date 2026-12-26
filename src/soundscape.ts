@@ -50,13 +50,13 @@ export class Soundscape {
   bell(){
     for(const [hz,gain] of [[392,.2],[784,.06],[1179,.035],[1632,.014]])this.tone(hz,hz,3.1,gain)
   }
-  update(traffic:number,indoors:boolean,stride:number,walking:boolean) {
+  update(traffic:number,indoors:boolean,stride:number,walking:boolean,rain:number,birds:boolean) {
     const ac=this.context
     if(!ac)return
     const now=ac.currentTime
     this.motor!.gain.setTargetAtTime(traffic*(indoors?.015:.105),now,.23)
-    this.weather!.gain.setTargetAtTime((prefs.weather==='Chuva'?.32:.023)*(indoors?.19:1),now,.3)
-    if(now>this.nextBird&&!indoors&&prefs.time!=='Noite'){
+    this.weather!.gain.setTargetAtTime((rain>1?.48:rain?.32:.023)*(indoors?.19:1),now,.3)
+    if(now>this.nextBird&&birds){
       const hz=1700+Math.random()*740
       this.tone(hz,hz*1.57,.23,.059)
       this.tone(hz*1.16,hz*.83,.19,.03,.18)

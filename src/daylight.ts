@@ -1,9 +1,9 @@
 import * as T from 'three'
-import {getMoonIllumination,getMoonPosition,getPosition} from 'suncalc'
-import {prefs} from './places'
+import {getMoonIllumination,getMoonPosition,getPosition,getTimes} from 'suncalc'
+import {minutes} from './looks'
 
 const lat=-18.755,lon=-44.43
-const hours:Record<string,number>={'Manhã':8,'Meio-dia':12,'Tarde':16,'Noite':20}
+const hours:Record<string,number>={'Madrugada':1,'Manhã':8,'Meio-dia':12,'Tarde':16,'Noite':20}
 const clock=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})
 const rad=Math.PI/180
 function direction({azimuth,altitude}:{azimuth:number,altitude:number}) {
@@ -11,16 +11,26 @@ function direction({azimuth,altitude}:{azimuth:number,altitude:number}) {
   return new T.Vector3(Math.sin(a)*Math.cos(h),Math.sin(h),-Math.cos(a)*Math.cos(h))
 }
 
-/** Presets compare both eras at the same instant. Live time uses the UTC
- * instant directly; only the clock face needs a local time-zone conversion. */
-export function lighting(now:Date) {
-  const live=prefs.time==='Hora de Curvelo'
-  const date=new Date(now)
-  if(!live){
-    // Curvelo civil time in the current calendar, UTC−3.
-    date.setUTCHours(date.getUTCHours()-3)
-    date.setUTCHours(hours[prefs.time]+3,0,0,0)
+// Resolve the local day first, including the hours after UTC midnight.
+// At the two golden hours, keep the sun just above the horizon in every season.
+function localInstant(now:Date,time:string) {
+  if(time==='Hora de Curvelo')return now
+  if(time==='Amanhecer'||time==='Entardecer'){
+    const {sunriseEnd,sunsetStart}=getTimes(now,lat,lon,0,-180)
+    const dawn=time==='Amanhecer'
+    const event=dawn?sunriseEnd:sunsetStart
+    if(event)return new Date(event.getTime()+(dawn?8:-8)*60_000)
   }
+  const minute=minutes(time)??(hours[time]??16)*60
+  const date=new Date(now)
+  date.setUTCHours(date.getUTCHours()-3)
+  date.setUTCHours(3,minute,0,0)
+  return date
+}
+
+export function lighting(now:Date,choice:string) {
+  const live=choice==='Hora de Curvelo'
+  const date=localInstant(now,choice)
   const solar=getPosition(date,lat,lon)
   const moon=getMoonPosition(date,lat,lon)
   const day=T.MathUtils.smoothstep(solar.altitude,-7,7)
@@ -37,7 +47,7 @@ export function lighting(now:Date) {
 export function skyDome(texture:T.Texture) {
   const uniforms={
     sky:{value:texture},haze:{value:new T.Color()},solar:{value:new T.Vector3()},moon:{value:new T.Vector3()},
-    daylight:{value:1},rain:{value:0},high:{value:1},litMoon:{value:0}
+    daylight:{value:1},cover:{value:0},mist:{value:0},storm:{value:0},high:{value:1},litMoon:{value:0}
   }
   const material=new T.ShaderMaterial({
     uniforms,side:T.BackSide,depthWrite:false,
@@ -49,7 +59,7 @@ export function skyDome(texture:T.Texture) {
     fragmentShader:`varying vec3 ray;
       uniform sampler2D sky;
       uniform vec3 solar,moon,haze;
-      uniform float daylight,high,rain,litMoon;
+      uniform float daylight,high,cover,mist,storm,litMoon;
       void main(){
         vec3 v=normalize(ray);
         float a=atan(v.z,v.x)-atan(solar.z,solar.x);
@@ -70,7 +80,11 @@ export function skyDome(texture:T.Texture) {
         float m=length(v-moon);
         night+=vec3(.6,.75,1.)*litMoon*(.003/max(.006,m)+2.*(1.-smoothstep(.009,.012,m)));
         vec3 color=mix(night,afternoon,daylight);
-        color=mix(color,vec3(.53,.59,.65)*(.08+daylight*.78)*(.85+.32*clouds.g),rain*.89);
+        vec3 overcast=vec3(.53,.59,.65)*(.08+daylight*.78)*(.85+.32*clouds.g);
+        overcast*=1.-.38*storm;
+        color=mix(color,overcast,cover);
+        color*=1.-.27*storm*smoothstep(.08,.7,v.y);
+        color=mix(color,haze,mist*(1.-.24*smoothstep(.05,.65,v.y)));
         gl_FragColor=vec4(mix(haze,color,smoothstep(-.018,.095,v.y)),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
