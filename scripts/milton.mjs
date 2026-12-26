@@ -179,6 +179,22 @@ try{
     testPath([[-70.536,127.436],[-70.316,128.746],[-69.331,128.774],[-68.738,127.46]].map(upper))
     for(const p of [[-86.422,127.91],[-78.188,127.92],[-70.185,129.34],[-92.859,139.284]].map(upper))
       if(!g.city.walls.blocked(...p)||!atlas.obstructed(p))fail('Open garage at Diamante',p)
+    // The wall on Contria has a narrow door and two pole bases.
+    // Cross the road between the parked vehicles, then make the
+    // turn around the planting at the corner of the stone garden.
+    testPath([[-88.574,64.252],[-88.661,72.54],[-88.635,84.046],[-88.601,100.014],[-88.63,110.811]].map(upper))
+    testPath([[-84.116,62.151],[-84.285,81.91],[-84.581,94.377],[-84.983,109.89],[-84.898,121.36]].map(upper),false)
+    testPath([[-79.761,64.913],[-80.075,67.481],[-80.138,71.089],[-79.921,73.013],[-79.083,73.532],
+      [-79.091,75.312],[-79.663,76.189],[-80.005,78.158],[-80.001,79.176],[-79.178,80.252],[-79.115,82.349],
+      [-79.884,83.969],[-79.827,84.985],[-79.408,85.333],[-79.569,86.496],[-79.887,86.779],[-79.894,87.138],[-79.883,89.587],
+      [-80.086,92.394],[-80.101,94.328],[-79.063,96.362],[-79.071,97.895],[-79.42,100.11],[-79.334,104.462],
+      [-79.736,105.383],[-80.235,106.466],[-80.475,109.171],[-79.722,110.133],[-79.541,111.614],
+      [-79.9,113.645],[-80.561,114.37],[-80.474,115.978],[-79.369,116.374],[-77.285,116.843],
+      [-75.586,116.825],[-74.376,116.349],[-73.354,116.108],[-72.439,116.106],[-72.401,116.789],
+      [-70.634,116.944],[-68.65,116.954],[-66.554,116.571],[-65.903,116.181],[-65.214,116.086],
+      [-64.383,116.093],[-64.275,116.524],[-62.798,117.011],[-60.941,116.835],[-58.659,116.737],[-57.329,116.456],
+      [-54.01,116.199]].map(upper))
+    testPath([[-79.476,100.076],[-78.372,100.12],[-77.493,100.124]].map(upper))
     testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
       largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
     testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
@@ -311,7 +327,7 @@ try{
     let disposed=false
     for(const mesh of fork.children)mesh.geometry.addEventListener('dispose',()=>{disposed=true})
     g.travel(playView)
-    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow','diamanteCrest'])
+    for(const key of ['bridge','largo','playground','campo','policena','fork','creche','diamanteRow','diamanteCrest','contriaGarden'])
       if(!paving(key)?.children.length)fail('Missing '+key,g.position)
     g.travel(past[0])
     if(paving('fork'))fail('Out-of-range paving',g.position)

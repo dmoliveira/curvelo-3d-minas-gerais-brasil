@@ -80,6 +80,19 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
       main=slope+(main-slope)*edge*edge*(3-2*edge)
     }
   }
+  // Rua Contria climbs between the high garden and the warehouse.
+  // Carry the shallow crossfall behind both walks, then join the
+  // steeper slope on Diamante above the stop sign.
+  if(x>373&&x<489&&z> -1001&&z< -923){
+    const [a,c]=davi.local(x,z)
+    const edge=Math.max(0,(52-c)/9,(c-111)/8,(-92-a)/14,(a+76)/13)
+    if(edge<1){
+      const grade=level+.084+.031*(c-52)+.044*Math.max(0,c-67)-.052*Math.max(0,c-99)
+      const cross=.006+.081*Math.max(0,Math.min(1,(c-107)/11))
+      const target=grade+cross*(a+84.4)
+      main=target+(main-target)*edge*edge*(3-2*edge)
+    }
+  }
   if(x<230||x>435||z> -826||z< -985)return main
   const [a,c]=davi.local(x,z)
   // Through the second T the fall along Diamante gives way to a
