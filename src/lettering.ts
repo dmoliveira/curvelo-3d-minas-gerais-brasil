@@ -7,7 +7,7 @@ const lines=[
   'ARENA FILHO DO VENTO','ARENA','ESCOLA','SESI','Educação','para a vida','CURVELO 3D','MINAS GERAIS','LAVA RÁPIDO','PÉ DE CANA','Bandeirantes','Santa Cruz','Praça Santa Rita',
   'ACADEMIA AO AR LIVRE',
   'SECRETARIA MUNICIPAL DE EDUCAÇÃO','Creche Municipal Santa Cruz','PRAÇA LARGO PADRE RENATO','817,58 m²','14','15',
-  '80','90','115','129','38','51','165','210','229','239','201','187','177','SEM','SAÍDA','DR. MÁRCIO DE','CARVALHO LOPES',
+  '80','90','115','129','38','51','79','88','J&T EXPRESS','165','210','229','239','201','187','177','SEM','SAÍDA','DR. MÁRCIO DE','CARVALHO LOPES',
   '48','57','55 G','77','87','DEPARTAMENTO','FISCALIZAÇÃO',
   '94','130','166','66','56','44','137','149','REAL','AUTOMOTIVO','LANTERNAGEM E PINTURA EM GERAL',
   'QUADRANGULAR','Som do Céu','215','193','Central Gás','NACIONALGÁS',

@@ -5,7 +5,7 @@ import {shedRoof} from './daviEndPlan.ts'
 import {churchRoofs} from './somPlan.ts'
 import {contriaRoofs} from './contriaPlan.ts'
 import {oddRoofs} from './largoPlan.ts'
-import {gardenRoof} from './contriaGardenPlan.ts'
+import {gardenRoof,middleRoofs} from './contriaGardenPlan.ts'
 import {crestRoofs} from './diamanteCrestPlan.ts'
 import {stepRoofs} from './diamanteRowPlan.ts'
 import {westRoofs} from './indaiaWestPlan.ts'
@@ -19,7 +19,7 @@ import type {Blocks} from './places'
 // and near/distant meshes. Coordinates in this file are east/south metres.
 // Keep the original imported records and their source IDs available to QA.
 export const avenueRoofs=[
-  ...miltonRoofs,...arenaRoofs,...indaiaRoofs,...diamanteRoofs,...westRoofs,...stepRoofs,...crestRoofs,gardenRoof,...oddRoofs,...contriaRoofs,...churchRoofs,shedRoof,schoolRoof,...rowRoofs,
+  ...miltonRoofs,...arenaRoofs,...indaiaRoofs,...diamanteRoofs,...westRoofs,...stepRoofs,...crestRoofs,gardenRoof,...middleRoofs,...oddRoofs,...contriaRoofs,...churchRoofs,shedRoof,schoolRoof,...rowRoofs,
   // The two low shutters at 117 occupy the missing west strip of MS 495
   // and OB 472. The three-storey block stops at a steel fence, leaving the
   // small tile roof behind it set back from the pavement.

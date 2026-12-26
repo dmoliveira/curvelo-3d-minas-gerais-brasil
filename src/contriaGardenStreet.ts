@@ -7,10 +7,12 @@ import {davi} from './miltonPlan'
 import {centimetres,homeRise} from './miltonWalk'
 import {upper} from './diamantePlan'
 import {crestPole} from './diamanteCrestPlan'
-import {gardenKerb,gardenRoad,gardenWalk,shedKerb,shedWalk,gardenLamp,wallPoles,
+import {largo,artPole} from './largoPlan'
+import {gardenKerb,gardenRoad,gardenWalk,loadingKerb,shedWalk,gardenLamp,midPole,wallPoles,
   gardenVan,yellowCar,datePalms,shrubs,gardenTrees} from './contriaGardenPlan'
 import {markings,cable} from './pedroStreet'
-import {span,kerb} from './streetEdge'
+import {loadingWall} from './contriaMiddle'
+import {span} from './streetEdge'
 import {featherPalm} from './miltonCorner'
 import {fanPalm} from './indaiaGardens'
 import {streetTree} from './streetTree'
@@ -134,7 +136,7 @@ function gardenPaving(b:Batch,foot:Ground){
 
 function poles(b:Batch,walls:Walls,g:Ground,lights:Pair[],detail:boolean){
   const [x,z]=upper(gardenLamp)
-  const p=b.at(x,g(x,z),z,davi.yaw+pi)
+  const p=b.at(x,g(x,z),z,davi.yaw-pi/2)
   p.add('post',0x928776,0,3.406,0,.222,6.893,.221)
   p.add('post',0xf2efe6,0,.982,0,.24,1.907,.246)
   p.add('post',0x666862,0,5.878,1.236,.066,2.952,.068,0,0,1.131)
@@ -143,6 +145,20 @@ function poles(b:Batch,walls:Walls,g:Ground,lights:Pair[],detail:boolean){
   lights.push([x,z])
   const [u,v]=upper(crestPole)
   cable(b,[x,z],g(x,z)+5.94,[u,v],g(u,v)+7.081,.032)
+  const [m,n]=upper(midPole)
+  const lamp=b.at(m,g(m,n),n,davi.yaw-pi/2)
+  lamp.add('post',0x9d9483,0,4.136,0,.235,8.313,.233)
+  lamp.add('post',0xf3eddf,0,1.037,0,.274,2.141,.278)
+  lamp.add('post',0x6d6c68,0,6.779,1.251,.058,2.968,.052,0,0,1.041)
+  lamp.box(0x545553,0,7.582,2.717,.232,.136,.613)
+  lamp.add('light',0xffedbe,0,7.5,2.712,.217,.074,.567)
+  lamp.box(0x58554d,0,5.832,0,.368,.109,.281)
+  cable(b,[m,n],g(m,n)+6.354,[x,z],g(x,z)+6.074,.028)
+  const [a,c]=largo.world(...artPole)
+  cable(b,[m,n],g(m,n)+7.021,[a,c],g(a,c)+7.083,.034)
+  if(detail)lamp.add('ring',0x524f48,.216,5.621,.031,.624,.655,.029)
+  walls.add(m,n,.253,.245)
+  lights.push([m,n])
   for(const [i,pt] of wallPoles.entries()){
     const [a,c]=upper(pt)
     const pole=b.at(a,g(a,c),c,davi.yaw-pi/2)
@@ -155,12 +171,27 @@ function poles(b:Batch,walls:Walls,g:Ground,lights:Pair[],detail:boolean){
   }
 }
 
+// Bring the kerb down at the drives on both sides of the street.
+function kerbs(b:Batch,g:Ground,edge:Pair[],colour:number){
+  for(let i=1;i<edge.length;i++){
+    const start=edge[i-1],end=edge[i]
+    span(b,g,upper(start),upper(end),.819,(p,w,r,j,n)=>{
+      const c=start[1]+(end[1]-start[1])*(j+.5)/n
+      const low=start[0]< -84?c>42.654&&c<48.749||c>56.721&&c<63.348||c>65.052&&c<68.528:
+        c>54.114&&c<59.012
+      const h=low?.062:.162
+      p.box(j%4?colour:0xdad6c9,0,h/2-.036,0,w-.009,h+.034,.154,0,r)
+    })
+  }
+}
+
 export function contriaGardenStreet(b:Batch,walls:Walls,g:Ground,road:Surface,cement:Surface,lights:Pair[],detail:boolean){
   const foot:Ground=(x,z)=>g(x,z)+homeRise(x,z)
   road.patch(gardenRoad.map(centimetres),g,.036,1.132)
   for(const path of [gardenWalk,shedWalk])cement.patch(path.map(centimetres),foot,.026,.463)
-  kerb(b,g,gardenKerb.slice(1).map(upper),0xece7da)
-  kerb(b,g,shedKerb.slice(2).map(upper),0xd6d1c3)
+  kerbs(b,g,gardenKerb,0xece7da)
+  kerbs(b,g,loadingKerb,0xd6d1c3)
+  loadingWall(b,g,detail)
   palmBeds(b,g,foot,detail)
   poles(b,walls,g,lights,detail)
   for(const [i,pt] of [gardenVan,yellowCar].entries()){
@@ -174,6 +205,15 @@ export function contriaGardenStreet(b:Batch,walls:Walls,g:Ground,road:Surface,ce
   if(!detail)return
   gardenPaving(b,foot)
   const joint=markings(b,foot)
+  for(let c=34.723;c<63.253;c+=1.627){
+    joint(...davi.world(-89.786,c),...davi.world(-87.926,c),.016,0x726453,.039)
+    if(c<50.416)continue
+    joint(...davi.world(-78.438,c),...davi.world(-80.319,c),.019,0x897a6a,.037)
+  }
+  for(const [a,c] of [[-80.323,59.983],[-78.736,58.967],[-87.944,40.321],[-89.487,37.024]]){
+    const [x,z]=davi.world(a,c)
+    for(let j=0;j<4;j++)b.add('tuft',j%2?0x676e32:0x899643,x+.123*Math.sin(j),foot(x,z)+.035,z+.128*Math.cos(j),.342,.256,.336,2.141*j)
+  }
   for(let c=64.168;c<109.649;c+=1.413){
     joint(...davi.world(-89.841,c),...davi.world(-87.883,c),.021,0x85776c,.038)
     if(c<70.5||c>99.149)continue

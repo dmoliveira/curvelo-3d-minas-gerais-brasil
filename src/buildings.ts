@@ -14,6 +14,7 @@ import {clayAnnex} from './indaiaHill'
 import {palmHouse} from './indaiaHouse'
 import {indaiaCorner} from './indaiaCorner'
 import {stoneGarden} from './contriaGarden'
+import {oliveYard,warehouse79} from './contriaMiddle'
 import {paleGate,slateGate,towerGate,awningSide} from './diamanteCrestHouses'
 import {gate210,shed210,contriaReturn} from './diamanteSteps'
 import {balconyHouse,balconyReturn} from './diamanteBalcony'
@@ -299,7 +300,7 @@ function facade(side:Batch,width:number,top:number,ground:Ground,seed:number,mod
 const sideHouses=new Map([
   [7966,stripedHouse],[16734,silverHouse],[16063,whiteHouse],[18264,department],
   [18066,greenRow],[8909,paleEnd],[3824,brickLoft],
-  [15254,stoneGarden],
+  [15254,stoneGarden],[10751,oliveYard],[6893,warehouse79],
   [569,paleGate],[1000003,slateGate],[9015,towerGate],[1125,awningSide],
   [17857,gate210],[1298,shed210],[4632,contriaReturn],
   [17680,curvedHouse],[14779,balconyHouse],[13310,balconyReturn],
