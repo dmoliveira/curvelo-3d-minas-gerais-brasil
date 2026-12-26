@@ -1,3 +1,4 @@
+import {apronSolids,rimRise} from './largoApron.ts'
 import {bridgeRise,bridgeSolids,onBridge,southEnd} from './bridgePlan.ts'
 import {lastLots} from './policenaLots.ts'
 import {policenaRise,policenaSolids,walledYard} from './policenaPlan.ts'
@@ -69,6 +70,7 @@ export function escapeNewLot(point:Pair):Pair{
 export const onMilton=(x:number,z:number)=>{
   if(x<392||x>709||z< -1126||z> -774)return false
   const [u,v]=milton.local(x,z)
+  if(u< -142&&u> -216&&v>7&&v<Math.min(95,(-u-145)*4+79))return true
   if(u< -208&&u> -253&&v> -22&&v<28)return true
   if(u< -48&&u> -96&&v< -4&&v> -96)return true
   if(u< -60&&u> -217&&v<9&&v>(u< -92?-88:-14))return true
@@ -86,6 +88,7 @@ const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function homeRise(x:number,z:number){
   if(x<402||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
+  if(s< -162&&t>46.78)return rimRise(s,t)
   if(s<=southEnd&&t<29&&t> -28)return bridgeRise(s,t)
   if(s> -65&&s< -49.641&&t< -8.076&&t> -93){
     if(s>=-60.294||t< -10.776)return policenaRise(s,t)
@@ -159,6 +162,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   endBarriers(solid)
   fieldSolids(solid)
   bridgeSolids(solid)
+  apronSolids(solid)
   policenaSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)

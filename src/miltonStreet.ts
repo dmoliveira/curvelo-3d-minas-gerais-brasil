@@ -1,4 +1,6 @@
 import {Matrix4} from 'three'
+import {parkingBays} from './largoBays'
+import {apronPoles,exitStop} from './largoApron'
 import {bridgePole} from './bridgePlan'
 import {streamBridge} from './bridge'
 import {pasture} from './pasture'
@@ -96,6 +98,12 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   const park=near(...milton.world(-77.5,26),163)
   const north=near(...largo.world(134,3),134)
   const pitch=near(...milton.world(-144,-19),156)
+  const bays=near(...milton.world(-158,38),151)
+  if(near(...milton.world(-158,38),234)){
+    parkingBays(b,ground,road,cement,bays)
+    const [x,z]=toWorld(exitStop)
+    stop(b.at(x,ground(x,z)+.042,z,milton.yaw-.071))
+  }
   const crossing=near(...milton.world(-222,3),123)
   if(near(...milton.world(-222,3),238))streamBridge(b,ground,road,cement,crossing)
   homeFront(b,ground,road,cement,detail)
@@ -122,7 +130,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
       if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
     }
   }
-  if(!detail&&!north&&!park&&!pitch&&!side&&!crossing)return
+  if(!detail&&!north&&!park&&!pitch&&!side&&!crossing&&!bays)return
   const poles:[number,number,number][]=[
     [...toWorld(cornerPost),milton.yaw+pi/2],
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
@@ -135,10 +143,11 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     ...endPoles.map((p):[number,number,number]=>[...largo.world(...p),largo.yaw+pi/2]),
     ...fieldPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
     ...policenaPosts.map((p):[number,number,number]=>[...toWorld(p),milton.yaw]),
-    [...toWorld(bridgePole),milton.yaw+pi/2]
+    [...toWorld(bridgePole),milton.yaw+pi/2],
+    ...apronPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw])
   ]
   powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15],
-    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22],[22,23],[20,24]])
+    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22],[22,23],[20,24],[15,25],[25,26],[26,27],[27,28],[28,19]])
   const [ax,az]=toWorld(policenaPosts[0])
   stop(b.at(ax,ground(ax,az),az,milton.yaw+pi).at(0,0,.159),true)
   const [px,pz]=largo.world(...shopPole)
@@ -150,7 +159,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   stop(b.at(dx,ground(dx,dz)+.121,dz,largo.yaw+pi/2))
   for(const [i,[x,z,yaw]] of poles.entries()){
     if(i===3||i===6)continue
-    const post=b.at(x,ground(x,z),z,i>=21&&i<24?milton.yaw+pi/2:yaw-pi/2)
+    const post=b.at(x,ground(x,z),z,i>=21&&i<24||i>=25?milton.yaw+pi/2:yaw-pi/2)
     post.box(0x777875,0,7.562,-.015,.311,.203,.209)
     post.add('post',0x737574,0,8.012,1.059,.079,2.356,.079,0,0,1.186)
     post.box(0x747575,0,8.488,2.348,.302,.096,.793)

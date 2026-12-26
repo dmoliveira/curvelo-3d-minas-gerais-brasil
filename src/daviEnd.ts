@@ -5,7 +5,7 @@ import {largo} from './largoPlan'
 import {along} from './contriaPlan'
 import {centimetres,homeRise} from './miltonWalk'
 import {shadeRow} from './somPlan'
-import {compound,curbCar,daviDrive,daviEnd,daviPavement,daviWalk,edgePosts,endShade,outerWall,
+import {compound,curbCar,daviDrive,daviEnd,daviPavement,daviWalk,endShade,
   shed,shedLength,shedWidth} from './daviEndPlan'
 import {pollard} from './miltonTrees'
 import {streetTree} from './streetTree'
@@ -100,10 +100,6 @@ function yardFence(b:Batch,g:Ground,detail:boolean){
   sign.box(0xe5dfca,0,1.473,.083,4.846,1.108,.066)
   sign.box(0xc19e77,0,1.033,.123,4.841,.169,.036)
   sign.letters('CURVELO',0x516277,0,1.518,.125,2.762,.501)
-  for(let i=1;i<outerWall.length;i++)span(b,g,along(outerWall[i-1]),along(outerWall[i]),3.05,(p,w,r,j)=>{
-    p.add('wall',0xb29a78,0,.631,0,w+.043,1.816,.182,0,r)
-    p.add('leaf',0x748845,0,1.343,0,w*1.39,2.11,1,.037,.127,j*.088)
-  })
 }
 
 export function endStreet(b:Batch,g:Ground,road:Surface,cement:Surface,earth:Surface,lawn:Surface,detail:boolean){
@@ -131,11 +127,6 @@ export function endStreet(b:Batch,g:Ground,road:Surface,cement:Surface,earth:Sur
     const p=at(a,c)
     p.add('wall',0xc4b49b,0,i?1.191:.686,0,w,i?3.326:1.476,d)
     p.box(0x897562,0,i?2.832:1.416,0,w+.216,.114,d+.178)
-  }
-  for(const [a,c] of edgePosts){
-    const p=at(a,c)
-    p.add('post',0xc55e3d,0,.487,0,.174,1,.174)
-    for(const y of [.382,.796])p.add('post',0xe1d8bc,0,y,0,.178,.172,.178)
   }
   if(!detail)return
   kerb(b,g,daviPavement.slice(0,4).map(along))

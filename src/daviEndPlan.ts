@@ -24,12 +24,10 @@ export const curbCar:Pair=[127.483,3.154]
 export const compound:[number,number,number,number][]=[
   [122.763,-.417,1.16,.401],[167.836,-32.333,5.594,4.227]
 ]
-export const edgePosts:Pair[]=[[184.973,20.479],[185.344,22.183],[186.351,25.824],[186.668,26.653]]
 export const endShade:[number,number,number,number][]=[
   [151.494,-41.709,9.148,8.156],[160.728,-34.661,8.437,7.391],[157.25,-8.622,6.033,5.742],
   [160.615,-12.049,7.934,6.556],[169.735,-6.842,6.38,5.415]
 ]
-export const outerWall:Pair[]=[[200.933,1.075],[199.421,12.024],[198.377,18.434]]
 export function endBarriers(solid:Solid){
   const edge=(a:Pair,b:Pair)=>{
     const [x,z]=along(a),[u,v]=along(b)
@@ -37,8 +35,7 @@ export function endBarriers(solid:Solid){
   }
   for(let i=1;i<daviEnd.length;i++)if(i!==3)edge(daviEnd[i-1],daviEnd[i])
   edge(daviEnd[daviEnd.length-1],daviEnd[0])
-  for(let i=1;i<outerWall.length;i++)edge(outerWall[i-1],outerWall[i])
-  for(const [a,c] of [...endPoles,...endShade,...edgePosts])solid(...largo.world(a,c),0,.283,.283)
+  for(const [a,c] of [...endPoles,...endShade])solid(...largo.world(a,c),0,.283,.283)
   for(const [a,c,w,d] of compound)solid(...largo.world(a,c),largo.yaw,w,d)
   solid(...along(curbCar),largo.yaw,4.21,1.82)
 }

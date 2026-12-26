@@ -6,7 +6,17 @@ export const halfLength=40.391,halfWidth=33.051
 export const pitchTurn=.03522
 const cos=Math.cos(pitchTurn),sin=Math.sin(pitchTurn)
 export function fieldLevel(s:number,d:number,height:number,origin:number){
-  if(s> -68||s< -253||d< -101||d>32)return height
+  if(s> -68||s< -253||d< -101||d>113)return height
+  // The coarse grid has a bump almost a metre high *inside* the paved
+  // forecourt. Carry the avenue's fall to the cross lane, easing back
+  // before the older sheds on Davi and the trees along the bank.
+  if(d>5&&s< -92){
+    const west=Math.max(0,(d+.413*s+7.5)/13.51)*Math.max(0,Math.min(1,(s+156)/19))
+    const fade=Math.max(0,west,(s+138)/46,(-s-200)/24,(d-79)/34,(11-d)/6)
+    const apron=origin-2.867-.0064*(s+160)+.0023*(Math.min(24,d)-9)
+    if(fade<1)height=apron+(height-apron)*fade*fade*(3-2*fade)
+  }
+  if(d>32)return height
   const u=s-halfway,v=d-midfield
   const along=u*cos-v*sin,across=u*sin+v*cos
   const roadFall=Math.max(0,(s+102)/34,(-206-s)/25,(d-9)/23,(-12-d)/21)

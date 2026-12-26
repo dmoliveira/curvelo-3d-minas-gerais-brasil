@@ -1,5 +1,6 @@
 import {bankTrees,pastureTrees} from './policenaLots'
 import {villaWalk,courtWalk,policenaRoad,villaTrees,brickTrees,yardTrees} from './policenaPlan'
+import {apronTrees,rimWalk,upperLane,vergeTrees} from './largoApron'
 import {bridgeRoad,bridgeWalks,palms as creekPalms,streamTrees} from './bridgePlan'
 import {pitch,pitchOutline,pitchLines,fieldRoad,fieldWalk,fieldTrees,fieldBack} from './fieldPlan'
 import {daviWalk,daviDrive} from './daviEndPlan'
@@ -106,10 +107,11 @@ export class Cartography {
     }
     for(const {ring} of fencedLots)append(this.forkLots,ring)
     append(this.largoPaving,truckPlaza)
+    append(this.largoPaving,upperLane)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
     for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,bridgeRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,rimWalk,...bridgeWalks,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
     for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
@@ -134,7 +136,7 @@ export class Cartography {
     this.grass.closePath()
     for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
     this.serviceDrive.closePath()
-    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],[milton,creekPalms],[milton,streamTrees],
+    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],[milton,creekPalms],[milton,streamTrees],[milton,apronTrees],[milton,vergeTrees],
       [milton,villaTrees],[milton,brickTrees],[milton,yardTrees],[milton,bankTrees],[milton,pastureTrees]] as const)
       for(const [u,v,,d] of row){
         const [x,z]=frame.world(u,v)

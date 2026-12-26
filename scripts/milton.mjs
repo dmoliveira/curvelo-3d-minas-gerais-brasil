@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {longBay,bankEdge,apronPoles,cones}=await import('/src/largoApron.ts')
     const {rail,axis,channelDepth,bankSigns,seats}=await import('/src/bridgePlan.ts')
     const {fieldView,pitch,fieldPoles,curbAt}=await import('/src/fieldPlan.ts')
     const {somView}=await import('/src/somPlan.ts')
@@ -153,6 +154,16 @@ try{
       milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
       milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),
       lane(-179.33),milton.world(-184.592,-4.25),lane(-189.841),lane(-203.413)])
+    // Turn from Davi into the same open forecourt as the zebra crossing.
+    // Cross the wall's former position and follow both sides of the bays.
+    testPath([milton.world(-154.37,68.586),milton.world(-156.559,69.138)],false)
+    testPath([[-156.559,69.138],[-160.991,70.254],[-166.619,67.875],[-172.24,63.779],
+      [-178.303,60.337],[-180.839,55.241],[-179.123,31.959],[-174.216,21.603],
+      [-172.687,11.184],[-172.644,8.247]].map(p=>milton.world(...p)))
+    testPath([[-106.15,18.64],[-110.728,15.142],[-141.757,15.911],[-141.498,29.394],
+      [-162.636,30.157],[-167.62,33.144],[-167.813,49.416],[-171.958,55.217]].map(p=>milton.world(...p)))
+    for(const p of [longBay.middle,...[...bankEdge,...apronPoles,...cones].map(p=>milton.world(...p))])
+      if(clear(p)||!atlas.obstructed(p))fail('Missing forecourt obstacle',p)
     // Approach along the field, pass the last pole, and cross each
     // pavement in both directions. A map pin cannot go through a rail.
     const bridge=(u,side)=>milton.world(u,axis(u)+side*4.961)
