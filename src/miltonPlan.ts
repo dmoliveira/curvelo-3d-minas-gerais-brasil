@@ -58,7 +58,24 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
     u<5?.027*u-.122:.013+.06*(u-5)
   const rise=slope+.009*v+Math.max(0,v-5)*.043+Math.max(0,u-21)*Math.max(-18,v)*.00093
   let main=fade>=1?raw:level+rise+(raw-level-rise)*fade*fade*(3-2*fade)
-  if(u<18)return main
+  if(u<18){
+    // Both branches descend at different rates. The x-axis in this
+    // frame runs uphill on Davi. Keep the long shop sills level.
+    if(u<4&&v>2){
+      const [a,c]=davi.local(x,z)
+      const blend=Math.max(0,(a+25)/11,(-a-74)/19,(4-c)/7,(c-13)/15,(3-v)/1.4)
+      if(blend<1){
+        const h=level-.343+.074*(a+20)+.012*(c-6)-Math.min(0,a+62)*.043
+        main=h+(main-h)*blend*blend*(3-2*blend)
+        if(a< -36&&a> -42&&c>10.854&&c<19){
+          const fade=Math.max(0,(a+38.12)/2.12,(-40.37-a)/1.63,(12.41-c)/1.556,(c-17.13)/1.87)
+          const floor=level-1.69
+          main=floor+(main-floor)*fade*fade*(3-2*fade)
+        }
+      }
+    }
+    return main
+  }
   // Uphill to JK. Door sills stay level across the short driveways.
   // The yard on the far side rises separately toward the avenue.
   const [a,c]=davi.local(x,z)

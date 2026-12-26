@@ -1,3 +1,4 @@
+import {largo,oddWalk,endTrees,frontTree} from './largoPlan'
 import {brickId,cementTree,clubSide,cornerPavement,gateWalk,palm20,siteWalk} from './indaiaPlan'
 import {arena,arenaId,envelope,pitchCorners,clubWalk} from './arenaPlan'
 import {milton,davi} from './miltonPlan'
@@ -93,8 +94,8 @@ export class Cartography {
     }
     for(const {ring} of fencedLots)append(this.forkLots,ring)
     for(const ring of [forkApron.map(toWorld),cornerPavement])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide])append(this.forkPaths,ring)
-    for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546]] as const){
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk])append(this.forkPaths,ring)
+    for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[largo.world(...frontTree),1.966],...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
     }

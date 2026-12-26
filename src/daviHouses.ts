@@ -8,10 +8,10 @@ function level(batch:Batch,ground:Ground,x:number){
   return batch.at(davi.east,ground(...davi.world(x,0)),davi.south,davi.yaw)
 }
 
-export function shutter(b:Batch,x:number,sill:number,w:number,h:number,tint:number,detail:boolean){
+export function shutter(b:Batch,x:number,sill:number,w:number,h:number,tint:number,detail:boolean,raised=false){
   const p=b.at(x,sill,-.096)
   p.box(0x282622,0,h/2,-.056,w+.035,h+.047,.084)
-  p.box(0x685c52,0,-.514,0,w,1.032,.163)
+  if(!raised)p.box(0x685c52,0,-.514,0,w,1.032,.163)
   p.box(tint,0,h/2,0,w-.063,h-.049,.067)
   for(const side of [-1,1])p.box(ink,side*(w/2-.039),h/2,.04,.067,h,.104)
   if(!detail)return

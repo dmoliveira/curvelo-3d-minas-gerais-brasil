@@ -16,6 +16,7 @@ export function outline(row:Building) {
 // Floor counts visible from the public street. Preserve every raw height
 // for the atlas checks and leave the historic scene alone.
 export const reviewedHeights=new Map([
+  [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
   [1000001,11.75],[630,6.9], // exposed brick above the corner shop and the stepped roof on Indaiá
   [10024,5.19],[13118,5.92],[6179,5.25], // single-storey tile roofs at the Santa Cruz fork
   [15544,3.14],[-19941,3.43],[-5861,4.1],[-4232,3.5],[5256,4.45],

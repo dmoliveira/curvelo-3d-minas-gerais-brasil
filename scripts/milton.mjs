@@ -21,6 +21,7 @@ try{
     const g=window.walk
     g.pause()
     const {milton,homes,davi,miltonViews}=await import('/src/miltonPlan.ts')
+    const {largo}=await import('/src/largoPlan.ts')
     const {arena,arenaView}=await import('/src/arenaPlan.ts')
     const {homeSolids}=await import('/src/miltonWalk.ts')
     const {cartography}=await import('/src/cartography.ts')
@@ -97,6 +98,10 @@ try{
       milton.world(25.475,4.841),davi.world(7.657,20.314),davi.world(7.791,35.881),
       davi.world(7.118,46.386),davi.world(7.134,49.046),davi.world(7.036,61.71),davi.world(7.214,64.92)])
     testPath([davi.world(17.481,27.878),davi.world(17.519,35.53),davi.world(18.715,40.431),davi.world(18.825,72.416)])
+    testPath([largo.world(15.439,1.264),largo.world(23.638,.988),largo.world(29.886,.953),
+      largo.world(36.911,.863),largo.world(39.256,.793),largo.world(39.256,-2.839)])
+    testPath([largo.world(39.256,1.123),largo.world(43.411,1.127),largo.world(48.02,1.096),
+      largo.world(55.143,1.147),largo.world(66.692,1.052),largo.world(75.989,.874)])
     // Driveway from Davi under the shade cloth to JK. The avenue
     // edge is fenced even where the yard looks open from the road.
     testPath([[49,6],[49,13.42],[54.5,14.22],[63.28,14.575],[70.288,19.279],

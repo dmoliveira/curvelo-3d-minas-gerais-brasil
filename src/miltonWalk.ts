@@ -1,5 +1,6 @@
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
 import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
+import {largo,oddSolids,oddRise,onOddWalk,oddLots} from './largoPlan.ts'
 import {indaiaLots,indaiaRise,indaiaSolids,onIndaiaWalk} from './indaiaPlan.ts'
 import {avenueEdge,side,sideEdge,washSolids} from './washPlan.ts'
 import type {Pair} from './places'
@@ -40,7 +41,7 @@ export const forkApron:Pair[]=[
 ]
 export const forkWalk=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),
   davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587),...homeKerb.map(toWorld).reverse()]
-export const fencedLots=indaiaLots
+export const fencedLots=[...indaiaLots,...oddLots]
 
 // When switching back from 1963 a private lot may have appeared
 // around the player. Return to the pavement on that very frontage.
@@ -50,7 +51,7 @@ export function escapeNewLot(point:Pair):Pair{
     let inLot=false
     for(let i=0,j=ring.length-1;i<ring.length;j=i++){
       const [a,b]=ring[i],[c,d]=ring[j]
-      if((b>z)!==(d>z)&&x<a+(d===b?0:(c-a)*(z-b)/(d-b)))inLot=!inLot
+      if((b>z)!==(d>z)&&x<a+(c-a)*(z-b)/(d-b))inLot=!inLot
     }
     if(inLot)return [...safe]
   }
@@ -63,6 +64,7 @@ export const onMilton=(x:number,z:number)=>{
   if(u>37&&u<82&&v>4&&v<55&&inArena(x,z))return true
   if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
   const [a,c]=davi.local(x,z)
+  if(a< -12&&a> -81&&c>1&&c<26.81)return true
   if(a>2.76&&a<20&&c>17&&c<74.71)return true
   return a>=23&&a<99.61&&c>=-5&&c<37.55&&v<=-6
 }
@@ -76,6 +78,10 @@ export function homeRise(x:number,z:number){
     const ramp=cap((4.833-Math.abs(s-57.126))/1.137)*cap((t-3.853)/2.076)
     return cap((t-2.956)/.552)*cap((s-35)/1.744)*cap((119.56-s)/2.733)*
       cap((s>52&&s<62?11.5-t:6.493-t)/1.107)*(.142-.074*ramp)
+  }
+  if(s<3&&t>3){
+    const [a,c]=largo.local(x,z)
+    if(a>13&&a<81&&c<3.54)return oddRise(a,c)
   }
   if(s>2&&t>3)return indaiaRise(x,z,s,t)
   const [u,v]=homes.local(x,z)
@@ -100,7 +106,7 @@ export function homeRise(x:number,z:number){
 export function onMiltonPath(x:number,z:number){
   if(!onMilton(x,z))return false
   const [s,t]=milton.local(x,z)
-  if(onClubWalk(s,t)||onIndaiaWalk(x,z,s,t))return true
+  if(onClubWalk(s,t)||onIndaiaWalk(x,z,s,t)||onOddWalk(...largo.local(x,z)))return true
   const [l,r]=arena.local(x,z)
   if(inArena(x,z)||l>frontGap[0]-1&&l<frontGap[1]+2.2&&r>19&&r<24.3)return true
   const [u,v]=homes.local(x,z)
@@ -115,6 +121,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   washSolids(solid)
   arenaBarriers(solid)
   indaiaSolids(solid)
+  oddSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

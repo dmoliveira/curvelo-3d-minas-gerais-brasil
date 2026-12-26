@@ -1,4 +1,6 @@
 import {Matrix4} from 'three'
+import {oddStreet} from './largoYards'
+import {artPole,largo,shopPole,stopPole} from './largoPlan'
 import {indaiaStreet} from './indaiaStreet'
 import {brickPole} from './indaiaPlan'
 import {arenaStreet} from './arenaStreet'
@@ -81,6 +83,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   carWash(b,ground,earth,cement,lawn,detail)
   arenaStreet(b,ground,cement,detail)
   indaiaStreet(b,ground,road,cement,earth,lawn,detail)
+  oddStreet(b,ground,cement,lawn,detail)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
@@ -99,9 +102,15 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
     ...washPoles.map((p,i):[number,number,number]=>[...davi.world(...p),(i>3?milton.yaw+pi:davi.yaw)+pi/2]),
     [...toWorld(clubPole),milton.yaw+pi/2],
-    [...brickPole,milton.yaw-pi/2]
+    [...brickPole,milton.yaw-pi/2],
+    [...largo.world(...shopPole),largo.yaw+pi/2],
+    [...largo.world(...artPole),largo.yaw+pi/2]
   ]
-  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2]])
+  powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12]])
+  const [px,pz]=largo.world(...shopPole)
+  b.add('post',0x2861a6,px,ground(px,pz)+1.187,pz,.319,2.387,.319)
+  const [dx,dz]=largo.world(...stopPole)
+  stop(b.at(dx,ground(dx,dz)+.121,dz,largo.yaw+pi/2))
   for(const [i,[x,z,yaw]] of poles.entries()){
     if(i===3||i===6)continue
     const post=b.at(x,ground(x,z),z,yaw-pi/2)
