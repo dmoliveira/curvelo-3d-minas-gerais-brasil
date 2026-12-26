@@ -5,12 +5,12 @@ export type Look=Pick<Preferences,'style'|'weather'|'time'>
 
 export const styles:Record<string,number>={Aquarela:1,Natural:0,Realista:4,Filme:2,Nanquim:3,Quadrinhos:5}
 
-export const weather:Record<string,{cloud:number,rain:number,fog:number}>={
-  Sol:{cloud:0,rain:0,fog:.00296},
-  Nublado:{cloud:.78,rain:0,fog:.005},
-  Neblina:{cloud:.94,rain:0,fog:.033},
-  Chuva:{cloud:.89,rain:1,fog:.012},
-  Temporal:{cloud:1,rain:2,fog:.019}
+export const weather:Record<string,{icon:string,cloud:number,rain:number,fog:number}>={
+  Sol:{icon:'Sun',cloud:0,rain:0,fog:.00296},
+  Nublado:{icon:'Cloud',cloud:.78,rain:0,fog:.005},
+  Neblina:{icon:'CloudFog',cloud:.94,rain:0,fog:.033},
+  Chuva:{icon:'CloudRain',cloud:.89,rain:1,fog:.012},
+  Temporal:{icon:'CloudRainWind',cloud:1,rain:2,fog:.019}
 }
 export const timePresets=['Hora de Curvelo','Meia-noite','Madrugada','Nascer do sol','Amanhecer','Manhã','Meio-dia','Tarde','Entardecer','Pôr do sol','Noite']
 

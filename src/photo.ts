@@ -1,16 +1,13 @@
 import type {Game} from './game'
 import {localize,t} from './locale'
-import {clockText,minutes,styles,timePresets,weather,type Look} from './looks'
+import {clockText,minutes,timePresets,type Look} from './looks'
+import {applyLook,bindChoices,choice,skies,swatches} from './lookPicker'
 import {prefs} from './places'
 import './photo.css'
 
-const skies=['Sun','Cloud','CloudFog','CloudRain','CloudRainWind']
 const tabs=[['style','Palette','Estilo'],['weather','CloudSun','Clima'],['time','Clock3','Hora'],['zoom','ZoomIn','Zoom']]
 
 function controls() {
-  const choices=(key:keyof Look,values:string[],image:(value:string,i:number)=>string)=>values.map((value,i)=>
-    `<button data-choice="${key}" data-value="${value}" aria-pressed="false">${image(value,i)}
-      <span>${value==='Hora de Curvelo'?'Ao vivo':value}</span></button>`).join('')
   return `
     <div class="photo-view" aria-hidden="true"><div id="photo-thirds" hidden></div></div>
     <div class="photo-top">
@@ -23,17 +20,17 @@ function controls() {
     <button id="photo-show" class="round" aria-label="Mostrar controles" title="Mostrar controles" aria-keyshortcuts="H" hidden><i data-i="Eye"></i></button>
     <div class="photo-dock">
       <div id="photo-status" role="status" hidden></div>
-      <div id="photo-style" class="photo-options" role="group" aria-label="Estilo visual">
-        ${choices('style',Object.keys(styles),s=>`<img alt="" src="./art/looks/${s.toLowerCase()}.webp" width="320" height="180">`)}
+      <div id="photo-style" class="photo-options look-options look-style" role="group" aria-label="Estilo visual">
+        ${swatches}
       </div>
-      <div id="photo-weather" class="photo-options" role="group" aria-label="Clima" hidden>
-        ${choices('weather',Object.keys(weather),(_,i)=>`<i data-i="${skies[i]}"></i>`)}
+      <div id="photo-weather" class="photo-options look-options look-weather" role="group" aria-label="Clima" hidden>
+        ${skies}
       </div>
-      <div id="photo-time" class="photo-options" role="group" aria-label="Horário" hidden>
-        <div>${choices('time',timePresets,()=>'')}</div>
+      <div id="photo-time" class="photo-options look-options" role="group" aria-label="Horário" hidden>
+        <div>${timePresets.map(time=>choice('time',time)).join('')}</div>
         <label class="photo-range"><span>00:00</span><input id="photo-hour" type="range" min="0" max="1439" step="1" aria-label="Horário"><span>23:59</span></label>
       </div>
-      <div id="photo-zoom" class="photo-options" role="group" aria-label="Zoom" hidden>
+      <div id="photo-zoom" class="photo-options look-options" role="group" aria-label="Zoom" hidden>
         <button id="photo-out" aria-label="Reduzir"><i data-i="Minus"></i></button>
         <input id="photo-lens" type="range" min="0.7" max="2.5" step="0.05" value="1" aria-label="Zoom">
         <button id="photo-in" aria-label="Ampliar"><i data-i="Plus"></i></button>
@@ -67,7 +64,6 @@ export function photoMode(game:Game,done:()=>void){
   document.body.append(dialog)
   const $=<T extends HTMLElement=HTMLElement>(id:string)=>dialog.querySelector<T>('#photo-'+id)!
   const lens=$<HTMLInputElement>('lens'),hour=$<HTMLInputElement>('hour')
-  const options=dialog.querySelectorAll<HTMLButtonElement>('[data-choice]')
   const shutter=$<HTMLButtonElement>('save'),status=$('status')
   const view=dialog.querySelector<HTMLElement>('.photo-view')!
   let frame=0,relight=true,message=0
@@ -80,7 +76,7 @@ export function photoMode(game:Game,done:()=>void){
       $('clock').textContent=time
       hour.value=String(minutes(time))
       hour.setAttribute('aria-valuetext',time)
-      options.forEach(b=>b.setAttribute('aria-pressed',String(look[b.dataset.choice as keyof Look]===b.dataset.value)))
+      selected()
       relight=false
     }
     camera.rotation.set(pitch,yaw,0,'YXZ')
@@ -111,8 +107,7 @@ export function photoMode(game:Game,done:()=>void){
   $('exit').onclick=close
   dialog.oncancel=e=>{e.preventDefault();close()}
   $('apply').onclick=()=>{
-    Object.assign(prefs,look)
-    localStorage.setItem('curvelo-prefs',JSON.stringify(prefs))
+    applyLook(look)
     close()
   }
   dialog.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(button=>{
@@ -121,12 +116,7 @@ export function photoMode(game:Game,done:()=>void){
       dialog.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
     }
   })
-  options.forEach(button=>{
-    button.onclick=()=>{
-      look[button.dataset.choice as keyof Look]=button.dataset.value!
-      refresh(true)
-    }
-  })
+  const selected=bindChoices(dialog,look,()=>refresh(true))
   hour.oninput=()=>{
     look.time=clockText(hour.valueAsNumber)
     refresh(true)
