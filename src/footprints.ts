@@ -23,9 +23,9 @@ export const reviewedHeights=new Map([
   [1654,11.786],[6181,3.961], // high return above Contria and adjoining grey gate
   [11440,8.42],[8695,3.483],[2227,3.454], // two façades over 137–149 and the shop canopies
   [1000001,11.75],[630,6.9], // exposed brick above the corner shop and the stepped roof on Indaiá
-  [10024,5.19],[13118,5.92],[6179,5.25], // single-storey tile roofs at the Santa Cruz fork
+  [10024,5.19],[13118,5.92],[6179,6.691], // single-storey tile roofs at the Santa Cruz fork
   [15544,3.14],[-19941,3.43],[-5861,4.1],[-4232,3.5],[5256,4.45],
-  [14371,8.29],[484,5.1],[9661,4.46],[5876,6.47],[399,8.15],[17394,10.17],
+  [14371,13.637],[484,5.1],[9661,4.46],[5876,6.47],[399,8.15],[17394,10.17],
   [1214,5.086],[-9118,3.479],
   [214,6.978],[11836,7.22],[5619,7.847],
   [740,3.574], // one tiled storey below the brick party wall on Rua Uberaba

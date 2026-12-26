@@ -21,12 +21,14 @@ export const homeTrees:[number,number,number,number][]=[
   // Positions are the trunks. Height and spread are independent.
   [-35.94,-6.29,9.39,6.84],[-31.61,-6.095,8.32,5.14],
   [-21.834,-6.318,3.864,5.284],[-12.517,-6.412,5.021,3.919],[-8.278,-6.58,6.981,4.196],
-  [3.44,-6.73,4.121,4.204],[9.02,-7.918,4.661,4.849],[18.11,-11.731,4.774,5.041],
+  [3.44,-6.73,3.999,4.443],[9.02,-7.918,4.396,4.689],[18.11,-11.731,4.556,4.858],
   [...milton.local(...davi.world(68.704,1.372)),4.294,2.277]
 ]
 export const homePoles:Pair[]=[[-33.76,-5.96],[1.32,-6.48]]
 export const homeCars:[number,number,number,number][]=[
-  [-11.621,-4.521,.042,0xf1f3f0],[4.267,-5.015,.062,0xb1b8bb],
+  // Park the hatch one bay farther down. Both entrances stay visible
+  // and a player can cross straight from either public arrival.
+  [-15.918,-4.374,.042,0xf1f3f0],[4.267,-5.015,.062,0xb1b8bb],
   [...milton.local(...davi.world(39.283,2.967)),davi.yaw-milton.yaw,0xa7acb0]
 ]
 export const homeSigns:Pair[]=[[10.96,-8.61],[20.78,-12.39]]
@@ -86,6 +88,19 @@ export const onMilton=(x:number,z:number)=>{
 }
 
 const cap=(s:number)=>Math.min(1,Math.max(0,s))
+// Read the changing pavement width from the same polyline as the
+// visible kerb. The last half stride eases the eye down to the road.
+const widths=homeKerb.map(p=>homes.local(...toWorld(p)))
+function kerbWidth(u:number){
+  for(let i=1;i<widths.length;i++){
+    const [x,z]=widths[i]
+    if(u>x)continue
+    const [a,c]=widths[i-1]
+    return c+(z-c)*cap((u-a)/(x-a))
+  }
+  return widths[widths.length-1][1]
+}
+const offKerb=(gap:number)=>cap(1-gap/.43)
 export function homeRise(x:number,z:number){
   if(x<402||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
@@ -114,22 +129,22 @@ export function homeRise(x:number,z:number){
   }
   if(s>2&&t>3)return indaiaRise(x,z,s,t)
   const [u,v]=homes.local(x,z)
-  if(u< -52.73||v< -37||v>3.793)return 0
+  if(u< -52.73||v< -37||v>4.08)return 0
   if(u<=10.95&&v>=-.45){
     const drive=Math.max(cap((1.96-Math.abs(u-wall130.garage))/.58),cap((2.31-Math.abs(u+.77))/.712))
     const ramp=cap((3.443-v)/3.331),lip=cap((3.23-v)/.613)
-    return .102+cap((2.7-v)/2.79)*.058+drive*(.224*ramp-.052*(1-lip))
+    return offKerb(v-kerbWidth(u))*(.102+cap((2.7-v)/2.79)*.058+drive*(.224*ramp-.052*(1-lip)))
   }
   const [a,c]=davi.local(x,z)
   if(a< -4.14||a>88.13||c< -2.47||c>2.51)return 0
   if(a>32.778){
     const drive=Math.max(cap((1.848-Math.abs(a-35.864))/.58),cap((2.999-Math.abs(a-43.107))/.46),
       cap((1.98-Math.abs(a-57.53))/.497),cap((2.439-Math.abs(a-61.581))/.587))
-    return (.106+cap(1-c/daviKerb(a))*.073-drive*cap((c-.445)/1.058)*.081)*cap((88.25-a)/3.687)
+    return offKerb(c-daviKerb(a))*(.106+cap(1-c/daviKerb(a))*.073-drive*cap((c-.445)/1.058)*.081)*cap((88.25-a)/3.687)
   }
   if(c< -.34)return 0
   const door=cap((2.66-Math.abs(a-2.78))/1.3)
-  return .113+cap((1.91-c)/1.779)*(.053+.174*door)
+  return offKerb(c-1.891)*(.113+cap((1.91-c)/1.779)*(.053+.174*door))
 }
 
 export function onMiltonPath(x:number,z:number){
@@ -147,7 +162,7 @@ export function onMiltonPath(x:number,z:number){
   const [l,r]=arena.local(x,z)
   if(inArena(x,z)||l>frontGap[0]-1&&l<frontGap[1]+2.2&&r>19&&r<24.3)return true
   const [u,v]=homes.local(x,z)
-  if(u> -51.98&&u<=10.95&&v>.435&&v<Math.min(3.14,3.41+.018*u,5.461-.327*u))return true
+  if(u> -51.98&&u<=10.95&&v>.435&&v<kerbWidth(u))return true
   const [a,c]=davi.local(x,z)
   return a> -4&&a<86.18&&c>.442&&c<(a<32.81?1.92:daviKerb(a))
 }

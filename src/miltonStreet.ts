@@ -28,7 +28,7 @@ import type {Ground} from './landmarks'
 import type {Pair} from './places'
 import {milton,davi,homes} from './miltonPlan'
 import {centimetres,fencedLots,forkApron,forkWalk,homeCars,homeKerb,homePoles,homeRise,homeSigns,homeSolids,homeTrees,toWorld} from './miltonWalk'
-import {pollard} from './miltonTrees'
+import {gateTree,pollard} from './miltonTrees'
 import {streetTree} from './streetTree'
 import {markings,powerLine} from './pedroStreet'
 import {car} from './motor'
@@ -126,7 +126,14 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     const [x,z]=milton.world(u,v)
     const base=b.at(x,ground(x,z)+.113,z)
     if(i<=1)streetTree(base,h,d,107+i,true,detail)
-    else pollard(base,h,d,i*8+73,detail)
+    else if(i===3||i===4)gateTree(base.at(0,0,0,milton.yaw),h,d,i===4,detail)
+    else if(i===5||i===6||i===7){
+      // The three clipped crowns at the bend lean downhill. Keep the
+      // sidewalk opening below them and the first trunk off the gate.
+      const tree=base.at(0,0,0,milton.yaw)
+      tree.transform.multiply(new Matrix4().makeShear(0,0,i===5?-.126:-.052,0,0,0))
+      pollard(tree,h,d,i*8+73,detail)
+    }else pollard(base,h,d,i*8+73,detail)
     if(detail){
       base.add('post',0x5c4937,0,.014,0,.794,.048,.733)
       if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
@@ -170,11 +177,16 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   }
   if(!detail)return
   for(const [u,v,angle,tint] of homeCars){
-    const [x,z]=milton.world(u,v),p=b.at(x,ground(x,z)+.052,z,milton.yaw+angle-pi/2)
+    const [x,z]=milton.world(u,v),p=b.at(x,ground(x,z)+.024,z,milton.yaw+angle-pi/2)
     const du=1.3*Math.cos(angle),dv=-1.3*Math.sin(angle)
     const h=ground(...milton.world(u+du,v+dv))-ground(...milton.world(u-du,v-dv))
     p.transform.multiply(new Matrix4().makeRotationX(Math.atan2(h,2.6)))
+    const cross=ground(...milton.world(u-dv,v+du))-ground(...milton.world(u+dv,v-du))
+    p.transform.multiply(new Matrix4().makeRotationZ(Math.atan2(cross,2.6)))
+    p.add('shade',0x24242c,0,.039,0,2.891,1,5.412)
+    for(const x of [-.871,.871])for(const z of [-1.26,1.26])p.add('shade',0x24232b,x,.031,z,.637,1,.839)
     car(p,tint,false)
+    if(u<0)for(const s of [-1,1])p.box(0x383939,s*.887,.49,-.149,.028,.053,1.819)
   }
   const [u,v]=toWorld(sideStop)
   stop(b.at(u,ground(u,v),v,davi.yaw))

@@ -35,10 +35,10 @@ export const miltonRoofs=[
   site(10024,5.19,[edge(wall130.left),edge(wall130.right),[-3.63,-36.91],[-8.92,-36.54],[-9.12,-39.7],[-14.41,-39.1],
     [-13.64,-33.55],[-13.29,-21.82],[-14.96,-21.73]]),
   site(13118,5.92,[edge(wall130.right),edge(.8),bend,[21.06,-14.42],[15.21,-31.56],[6.91,-30.9],[6.7,-32.99],[-1.93,-32.21]],[0,1,2]),
-  site(6179,5.25,[[21.06,-14.42],side(34.07),side(34.07,-17.583),[18.89,-32.7],[23.2,-22.4]]),
+  site(6179,6.691,[[21.06,-14.42],side(34.07),side(34.07,-17.583),side(13.8,-17.587),side(13.8,-7.691),side(14.82,-7.691),side(14.82,-1.381)]),
   // The two high openings at 56 sit under the same parapet. Next is
   // the low tiled overhang at 44, an open forecourt, then the balcony at 18.
-  site(14371,8.29,[side(34.07),side(45.89),side(45.89,-4.14),side(45.89,-34.88),side(40.47,-34.79),
+  site(14371,13.637,[side(34.07),side(45.89),side(45.89,-4.14),side(45.89,-34.88),side(40.47,-34.79),
     side(40.47,-29.83),side(34.07,-29.83),side(34.07,-17.583)]),
   site(484,5.1,[side(45.89),side(59.42),side(59.42,-18.75),side(59.42,-21.15),side(47.72,-20.58),
     side(47.72,-4.14),side(45.89,-4.14)]),
@@ -144,5 +144,5 @@ export const miltonViews=[
     look:davi.world(1.947,0),pitch:.064},
   {name:redRoofName,labelRadius:15,square:'Santa Cruz',at:homes.world(wall130.door,0),
     entry:homes.world(wall130.door,1.34),spawn:milton.world(-15.341,3.41),
-    look:homes.world(-9.265,0),pitch:.066}
+    look:homes.world(-9.861,0),pitch:.073}
 ]

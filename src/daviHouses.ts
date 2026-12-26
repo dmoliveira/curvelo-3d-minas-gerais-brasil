@@ -20,13 +20,52 @@ export function shutter(b:Batch,x:number,sill:number,w:number,h:number,tint:numb
   p.box(0x484743,0,.056,.062,w-.08,.088,.069)
 }
 
+// The finished side on the descent is a stepped silhouette. Behind
+// the upper front wall there are two taller returns with a lower screen
+// in between and a pale stairwell. These depths are estimates.
+function upperWall(b:Batch,detail:boolean){
+  const skin=0xe5e3dc,edge=0xd6d2c9
+  const side=b.at(34.055,0,-.127,-pi/2)
+  wall(side,-29.72,0,10.128,skin,-2.663,.233)
+  const upper=side.at(0,0,.117)
+  for(const [a,c,h] of [[-16.634,-9.483,13.637],[-21.016,-16.634,13.112],[-29.72,-27.493,13.751]]){
+    wall(upper,a,c,h,skin,8.217,.255)
+    wall(upper.at(0,0,.009),a,c,h,edge,h-.214,.269)
+    // Perpendicular returns behind the two open notches.
+    b.add('wall',0x8d8c83,39.702,(9.71+h)/2,c-.224,11.539,h-9.71,.263)
+  }
+  // Close the landing toward JK and the rear lot as well.
+  b.add('wall',0xb7b3a7,39.924,10.443,-29.628,11.817,6.632,.236)
+  b.add('wall',0xc1b6a8,45.681,10.334,-19.728,.308,6.579,20.199)
+  b.box(0x81796e,39.907,12.219,-19.663,11.415,.179,20.22)
+  b.add('wall',0xcecbc1,37.433,12.026,-17.114,4.271,9.064,5.226)
+  b.box(skin,37.436,16.587,-17.114,4.331,.122,5.257)
+  b.add('wall',0x685f51,38.734,11.316,-24.125,4.597,2.816,6.966)
+  b.add('wall',0x82755f,38.021,11.411,-7.223,3.958,2.853,4.752)
+  for(const [x,z] of [[-23.946,-2.086],[-7.026,-1.82]]){
+    side.box(0x595648,x,10.644,z,6.68,.623,.116)
+    side.box(0x958a76,x,11.212,z,6.767,.324,.379)
+  }
+  if(!detail)return
+  for(const h of [3.644,5.091,7.881,9.332])side.box(0xd1cfc7,-14.871,h,.017,29.618,.029,.026)
+  for(const [x,y,w] of [[-1.22,10.15,1.639],[-5.97,10.15,.927],[-12.565,13.643,2.119],[-24.719,10.15,.721]]){
+    side.add('rainMarks',0x928575,x,y-1.917,y>13?.133:.011,w,3.731,1,0,pi)
+  }
+  for(const x of [-4.197,-12.117,-19.83,-26.715])side.box(0xd4d4cd,x,5.264,.007,.021,8.347,.026)
+  side.add('post',ink,-1.21,3.89,.215,.084,7.923,.088)
+  side.add('post',ink,-1.327,3.923,.241,.047,8.179,.043)
+  side.box(ink,-1.242,7.743,.212,.343,.382,.321)
+}
+
 // 56. The pedestrian door and small black roller are under a deep
 // two-storey cutout. On the uphill half the lintel projects over the walk.
 export function workshop(batch:Batch,ground:Ground,detail:boolean){
   const b=level(batch,ground,39.48),raw=0xa6a7a5,light=0xb7b8b5,deep=0x858581
-  b.add('wall',raw,39.98,2.812,-15.927,11.82,9.94,28.53)
+  upperWall(b,detail)
+  b.add('wall',raw,39.98,2.812,-15.744,11.82,9.94,28.164)
   b.add('wall',raw,43.17,2.741,-32.284,5.433,9.77,5.196)
   b.box(0x837f74,39.986,7.835,-14.916,11.72,.183,28.844)
+  b.box(0x777268,40.056,8.211,-5.34,11.423,.171,10.168)
   for(const [x,w,top] of [[34.208,.281,9.399],[38.762,.432,7.91],[45.715,.356,8.583]]){
     b.add('wall',raw,x,(top-1.54)/2,-1.014,w,top+1.54,2.028)
     if(detail)damp(b,x-w*.48,x+w*.48,-.196,.772,deep)

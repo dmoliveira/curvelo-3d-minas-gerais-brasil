@@ -94,6 +94,10 @@ try{
         }
       }
     }
+    // Walk straight across from each named arrival to its own doorstep.
+    // A parked car, branch or sign must not separate the spawn from
+    // the pedestrian strip. The middle of this path is on the asphalt.
+    for(const {spawn,entry} of miltonViews)testPath([spawn,entry],false)
     testPath([homes.world(-50.447,1.23),homes.world(-15.121,1.22),homes.world(-10.04,1.34),
       homes.world(2.918,1.193),homes.world(6.823,.854),davi.world(-2.48,.742),
       davi.world(2.425,.754),davi.world(10.193,.766),davi.world(31.853,.873),

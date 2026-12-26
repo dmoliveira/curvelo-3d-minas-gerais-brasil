@@ -31,3 +31,48 @@ export function pollard(b:Batch,h:number,d:number,seed:number,close=true){
   }
   for(let i=0;i<6;i++)b.add('leaf',0x517540,0,base+(h-base)*.485,0,d*.735,h-base,1,i*.717,.139,.247)
 }
+
+// The two trees over the narrow door and the white garage grow up in
+// forks. The foliage is widest midway up the shafts. Leaving the notch
+// between these two crowns matters when looking uphill from Policena.
+export function gateTree(b:Batch,h:number,d:number,tall:boolean,close:boolean){
+  const rng=random(tall?735:191),stem=tall?.434:.533
+  b.add('streetWood',0xb2a498,0,0,0,stem,.894,stem,2.12)
+  if(!tall)b.add('streetWood',0xa79e8d,-.196,0,.049,.417,.863,.425,-1.541)
+  b.add('shade',0x393725,0,.055,0,d*.792,1,d*.712)
+  const green=[0x334a30,0x3c5b31,0x547538,0x728544,0x87934f]
+  const sprays=(x:number,y:number,z:number,w:number,t:number,j:number)=>{
+    for(let k=0;k<(close?3:2);k++)
+      b.add('leaf',green[j],x,y,z,w,t,1,(rng()+k)*1.36,rng()*.443-.219,rng()*.422-.211)
+  }
+  const levels=close?5:3,foot=tall?2.062:1.853
+  for(let i=0;i<levels;i++){
+    const k=(i+.5)/levels
+    const count=close?7:5
+    const span=Math.sin(Math.PI*k*(tall?.958:.792))
+    for(let j=0;j<count;j++){
+      const theta=(j+.4*rng()+.477*i)*2*Math.PI/count
+      const r=d*(.068+.255*span)*(.79+.324*rng())
+      const height=foot+(h-foot)*k*(tall?.761:.901)
+      const iy=(rng()-.5)*.47
+      const w=d*(.186+.196*span)
+      const bow=tall?.553*k:-.26-.169*k
+      sprays(Math.sin(theta)*r+bow,height+iy,Math.cos(theta)*r,w,
+        (h-foot)*(.22+rng()*.12)*(close?1:1.393),Math.floor(k*3.7+rng()*.98))
+    }
+  }
+  for(let i=0;i<4;i++)b.add('leaf',0x3a572d,tall?.149:-.18,(h+foot)*.492,0,d*.408,(h-foot)*.814,1,i*.842)
+  if(!close)return
+  if(tall){
+    // Upright shoots above the pruning line.
+    for(const [x,z,y] of [[-.992,.401,5.927],[.312,-.695,6.498],[1.407,.105,6.212]]){
+      b.add('trunk',0x534637,x*.799,y-1.061,z*.784,.081,2.266,.081,0,-x*.217)
+      sprays(x,y,z,.973,1.519,3)
+    }
+    sprays(.416,6.845,-.691,.73,.681,4)
+  }
+  for(let i=0;i<9;i++){
+    const x=.92*rng()-.54,z=.67*rng()-.337
+    b.add('tuft',i%2?0x6b8133:0x70893f,x,.049,z,.378,.193+rng()*.173,.276,7*i)
+  }
+}
