@@ -55,7 +55,7 @@ export const marcioLots=[
 export const balconyView={
   name:'Rua Dr. Márcio · Sacadas do 59',square:'Rua Doutor Márcio de Carvalho Lopes, 59',translateLabel:true,labelRadius:14,
   at:davi.world(-92.421,194.184),entry:davi.world(-93.842,194.197),
-  spawn:davi.world(-99.772,195.316),look:davi.world(-91.077,197.631),pitch:.282
+  spawn:davi.world(-101.785,192.072),look:davi.world(-91.8,196.778),pitch:.336
 }
 
 export const marcioPoles:Pair[]=[[-103.339,174.091],[-102.477,211.674],[-102.436,233.592]]
