@@ -1,3 +1,4 @@
+import {villaWalk,courtWalk,policenaRoad,villaTrees,brickTrees,yardTrees} from './policenaPlan'
 import {pitch,pitchOutline,pitchLines,fieldRoad,fieldWalk,fieldTrees,fieldBack} from './fieldPlan'
 import {daviWalk,daviDrive} from './daviEndPlan'
 import {somId,chapel,court as somCourt,churchWalk,gasTree,lowTree,shadeRow} from './somPlan'
@@ -105,8 +106,8 @@ export class Cartography {
     append(this.largoPaving,truckPlaza)
     append(this.somHall,chapel.map(along))
     append(this.largoIsland,islandRing)
-    for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad])append(this.forkRoad,ring)
-    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,somCourt.map(along)])append(this.forkPaths,ring)
+    for(const ring of [forkApron.map(toWorld),cornerPavement,daviLane,tipApron,lowerAvenue,contriaRoad,daviDrive,fieldRoad,policenaRoad.map(toWorld)])append(this.forkRoad,ring)
+    for(const ring of [forkWalk,clubWalk.map(toWorld),siteWalk,gateWalk,clubSide,oddWalk,contriaWalk,churchWalk,daviWalk,fieldWalk,courtWalk.map(toWorld),villaWalk.map(toWorld),somCourt.map(along)])append(this.forkPaths,ring)
     for(const [[x,z],r] of [[cementTree,2.134],[palm20,.546],[along(lowTree),.814],[along(gasTree),2.666],[largo.world(...frontTree),1.966],...shadeRow.map(p=>[along(p),3.167] as const),...endTrees.map(p=>[largo.world(...p),1.982] as const)] as const){
       this.forkTrees.moveTo(x+r,z)
       this.forkTrees.arc(x,z,r,0,Math.PI*2)
@@ -131,7 +132,8 @@ export class Cartography {
     this.grass.closePath()
     for(const p of drive)this.serviceDrive.lineTo(...davi.world(...p))
     this.serviceDrive.closePath()
-    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack]] as const)
+    for(const [frame,row] of [[milton,homeTrees],[davi,washTrees],[largo,islandTrees],[milton,saplings],[milton,fieldTrees],[milton,fieldBack],
+      [milton,villaTrees],[milton,brickTrees],[milton,yardTrees]] as const)
       for(const [u,v,,d] of row){
         const [x,z]=frame.world(u,v)
         this.forkTrees.moveTo(x+d/2,z)

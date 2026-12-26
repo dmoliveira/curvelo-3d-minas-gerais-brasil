@@ -2,7 +2,8 @@ import {Matrix4} from 'three'
 import type {Batch} from './kit'
 import type {Ground} from './landmarks'
 import {davi,homes,wall130} from './miltonPlan'
-import {clay,gate,gable,lime,pearl,number,oxide,slate,tiles,wall,damp} from './miltonDetails'
+import {villa,villaDepth} from './policenaPlan'
+import {clay,coping,gate,gable,lime,pearl,number,oxide,slate,tiles,wall,damp} from './miltonDetails'
 
 const pi=Math.PI
 function house(batch:Batch,ground:Ground,u:number){
@@ -109,12 +110,7 @@ export function endHouse(batch:Batch,ground:Ground,detail:boolean){
     }
     cap.box(0xcbd1d1,0,-.166,.044,1.204,.055,.087)
   }
-  const wing=b.at(-50.789,0,-.069,-pi/2)
-  wall(wing,-25.94,0,1.972,pearl,-2.13)
-  wing.box(lime,-12.916,1.981,-.083,25.889,.135,.318)
-  for(let i=0;i<8;i++)wing.box(pearl,-1.719-3.184*i,.627,.059,.257,2.577,.243)
-  b.add('wall',0xf5eee0,-45.156,1.125,-14.557,9.077,4.559,17.991)
-  gable(b,-45.156,3.334,-4.62,9.125,20.56,1.539,clay,detail)
+  villaSide(batch,ground,detail)
   tiles(b,-44.688,2.755,-1.73,10.32,4.319,1.025,clay,detail)
   b.box(oxide,-44.688,2.657,-1.743,10.32,.114,.098)
   for(const x of [-49.4,-44.45,-39.751])b.box(oxide,x,1.028,-1.969,.135,3.44,.135)
@@ -122,6 +118,43 @@ export function endHouse(batch:Batch,ground:Ground,detail:boolean){
     b.add('post',0x837a6f,-42.249,4.361,-6.218,.062,1.637,.062)
     b.add('disk',0xccc6b9,-42.249,5.073,-6.195,.851,.631,1,-.61,.213,-.895)
   }
+}
+
+// On Policena the cap runs level, independent of the stepping relief
+// on Milton. Behind it three arched openings flank two small oculi.
+function villaSide(batch:Batch,ground:Ground,detail:boolean){
+  const w=batch.at(villa.east,ground(...villa.world(12,.85))+.145,villa.south,villa.yaw)
+  const grey=0xceccc4,ink=0x292929,height=2.402
+  wall(w,0,1.327,height,pearl)
+  wall(w,1.327,2.219,height,pearl,2.128)
+  gate(w,1.773,.011,.893,2.118,grey,detail)
+  for(const y of [1.134,1.362])w.box(0x5e5d59,1.77,y,-.023,.81,.043,.019)
+  wall(w,2.219,villaDepth,height,pearl)
+  coping(w,0,villaDepth,height,detail)
+  for(const x of [.117,1.231,2.331,5.624,8.773,11.928,15.079,18.215,21.408,24.549,villaDepth-.093])
+    w.box(lime,x,.977,.009,.211,2.848,.187)
+  const room=w.at(0,0,-1.109)
+  wall(room,2.024,21.606,3.85,0xf6f2e8,-1.034,9.188)
+  gable(w.at(0,0,-5.703,pi/2),0,3.85,21.606,9.188,19.582,1.419,clay,detail)
+  if(!detail)return
+  damp(w,.07,1.321,-.221,.978,0x80776e)
+  damp(w,2.241,villaDepth,-.281,1.195,0x8e9181)
+  damp(w,2.239,villaDepth,.52,1.713,0xe4e0d6)
+  for(const x of [4.616,11.687,14.947]){
+    room.add('fanlight',ink,x,3.002,.017,1.143,1.163,1)
+    room.box(ink,x,2.542,.005,1.143,.925,.026)
+    room.add('arch',0xb7b2a1,x,3.002,.027,1.273,1.281,1.236)
+    for(let i=-2;i<=2;i++)room.box(0x524f4a,x+i*.211,2.951,.046,.029,i%2?1.151:1.041,.029)
+    room.box(0x484543,x,3.002,.051,1.139,.056,.034)
+  }
+  for(const x of [7.762,9.344]){
+    room.add('disk',ink,x,3.064,.015,.701,.701,1)
+    room.add('ring',0xb9b2a1,x,3.064,.036,.779,.779,.969)
+    for(let i=-1;i<=1;i++)room.box(0x474542,x+i*.143,3.063,.049,.026,.59,.031)
+  }
+  room.box(lime,17.39,3.016,.202,.949,.552,.403)
+  room.add('disk',0x797873,17.224,3.015,.406,.459,.459,1)
+  for(let i=-4;i<=4;i++)room.box(grey,17.226+i*.041,3.015,.409,.011,.467,.012)
 }
 
 // A black louvred gate, flowering hedge and two tiers of red eaves span

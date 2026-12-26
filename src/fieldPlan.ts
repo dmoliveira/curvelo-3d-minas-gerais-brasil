@@ -41,11 +41,11 @@ export const fieldCurb:Pair[]=[
 ]
 const worldRing=(points:Pair[])=>points.map(toWorld)
 export const fieldWalk=worldRing([...fieldCurb,[-216.118,-5.336],...wireLine,
-  [-91.538,-7.919],[-87.265,-7.833],[-65.754,-7.836],[-64.186,-8.091],[-63.871,-11.576]])
+  [-92.237,-7.82],[-89.318,-7.88],[-62.953,-7.818]])
 export const fieldRoad=worldRing([[-169.25,curbAt(-169.25)],...fieldCurb.slice(17),
   [-216.279,7.579],[-208.223,7.625],[-185.016,8.101],[-169.25,8.334]])
 export const roadCentre=(u:number)=>u>=-167.06?-.079-.033*(u+54):3.652-.0047*(u+167.06)
-export const cornerPost:Pair=[-66.41,-5.213]
+export const cornerPost:Pair=[-63.633,-5.435]
 export const fieldPoles:Pair[]=[[-96.076,-5.091],[-125.998,-4.811],[-156.193,-4.194],[-184.579,-3.329],[-216.172,-2.917]]
 export const fieldTrees:[number,number,number,number][]=[
   [-99.282,-5.487,2.947,1.623],[-105.864,-6.491,6.623,6.293],[-113.676,-6.826,6.772,5.686],
@@ -107,7 +107,7 @@ export function fieldRise(u:number,v:number){
   if(u< -217||u> -60.294||v< -11.791||v>5.787)return 0
   if(v> -1.846)return bump(u,v)
   const kerb=curbAt(u),gate=cap((4.295-Math.abs(u-crosswalk))/1.584)
-  const south=cap((6.674-Math.abs(u+99.831))/1.638)
+  const south=cap((6.684-Math.abs(u+99.831))/1.638)+cap((2.661-Math.abs(u+90.782))/.873)
   const side=cap((u+217)/1.56)*cap((-60.294-u)/.716)
   if(u> -64.188)return cornerRise(u,v)*side*cap((v-fenceAt(u)+1.557)/1.156)
   return bump(u,v)+.136*cap((kerb+.279-v)/.461)*cap((v-fenceAt(u)+1.557)/1.156)*side*

@@ -1,3 +1,4 @@
+import {bumpWarning} from './arenaStreet'
 import {random,type Batch} from './kit'
 import type {Ground} from './landmarks'
 import type {Surface} from './city'
@@ -174,6 +175,7 @@ export function campo(b:Batch,g:Ground,road:Surface,cement:Surface,field:Surface
   paintFieldRoad(b,g,foot)
   for(const [i,[u,v]] of fieldPoles.entries()){
     const [x,z]=milton.world(u,v),p=b.at(x,g(x,z),z,milton.yaw+pi)
+    if(i===0)bumpWarning(p.at(-.168,0,0,-pi/2))
     if(i===3){
       p.box(steel,0,7.197,-.537,1.311,.083,.676)
       for(const j of [-1,0,1])p.add('post',0xb1aea3,j*.367,7.673,-.573,.342,.887,.347)

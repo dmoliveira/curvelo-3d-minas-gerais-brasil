@@ -91,6 +91,13 @@ export function miltonGrade(x:number,z:number,raw:number,level:number){
         }
       }
     }
+    // Policena has a crown and level side entrances. Avoid carrying
+    // the 5 percent slope of Milton across its entire width.
+    if(u> -77&&u< -39&&v< -6&&v> -62){
+      const fall=Math.max(0,(-64-u)/13,(u+50)/11,(v+12)/6,(-v-39)/23)
+      const road=level-3.556+.0094*Math.max(0,-v-22)+.012*(u+57)-.008*Math.abs(u+57)
+      main=road+(main-road)*fall*fall*(3-2*fall)
+    }
     return fieldLevel(u,v,main,level)
   }
   // Uphill to JK. Door sills stay level across the short driveways.

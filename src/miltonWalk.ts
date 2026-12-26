@@ -1,3 +1,4 @@
+import {policenaRise,policenaSolids,walledYard} from './policenaPlan.ts'
 import {curbAt,fieldRise,fieldSolids,fenceAt,inField} from './fieldPlan.ts'
 import {milton,davi,homes,wall130} from './miltonPlan.ts'
 import {arenaBarriers,inArena,onClubWalk,frontGap,arena} from './arenaPlan.ts'
@@ -46,7 +47,7 @@ export const forkApron:Pair[]=[
 ]
 export const forkWalk=[homes.world(-51.093,-2.01),homes.world(-50.97,-.187),homes.world(.9,-.187),
   davi.world(0,-.171),davi.world(83.206,-.171),davi.world(83.377,-2.587),...homeKerb.map(toWorld).reverse()]
-export const fencedLots=[...indaiaLots,...oddLots,contriaLot,gasLot,...serviceLots]
+export const fencedLots=[...indaiaLots,...oddLots,contriaLot,gasLot,walledYard,...serviceLots]
 
 // When switching back from 1963 a private lot may have appeared
 // around the player. Return to the pavement on that very frontage.
@@ -66,6 +67,7 @@ export function escapeNewLot(point:Pair):Pair{
 export const onMilton=(x:number,z:number)=>{
   if(x<392||x>709||z< -1126||z> -774)return false
   const [u,v]=milton.local(x,z)
+  if(u< -50&&u> -95&&v< -4&&v> -42)return true
   if(u< -60&&u> -217&&v<9&&v>(u< -92?-88:-14))return true
   if(u>37&&u<82&&v>4&&v<55&&inArena(x,z))return true
   if(u>=-59&&u<44&&v>=-25&&v<15||u>=35&&u<124&&v>=-22&&v<11)return true
@@ -81,6 +83,11 @@ const cap=(s:number)=>Math.min(1,Math.max(0,s))
 export function homeRise(x:number,z:number){
   if(x<402||x>671||z< -1126||z> -774)return 0
   const [s,t]=milton.local(x,z)
+  if(s> -65&&s< -49.641&&t< -8.076&&t> -42){
+    if(s>=-60.294||t< -10.776)return policenaRise(s,t)
+    const k=cap((-8.141-t)/2.635)
+    return k*policenaRise(s,t)+(1-k)*fieldRise(s,t)
+  }
   if(s< -60.294&&t<5.787)return fieldRise(s,t)
   if(s>35&&s<120&&t>2.91&&(t<8.51||s>=37.6&&inArena(x,z)||s>52&&s<62&&t<11.51)){
     if(s<81&&t>4.71&&inArena(x,z))return .07
@@ -119,6 +126,7 @@ export function homeRise(x:number,z:number){
 export function onMiltonPath(x:number,z:number){
   if(!onMilton(x,z))return false
   const [s,t]=milton.local(x,z)
+  if(t< -6.447&&(s> -54.167&&s< -50.856&&t> -35.499||s> -63.256&&s< -60.781&&t> -41.7))return true
   if(s< -61.114&&s> -216.16&&(t<curbAt(s)+.171&&t>fenceAt(s)-.181||inField(s,t)))return true
   if(onClubWalk(s,t)||onIndaiaWalk(x,z,s,t)||onOddWalk(...largo.local(x,z)))return true
   if(s< -21&&t>16){
@@ -145,6 +153,7 @@ export function homeSolids(solid:(x:number,z:number,yaw:number,w:number,d:number
   churchBarriers(solid)
   endBarriers(solid)
   fieldSolids(solid)
+  policenaSolids(solid)
   solid(...homes.world(-22.81,-.103),homes.yaw,1.721,.218)
   solid(...davi.world(66.705,-.069),davi.yaw,6.798,.122)
   solid(...davi.world(80.857,-.079),davi.yaw,6.332,.193)

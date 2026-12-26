@@ -14,7 +14,7 @@ import {delivery} from './freight'
 
 const white=0xfffbea,iron=0x615f57,pi=Math.PI
 
-function noParking(p:Batch,label?:'INÍCIO'|'FIM'){
+export function noParking(p:Batch,label?:'INÍCIO'|'FIM'){
   p.add('post',0x656460,0,2.689,0,.595,.044,.595,0,0,pi/2)
   p.add('disk',0xb22121,0,2.689,.024,.578,.578,1)
   p.add('disk',white,0,2.689,.027,.481,.481,1)

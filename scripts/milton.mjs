@@ -140,7 +140,9 @@ try{
       if(!atlas.openSpace(p)||Math.abs(g.city.streetLevel(...p)-level)>.01)fail('Uneven campo',p)
     }
     const lane=u=>milton.world(u,curbAt(u)-.734)
-    testPath([milton.world(-64.883,-6.254),milton.world(-67.548,-6.159),lane(-87),milton.world(-95.974,-6.398),milton.world(-100.977,-6.349),lane(-105.18),lane(-119.51),lane(-123.84),
+    testPath([homes.world(-50.447,1.23),milton.world(-51.79,-7.39),milton.world(-51.86,-15.24),milton.world(-52.038,-33.84)])
+    testPath([milton.world(-64.883,-6.454),milton.world(-62.211,-6.561),milton.world(-62.279,-9.77),milton.world(-62.61,-40.44)])
+    testPath([milton.world(-64.883,-6.454),milton.world(-67.548,-6.359),milton.world(-83.58,-6.486),milton.world(-90.94,-6.671),milton.world(-95.974,-6.398),milton.world(-100.977,-6.349),lane(-105.18),lane(-119.51),lane(-123.84),
       milton.world(-125.998,-5.599),lane(-128.51),lane(-146.67),
       milton.world(-156.21,-5.035),milton.world(-160.6,-5.302),lane(-166.81),
       lane(-179.33),milton.world(-184.592,-4.25),lane(-189.841),lane(-203.413)])

@@ -115,13 +115,17 @@ function slowZone(b:Batch,ground:Ground){
   const [x,z]=toWorld(humpSign)
   const s=b.at(x,ground(x,z),z,milton.yaw-pi/2)
   s.add('post',0x51443c,0,1.529,0,.074,3.158,.074)
-  for(const [tint,d,v] of [[0x65594c,.634,0],[0xeab83f,.588,.018]])
-    s.box(tint,0,2.781,v,d,d,.036,0,pi/4)
-  s.add('fanlight',0x41392f,0,2.709,.041,.383,.309,1)
-  s.box(0x41392f,0,2.678,.04,.525,.062,.013)
+  bumpWarning(s)
   const stripe=markings(b,ground)
   for(let i=0;i<11;i++){
     const v=-7.87+i*.974
     stripe(...milton.world(hump-1.514,v),...milton.world(hump+1.559,v+.812),.292,0xd9a84e,.054)
   }
+}
+
+export function bumpWarning(s:Batch){
+  for(const [tint,d,v] of [[0x65594c,.634,0],[0xeab83f,.588,.018]])
+    s.box(tint,0,2.781,v,d,d,.036,0,pi/4)
+  s.add('fanlight',0x41392f,0,2.709,.041,.383,.309,1)
+  s.box(0x41392f,0,2.678,.04,.525,.062,.013)
 }

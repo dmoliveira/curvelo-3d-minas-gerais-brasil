@@ -1,4 +1,6 @@
 import {Matrix4} from 'three'
+import {policenaStreet} from './policena'
+import {policenaPosts} from './policenaPlan'
 import {fieldPoles,cornerPost} from './fieldPlan'
 import {endStreet} from './daviEnd'
 import {endPoles} from './daviEndPlan'
@@ -27,8 +29,8 @@ import {car} from './motor'
 
 const pi=Math.PI,yellow=0xefbc56,chalk=0xefe9d9
 
-export function stop(b:Batch){
-  b.add('post',0x4d4b46,0,1.38,0,.065,2.85,.065)
+export function stop(b:Batch,mounted=false){
+  if(!mounted)b.add('post',0x4d4b46,0,1.38,0,.065,2.85,.065)
   for(const [diameter,colour,z] of [[.738,0x736f6c,-.019],[.726,0xaa2724,.012],[.692,0xfff6df,.021],[.639,0xb52824,.029]])
     b.add('octagon',colour,0,2.579,z,diameter,.028,diameter,0,0,pi/2)
   b.letters('PARE',0xfffbef,0,2.571,.049,.488,.196)
@@ -100,6 +102,8 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   contriaStreet(b,ground,road,cement,lawn,park||north)
   churchStreet(b,ground,road,cement,earth,north)
   endStreet(b,ground,road,cement,earth,lawn,north)
+  const side=near(...milton.world(-57,-30),142)
+  policenaStreet(b,ground,road,cement,side)
   for(const {ring} of fencedLots)walls.enclose(ring)
   homeSolids((x,z,yaw,w,d)=>walls.add(x,z,w,d,yaw))
   for(const [i,[u,v,h,d]] of homeTrees.entries()){
@@ -112,7 +116,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
       if(i<5)base.add('tuft',0x95a457,.22,.033,-.072,.271,.254,.274)
     }
   }
-  if(!detail&&!north&&!park&&!pitch)return
+  if(!detail&&!north&&!park&&!pitch&&!side)return
   const poles:[number,number,number][]=[
     [...toWorld(cornerPost),milton.yaw+pi/2],
     ...homePoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
@@ -123,10 +127,13 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
     [...largo.world(...artPole),largo.yaw+pi/2],
     [...largo.world(...somPole),largo.yaw+pi/2],
     ...endPoles.map((p):[number,number,number]=>[...largo.world(...p),largo.yaw+pi/2]),
-    ...fieldPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2])
+    ...fieldPoles.map((p):[number,number,number]=>[...toWorld(p),milton.yaw+pi/2]),
+    ...policenaPosts.map((p):[number,number,number]=>[...toWorld(p),milton.yaw])
   ]
   powerLine(b,walls,ground,poles,[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,3],[8,9],[9,10],[10,2],[10,11],[11,12],[12,13],[13,14],[14,15],
-    [0,16],[16,17],[17,18],[18,19],[19,20]])
+    [0,16],[16,17],[17,18],[18,19],[19,20],[0,21],[21,22]])
+  const [ax,az]=toWorld(policenaPosts[0])
+  stop(b.at(ax,ground(ax,az),az,milton.yaw+pi).at(0,0,.159),true)
   const [px,pz]=largo.world(...shopPole)
   b.add('post',0x2861a6,px,ground(px,pz)+1.187,pz,.319,2.387,.319)
   const [tx,tz]=largo.world(...artPole)
@@ -136,7 +143,7 @@ export function miltonStreet(b:Batch,walls:Walls,ground:Ground,road:Surface,ceme
   stop(b.at(dx,ground(dx,dz)+.121,dz,largo.yaw+pi/2))
   for(const [i,[x,z,yaw]] of poles.entries()){
     if(i===3||i===6)continue
-    const post=b.at(x,ground(x,z),z,yaw-pi/2)
+    const post=b.at(x,ground(x,z),z,i>=21?milton.yaw+pi/2:yaw-pi/2)
     post.box(0x777875,0,7.562,-.015,.311,.203,.209)
     post.add('post',0x737574,0,8.012,1.059,.079,2.356,.079,0,0,1.186)
     post.box(0x747575,0,8.488,2.348,.302,.096,.793)
